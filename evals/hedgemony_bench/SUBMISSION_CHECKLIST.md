@@ -1,0 +1,34 @@
+# Last-mile submission checklist
+
+The research and local package are complete enough to submit as a concrete eval protocol. The actions below require the submitter or public-release authority and were intentionally not performed by Codex.
+
+## Before August 23 — broader submission contest
+
+- [ ] Choose whether to submit the optional broader-contest pitch in `FINAL_SUBMISSION.md`.
+- [ ] Supply name, prior-work link, work-interest preference, and any optional employment/language context.
+- [ ] Paste the title and sub-300-word pitch exactly; do not replace the local-screen language with frontier claims.
+- [ ] Review the live Fillout form once more for changed fields before submitting.
+
+## Before September 1 — evaluation contest
+
+- [ ] Supply contributor name(s), email, optional LinkedIn, two-sentence publication bio, and work-interest preference.
+- [ ] Decide whether to retain the HedgemonyBench name. Obtain narrow naming/IP advice or rename before broad publication; never imply RAND endorsement.
+- [ ] Merge or otherwise publish only the benchmark package and `/bench` route to the intended public repository.
+- [ ] Deploy `/bench`; verify the playable cell, score reveal, model-trace table, methodology links, and mobile layout on the public URL.
+- [ ] Replace both bracketed URLs in `FINAL_SUBMISSION.md` with the exact public destinations.
+- [ ] Open the public repository in a clean checkout and run every command in `REPRODUCIBILITY.md`.
+- [ ] Confirm `RELEASE_AUDIT.json` still passes after publication; do not regenerate frozen evidence merely to hide a mismatch.
+- [ ] Confirm the 150-word abstract remains unchanged and all identity fields are correct.
+- [ ] Submit through the live Google Form and save a receipt or screenshot.
+
+## Publication-grade follow-up, not required to propose the eval
+
+- [ ] Run the preregistered provider-hosted frontier matrix under a user-approved spending ceiling.
+- [ ] Collect blinded generalist-human baselines.
+- [ ] Complete outcome-blinded practitioner review.
+- [ ] Add private held-out seeds before presenting a durable public leaderboard.
+- [ ] Repeat campaign behavior and outcome seeds before making stable model-ordering claims.
+
+## Final go/no-go rule
+
+Submit the present package as a **concrete evaluation protocol with local operational evidence**. Do not submit it as a completed comparison of frontier systems. If the public links cannot be made live, the evaluation form cannot be completed because both are required fields.

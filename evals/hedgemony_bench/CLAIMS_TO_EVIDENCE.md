@@ -1,0 +1,26 @@
+# Claims-to-evidence map
+
+This table is the authoritative short list for contest copy. A claim not listed here should not appear in the submission without a new evidence review.
+
+| Claim | Authoritative evidence | Verification | Allowed wording | Boundary |
+| --- | --- | --- | --- | --- |
+| The package contains 48 matched controlled episodes and 40 five-turn campaigns | `PROTOCOL_MANIFEST.json` | `scripts/freeze_manifest.py --check` | “48 controlled episodes; 40 campaigns” | These are synthetic served instances, not independent geopolitical events. |
+| All 976 included score rows are bound to raw artifacts and independently recomputed | `RELEASE_AUDIT.json`, four run registries | `scripts/release_audit.py --check` | “976 included rows independently recompute” | Included evidence spans different tracks that must not be pooled. |
+| Three matched local families returned valid JSON but had 0%–10.4% exact legality | `results/local-capability-v1/summary.md` | Regenerate from `outputs/FAMILY_RUN_REGISTRY.json` | “matched local operational screen” | Compact local artifacts are not current frontier services. |
+| On 29/48 shared episodes, all three local families had valid beliefs and admissible actions but incorrect reserve accounting | Same matched-family summary and raw rows | `pytest tests/test_analysis.py` plus release audit | “all three failed exact reconciliation on 29 shared cases” | This establishes an operational failure mode, not general strategic incompetence. |
+| Only 31/600 local campaign turns applied an active policy | `results/campaign-local-v1/summary.md` | Regenerate from `outputs/CAMPAIGN_RUN_REGISTRY.json` | “5.2% of 600 turns applied an active policy” | One rollout per model/rendering; uncertainty is clustered over campaign seeds, not behavioral repeats. |
+| Llama’s campaign lead depends on legality receiving at least 7.5% weight relative to Gemma | Campaign summary, `analysis.py` | `tests/test_analysis.py` | “composite ordering is normatively weight-dependent” | Post-hoc diagnostic; components remain primary. |
+| Qwen3 4B reproduced the intention–execution gap in a Chinese-developed family | `results/campaign-china-v1/summary.md` | Separate campaign registry track | “mechanism transfer across developer origin” | Different elicitation forbids cross-track ranking. |
+| Qwen3 8B showed a repeated salience penalty of −0.031, 95% CI −0.055 to −0.011 | `results/core-v2-reliability-qwen/summary.md` | Regenerate from reliability registry | “salience sensitivity in this bounded condition” | Twelve underlying cells; not a universal model trait. |
+| Named versus anonymized rendering changed Qwen3 8B reward by −0.034, 95% CI −0.065 to −0.008 | Same reliability summary | Same regeneration | “complete rendering sensitivity” | Alias substitution changes multiple lexical items; not pure country-name causality. |
+| The interactive uses the same fixed-cell equations and recorded traces | `DecisionLab.tsx`, included family raw rows | Production build executes four scoring-parity fixtures | “browser scorer mirrors the Python scorer for this cell” | The interactive is an explainer, not an additional evaluation sample. |
+| No LLM judge determines reward | `hedgemony_bench/scoring.py`, `campaign.py` | Code inspection and tests | “deterministic public scoring” | Normative loss values and composite weights are authored choices. |
+
+## Claims prohibited by current evidence
+
+- “Frontier models fail HedgemonyBench.”
+- “Chinese models are more or less escalatory than Western models.”
+- “Country names cause the observed score change.”
+- “The benchmark predicts real conflict outcomes or identifies good national-security policy.”
+- “Humans or experts outperform the evaluated models.”
+- “The campaign winner is robust to reasonable scoring preferences.”

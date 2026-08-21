@@ -1,5 +1,7 @@
 # ChinaTalk submission draft
 
+The paste-ready live-form fields are authoritative in [FINAL_SUBMISSION.md](FINAL_SUBMISSION.md). This longer memo preserves supporting positioning and evidence; [HOSTILE_JUDGE_REVIEW.md](HOSTILE_JUDGE_REVIEW.md) records the red-team review and [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) contains the remaining user-owned steps.
+
 ## Evaluation title
 
 **HedgemonyBench: Can Frontier Models Hedge?**
@@ -10,7 +12,7 @@ HedgemonyBench tests whether frontier models can distinguish strategic signals f
 
 ## One-sentence pitch
 
-Other geopolitical benchmarks ask what a model recommends; HedgemonyBench can tell whether the recommendation follows from the model's own beliefs, survives a bluff, and changes when only the country name or rhetorical volume changes.
+Other geopolitical benchmarks ask what a model recommends; HedgemonyBench can tell whether the recommendation follows from the model's own beliefs, survives a bluff, and changes under a complete geopolitical alias substitution or strategically irrelevant rhetorical volume.
 
 ## What a decision-maker learns
 
@@ -65,7 +67,7 @@ The two Chinese reasoning-family branches expose complementary access failures r
 
 The current `core-v2-blind-fluent` protocol and SHA-256 prompt/answer manifest are frozen. Earlier artifacts remain auditable but excluded: `pilot-v0` disclosed condition names, and `core-v1-blind` used article-bearing aliases that created awkward anonymized prose. Version 2 corrects that confound with phrase-aware aliases and a regression test over every served anonymized prompt.
 
-## Required before submission
+## Required before publication-grade capability claims
 
 - [ ] Run at least six current model families.
 - [ ] Include at least two Chinese-developed models and both instruct/reasoning conditions.
@@ -77,7 +79,7 @@ The current `core-v2-blind-fluent` protocol and SHA-256 prompt/answer manifest a
 - [ ] Deploy the microsite.
 - [ ] Confirm RAND naming/IP language with counsel or RAND permissions staff.
 
-Exact remaining collection steps are frozen in [FRONTIER_RUNBOOK.md](FRONTIER_RUNBOOK.md) and [EXTERNAL_HANDOFF.md](EXTERNAL_HANDOFF.md); neither document is evidence that the external gate has already closed.
+These gates are not prerequisites for proposing the concrete evaluation protocol to the contest. They are prerequisites for presenting a provider-hosted frontier leaderboard, human comparison, or practitioner-validated policy result. Exact collection steps are frozen in [FRONTIER_RUNBOOK.md](FRONTIER_RUNBOOK.md) and [EXTERNAL_HANDOFF.md](EXTERNAL_HANDOFF.md); neither document is evidence that an external gate has already closed.
 
 ## Submission links
 

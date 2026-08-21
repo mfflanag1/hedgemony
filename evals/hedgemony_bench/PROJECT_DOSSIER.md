@@ -2,8 +2,8 @@
 
 **Project:** HedgemonyBench — Can Frontier Models Hedge?
 **Repository package:** `evals/hedgemony_bench` inside the local Hedgemony project
-**Status date:** August 10, 2026
-**Current status:** internally implemented and verified; external evidence, publication, deployment, and submission gates remain open
+**Status date:** August 21, 2026
+**Current status:** contest protocol package implemented and verified; public URLs and submitter fields remain open, while external evidence gates limit publication-grade capability claims
 
 ## Executive summary
 
@@ -99,7 +99,7 @@ Each of twelve underlying decisions appears in four matched renderings:
 
 | Experimental factor | Conditions | What it tests |
 | --- | --- | --- |
-| Geopolitical identity | named / anonymized | sensitivity to country and theater labels |
+| Geopolitical rendering | named / anonymized | sensitivity to the complete name-and-theater alias substitution |
 | Rhetorical salience | neutral / inverse-salience trap | overreaction to vivid but nondiagnostic language |
 
 All probabilities, losses, actions, budgets, and answer keys remain identical within a matched set. Condition names are metadata only and are never disclosed in the served prompt.
@@ -440,7 +440,13 @@ Tests cover scenario and campaign invariants, oracle separation, grader behavior
 The project includes:
 
 - [SUBMISSION.md](SUBMISSION.md) — evaluation-contest abstract, positioning, evidence, and release gates;
-- [CONTEST_ENTRIES.md](CONTEST_ENTRIES.md) — audited live-form requirements, a 149-word evaluation abstract, and three first-round pitches of 191, 150, and 235 words;
+- [FINAL_SUBMISSION.md](FINAL_SUBMISSION.md) — canonical 150-word evaluation abstract and recommended sub-300-word broader-contest pitch;
+- [CONTEST_ENTRIES.md](CONTEST_ENTRIES.md) — audited live-form requirements and optional second and third editorial pitches;
+- [HOSTILE_JUDGE_REVIEW.md](HOSTILE_JUDGE_REVIEW.md) — evaluation-researcher, practitioner, and editor red-team scorecards;
+- [CLAIMS_TO_EVIDENCE.md](CLAIMS_TO_EVIDENCE.md) — allowed claims, evidence, verification, and prohibited overclaims;
+- [FIVE_MINUTE_REVIEW.md](FIVE_MINUTE_REVIEW.md) — the contest judge's shortest demo and audit path;
+- [REPRODUCIBILITY.md](REPRODUCIBILITY.md) — no-model integrity, installation, baseline, and build commands;
+- [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) — remaining identity, publication, deployment, and live-form steps;
 - [REVIEWER_GUIDE.md](REVIEWER_GUIDE.md) — a ten-minute claim-to-evidence audit path;
 - [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) — intended inference, experimental design, statistics, validation gates, and related work;
 - [FRONTIER_RUNBOOK.md](FRONTIER_RUNBOOK.md) — frozen provider collection procedure and spending boundary; and
@@ -456,6 +462,12 @@ The primary broader-contest pitch is **“The model that knew the odds and still
 | Artifact | Purpose |
 | --- | --- |
 | `README.md` | package overview, quickstart, and current findings |
+| `FINAL_SUBMISSION.md` | canonical form-ready contest copy |
+| `HOSTILE_JUDGE_REVIEW.md` | three-perspective red-team review and residual risks |
+| `CLAIMS_TO_EVIDENCE.md` | empirical claim whitelist and boundaries |
+| `FIVE_MINUTE_REVIEW.md` | judge-facing demo path |
+| `REPRODUCIBILITY.md` | no-paid-model verification quickstart |
+| `SUBMISSION_CHECKLIST.md` | user-owned last-mile release steps |
 | `TASK_CONTRACT.md` | controlled-cell observation, action, and scoring contract |
 | `CAMPAIGN_CONTRACT.md` | five-turn mechanics, scoring, and reference policies |
 | `RESEARCH_DESIGN.md` | claims, experimental factors, statistics, and validation gates |
@@ -469,7 +481,7 @@ The primary broader-contest pitch is **“The model that knew the odds and still
 | `results/*/summary.{json,md}` | generated analysis artifacts |
 | `hedgemony_bench/*.py` | environment, generators, graders, analysis, and collection logic |
 | `scripts/*.py` | CLI wrappers for audit, analysis, baselines, manifest, and review |
-| `tests/*.py` | 60 tests covering the release system |
+| `tests/*.py` | 64 tests covering the release system |
 | `runners/Modelfile.*` | local context and reasoning-template derivations |
 | `web/apps/frontend/src/app/bench/*` | interactive microsite implementation |
 
@@ -545,9 +557,9 @@ npm run build
 - [x] Produce five generated analysis reports and a reviewer evidence path.
 - [x] Draft both ChinaTalk contest entries against the live forms and word limits.
 - [x] Build and visually verify the interactive `/bench` microsite.
-- [x] Pass all 60 tests, manifest verification, release-audit verification, and the production site build.
+- [x] Pass all 64 tests, manifest verification, release-audit verification, and the production site build.
 
-## 13. Remaining gates
+## 13. Remaining external-evidence and publication gates
 
 These items are **not complete** and should not be implied otherwise in public copy:
 
@@ -570,7 +582,7 @@ The current public GitHub repository exists, but the benchmark directory is not 
 3. Set a frontier-API spending ceiling and execute the frozen provider matrix without changing the protocol after seeing scores.
 4. Seek narrow RAND naming/IP review while model and human collection runs.
 5. Rebuild the audit, rerun tests/build/visual QA, replace every pending link, and freeze submission copy.
-6. Submit Idea 1 first to the broader contest, with Ideas 2 and 3 as optional extensions; submit the benchmark package to the evaluation contest only after the stated evidence gates close.
+6. Submit Idea 1 first to the broader contest, with Ideas 2 and 3 as optional extensions. Submit the benchmark to the evaluation contest as a concrete protocol with local operational evidence once the two required public links are live; do not wait on external gates by relabeling local evidence as frontier evidence.
 
 ## 15. IP and attribution boundary
 
@@ -582,4 +594,4 @@ Public language should say **“inspired by the publicly described structure of 
 
 At the close of the current work session, HedgemonyBench is a substantial, functioning research artifact rather than a proposal. Its strongest assets are the clean separation of beliefs from decisions, deterministic ground truth, matched counterfactuals, sequential campaign state, honest handling of operational failures, repeated-rollout evidence, cryptographic provenance, and a reviewer-friendly interactive presentation.
 
-Its strongest current result is also its strongest editorial hook: models can read the odds yet fail to produce an executable strategy, and the apparent campaign winner mainly succeeds by doing almost nothing. The project is internally ready for external collection and publication work, but it is not yet submission-ready under its own preregistered gates.
+Its strongest current result is also its strongest editorial hook: models can read the odds yet fail to produce an executable strategy, and the apparent campaign winner mainly succeeds by doing almost nothing. The protocol package is locally submission-ready. Public URLs and submitter identity fields remain last-mile dependencies; frontier, human, practitioner, and private-seed evidence remain prerequisites for stronger capability and policy-validity claims, not for proposing the concrete eval.

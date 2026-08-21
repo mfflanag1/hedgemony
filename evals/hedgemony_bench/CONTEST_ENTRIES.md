@@ -5,13 +5,15 @@ This file keeps the two ChinaTalk contests separate. The evaluation contest asks
 - Evaluation submission form: [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSfSVOzLSEN-ke5tf87SE4WPSi0VJSH3aCsW0Np9pFKibCMW9A/viewform?usp=header)
 - Broader contest first-round form: [Fillout](https://forms.fillout.com/t/sSHe7qxvzrus)
 
-## Live form audit — 2026-08-10
+## Form audit status
+
+The evaluation form was rechecked on August 21, 2026. The broader Fillout fields were last interactively audited on August 10, 2026 and must be rechecked at submission time.
 
 The evaluation form requires contributor name, email, a two-sentence publication bio, title, approximately 150-word abstract, public microsite URL, GitHub URL, and work-interest preference; LinkedIn is optional. The first-round form requires name, a prior-work or personal-site link, Pitch 1 title and description, and work-interest preference; email, Pitches 2–3, anonymity/employment context, and Chinese level are optional. Pitch 1 explicitly asks what the idea is, why it matters, what the finished project looks like, and what would help execute it.
 
 | Gate | Evaluation contest | Broader contest |
 | --- | --- | --- |
-| Copy | title and 149-word abstract ready | three sub-300-word pitches ready |
+| Copy | title and 150-word abstract ready | three sub-300-word pitches ready |
 | Concrete artifact | local benchmark, raw evidence, and microsite ready | playable investigation and three editorial frames ready |
 | User-supplied fields | name, email, bio, LinkedIn, work preference | name, prior-work link, work preference, optional employment/language answers |
 | Public links | blocked on publishing the benchmark path and deploying `/bench` | prior-work link required; project links strengthen the pitch |
@@ -25,9 +27,9 @@ The referenced GitHub repository is public, but the benchmark directory is not y
 
 **HedgemonyBench: Can Frontier Models Hedge?**
 
-### Form-ready abstract (149 words)
+### Form-ready abstract (150 words)
 
-HedgemonyBench tests whether frontier models can turn uncertain intelligence into coherent strategy. Inspired by the publicly described signaling structure of RAND’s classic *Hedgemony*, each episode presents three simultaneous warnings, explicit evidence likelihood ratios, six quantified responses, and a scarce budget. Models must forecast which signals will execute and choose a legal portfolio before uncertainty resolves. Deterministic public parameters score belief accuracy, expected policy quality, worst-case hedging, belief-action consistency, and operational failures—without an LLM judge. Twelve underlying decisions appear in four matched renderings: named or anonymized, crossed with sober prose or vivid but nondiagnostic rhetoric. A five-turn campaign adds readiness depletion, delayed modernization, and reserve option value. Preliminary runs reveal models that forecast well yet allocate poorly, fail basic accounting, or return no usable answer under realistic limits. The release includes an installable environment, cryptographic prompt manifest, raw registries, repeated-rollout intervals, blinded human packets, external-review tooling, and an interactive microsite.
+Models can calculate the odds and still fail to produce an executable strategy. HedgemonyBench is a playable evaluation of national-security decisions under uncertainty. Each episode gives a model three warnings, intelligence, six responses, and nine resource points. The model must forecast which threats will materialize and commit a legal portfolio before uncertainty resolves. Deterministic rules score forecasting, expected loss, worst-case regret, and exact execution—without an LLM judge. Matched versions change geopolitical names and rhetorical vividness while holding every strategic quantity fixed; five-turn campaigns add readiness depletion and delayed investment. In a matched local screen, three model families produced valid forecasts and admissible actions on 29 of 48 shared cases, yet all three misreported the budget, making their plans unexecutable. The release includes an installable Verifiers environment, prompt manifest, raw traces, repeated-rollout analysis, and a five-minute interactive. It maps where models help, where they fail, and what users must verify.
 
 The evaluation form additionally requires contributor name(s), email, an optional LinkedIn URL, a two-sentence publication bio, the deployed microsite URL, the GitHub URL, and work-interest preference. Do not submit placeholders for those identity and deployment fields.
 
@@ -86,4 +88,4 @@ The first 600-decision screen gives the story a sharp opening: three models kept
 
 ## Editorial recommendation
 
-Lead the evaluation contest with the benchmark abstract. Submit Idea 1 first to the broader contest because it contains the sharpest result and the strongest interactive hook. Keep Ideas 2 and 3 as the optional second and third pitches: they demonstrate a larger editorial program without making the first paragraph depend on unfinished model coverage or campaign results.
+Use [FINAL_SUBMISSION.md](FINAL_SUBMISSION.md) as the canonical paste-ready packet. Submit its Idea 1 first to the broader contest because it contains the sharpest result and strongest interactive hook. Ideas 2 and 3 remain optional extensions: they demonstrate a larger editorial program without making the first paragraph depend on unfinished frontier coverage.

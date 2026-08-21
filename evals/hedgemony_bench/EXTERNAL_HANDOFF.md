@@ -10,7 +10,7 @@ The collection tooling is ready; real responses and independent review are not y
 4. Seek a narrow RAND naming/IP review while model collection runs; the package already separates original mechanics from RAND physical-game materials.
 5. Rebuild `RELEASE_AUDIT.json`, rerun the full test/build/visual suite, replace every pending link, and freeze the final contest copy only after the evidence gates close.
 
-Current internal checkpoint: the preregistered Qwen3 4B campaign extension is sealed, the release audit binds 976 included rows across four registries and five generated reports, all 60 tests pass, and the microsite production build is green. No repository publication, deployment, paid provider call, recruitment message, or contest submission has been performed.
+Current internal checkpoint: the preregistered Qwen3 4B campaign extension is sealed, the release audit binds 976 included rows across four registries and five generated reports, all 64 tests pass, and the microsite production build is green. No repository publication, deployment, paid provider call, recruitment message, or contest submission has been performed.
 
 ## Minimum collection
 

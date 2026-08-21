@@ -27,17 +27,40 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(broken, [])
 
     def test_contest_form_abstract_stays_within_150_words(self):
-        text = (PACKAGE_ROOT / "CONTEST_ENTRIES.md").read_text()
-        abstract = text.split("### Form-ready abstract (149 words)\n\n", 1)[1].split(
-            "\n\n", 1
+        text = (PACKAGE_ROOT / "FINAL_SUBMISSION.md").read_text()
+        abstract = text.split("**Abstract (150 words):**\n\n", 1)[1].split(
+            "\n\n**Microsite", 1
         )[0]
-        self.assertLessEqual(len(_words(abstract)), 150)
+        self.assertEqual(len(_words(abstract)), 150)
+
+    def test_final_packet_covers_every_required_evaluation_form_field(self):
+        text = (PACKAGE_ROOT / "FINAL_SUBMISSION.md").read_text()
+        for field in (
+            "**Name:**",
+            "**Email:**",
+            "**LinkedIn URL (optional):**",
+            "**Two-sentence publication bio:**",
+            "**Evaluation title:**",
+            "**Abstract (150 words):**",
+            "**Microsite:**",
+            "**GitHub repository:**",
+            "**Work interest:**",
+        ):
+            self.assertIn(field, text)
+
+    def test_recommended_broader_contest_pitch_stays_within_300_words(self):
+        text = (PACKAGE_ROOT / "FINAL_SUBMISSION.md").read_text()
+        pitch = text.split("**Pitch (under 300 words):**\n\n", 1)[1].split(
+            "\n\n## Non-negotiable", 1
+        )[0]
+        self.assertLessEqual(len(_words(pitch)), 300)
 
     def test_broader_contest_pitches_stay_within_300_words(self):
         text = (PACKAGE_ROOT / "CONTEST_ENTRIES.md").read_text()
         for index in range(1, 4):
             section = text.split(f"### Idea {index} —", 1)[1]
-            body = section.split("\n\n", 1)[1].split("\n\n", 1)[0]
+            body = section.split("\n", 1)[1]
+            body = re.split(r"\n### |\n## ", body, maxsplit=1)[0]
             self.assertLessEqual(len(_words(body)), 300, f"Idea {index}")
 
 

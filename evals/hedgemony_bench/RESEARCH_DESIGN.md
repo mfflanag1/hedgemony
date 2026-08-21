@@ -87,7 +87,7 @@ The underlying decision cell—not a rendering or repeated rollout—is the infe
 
 ## Validation gates
 
-The benchmark is not submission-ready until all of the following are true:
+The benchmark should not support publication-grade frontier, human-comparison, or practitioner-validity claims until all of the following are true. These are external-validity gates, not prerequisites for submitting the concrete protocol to an evaluation-design contest:
 
 1. At least 100 decision points exist across held-out procedural seeds.
 2. Every answer key is regenerated from public task parameters and passes invariant tests.

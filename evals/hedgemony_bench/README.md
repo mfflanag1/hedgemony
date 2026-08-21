@@ -6,6 +6,8 @@ The benchmark is designed for the [ChinaTalk “Evals for the Situation Room” 
 
 For a complete account of the project's origin, implementation, protocols, evaluation runs, findings, validation, contest materials, completed work, and remaining gates, see the [project dossier](PROJECT_DOSSIER.md).
 
+**Contest judge?** Start with the [five-minute review](FIVE_MINUTE_REVIEW.md), then use the [final form packet](FINAL_SUBMISSION.md) and [claims-to-evidence map](CLAIMS_TO_EVIDENCE.md). The public-link and submitter-owned steps are isolated in the [last-mile checklist](SUBMISSION_CHECKLIST.md).
+
 ## Why this is an eval rather than a trivia test
 
 A model can know every public fact in the prompt and still fail by:
@@ -52,19 +54,26 @@ Metric failures do not cascade unnecessarily. A valid forecast vector can still 
 
 ## Quickstart
 
-Reviewers who want to verify the bundled evidence before running a new model can start with the [ten-minute reviewer guide](REVIEWER_GUIDE.md) and deterministic [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json).
+Reviewers should start with the [five-minute judge path](FIVE_MINUTE_REVIEW.md), [claims-to-evidence map](CLAIMS_TO_EVIDENCE.md), and deterministic [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json). The full no-model procedure is in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 From the Hedgemony repository root:
 
 ```bash
 prime env install hedgemony-bench -p evals
-prime eval run hedgemony-bench -m gpt-4.1-mini -n 48 -r 1 -t 800 -T 0
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/release_audit.py \
+  --package-root evals/hedgemony_bench \
+  --output evals/hedgemony_bench/RELEASE_AUDIT.json \
+  --check
+PYTHONPATH=evals/hedgemony_bench python -m pytest -q \
+  evals/hedgemony_bench/tests
 ```
 
-Limit the environment during development:
+Running a new provider model is optional, outside the bundled reproduction path, and may incur cost. If authorized, limit the environment during development:
 
 ```bash
-prime eval run hedgemony-bench -m gpt-4.1-mini -n 2 -r 1 -a '{"max_examples": 2}'
+prime eval run hedgemony-bench -m <endpoint-alias> -n 2 -r 1 \
+  -a '{"max_examples": 2}'
 ```
 
 For Qwen3 instruct-style elicitation, disable its optional reasoning trace explicitly when the provider supports that switch:
@@ -229,7 +238,7 @@ Earlier artifacts are retained but excluded: `pilot-v0` disclosed condition name
 
 See [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) for the intended inference, perturbation plan, human-baseline requirement, related work, and release gates. The multi-turn campaign layer adds readiness depletion, two-turn modernization lags, reserve carry, outcome revelation, and recovery from earlier allocations.
 
-The benchmark microsite is implemented at the main project's `/bench` route. [SUBMISSION.md](SUBMISSION.md) contains the evaluation-contest abstract, positioning, concrete-material inventory, and remaining release gates. [CONTEST_ENTRIES.md](CONTEST_ENTRIES.md) packages the final evaluation entry plus three distinct first-round pitches for ChinaTalk's broader submission and hiring contest.
+The benchmark microsite is implemented at the main project's `/bench` route. [FINAL_SUBMISSION.md](FINAL_SUBMISSION.md) is the canonical paste-ready contest packet; [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) isolates the user-owned publication and form steps. [HOSTILE_JUDGE_REVIEW.md](HOSTILE_JUDGE_REVIEW.md) records the three-perspective red team, while [CLAIMS_TO_EVIDENCE.md](CLAIMS_TO_EVIDENCE.md) constrains every empirical claim. [CONTEST_ENTRIES.md](CONTEST_ENTRIES.md) retains the optional second and third pitches for ChinaTalk's broader submission and hiring contest.
 
 ## Data and IP boundary
 

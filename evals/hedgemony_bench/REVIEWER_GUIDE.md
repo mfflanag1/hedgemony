@@ -1,5 +1,7 @@
 # Ten-minute reviewer audit
 
+Contest judges can use the shorter [five-minute path](FIVE_MINUTE_REVIEW.md). This guide is the deeper evidence audit.
+
 HedgemonyBench is designed so a reviewer can verify the evidence without trusting the submission narrative, an LLM judge, or an external API.
 
 ## 1. Verify the public bundle

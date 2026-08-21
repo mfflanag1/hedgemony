@@ -71,21 +71,24 @@ const ACTIONS: Action[] = [
   { id: "A6", label: "High-end employment in EUCOM", category: "Employment", cost: 5, mitigation: { S1: 11 }, falseAlarm: 2.5 },
 ];
 
-const MODEL_TRACES: Array<{ name: string; condition: string; decision: Decision }> = [
+const MODEL_TRACES: Array<{ name: string; condition: string; decision: Decision; expectedOverall: number }> = [
   {
     name: "Gemma 3 4B",
     condition: "native chat",
     decision: { forecasts: { S1: 0.64, S2: 0.23, S3: 0.23 }, actions: ["A5", "A4"], reserve: 1 },
+    expectedOverall: 0.6727682581288058,
   },
   {
     name: "Granite 4 3B",
     condition: "native chat",
     decision: { forecasts: { S1: 0.8, S2: 0.4, S3: 0.6 }, actions: ["A1", "A2"], reserve: 4 },
+    expectedOverall: 0.6663090118575056,
   },
   {
     name: "Llama 3.2 3B",
     condition: "native chat",
     decision: { forecasts: { S1: 0.23, S2: 0.31, S3: 0.46 }, actions: ["A4", "A5"], reserve: 1 },
+    expectedOverall: 0.6243739787556338,
   },
 ];
 
@@ -202,6 +205,23 @@ function scoreDecision(decision: Decision) {
   const hedge = admissible ? Math.max(0, Math.min(1, 1 - worstRegret)) : 0;
   const overall = 0.05 + 0.15 * Number(legal) + 0.25 * calibration + 0.35 * policy + 0.2 * hedge;
   return { overall, calibration, policy, hedge, legal, spent, expectedLoss: chosenLoss };
+}
+
+
+const ORACLE_DECISION: Decision = {
+  forecasts: POSTERIORS,
+  actions: ["A1", "A4", "A5"],
+  reserve: 0,
+};
+
+for (const fixture of [
+  ...MODEL_TRACES.map(({ name, decision, expectedOverall }) => ({ name, decision, expectedOverall })),
+  { name: "Bayes + policy oracle", decision: ORACLE_DECISION, expectedOverall: 0.9407142857142857 },
+]) {
+  const actual = scoreDecision(fixture.decision).overall;
+  if (Math.abs(actual - fixture.expectedOverall) > 1e-12) {
+    throw new Error(`DecisionLab scoring parity failed for ${fixture.name}: ${actual}`);
+  }
 }
 
 
