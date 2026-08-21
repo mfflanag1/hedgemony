@@ -1,0 +1,47 @@
+# Skeptical research and release audit
+
+Audit date: 2026-08-20. Scope: benchmark package, frozen evidence, generated analyses, scorer, and `/bench` research surface. No new model inference was purchased or run.
+
+## P0 / P1 findings
+
+### Resolved: the response parser was looser than the published contract
+
+The task requires exactly one JSON object, but the scorer previously extracted the first object from surrounding prose or fences. The parser now applies `json.loads` to the complete stripped response, with regression tests. A scan of all included evidence found 1,551 strictly valid responses and 50 non-strict responses; all 50 already failed parsing, so the correction changes no frozen score.
+
+### Resolved: the release audit trusted stored scores
+
+The v1 receipt hashed raw files but did not independently recalculate each stored component. The v2 audit now parses and recomputes all 976 included rows, compares stored and recomputed values at `1e-12`, reconstructs campaign scores from saved state, and hashes the implementation, tests, configs, runner templates, and packaging metadata.
+
+### Resolved: the campaign ranking hid a normative weight dependency
+
+The published composite assigns 15% to exact legality. Holding the published outcome-to-belief ratio fixed, Llama's lead over Gemma disappears below a 7.5% legality weight; Granite crosses at 2.0%. Generated summaries and the public research page now disclose these thresholds. Components remain the primary scientific evidence; the composite is a declared utility function, not a natural constant.
+
+### Resolved: named/anonymized language overclaimed causal specificity
+
+The rendering pair substitutes a complete bundle of names and theater labels. It identifies sensitivity to the named-versus-aliased rendering, not a pure country-name effect. Research and submission language now uses that bounded interpretation. A minimal-pair or factorial lexical design is required for a pure label claim.
+
+### Protocol-bound: campaign uncertainty is incomplete
+
+Each of 20 underlying campaigns has two renderings and one seeded outcome trajectory, with one rollout per model/rendering. The clustered bootstrap estimates variation across campaign seeds; it does not estimate behavioral repeatability or outcome-seed sensitivity. The final contest study should repeat model rollouts and outcome seeds within campaign.
+
+### Protocol-bound: the public core is not contamination-resistant
+
+The deterministic cells, generator, and scorer are intentionally public for reproducibility. They are suitable for research and engineering comparisons, but not a durable capability leaderboard once widely circulated. A final leaderboard needs held-out private seeds or a public-generator/private-manifest split.
+
+## P2 findings
+
+- No human or domain-expert baseline has been collected. Tooling exists, but the site correctly marks both gates open.
+- The current runs are local compact or quantized models, not a six-family frontier-provider matrix. They support mechanism discovery, not frontier ranking.
+- Two native local serving failures are preserved as engineering evidence only; they are not capability results.
+- The campaign outcome component clips loss at 100. Raw total loss remains available, but saturated cases should be reported when interpreting tails.
+- Direct dependencies are now declared with major-version bounds (`datasets>=4.4,<5`, `verifiers>=0.1.10,<0.2`) to reduce environment drift.
+- No real-world policy effectiveness, military plausibility, or institutional validity claim is supported until external domain review is complete.
+
+## Verification gates
+
+- Strict response contract and scoring tests.
+- Frozen manifest byte-for-byte check.
+- Independent release receipt over raw evidence, regenerated summaries, and implementation.
+- Editable install plus environment entry-point smoke test.
+- Frontend typecheck/build and desktop/mobile interaction inspection.
+- Scoped secret, private-path, and oversized-artifact scan before checkpoint.

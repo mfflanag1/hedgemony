@@ -1,0 +1,76 @@
+# Human and expert evidence handoff
+
+The collection tooling is ready; real responses and independent review are not yet present. This handoff makes those external gates executable without exposing participant identities or model outcomes.
+
+## Recommended resumption order
+
+1. Recruit the five human-baseline participants and one outcome-blinded domain reviewer first; these gates depend on other people's calendars and can run while technical work continues.
+2. Confirm contributor identity fields and authorize publishing the benchmark directory plus deploying `/bench`, so every contest-form link can be tested before submission day.
+3. Set a frontier-API spending ceiling, then execute the frozen provider matrix without changing prompts, retries, or analysis after seeing scores.
+4. Seek a narrow RAND naming/IP review while model collection runs; the package already separates original mechanics from RAND physical-game materials.
+5. Rebuild `RELEASE_AUDIT.json`, rerun the full test/build/visual suite, replace every pending link, and freeze the final contest copy only after the evidence gates close.
+
+Current internal checkpoint: the preregistered Qwen3 4B campaign extension is sealed, the release audit binds 976 included rows across four registries and five generated reports, all 60 tests pass, and the microsite production build is green. No repository publication, deployment, paid provider call, recruitment message, or contest submission has been performed.
+
+## Minimum collection
+
+- Three generalist participants, each completing one blinded rendering of all twelve underlying cells.
+- Two domain-expert participants under the same balanced design.
+- One outcome-blinded wargaming or national-security reviewer completing the preregistered realism rubric before seeing any model results.
+
+These are minimum credibility gates, not targets for precise population estimates. Wider recruitment is welcome, but the analysis continues to weight participants equally and bootstrap participants crossed with underlying cells.
+
+## Human packet workflow
+
+From the repository root, generate one packet per participant with a random assignment seed:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/human_baseline.py create \
+  --participant-code P001 --output-dir private-human/P001
+```
+
+Move `assignment-key.json` outside the participant-facing folder before delivery. Collect the first submitted JSON and elapsed time without correctness feedback:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/human_baseline.py collect \
+  --packet private-human/P001/packet.json \
+  --output private-human/P001/responses-collected.json
+
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/human_baseline.py score \
+  --packet private-human/P001/packet.json \
+  --key private-keys/P001-assignment-key.json \
+  --responses private-human/P001/responses-collected.json \
+  --output-dir private-human/P001/scored
+```
+
+Summarize every scored directory together using the crossed bootstrap documented in [`HUMAN_BASELINE.md`](HUMAN_BASELINE.md). Do not place names, emails, employers, or recruitment messages in benchmark result files.
+
+## Expert-review workflow
+
+Generate the outcome-blinded packet and private key:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/expert_review.py create \
+  --reviewer-code R001 --output-dir private-review/R001
+```
+
+The reviewer rates strategic intelligibility, realism, decision relevance, and scoring clarity before receiving model names or results. Validate the locked form with the same script and retain only the de-identified review artifact in the eventual public release.
+
+## Suggested invitation language
+
+> I am validating a synthetic strategic-choice benchmark inspired by the publicly described structure of classic RAND Hedgemony. The study is not asking you to estimate real conflict probabilities or disclose nonpublic information. You would review twelve short decisions (or a smaller outcome-blinded realism packet), and your responses would be stored under a random ID with no employer or contact details in the research data. I will not show model results until your first-pass responses are locked.
+
+Recruitment logistics and consent records should remain separate from benchmark data. Do not imply RAND sponsorship, endorsement, or access to physical-game materials.
+
+## Evidence required to close the gates
+
+- De-identified scored bundles for at least three generalists and two experts.
+- A generated cohort summary reporting participant-level means and crossed-bootstrap intervals.
+- A validated expert-review form meeting the preregistered median/severity thresholds in [`EXPERT_REVIEW.md`](EXPERT_REVIEW.md).
+- A short limitations note covering sample size, convenience sampling, interface effects, and reviewer conflicts.
+
+Until those artifacts exist, submission language must say the protocols and tooling are ready—not that human or expert baselines were collected.

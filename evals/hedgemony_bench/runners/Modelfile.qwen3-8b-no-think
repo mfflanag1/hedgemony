@@ -1,0 +1,30 @@
+FROM qwen3:8b
+
+# See README.md. The pre-closed block suppresses the stock template's forced
+# reasoning preamble; constrained JSON at request time prevents prose leakage.
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}
+{{- range .Messages }}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{- else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{- else if eq .Role "tool" }}<|im_start|>user
+<tool_response>
+{{ .Content }}
+</tool_response><|im_end|>
+{{- end }}
+{{- end }}
+<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+
+PARAMETER num_ctx 4096
+PARAMETER repeat_penalty 1
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER temperature 0

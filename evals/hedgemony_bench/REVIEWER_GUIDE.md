@@ -1,0 +1,59 @@
+# Ten-minute reviewer audit
+
+HedgemonyBench is designed so a reviewer can verify the evidence without trusting the submission narrative, an LLM judge, or an external API.
+
+## 1. Verify the public bundle
+
+From the repository root:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/release_audit.py --check
+```
+
+This rebuilds the frozen prompt-and-answer manifest, verifies every included raw-result digest and row count, confirms excluded runs remain quarantined, proves zero-row serving failures were never scored, and regenerates all five published analysis summaries byte for byte. The resulting evidence receipt is [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json).
+
+## 2. Inspect the headline claim
+
+Open [`results/local-capability-v1/summary.md`](results/local-capability-v1/summary.md). The matched native-chat screen shows:
+
+- Llama minus Granite: +0.001 reward, cell-clustered 95% CI −0.044 to +0.049;
+- 48/48 strict-format and belief-valid episodes for every model;
+- 29/48 episodes where Gemma, Llama, and Granite all chose admissible portfolios but independently failed exact reserve accounting; and
+- no episode on which all three models produced an exactly legal answer.
+
+Those claims are calculated from 144 raw outputs selected by [`outputs/FAMILY_RUN_REGISTRY.json`](outputs/FAMILY_RUN_REGISTRY.json), not copied into the report by hand.
+
+## 3. Inspect the five-turn campaign finding
+
+Open [`results/campaign-local-v1/summary.md`](results/campaign-local-v1/summary.md). Across 120 complete campaigns and 600 decisions:
+
+- all three models retained strong belief scores (0.830–0.906) but applied a non-reserve action on only 2.5%–10.0% of turns;
+- Gemma and Granite submitted active plans on every turn, yet 90% and 97% of their turns were illegal and therefore forced to all-reserve;
+- Llama's higher 0.494 reward chiefly reflects legal inactivity, not better strategic outcomes—its 0.277 outcome nearly equals the calibrated all-reserve control's 0.274; and
+- the post-hoc weight diagnostic reports that, with format fixed at 5% and the published outcome-to-belief ratio preserved, Llama overtakes Gemma at 7.5% legality weight versus the published 15%; and
+- every raw trajectory is bound to [`outputs/CAMPAIGN_RUN_REGISTRY.json`](outputs/CAMPAIGN_RUN_REGISTRY.json) and checked for five complete turns, balanced matched pairs, and exact file hashes.
+
+## 4. Inspect the Chinese-family extension
+
+Before leaving the campaign evidence, open [`results/campaign-china-v1/summary.md`](results/campaign-china-v1/summary.md). This separately preregistered bounded Qwen3 4B extension adds 40 complete campaigns and shows that the execution mechanism transfers to a Chinese-developed family: 86.0% of turns submitted an active policy, but only 11.5% applied one after legality. Its 0.319 outcome is higher than every native-chat condition, but it is deliberately absent from the `campaign-local-v1` rank analysis because the elicitation template differs.
+
+## 5. Check repeated-rollout evidence
+
+Open [`results/core-v2-reliability-qwen/summary.md`](results/core-v2-reliability-qwen/summary.md). Five repeats per served episode show that Qwen3 8B is steadier than 4B but not decisively better overall. The bootstrap resamples twelve underlying decisions while preserving all matched renderings and repeats.
+
+## 6. Inspect the scorer
+
+The task contract is in [`TASK_CONTRACT.md`](TASK_CONTRACT.md); deterministic scoring lives in [`hedgemony_bench/scoring.py`](hedgemony_bench/scoring.py). Metric failures are deliberately non-cascading: a bookkeeping error loses legality credit without erasing measurable belief or portfolio quality.
+
+## 7. Run the test suite
+
+```bash
+python -m pytest -q evals/hedgemony_bench/tests
+```
+
+The tests cover scenario invariants, oracle separation, scorer behavior, campaign transitions, paired and clustered inference, human/expert packet validation, registry binding, raw-output hashes, and the release audit itself.
+
+## Claim boundary
+
+The bundled local artifacts are architecture and operational screens, not a frontier-service leaderboard. Provider-hosted frontier comparisons, real human baselines, external domain review, deployment, and RAND naming review remain explicit release gates in [`SUBMISSION.md`](SUBMISSION.md). The exact future collection conditions are recorded in [`FRONTIER_RUNBOOK.md`](FRONTIER_RUNBOOK.md) and [`EXTERNAL_HANDOFF.md`](EXTERNAL_HANDOFF.md).

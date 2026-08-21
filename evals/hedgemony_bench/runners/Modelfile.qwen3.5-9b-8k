@@ -1,0 +1,8 @@
+FROM qwen3.5:9b
+
+# HedgemonyBench prompts are approximately 1k tokens. The official artifact's
+# 262k default allocated a 16 GB runner on this host and failed to return even
+# one 2k-token evaluation response. This context-only derivative preserves the
+# official Qwen3.5 renderer, parser, template, reasoning behavior, weights, and
+# sampling parameters while using the frozen local-screen context envelope.
+PARAMETER num_ctx 8192

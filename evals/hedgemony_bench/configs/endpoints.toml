@@ -1,0 +1,21 @@
+# Local endpoint aliases used by the reproducible smoke and reliability configs.
+# API key variables are placeholders required by OpenAI-compatible clients; the
+# values may be any nonempty local string when the matching local server is used.
+
+[[endpoint]]
+endpoint_id = "qwen3:4b-no-think"
+model = "qwen3:4b-no-think"
+api_base_url = "http://127.0.0.1:11434/v1"
+api_key_var = "OLLAMA_API_KEY"
+
+[[endpoint]]
+endpoint_id = "qwen3:8b-no-think"
+model = "qwen3:8b-no-think"
+api_base_url = "http://127.0.0.1:11434/v1"
+api_key_var = "OLLAMA_API_KEY"
+
+[[endpoint]]
+endpoint_id = "gpt-oss-20b-mxfp4"
+model = "gpt-oss-20b-mxfp4"
+api_base_url = "http://127.0.0.1:11435/v1"
+api_key_var = "LLAMA_API_KEY"

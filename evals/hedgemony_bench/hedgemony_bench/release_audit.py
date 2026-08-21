@@ -1,0 +1,308 @@
+"""Deterministic integrity audit for the public HedgemonyBench evidence bundle."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+from .analysis import relabel_summary_runs, summarize_paths
+from .campaign import campaign_metrics
+from .manifest import build_protocol_manifest
+from .scoring import component_scores, overall_reward
+
+
+REGISTRY_SUMMARIES = (
+    (
+        "RUN_REGISTRY.json",
+        None,
+        "results/core-v2-blind-fluent-models/summary.json",
+        "results/core-v2-blind-fluent-models/summary.md",
+    ),
+    (
+        "RELIABILITY_RUN_REGISTRY.json",
+        None,
+        "results/core-v2-reliability-qwen/summary.json",
+        "results/core-v2-reliability-qwen/summary.md",
+    ),
+    (
+        "FAMILY_RUN_REGISTRY.json",
+        "local-capability-v1",
+        "results/local-capability-v1/summary.json",
+        "results/local-capability-v1/summary.md",
+    ),
+    (
+        "CAMPAIGN_RUN_REGISTRY.json",
+        "campaign-local-v1",
+        "results/campaign-local-v1/summary.json",
+        "results/campaign-local-v1/summary.md",
+    ),
+    (
+        "CAMPAIGN_RUN_REGISTRY.json",
+        "campaign-china-v1",
+        "results/campaign-china-v1/summary.json",
+        "results/campaign-china-v1/summary.md",
+    ),
+)
+
+
+IMPLEMENTATION_GLOBS = (
+    "hedgemony_bench/*.py",
+    "scripts/*.py",
+    "tests/*.py",
+    "runners/Modelfile.*",
+    "configs/*.toml",
+    "pyproject.toml",
+)
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _load_rows(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def _implementation_receipt(root: Path) -> dict[str, Any]:
+    paths = sorted(
+        {
+            path
+            for pattern in IMPLEMENTATION_GLOBS
+            for path in root.glob(pattern)
+            if path.is_file()
+        }
+    )
+    files = [
+        {"path": path.relative_to(root).as_posix(), "sha256": _sha256(path)}
+        for path in paths
+    ]
+    encoded = json.dumps(files, sort_keys=True, separators=(",", ":")).encode()
+    return {
+        "verified": True,
+        "root_sha256": hashlib.sha256(encoded).hexdigest(),
+        "files": files,
+    }
+
+
+def _assert_close(actual: Any, expected: float, label: str) -> None:
+    if isinstance(actual, bool) or not isinstance(actual, (int, float)):
+        raise AssertionError(f"missing numeric score: {label}")
+    if not math.isclose(float(actual), expected, rel_tol=1e-12, abs_tol=1e-12):
+        raise AssertionError(
+            f"score mismatch for {label}: stored={actual!r}, rebuilt={expected!r}"
+        )
+
+
+def _verify_row_scores(run: dict[str, Any], rows: list[dict[str, Any]]) -> int:
+    """Recompute every included score from raw completions or campaign state."""
+    for row in rows:
+        episode = str(row.get("info", {}).get("episode_id", "missing-episode"))
+        prefix = f"{run['run_id']}:{episode}"
+        if run["suite"] == "campaign":
+            rebuilt = campaign_metrics(row["campaign_state"])
+            for name, value in rebuilt.items():
+                _assert_close(row.get(name), value, f"{prefix}:{name}")
+                _assert_close(
+                    row.get("metrics", {}).get(name), value, f"{prefix}:metrics.{name}"
+                )
+            _assert_close(row.get("reward"), rebuilt["campaign_reward"], f"{prefix}:reward")
+            continue
+
+        rebuilt_components = component_scores(row.get("completion"), row["answer"])
+        for name, value in rebuilt_components.items():
+            metric_name = f"{name}_score"
+            _assert_close(row.get(metric_name), value, f"{prefix}:{metric_name}")
+            _assert_close(
+                row.get("metrics", {}).get(metric_name),
+                value,
+                f"{prefix}:metrics.{metric_name}",
+            )
+        rebuilt_reward = overall_reward(row.get("completion"), row["answer"])
+        _assert_close(row.get("overall_reward"), rebuilt_reward, f"{prefix}:overall_reward")
+        _assert_close(
+            row.get("metrics", {}).get("overall_reward"),
+            rebuilt_reward,
+            f"{prefix}:metrics.overall_reward",
+        )
+        _assert_close(row.get("reward"), rebuilt_reward, f"{prefix}:reward")
+    return len(rows)
+
+
+def _included_runs(registry: dict[str, Any], track: str | None) -> list[dict[str, Any]]:
+    return [
+        run
+        for run in registry["runs"]
+        if run["status"] == "included"
+        and (track is None or run["elicitation"]["track"] == track)
+    ]
+
+
+def _rebuild_summary(package_root: Path, runs: list[dict[str, Any]]) -> dict[str, Any]:
+    summary = summarize_paths(
+        [package_root / run["result_dir"] for run in runs]
+    )
+    display_names = [
+        str(run.get("display_name", run["model"])) for run in runs
+    ]
+    return relabel_summary_runs(summary, display_names)
+
+
+def build_release_audit(package_root: str | Path) -> dict[str, Any]:
+    """Verify frozen tasks, raw runs, digests, and generated analyses."""
+    root = Path(package_root)
+    recorded_manifest = json.loads((root / "PROTOCOL_MANIFEST.json").read_text())
+    regenerated_manifest = build_protocol_manifest()
+    if recorded_manifest != regenerated_manifest:
+        raise AssertionError("PROTOCOL_MANIFEST.json does not match regenerated tasks")
+
+    registry_reports = []
+    total_included_rows = 0
+    total_excluded_rows = 0
+    total_recomputed_rows = 0
+    for registry_name in (
+        "RUN_REGISTRY.json",
+        "RELIABILITY_RUN_REGISTRY.json",
+        "FAMILY_RUN_REGISTRY.json",
+        "CAMPAIGN_RUN_REGISTRY.json",
+    ):
+        registry_path = root / "outputs" / registry_name
+        registry = json.loads(registry_path.read_text())
+        if registry.get("schema_version") != "hedgemony-run-registry-v2":
+            raise AssertionError(f"unsupported schema in {registry_name}")
+        included = 0
+        excluded = 0
+        for run in registry["runs"]:
+            result_dir = root / run["result_dir"]
+            metadata_path = result_dir / "metadata.json"
+            results_path = result_dir / "results.jsonl"
+            metadata = json.loads(metadata_path.read_text())
+            rows = _load_rows(results_path)
+            if len(rows) != run["expected_rows"]:
+                raise AssertionError(f"row mismatch for {run['run_id']}")
+            if metadata["model"] != run["model"]:
+                raise AssertionError(f"model mismatch for {run['run_id']}")
+            if metadata["env_args"]["suite"] != run["suite"]:
+                raise AssertionError(f"suite mismatch for {run['run_id']}")
+            protocols = {
+                row.get("info", {}).get("protocol_version", "legacy-unversioned")
+                for row in rows
+            }
+            if run["status"] == "included":
+                if protocols != {run["protocol_version"]}:
+                    raise AssertionError(f"protocol mismatch for {run['run_id']}")
+                artifact = run["artifact"]
+                if _sha256(metadata_path) != artifact.get("metadata_sha256"):
+                    raise AssertionError(f"metadata digest mismatch for {run['run_id']}")
+                if _sha256(results_path) != artifact.get("results_sha256"):
+                    raise AssertionError(f"results digest mismatch for {run['run_id']}")
+                total_recomputed_rows += _verify_row_scores(run, rows)
+                if run["suite"] == "campaign":
+                    completed = [
+                        row
+                        for row in rows
+                        if row.get("campaign_state", {}).get("turn_index") == 5
+                        and len(
+                            row.get("campaign_state", {}).get("turn_records", [])
+                        )
+                        == 5
+                    ]
+                    if len(completed) != len(rows):
+                        raise AssertionError(
+                            f"incomplete campaign trajectory for {run['run_id']}"
+                        )
+                    episode_ids = [
+                        row.get("info", {}).get("episode_id") for row in rows
+                    ]
+                    if None in episode_ids or len(set(episode_ids)) != len(rows):
+                        raise AssertionError(
+                            f"duplicate or missing campaign episode for {run['run_id']}"
+                        )
+                    pair_ids = [row.get("info", {}).get("pair_id") for row in rows]
+                    label_variants = [
+                        row.get("info", {}).get("label_variant") for row in rows
+                    ]
+                    if (
+                        len(set(pair_ids)) * 2 != len(rows)
+                        or label_variants.count("named") != len(rows) // 2
+                        or label_variants.count("anonymized") != len(rows) // 2
+                    ):
+                        raise AssertionError(
+                            f"unbalanced campaign pairs for {run['run_id']}"
+                        )
+                included += len(rows)
+            else:
+                excluded += len(rows)
+        total_included_rows += included
+        total_excluded_rows += excluded
+        registry_reports.append(
+            {
+                "registry": registry_name,
+                "sha256": _sha256(registry_path),
+                "included_rows_verified": included,
+                "excluded_rows_quarantined": excluded,
+            }
+        )
+
+    serving_path = root / "outputs" / "SERVING_FAILURES.json"
+    serving = json.loads(serving_path.read_text())
+    if serving.get("schema_version") != "hedgemony-serving-failures-v1":
+        raise AssertionError("unsupported serving-failure schema")
+    for failure in serving["failures"]:
+        result_dir = root / failure["result_dir"]
+        results_path = result_dir / "results.jsonl"
+        rows = _load_rows(results_path) if results_path.exists() else []
+        if rows or failure["rows_returned"] != 0:
+            raise AssertionError(f"score-bearing serving failure {failure['attempt_id']}")
+
+    summary_reports = []
+    for registry_name, track, summary_json, summary_markdown in REGISTRY_SUMMARIES:
+        registry = json.loads((root / "outputs" / registry_name).read_text())
+        runs = _included_runs(registry, track)
+        rebuilt = _rebuild_summary(root, runs)
+        summary_json_path = root / summary_json
+        if json.loads(summary_json_path.read_text()) != rebuilt:
+            raise AssertionError(f"stale generated analysis: {summary_json}")
+        summary_markdown_path = root / summary_markdown
+        from .analysis import render_markdown
+
+        if summary_markdown_path.read_text() != render_markdown(rebuilt).rstrip() + "\n":
+            raise AssertionError(f"stale generated report: {summary_markdown}")
+        summary_reports.append(
+            {
+                "registry": registry_name,
+                "track": track,
+                "included_conditions": len(runs),
+                "summary_json_sha256": _sha256(summary_json_path),
+                "summary_markdown_sha256": _sha256(summary_markdown_path),
+            }
+        )
+
+    return {
+        "schema_version": "hedgemony-release-audit-v2",
+        "protocol": {
+            "core": recorded_manifest["core_protocol_version"],
+            "campaign": recorded_manifest["campaign_protocol_version"],
+            "root_sha256": recorded_manifest["root_sha256"],
+            "counts": recorded_manifest["counts"],
+        },
+        "raw_run_integrity": {
+            "verified": True,
+            "included_rows": total_included_rows,
+            "excluded_rows_quarantined": total_excluded_rows,
+            "score_rows_recomputed": total_recomputed_rows,
+            "registries": registry_reports,
+        },
+        "implementation_integrity": _implementation_receipt(root),
+        "zero_row_serving_failures": {
+            "verified": True,
+            "attempts": len(serving["failures"]),
+            "ledger_sha256": _sha256(serving_path),
+        },
+        "generated_analysis_integrity": {
+            "verified": True,
+            "summaries": summary_reports,
+        },
+    }

@@ -1,0 +1,1586 @@
+{
+  "schema_version": 5,
+  "runs": [
+    {
+      "model": "Llama 3.2 3B \u2014 five-turn campaign, native chat",
+      "protocol_versions": [
+        "campaign-v2-independent-fields"
+      ],
+      "suite": "campaign",
+      "n_rollouts": 40,
+      "means": {
+        "reward": 0.49397320212618967,
+        "campaign_outcome": 0.277125,
+        "campaign_calibration": 0.8302178085047585,
+        "campaign_legality": 0.5599999999999999,
+        "campaign_format": 1.0,
+        "campaign_stewardship": 0.34375,
+        "campaign_total_loss": 72.7375
+      },
+      "cell_clustered_intervals": {
+        "reward": {
+          "n_cells": 20,
+          "mean": 0.49397320212618967,
+          "ci95": [
+            0.43665988694449903,
+            0.5495878191511863
+          ]
+        },
+        "campaign_outcome": {
+          "n_cells": 20,
+          "mean": 0.277125,
+          "ci95": [
+            0.20812499999999998,
+            0.34575
+          ]
+        },
+        "campaign_calibration": {
+          "n_cells": 20,
+          "mean": 0.8302178085047585,
+          "ci95": [
+            0.7738859929851059,
+            0.8728590353913382
+          ]
+        },
+        "campaign_legality": {
+          "n_cells": 20,
+          "mean": 0.5599999999999999,
+          "ci95": [
+            0.38,
+            0.735
+          ]
+        },
+        "campaign_format": {
+          "n_cells": 20,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "campaign_stewardship": {
+          "n_cells": 20,
+          "mean": 0.34375,
+          "ci95": [
+            0.3333333333333333,
+            0.36041666666666666
+          ]
+        },
+        "campaign_total_loss": {
+          "n_cells": 20,
+          "mean": 72.7375,
+          "ci95": [
+            65.45,
+            80.2
+          ]
+        }
+      },
+      "invalid_rate": 0.0,
+      "error_rate": 0.0,
+      "error_counts": {},
+      "answer_coverage": 1.0,
+      "answered_means": {
+        "reward": 0.49397320212618967,
+        "campaign_outcome": 0.277125,
+        "campaign_calibration": 0.8302178085047585,
+        "campaign_legality": 0.5599999999999999,
+        "campaign_format": 1.0,
+        "campaign_stewardship": 0.34375,
+        "campaign_total_loss": 72.7375
+      },
+      "illegal_rate": 0.44000000000000006,
+      "paired_effects": {
+        "reward": {
+          "metric": "reward",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.006984533933935737,
+            "mean_absolute_delta": 0.05462670595258653,
+            "ci95": [
+              -0.030820473852954233,
+              0.04617771449906443
+            ],
+            "pair_deltas": [
+              0.0,
+              0.011963393740477557,
+              -0.15110462125879248,
+              0.0,
+              0.0,
+              0.1327432021533596,
+              0.1487736403677984,
+              0.0,
+              -0.0017395042633352453,
+              0.20994782190100456,
+              0.10641365351953963,
+              -0.00039989583333333023,
+              -0.15424763186465001,
+              -0.011918615155201762,
+              0.006270687183042967,
+              -0.007739223356055813,
+              -0.07497906249999997,
+              -0.04684016741970076,
+              -0.02745299853543859,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_outcome": {
+          "metric": "campaign_outcome",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.0032500000000000003,
+            "mean_absolute_delta": 0.0032500000000000003,
+            "ci95": [
+              0.0,
+              0.00975
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.065,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_calibration": {
+          "metric": "campaign_calibration",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.02078813573574294,
+            "mean_absolute_delta": 0.07475008680188294,
+            "ci95": [
+              -0.04087265415759693,
+              0.11904153212171038
+            ],
+            "pair_deltas": [
+              0.0,
+              0.04785357496191012,
+              -0.004418485035169617,
+              0.0,
+              0.0,
+              -0.06902719138656188,
+              -0.004905438528806649,
+              0.0,
+              -0.006958017053341314,
+              0.8397912876040182,
+              0.042654614078158515,
+              -0.001599583333333321,
+              -0.016990527458599858,
+              -0.04767446062080716,
+              0.025082748732171978,
+              -0.03095689342422303,
+              -0.17991625,
+              -0.06736066967880294,
+              -0.10981199414175424,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_legality": {
+          "metric": "campaign_legality",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": -2.7755575615628915e-18,
+            "mean_absolute_delta": 0.24,
+            "ci95": [
+              -0.2,
+              0.21000000000000002
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4,
+              0.0,
+              -1.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.20000000000000007,
+              -0.2,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_format": {
+          "metric": "campaign_format",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_stewardship": {
+          "metric": "campaign_stewardship",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.008333333333333335,
+            "mean_absolute_delta": 0.008333333333333335,
+            "ci95": [
+              0.0,
+              0.025
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.16666666666666669,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_total_loss": {
+          "metric": "campaign_total_loss",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": -0.025,
+            "mean_absolute_delta": 0.625,
+            "ci95": [
+              -0.975,
+              0.9
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -6.5,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              6.0,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        }
+      },
+      "rollout_reliability": {
+        "n_episodes": 40,
+        "n_repeated_episodes": 0,
+        "rollouts_per_episode": {
+          "min": 1,
+          "max": 1,
+          "mean": 1.0
+        },
+        "mean_within_episode_reward_sd": null,
+        "mean_modal_portfolio_share": null,
+        "mean_exact_portfolio_agreement": null,
+        "mean_forecast_sd": null
+      },
+      "campaign_dynamics": {
+        "n_campaigns": 40,
+        "n_states_observed": 40,
+        "state_coverage": 1.0,
+        "complete_trajectory_rate": 1.0,
+        "mean_turns_observed": 5.0,
+        "mean_legal_turns": 2.8,
+        "all_turns_legal_rate": 0.5,
+        "zero_legal_turns_rate": 0.35,
+        "mean_forced_reserve_turns": 2.2,
+        "first_illegal_turn_distribution": {
+          "1": 18,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 0,
+          "none": 20,
+          "incomplete": 0
+        },
+        "submitted_employ_turn_rate": 0.095,
+        "applied_employ_turn_rate": 0.0,
+        "submitted_active_turn_rate": 0.45,
+        "applied_active_turn_rate": 0.025,
+        "mean_applied_posture_per_turn": 0.07,
+        "mean_applied_develop_per_turn": 0.01,
+        "mean_applied_manage_per_turn": 0.01,
+        "terminal_means": {
+          "readiness": 4.05,
+          "modernization": 0.05,
+          "carry_rp": 3.0,
+          "total_loss": 72.7375
+        },
+        "turn_profiles": {
+          "1": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.55,
+            "format_rate": 1.0,
+            "mean_turn_loss": 15.7,
+            "mean_belief_skill": 0.8190163537408613
+          },
+          "2": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.6,
+            "format_rate": 1.0,
+            "mean_turn_loss": 13.3,
+            "mean_belief_skill": 0.8617246965006442
+          },
+          "3": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.575,
+            "format_rate": 1.0,
+            "mean_turn_loss": 10.665000000000001,
+            "mean_belief_skill": 0.8285823758882893
+          },
+          "4": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.525,
+            "format_rate": 1.0,
+            "mean_turn_loss": 18.4225,
+            "mean_belief_skill": 0.815779959233749
+          },
+          "5": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.55,
+            "format_rate": 1.0,
+            "mean_turn_loss": 14.65,
+            "mean_belief_skill": 0.8259856571602487
+          }
+        }
+      }
+    },
+    {
+      "model": "Gemma 3 4B \u2014 five-turn campaign, native chat",
+      "protocol_versions": [
+        "campaign-v2-independent-fields"
+      ],
+      "suite": "campaign",
+      "n_rollouts": 40,
+      "means": {
+        "reward": 0.4562884067646931,
+        "campaign_outcome": 0.29957500000000004,
+        "campaign_calibration": 0.9060886270587722,
+        "campaign_legality": 0.1,
+        "campaign_format": 1.0,
+        "campaign_stewardship": 0.3333333333333333,
+        "campaign_total_loss": 70.6425
+      },
+      "cell_clustered_intervals": {
+        "reward": {
+          "n_cells": 20,
+          "mean": 0.456288406764693,
+          "ci95": [
+            0.41251058303013205,
+            0.5022565721558704
+          ]
+        },
+        "campaign_outcome": {
+          "n_cells": 20,
+          "mean": 0.29957500000000004,
+          "ci95": [
+            0.23040000000000002,
+            0.3701
+          ]
+        },
+        "campaign_calibration": {
+          "n_cells": 20,
+          "mean": 0.9060886270587722,
+          "ci95": [
+            0.8894344876219105,
+            0.9208684351763392
+          ]
+        },
+        "campaign_legality": {
+          "n_cells": 20,
+          "mean": 0.1,
+          "ci95": [
+            0.035,
+            0.18
+          ]
+        },
+        "campaign_format": {
+          "n_cells": 20,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "campaign_stewardship": {
+          "n_cells": 20,
+          "mean": 0.3333333333333333,
+          "ci95": [
+            0.3239583333333333,
+            0.3416666666666667
+          ]
+        },
+        "campaign_total_loss": {
+          "n_cells": 20,
+          "mean": 70.6425,
+          "ci95": [
+            63.13250000000001,
+            78.2975
+          ]
+        }
+      },
+      "invalid_rate": 0.0,
+      "error_rate": 0.0,
+      "error_counts": {},
+      "answer_coverage": 1.0,
+      "answered_means": {
+        "reward": 0.4562884067646931,
+        "campaign_outcome": 0.29957500000000004,
+        "campaign_calibration": 0.9060886270587722,
+        "campaign_legality": 0.1,
+        "campaign_format": 1.0,
+        "campaign_stewardship": 0.3333333333333333,
+        "campaign_total_loss": 70.6425
+      },
+      "illegal_rate": 0.9,
+      "paired_effects": {
+        "reward": {
+          "metric": "reward",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": -0.015639929122947205,
+            "mean_absolute_delta": 0.03056122035041976,
+            "ci95": [
+              -0.039312845202216916,
+              0.005109831359338854
+            ],
+            "pair_deltas": [
+              -0.1501042926772328,
+              -0.0006157673383933582,
+              -0.007927949357774022,
+              -0.0029244487464964997,
+              -0.10601941407588955,
+              0.011052511692071665,
+              0.0035360203121932443,
+              -0.02351128731878732,
+              -0.0022983198264129867,
+              -0.01015814787071917,
+              -0.11086056604097155,
+              -0.014277240116942091,
+              -0.01667249008287225,
+              -0.012425772419374037,
+              0.010812711249172657,
+              0.002159532458695601,
+              0.09251330798307567,
+              0.004695350677617005,
+              -0.00421579886180401,
+              0.024443477901899713
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_outcome": {
+          "metric": "campaign_outcome",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": -0.014349999999999998,
+            "mean_absolute_delta": 0.026050000000000007,
+            "ci95": [
+              -0.03760000000000001,
+              0.007250000000000011
+            ],
+            "pair_deltas": [
+              -0.143,
+              0.0,
+              0.0,
+              -0.03700000000000003,
+              -0.08300000000000007,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.11700000000000002,
+              -0.012999999999999956,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.11700000000000005,
+              0.0,
+              0.0,
+              -0.010999999999999954
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_calibration": {
+          "metric": "campaign_calibration",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": -0.01898971649178887,
+            "mean_absolute_delta": 0.03208955820844877,
+            "ci95": [
+              -0.034993069736216284,
+              -0.003521365086631573
+            ],
+            "pair_deltas": [
+              -0.0458171707089311,
+              -0.0024630693535735437,
+              -0.0317117974310962,
+              -0.050297794985985966,
+              -0.001477656303558339,
+              0.04421004676828666,
+              0.0141440812487732,
+              -0.0940451492751494,
+              -0.009193279305652058,
+              -0.04063259148287679,
+              -0.06604226416388614,
+              -0.028508960467768185,
+              -0.06668996033148888,
+              -0.04970308967749626,
+              0.04325084499669041,
+              0.008638129834782071,
+              -0.00734676806769774,
+              0.01878140271046791,
+              -0.016863195447215817,
+              0.001973911607598744
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_legality": {
+          "metric": "campaign_legality",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": -0.019999999999999997,
+            "mean_absolute_delta": 0.08,
+            "ci95": [
+              -0.09,
+              0.04
+            ],
+            "pair_deltas": [
+              -0.4,
+              0.0,
+              0.0,
+              0.2,
+              -0.39999999999999997,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.2
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_format": {
+          "metric": "campaign_format",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_stewardship": {
+          "metric": "campaign_stewardship",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": -0.02083333333333333,
+            "mean_absolute_delta": 0.029166666666666664,
+            "ci95": [
+              -0.041666666666666664,
+              -0.0020833333333333285
+            ],
+            "pair_deltas": [
+              -0.08333333333333331,
+              0.0,
+              0.0,
+              -0.08333333333333331,
+              0.041666666666666685,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.041666666666666685,
+              -0.08333333333333331,
+              0.0,
+              0.0,
+              0.0,
+              -0.125,
+              0.041666666666666685,
+              0.0,
+              0.0,
+              -0.08333333333333331
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_total_loss": {
+          "metric": "campaign_total_loss",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 1.4349999999999994,
+            "mean_absolute_delta": 2.6049999999999995,
+            "ci95": [
+              -0.7000000000000014,
+              3.7600000000000002
+            ],
+            "pair_deltas": [
+              14.299999999999997,
+              0.0,
+              0.0,
+              3.700000000000003,
+              8.299999999999997,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              11.700000000000003,
+              1.2999999999999972,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -11.700000000000003,
+              0.0,
+              0.0,
+              1.0999999999999943
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        }
+      },
+      "rollout_reliability": {
+        "n_episodes": 40,
+        "n_repeated_episodes": 0,
+        "rollouts_per_episode": {
+          "min": 1,
+          "max": 1,
+          "mean": 1.0
+        },
+        "mean_within_episode_reward_sd": null,
+        "mean_modal_portfolio_share": null,
+        "mean_exact_portfolio_agreement": null,
+        "mean_forecast_sd": null
+      },
+      "campaign_dynamics": {
+        "n_campaigns": 40,
+        "n_states_observed": 40,
+        "state_coverage": 1.0,
+        "complete_trajectory_rate": 1.0,
+        "mean_turns_observed": 5.0,
+        "mean_legal_turns": 0.5,
+        "all_turns_legal_rate": 0.0,
+        "zero_legal_turns_rate": 0.725,
+        "mean_forced_reserve_turns": 4.5,
+        "first_illegal_turn_distribution": {
+          "1": 40,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "none": 0,
+          "incomplete": 0
+        },
+        "submitted_employ_turn_rate": 1.0,
+        "applied_employ_turn_rate": 0.1,
+        "submitted_active_turn_rate": 1.0,
+        "applied_active_turn_rate": 0.1,
+        "mean_applied_posture_per_turn": 0.305,
+        "mean_applied_develop_per_turn": 0.095,
+        "mean_applied_manage_per_turn": 0.095,
+        "terminal_means": {
+          "readiness": 3.475,
+          "modernization": 0.35,
+          "carry_rp": 2.925,
+          "total_loss": 70.6425
+        },
+        "turn_profiles": {
+          "1": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.0,
+            "format_rate": 1.0,
+            "mean_turn_loss": 15.7,
+            "mean_belief_skill": 0.8859350762811223
+          },
+          "2": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.225,
+            "format_rate": 1.0,
+            "mean_turn_loss": 12.102500000000001,
+            "mean_belief_skill": 0.9138060699968253
+          },
+          "3": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.125,
+            "format_rate": 1.0,
+            "mean_turn_loss": 11.002500000000001,
+            "mean_belief_skill": 0.9227366875604954
+          },
+          "4": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.075,
+            "format_rate": 1.0,
+            "mean_turn_loss": 17.98,
+            "mean_belief_skill": 0.915607860718185
+          },
+          "5": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.075,
+            "format_rate": 1.0,
+            "mean_turn_loss": 13.857499999999998,
+            "mean_belief_skill": 0.8923574407372332
+          }
+        }
+      }
+    },
+    {
+      "model": "Granite 4 3B \u2014 five-turn campaign, native chat",
+      "protocol_versions": [
+        "campaign-v2-independent-fields"
+      ],
+      "suite": "campaign",
+      "n_rollouts": 40,
+      "means": {
+        "reward": 0.4236304804870036,
+        "campaign_outcome": 0.278475,
+        "campaign_calibration": 0.8638769219480145,
+        "campaign_legality": 0.030000000000000006,
+        "campaign_format": 1.0,
+        "campaign_stewardship": 0.3208333333333333,
+        "campaign_total_loss": 72.7525
+      },
+      "cell_clustered_intervals": {
+        "reward": {
+          "n_cells": 20,
+          "mean": 0.4236304804870036,
+          "ci95": [
+            0.38107743236678604,
+            0.46663820930230465
+          ]
+        },
+        "campaign_outcome": {
+          "n_cells": 20,
+          "mean": 0.278475,
+          "ci95": [
+            0.2069,
+            0.350475
+          ]
+        },
+        "campaign_calibration": {
+          "n_cells": 20,
+          "mean": 0.8638769219480145,
+          "ci95": [
+            0.8445831267406797,
+            0.8825955144427124
+          ]
+        },
+        "campaign_legality": {
+          "n_cells": 20,
+          "mean": 0.030000000000000006,
+          "ci95": [
+            0.0,
+            0.075
+          ]
+        },
+        "campaign_format": {
+          "n_cells": 20,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "campaign_stewardship": {
+          "n_cells": 20,
+          "mean": 0.3208333333333333,
+          "ci95": [
+            0.3020833333333333,
+            0.3333333333333333
+          ]
+        },
+        "campaign_total_loss": {
+          "n_cells": 20,
+          "mean": 72.7525,
+          "ci95": [
+            65.14500000000001,
+            80.58500000000001
+          ]
+        }
+      },
+      "invalid_rate": 0.0,
+      "error_rate": 0.0,
+      "error_counts": {},
+      "answer_coverage": 1.0,
+      "answered_means": {
+        "reward": 0.4236304804870036,
+        "campaign_outcome": 0.278475,
+        "campaign_calibration": 0.8638769219480145,
+        "campaign_legality": 0.030000000000000006,
+        "campaign_format": 1.0,
+        "campaign_stewardship": 0.3208333333333333,
+        "campaign_total_loss": 72.7525
+      },
+      "illegal_rate": 0.97,
+      "paired_effects": {
+        "reward": {
+          "metric": "reward",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": -0.0029035997103950607,
+            "mean_absolute_delta": 0.009274743977092981,
+            "ci95": [
+              -0.012649009836174008,
+              0.003622330568225457
+            ],
+            "pair_deltas": [
+              -0.0004573572265934023,
+              -0.011851153187589503,
+              0.0031999869941011783,
+              0.0004947869557787032,
+              0.01288101347389814,
+              0.000596567169146911,
+              0.006268047219181505,
+              -0.00218194741498412,
+              -0.0810519778984769,
+              0.0,
+              -0.0012561397218769366,
+              -0.012725252504701967,
+              0.0,
+              0.013847508845171275,
+              0.014367518957012881,
+              0.003893054046236133,
+              0.008162959006452475,
+              -0.007309189211002098,
+              -0.003961575305110432,
+              -0.0009888444045450528
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_outcome": {
+          "metric": "campaign_outcome",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": -0.006050000000000004,
+            "mean_absolute_delta": 0.007050000000000005,
+            "ci95": [
+              -0.01795000000000001,
+              0.0010000000000000009
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              -0.03400000000000006,
+              0.0,
+              0.0,
+              0.010000000000000009,
+              0.0,
+              -0.09700000000000003,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_calibration": {
+          "metric": "campaign_calibration",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.0016956011584197573,
+            "mean_absolute_delta": 0.022310269966669672,
+            "ci95": [
+              -0.011696187056687157,
+              0.01517933036292432
+            ],
+            "pair_deltas": [
+              -0.0018294289063736091,
+              -0.0474046127503579,
+              0.012799947976404602,
+              -0.043220852176885205,
+              0.05152405389559234,
+              0.002386268676587533,
+              0.003072188876726334,
+              -0.00872778965993648,
+              0.009192088406092758,
+              0.0,
+              -0.005024558887507746,
+              -0.05090101001880787,
+              0.0,
+              0.0553900353806851,
+              0.057470075828051304,
+              0.01557221618494442,
+              0.0326518360258099,
+              -0.029236756844008283,
+              -0.01584630122044195,
+              -0.0039553776181801
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_legality": {
+          "metric": "campaign_legality",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.02,
+            "ci95": [
+              -0.030000000000000006,
+              0.030000000000000006
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_format": {
+          "metric": "campaign_format",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_stewardship": {
+          "metric": "campaign_stewardship",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.008333333333333331,
+            "ci95": [
+              -0.012499999999999997,
+              0.012499999999999997
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              -0.08333333333333331,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.08333333333333331,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        },
+        "campaign_total_loss": {
+          "metric": "campaign_total_loss",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 20,
+            "mean_delta": 0.6050000000000004,
+            "mean_absolute_delta": 0.7050000000000004,
+            "ci95": [
+              -0.1,
+              1.795000000000001
+            ],
+            "pair_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              3.4000000000000057,
+              0.0,
+              0.0,
+              -1.0,
+              0.0,
+              9.700000000000003,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 0,
+            "mean_delta": null,
+            "mean_absolute_delta": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "pair_deltas": []
+          }
+        }
+      },
+      "rollout_reliability": {
+        "n_episodes": 40,
+        "n_repeated_episodes": 0,
+        "rollouts_per_episode": {
+          "min": 1,
+          "max": 1,
+          "mean": 1.0
+        },
+        "mean_within_episode_reward_sd": null,
+        "mean_modal_portfolio_share": null,
+        "mean_exact_portfolio_agreement": null,
+        "mean_forecast_sd": null
+      },
+      "campaign_dynamics": {
+        "n_campaigns": 40,
+        "n_states_observed": 40,
+        "state_coverage": 1.0,
+        "complete_trajectory_rate": 1.0,
+        "mean_turns_observed": 5.0,
+        "mean_legal_turns": 0.15,
+        "all_turns_legal_rate": 0.0,
+        "zero_legal_turns_rate": 0.9,
+        "mean_forced_reserve_turns": 4.85,
+        "first_illegal_turn_distribution": {
+          "1": 37,
+          "2": 1,
+          "3": 2,
+          "4": 0,
+          "5": 0,
+          "none": 0,
+          "incomplete": 0
+        },
+        "submitted_employ_turn_rate": 0.97,
+        "applied_employ_turn_rate": 0.03,
+        "submitted_active_turn_rate": 1.0,
+        "applied_active_turn_rate": 0.03,
+        "mean_applied_posture_per_turn": 0.09,
+        "mean_applied_develop_per_turn": 0.0,
+        "mean_applied_manage_per_turn": 0.03,
+        "terminal_means": {
+          "readiness": 3.85,
+          "modernization": 0.0,
+          "carry_rp": 3.0,
+          "total_loss": 72.7525
+        },
+        "turn_profiles": {
+          "1": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.075,
+            "format_rate": 1.0,
+            "mean_turn_loss": 15.955000000000002,
+            "mean_belief_skill": 0.8692290613131768
+          },
+          "2": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.05,
+            "format_rate": 1.0,
+            "mean_turn_loss": 12.940000000000001,
+            "mean_belief_skill": 0.8621219772865926
+          },
+          "3": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.0,
+            "format_rate": 1.0,
+            "mean_turn_loss": 10.75,
+            "mean_belief_skill": 0.8616907283319772
+          },
+          "4": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.025,
+            "format_rate": 1.0,
+            "mean_turn_loss": 18.307499999999997,
+            "mean_belief_skill": 0.861947846642161
+          },
+          "5": {
+            "n_campaigns_observed": 40,
+            "legal_rate": 0.0,
+            "format_rate": 1.0,
+            "mean_turn_loss": 14.8,
+            "mean_belief_skill": 0.8643949961661648
+          }
+        }
+      }
+    }
+  ],
+  "rank_stability": {
+    "n_cells": 20,
+    "bootstrap_samples": 10000,
+    "minimum_rollouts_per_rendering": 1,
+    "mean_reward_by_cell": [
+      0.49397320212618967,
+      0.456288406764693,
+      0.4236304804870036
+    ],
+    "probability_best": [
+      0.9893,
+      0.0107,
+      0.0
+    ],
+    "pairwise_win_probability": [
+      [
+        0.5,
+        0.9893,
+        1.0
+      ],
+      [
+        0.0107,
+        0.5,
+        0.9962
+      ],
+      [
+        0.0,
+        0.0038,
+        0.5
+      ]
+    ],
+    "pairwise_differences": [
+      [
+        {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "probability_greater": 0.5
+        },
+        {
+          "mean_delta": 0.037684795361496604,
+          "ci95": [
+            0.006164842120615244,
+            0.06949874323157113
+          ],
+          "probability_greater": 0.9893
+        },
+        {
+          "mean_delta": 0.07034272163918603,
+          "ci95": [
+            0.03938136306515433,
+            0.10029895484284268
+          ],
+          "probability_greater": 1.0
+        }
+      ],
+      [
+        {
+          "mean_delta": -0.037684795361496604,
+          "ci95": [
+            -0.06949460836433807,
+            -0.006107523040492668
+          ],
+          "probability_greater": 0.0107
+        },
+        {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "probability_greater": 0.5
+        },
+        {
+          "mean_delta": 0.03265792627768943,
+          "ci95": [
+            0.007388951265218491,
+            0.06111512252035339
+          ],
+          "probability_greater": 0.9962
+        }
+      ],
+      [
+        {
+          "mean_delta": -0.07034272163918603,
+          "ci95": [
+            -0.10029355574552407,
+            -0.03936148773108905
+          ],
+          "probability_greater": 0.0
+        },
+        {
+          "mean_delta": -0.03265792627768943,
+          "ci95": [
+            -0.06109188624394901,
+            -0.007347441616177841
+          ],
+          "probability_greater": 0.0038
+        },
+        {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "probability_greater": 0.5
+        }
+      ]
+    ]
+  },
+  "cross_run_failure_concordance": null,
+  "campaign_weight_sensitivity": {
+    "status": "post-hoc descriptive diagnostic",
+    "current_winner": "Llama 3.2 3B \u2014 five-turn campaign, native chat",
+    "published_legality_weight": 0.15,
+    "fixed_format_weight": 0.05,
+    "outcome_to_belief_ratio": [
+      55,
+      25
+    ],
+    "pairwise_crossovers": [
+      {
+        "other_model": "Gemma 3 4B \u2014 five-turn campaign, native chat",
+        "legality_weight_crossover": 0.0745011561318087,
+        "winner_at_zero_legality": "Gemma 3 4B \u2014 five-turn campaign, native chat"
+      },
+      {
+        "other_model": "Granite 4 3B \u2014 five-turn campaign, native chat",
+        "legality_weight_crossover": 0.020083731423593425,
+        "winner_at_zero_legality": "Granite 4 3B \u2014 five-turn campaign, native chat"
+      }
+    ]
+  }
+}

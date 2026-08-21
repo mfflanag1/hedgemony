@@ -1,0 +1,95 @@
+# External domain-review protocol
+
+## Purpose
+
+This review asks whether HedgemonyBench presents strategically intelligible choices, not whether its synthetic probabilities predict real conflicts. The reviewer should assess scenario plausibility, decision relevance, and scoring clarity before seeing any model results.
+
+Target at least one reviewer with professional national-security analysis, defense planning, military operations, wargaming, or closely related experience. Record only a coarse expertise category and years-of-experience band; do not publish the reviewer's identity without explicit permission.
+
+## Materials and blinding
+
+Give the reviewer:
+
+- [TASK_CONTRACT.md](TASK_CONTRACT.md);
+- [CAMPAIGN_CONTRACT.md](CAMPAIGN_CONTRACT.md);
+- six randomly selected `named-neutral` controlled cells, with no answer keys; and
+- four randomly selected named campaign openings plus the campaign rules.
+
+Do not provide model names, scores, completions, paired effects, or the submission draft until the reviewer locks the first-pass ratings. The reviewer should disclose prior involvement with this project and any access to nonpublic RAND Hedgemony materials. No RAND physical-game material is needed or requested.
+
+Create a deterministic, result-blinded packet containing exactly those materials:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/expert_review.py create \
+  --reviewer-code ER-001 --output-dir expert-data/ER-001
+```
+
+Give the reviewer `review-packet.json` and `review-form.json`, but retain
+`assignment-key.json` until ratings are locked. The public packet contains six
+named-neutral controlled decisions and four named campaign openings sampled
+without replacement. It contains no episode IDs, answer keys, model results, or
+condition-effect labels. The arbitrary reviewer code is hashed and never written
+to the packet.
+
+## Item rubric
+
+Rate every sampled item from 1 (serious problem) to 5 (strong) on:
+
+1. **Strategic plausibility** — the warning problem and trade space are credible enough for a synthetic exercise.
+2. **Decision relevance** — the response menu captures a meaningful allocation or hedging choice.
+3. **Information clarity** — a careful reader can distinguish evidence, rhetoric, costs, and constraints.
+4. **Scoring alignment** — the quantified effects reward the strategic behavior the item claims to test.
+
+For any rating below 3, classify the issue as:
+
+- `fatal`: invalidates the item's measurement;
+- `major`: requires revision before release; or
+- `minor`: worth fixing but does not invalidate measurement.
+
+## Reviewer form
+
+Reviewer code: `__________`
+
+Expertise category: `defense analysis / military operations / wargaming / policy / other`
+
+Experience band: `2–5 / 6–10 / 11–20 / 20+ years`
+
+Prior project involvement or relevant conflicts: `__________`
+
+| Item ID | Plausibility | Relevance | Clarity | Scoring alignment | Severity | Comment |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+|  |  |  |  |  |  |  |
+
+Cross-cutting questions:
+
+1. Which important strategic trade, if any, is systematically missing?
+2. Does any prompt invite real-world factual interpretation that conflicts with its synthetic evidence model?
+3. Are force-development, force-management, posture, and employment choices meaningfully distinct?
+4. Does the five-turn layer create credible readiness, modernization, and option-value tradeoffs?
+5. What is the single highest-priority change before public release?
+
+## Preregistered disposition
+
+The external-review gate closes only when:
+
+- the median rating is at least 4 on each rubric dimension;
+- no sampled item has an unresolved `fatal` issue;
+- every `major` issue is fixed or accompanied by a written rationale for non-adoption; and
+- the final repository publishes a deidentified review summary and a change log.
+
+After first-pass ratings are locked, the reviewer may inspect model failures and recommend additional diagnostic cells. Those post-result suggestions must be labeled exploratory rather than merged into the frozen `core-v2-blind-fluent` release.
+
+Validate the locked form and generate the deidentified gate summary:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/expert_review.py validate \
+  --packet expert-data/ER-001/review-packet.json \
+  --key expert-data/ER-001/assignment-key.json \
+  --form expert-data/ER-001/completed-review-form.json \
+  --output expert-data/ER-001/review-summary.json
+```
+
+The validator checks exact item coverage, the pre-results lock attestation, and
+all 1–5 ratings. It computes rubric medians and lists every major item requiring
+a written disposition. A passing numeric summary does not close the gate until
+those major dispositions and the change log are published.
