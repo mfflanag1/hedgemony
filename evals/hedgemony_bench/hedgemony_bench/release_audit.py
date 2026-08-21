@@ -55,6 +55,9 @@ IMPLEMENTATION_GLOBS = (
     "runners/Modelfile.*",
     "configs/*.toml",
     "pyproject.toml",
+    "HELDOUT_COMMITMENT.json",
+    "HELDOUT_POLICY.md",
+    "samples/*.json",
 )
 
 

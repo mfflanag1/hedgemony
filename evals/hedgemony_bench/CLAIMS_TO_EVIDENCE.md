@@ -15,6 +15,7 @@ This table is the authoritative short list for contest copy. A claim not listed 
 | Named versus anonymized rendering changed Qwen3 8B reward by −0.034, 95% CI −0.065 to −0.008 | Same reliability summary | Same regeneration | “complete rendering sensitivity” | Alias substitution changes multiple lexical items; not pure country-name causality. |
 | The interactive uses the same fixed-cell equations and recorded traces | `DecisionLab.tsx`, included family raw rows | Production build executes four scoring-parity fixtures | “browser scorer mirrors the Python scorer for this cell” | The interactive is an explainer, not an additional evaluation sample. |
 | No LLM judge determines reward | `hedgemony_bench/scoring.py`, `campaign.py` | Code inspection and tests | “deterministic public scoring” | Normative loss values and composite weights are authored choices. |
+| A keyed held-out split was frozen before evaluation without publishing its seeds | `HELDOUT_COMMITMENT.json`, `samples/heldout-samples.json`, `HELDOUT_POLICY.md` | `scripts/heldout_split.py audit-release` with the external private directory | “precommitted held-out split” | The public generator distribution is visible; provider retention remains a separate risk. |
 
 ## Claims prohibited by current evidence
 

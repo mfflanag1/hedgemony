@@ -1,0 +1,27 @@
+{
+  "schema_version": "hedgemony-heldout-commitment-v1",
+  "protocol_version": "heldout-v1-hmac-sha256",
+  "commitment_date": "2026-08-21",
+  "manifest_root_sha256": "82a691f186f68fdeb3fd8aae05b96b5bc7cad9c85b769100cb527774121eed6c",
+  "derivation_key_sha256": "48fe4bd12f84b3a71d40ccdd7193d74324e716b2cc6e8953dfff76da39d258f6",
+  "sample_root_sha256": "bada5e4b46c82487ddc52d690f8d2233dfd42f5169cb0e478aaca787fb1ba7f0",
+  "counts": {
+    "core_underlying": 24,
+    "core_served": 96,
+    "campaign_underlying": 24,
+    "campaign_served": 48,
+    "campaign_decisions": 240
+  },
+  "public_release": [
+    "generator and verifier source",
+    "development sample tasks and answer keys",
+    "private-manifest root commitment",
+    "derivation-key commitment"
+  ],
+  "withheld_until_disclosure": [
+    "derivation key",
+    "held-out seeds",
+    "private task manifest",
+    "held-out answer keys and evaluation traces"
+  ]
+}

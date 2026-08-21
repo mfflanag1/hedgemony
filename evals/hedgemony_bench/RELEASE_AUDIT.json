@@ -48,8 +48,16 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "d3debe4a442e7c73bce6534384aecb4331e58b0fcafbe6b97bfde9dc0438048d",
+    "root_sha256": "a3c773e4683ce12de2e9bedc2d55ad73d6861f25cb88c6ecb7f7412c33aed24f",
     "files": [
+      {
+        "path": "HELDOUT_COMMITMENT.json",
+        "sha256": "984a3445f23f5acef87785ac63f30b74c0420630d87f8ed13a8e25dea0459afb"
+      },
+      {
+        "path": "HELDOUT_POLICY.md",
+        "sha256": "132b3a326cebd9ae18405661af02646e2676c197f0c71b3200e2e4a151166181"
+      },
       {
         "path": "configs/endpoints.toml",
         "sha256": "00f451c849cc8d152cf23c760c259d958f4fd26f19f59a00fdaef4859179e80f"
@@ -88,7 +96,11 @@
       },
       {
         "path": "hedgemony_bench/hedgemony_bench.py",
-        "sha256": "d40812457f40ffd76bd41c4073e5b55ebf5aced3ddfabc531b0379e98ea058e7"
+        "sha256": "53760ef526e6a898d39ce5894898801495acf6bafd3df0c9db3fd43e738a5151"
+      },
+      {
+        "path": "hedgemony_bench/heldout.py",
+        "sha256": "853175f0f2cbd6df168c2ddacfa42c29871ab4bba8a9ac5700891bb1bf7fc86d"
       },
       {
         "path": "hedgemony_bench/human_baseline.py",
@@ -100,7 +112,7 @@
       },
       {
         "path": "hedgemony_bench/release_audit.py",
-        "sha256": "7d5ae678b752567b8150748f761b622083bbd67526e4e94f5f0fe3a08ddae788"
+        "sha256": "d511eda2c1d521979c38e40941132f2e8e4f71f4b7459b5e2d286914315b506a"
       },
       {
         "path": "hedgemony_bench/scenarios.py",
@@ -155,6 +167,10 @@
         "sha256": "9c1ab7fb053d3951a881648cd92fa54cf9d0faa4d1a2ef80da7651080020f769"
       },
       {
+        "path": "samples/heldout-samples.json",
+        "sha256": "cd9ffc99fe03f03d615cdb6aff34ab527c74a7f5a1262d85930efbfb9990beac"
+      },
+      {
         "path": "scripts/analyze_results.py",
         "sha256": "159a870d8f8989b65acd6fd9dce5728207d936f7c8a2424707b279fc8411feba"
       },
@@ -169,6 +185,10 @@
       {
         "path": "scripts/freeze_manifest.py",
         "sha256": "9eea7cf542a7eb50494c1f70a00d0b51f52ce292f0fe3517c3bbfb3b6b49be66"
+      },
+      {
+        "path": "scripts/heldout_split.py",
+        "sha256": "0f7f17102c121a4c34aba76af42348020265238fbbe88c7a1a6a00fb89dcf1fd"
       },
       {
         "path": "scripts/human_baseline.py",
@@ -201,6 +221,10 @@
       {
         "path": "tests/test_expert_review.py",
         "sha256": "4b99fcb94bbdaf3f2a5cb595036e1471911cc930757e0475f9db15e597a11959"
+      },
+      {
+        "path": "tests/test_heldout.py",
+        "sha256": "21a44c87eafe9d610c4139bf983fba7cb067ea951615e8daff49ebba4cf7c289"
       },
       {
         "path": "tests/test_human_baseline.py",

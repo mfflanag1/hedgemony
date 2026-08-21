@@ -26,7 +26,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [ ] Run the preregistered provider-hosted frontier matrix under a user-approved spending ceiling.
 - [ ] Collect blinded generalist-human baselines.
 - [ ] Complete outcome-blinded practitioner review.
-- [ ] Add private held-out seeds before presenting a durable public leaderboard.
+- [x] Freeze a keyed held-out split outside Git and publish only its generator, samples, and commitment hashes.
 - [ ] Repeat campaign behavior and outcome seeds before making stable model-ordering claims.
 
 ## Final go/no-go rule

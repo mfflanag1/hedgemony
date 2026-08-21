@@ -132,12 +132,26 @@ def load_environment(
     max_examples: int = -1,
     suite: str = "core",
     reasoning_mode: str = "default",
+    private_dir: str | None = None,
+    commitment_path: str | None = None,
     **_: Any,
 ) -> vf.Environment:
     """Load the deterministic, single-turn HedgemonyBench environment."""
     if suite == "campaign":
         return load_campaign_environment(
             max_examples=max_examples, reasoning_mode=reasoning_mode
+        )
+    if suite in {"heldout_core", "heldout_campaign"}:
+        if private_dir is None:
+            raise ValueError(f"private_dir is required for suite={suite!r}")
+        from .heldout import load_heldout_environment
+
+        return load_heldout_environment(
+            private_dir=private_dir,
+            suite=suite.removeprefix("heldout_"),
+            commitment_path=commitment_path,
+            max_examples=max_examples,
+            reasoning_mode=reasoning_mode,
         )
     if reasoning_mode not in {"default", "no_think"}:
         raise ValueError("reasoning_mode must be 'default' or 'no_think'")

@@ -2,6 +2,11 @@
 
 The bundled evidence can be verified without an API key, model call, background service, or network upload. Commands below run from the Hedgemony repository root.
 
+The public held-out samples and commitment are included in the implementation
+receipt. Maintainers with the external private directory can additionally run
+the leakage audit documented in `HELDOUT_POLICY.md`; ordinary reviewers neither
+need nor receive the secret key or seeds.
+
 ## Ninety-second integrity check
 
 ```bash

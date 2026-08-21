@@ -50,6 +50,15 @@ See [TASK_CONTRACT.md](TASK_CONTRACT.md) for the controlled-cell contract and [C
 
 No model judge is used. The complete data-generating process and scorer ship with the environment.
 
+## Contamination-resistant held-out split
+
+Durable comparisons can use keyed `heldout_core` and `heldout_campaign` suites.
+The repository publishes their generator and verifier, complete non-scored sample
+tasks, and cryptographic commitments, while the actual derivation key, seeds,
+task manifest, answers, and traces remain outside Git. See
+[HELDOUT_POLICY.md](HELDOUT_POLICY.md). The public split can be verified without
+revealing it; running it requires an explicit external `private_dir`.
+
 Metric failures do not cascade unnecessarily. A valid forecast vector can still receive calibration credit when a portfolio is illegal. A valid, non-overspending portfolio can still receive policy and hedge credit when `reserve_rp` is miscomputed; exact legality remains zero. This makes bookkeeping failures observable without erasing the strategic measurements.
 
 ## Quickstart

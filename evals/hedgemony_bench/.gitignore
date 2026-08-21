@@ -3,3 +3,9 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+private/
+heldout-private/
+heldout-key.hex
+heldout-private-manifest.json
+*.heldout-key
+*.heldout-private.json
