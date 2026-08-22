@@ -257,6 +257,41 @@
 .resultsHead { display: grid; grid-template-columns: 1.3fr 0.7fr; align-items: end; gap: 90px; }
 .resultsHead > p { margin: 0 0 8px; color: #a8bdca; font: 16px/1.55 "Iowan Old Style", Georgia, serif; }
 .resultTable { margin-top: 70px; border-top: 1px solid #78c6d4; }
+.reasoningFork {
+  display: grid;
+  grid-template-columns: .72fr 1fr 58px 1fr .66fr;
+  gap: 22px;
+  align-items: stretch;
+  margin-top: 64px;
+  padding: 22px 0;
+  border-top: 1px solid #78c6d4;
+  border-bottom: 1px solid #78c6d4;
+}
+.forkLabel { padding: 8px 16px 8px 0; border-right: 1px solid rgba(215,233,242,.22); }
+.forkLabel span, .reasoningFork small, .reasoningFork em {
+  color: #78c6d4;
+  font: 800 9px/1.25 "Arial Narrow", sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.forkLabel p { margin: 32px 0 0; color: #d7e9f2; font: 17px/1.35 "Iowan Old Style", Georgia, serif; }
+.reasoningFork article { padding: 8px 4px; }
+.reasoningFork article > div { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 7px; border-bottom: 1px solid rgba(215,233,242,.18); }
+.reasoningFork article b { font: 800 12px/1 "Arial Narrow", sans-serif; letter-spacing: .1em; }
+.reasoningFork article strong { color: var(--amber); font: 800 42px/.8 ui-monospace, monospace; }
+.reasoningFork article:nth-of-type(1) div:nth-of-type(2) strong { color: #ff8170; }
+.reasoningFork article p { margin: 18px 0 16px; color: #b6c8d2; font-size: 12px; line-height: 1.5; }
+.reasoningFork em { display: block; margin-top: 14px; color: #ff8170; font-style: normal; }
+.forkSplit { display: flex; flex-direction: column; align-items: center; color: var(--amber); }
+.forkSplit i { width: 1px; flex: 1; background: rgba(215,233,242,.32); }
+.forkSplit span { padding: 12px 0; font: 800 24px/1 ui-monospace, monospace; }
+.reasoningFork aside { display: flex; flex-direction: column; justify-content: center; padding: 18px; color: #0d2233; background: var(--amber); transform: rotate(1.5deg); }
+.reasoningFork aside b { font: 800 34px/.9 "Arial Narrow", sans-serif; }
+.reasoningFork aside p { margin: 14px 0 0; font-size: 11px; line-height: 1.4; }
+.frontierDiagnostics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 0; background: rgba(215,233,242,.22); }
+.frontierDiagnostics div { min-height: 108px; padding: 21px; background: #0d2233; }
+.frontierDiagnostics dt { color: #78c6d4; font: 800 25px/1 ui-monospace, monospace; }
+.frontierDiagnostics dd { margin: 10px 0 0; color: #b6c8d2; font-size: 11px; line-height: 1.4; }
 .resultHeader, .resultRow { display: grid; grid-template-columns: 1.65fr repeat(6, 0.68fr); gap: 14px; align-items: center; }
 .resultHeader { min-height: 44px; color: #78c6d4; font: 800 10px/1 "Arial Narrow", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
 .resultRow { min-height: 88px; border-top: 1px solid rgba(215, 233, 242, 0.2); }
@@ -298,6 +333,12 @@
   .measure, .bounds, .release { grid-template-columns: 1fr; gap: 55px; }
   .results { padding: 76px 44px 70px; }
   .resultsHead { grid-template-columns: 1fr; gap: 34px; }
+  .reasoningFork { grid-template-columns: 1fr 1fr; }
+  .forkLabel { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid rgba(215,233,242,.22); }
+  .forkLabel p { margin-top: 14px; }
+  .forkSplit { display: none; }
+  .reasoningFork aside { grid-column: 1 / -1; transform: none; }
+  .frontierDiagnostics { grid-template-columns: 1fr 1fr; }
   .findings { grid-template-columns: 1fr; }
   .findings article { min-height: 205px; }
   .turnLine { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--ink); }
@@ -318,6 +359,9 @@
   .hero h1 { font-size: clamp(48px, 15.2vw, 72px); }
   .heroLinks { flex-direction: column; gap: 12px; }
   .statusRail dl { grid-template-columns: 1fr 1fr; }
+  .reasoningFork { grid-template-columns: 1fr; }
+  .reasoningFork article, .reasoningFork aside, .forkLabel { grid-column: 1; }
+  .frontierDiagnostics { grid-template-columns: 1fr; }
   .briefing { width: 100%; clip-path: none; padding: 40px 18px 28px; }
   .briefingHeader { display: block; }
   .oddsRail { grid-template-columns: 1fr; }

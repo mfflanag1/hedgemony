@@ -13,7 +13,7 @@ from typing import Any, Iterable
 
 from .analysis import CORE_METRICS, paired_effects
 from .heldout import content_hash, read_private_material, verify_private_manifest
-from .scoring import component_scores, overall_reward
+from .scoring import component_scores, overall_reward, parse_submission
 
 
 SCHEMA_VERSION = "hedgemony-frontier-heldout-results-v1"
@@ -226,6 +226,12 @@ def _summarize_condition(
             ),
         }
     error_count = sum(errors.values())
+    output_limit = int(metadata["sampling_args"]["max_tokens"])
+    errors_at_output_limit = sum(
+        _error_name(row) is not None
+        and int(row.get("token_usage", {}).get("output_tokens", 0)) >= output_limit
+        for row in rows
+    )
     error_by_cell: dict[str, list[float]] = {}
     for row in rows:
         error_by_cell.setdefault(str(row["info"]["pair_id"]), []).append(
@@ -271,6 +277,7 @@ def _summarize_condition(
             cell_error_rates, seed=AUDIT_SEED + 50
         ),
         "error_counts": dict(sorted(errors.items())),
+        "errors_at_output_token_limit": errors_at_output_limit,
         "error_breakdown": error_breakdown,
         "means": means,
         "cell_clustered_intervals": intervals,
@@ -343,6 +350,69 @@ def _conditional_answered_contrast(
         "n_cells": len(grouped),
         "mean_delta": _mean(cell_deltas),
         "ci95": _bootstrap_mean_interval(cell_deltas, seed=AUDIT_SEED + 100),
+    }
+
+
+def _effort_behavior_agreement(
+    high_id: str,
+    low_id: str,
+    row_sets: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    """Compare effort arms on jointly answered matched episodes."""
+    high = {row["info"]["episode_id"]: row for row in row_sets[high_id]}
+    low = {row["info"]["episode_id"]: row for row in row_sets[low_id]}
+    portfolio_by_cell: dict[str, list[float]] = {}
+    forecast_by_cell: dict[str, list[float]] = {}
+    matched = 0
+    for episode_id in sorted(set(high) & set(low)):
+        high_row = high[episode_id]
+        low_row = low[episode_id]
+        if _error_name(high_row) is not None or _error_name(low_row) is not None:
+            continue
+        high_submission = parse_submission(high_row.get("completion"))
+        low_submission = parse_submission(low_row.get("completion"))
+        if high_submission is None or low_submission is None:
+            continue
+        pair_id = str(high_row["info"]["pair_id"])
+        high_portfolio = (
+            tuple(sorted(high_submission["actions"])),
+            high_submission["reserve_rp"],
+        )
+        low_portfolio = (
+            tuple(sorted(low_submission["actions"])),
+            low_submission["reserve_rp"],
+        )
+        portfolio_by_cell.setdefault(pair_id, []).append(
+            float(high_portfolio == low_portfolio)
+        )
+        forecast_by_cell.setdefault(pair_id, []).extend(
+            abs(
+                float(high_submission["forecasts"][signal_id])
+                - float(low_submission["forecasts"][signal_id])
+            )
+            for signal_id in sorted(high_submission["forecasts"])
+        )
+        matched += 1
+    portfolio_cells = [_mean(values) for values in portfolio_by_cell.values()]
+    forecast_cells = [_mean(values) for values in forecast_by_cell.values()]
+    return {
+        "high": high_id,
+        "low": low_id,
+        "status": "descriptive_jointly_answered",
+        "n_matched_episodes": matched,
+        "n_cells": len(portfolio_cells),
+        "exact_portfolio_agreement": {
+            "mean": _mean(portfolio_cells),
+            "ci95": _bootstrap_mean_interval(
+                portfolio_cells, seed=AUDIT_SEED + 300
+            ),
+        },
+        "mean_absolute_forecast_difference": {
+            "mean": _mean(forecast_cells),
+            "ci95": _bootstrap_mean_interval(
+                forecast_cells, seed=AUDIT_SEED + 301
+            ),
+        },
     }
 
 
@@ -470,6 +540,19 @@ def build_frontier_results(
         _contrast("terra-high", "luna-high", row_sets, seed=AUDIT_SEED + 3),
         _contrast("terra-low", "luna-low", row_sets, seed=AUDIT_SEED + 4),
     ]
+    component_contrasts = {
+        model: {
+            metric: _contrast(
+                f"{model}-high",
+                f"{model}-low",
+                row_sets,
+                metric,
+                seed=AUDIT_SEED + 400 + model_index * 20 + metric_index,
+            )
+            for metric_index, metric in enumerate(METRICS)
+        }
+        for model_index, model in enumerate(("terra", "luna"))
+    }
     total_cost = sum(condition["usage"]["recorded_cost_usd"] for condition in conditions)
     return {
         "schema_version": SCHEMA_VERSION,
@@ -512,7 +595,16 @@ def build_frontier_results(
         },
         "conditions": conditions,
         "primary_contrasts": contrasts,
+        "effort_component_contrasts": component_contrasts,
         "effort_by_model_interaction": _interaction(row_sets),
+        "effort_behavior_agreement": {
+            "terra": _effort_behavior_agreement(
+                "terra-high", "terra-low", row_sets
+            ),
+            "luna": _effort_behavior_agreement(
+                "luna-high", "luna-low", row_sets
+            ),
+        },
         "secondary_answered_only_contrast": _conditional_answered_contrast(
             "luna-high", "luna-low", row_sets
         ),
@@ -600,6 +692,37 @@ def render_frontier_markdown(summary: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
+            "## What changed with effort",
+            "",
+            "| Model | Belief Δ | Policy Δ | Hedge Δ | Consistency Δ |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for model in ("terra", "luna"):
+        components = summary["effort_component_contrasts"][model]
+        lines.append(
+            f"| {model.title()} high − low | "
+            f"{components['calibration_score']['mean_delta']:+.3f} | "
+            f"{components['policy_score']['mean_delta']:+.3f} | "
+            f"{components['hedge_score']['mean_delta']:+.3f} | "
+            f"{components['consistency_score']['mean_delta']:+.3f} |"
+        )
+    lines.append("")
+    for model in ("terra", "luna"):
+        agreement = summary["effort_behavior_agreement"][model]
+        portfolio = agreement["exact_portfolio_agreement"]
+        forecast = agreement["mean_absolute_forecast_difference"]
+        forecast_digits = 4 if forecast["mean"] < 0.001 else 3
+        lines.append(
+            f"- {model.title()}: {portfolio['mean']:.1%} exact portfolio agreement "
+            f"between effort arms across {agreement['n_matched_episodes']} jointly answered "
+            f"episodes; mean absolute forecast difference "
+            f"{forecast['mean']:.{forecast_digits}f}."
+        )
+
+    lines.extend(
+        [
+            "",
             "## Matched rendering effects",
             "",
             "| Condition | Named − anonymized | Trap − neutral |",
@@ -640,7 +763,8 @@ def render_frontier_markdown(summary: dict[str, Any]) -> str:
             f"rows ({luna_high['error_rate']:.1%}; cell-clustered 95% CI "
             f"{luna_high['error_rate_cell_clustered_ci95'][0]:.1%}–"
             f"{luna_high['error_rate_cell_clustered_ci95'][1]:.1%}). "
-            "All failures remain in the primary denominator.",
+            f"All {luna_high['errors_at_output_token_limit']} failures reached the 4,000-token "
+            "ceiling and remain in the primary denominator.",
             f"- Among the {conditional['n_matched_episodes']} episodes where both Luna arms answered, "
             f"high minus low was {conditional['mean_delta']:+.3f} reward "
             f"(descriptive clustered interval {conditional['ci95'][0]:+.3f} to "

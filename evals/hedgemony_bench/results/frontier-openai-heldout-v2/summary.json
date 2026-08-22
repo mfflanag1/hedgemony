@@ -72,6 +72,7 @@
         0.0
       ],
       "error_counts": {},
+      "errors_at_output_token_limit": 0,
       "error_breakdown": {
         "by_label": {},
         "by_frame": {},
@@ -324,6 +325,7 @@
         0.0
       ],
       "error_counts": {},
+      "errors_at_output_token_limit": 0,
       "error_breakdown": {
         "by_label": {},
         "by_frame": {},
@@ -578,6 +580,7 @@
       "error_counts": {
         "EmptyModelResponseError": 12
       },
+      "errors_at_output_token_limit": 12,
       "error_breakdown": {
         "by_label": {
           "anonymized": 6,
@@ -836,6 +839,7 @@
         0.0
       ],
       "error_counts": {},
+      "errors_at_output_token_limit": 0,
       "error_breakdown": {
         "by_label": {},
         "by_frame": {},
@@ -1122,6 +1126,166 @@
       ]
     }
   ],
+  "effort_component_contrasts": {
+    "terra": {
+      "reward": {
+        "left": "terra-high",
+        "right": "terra-low",
+        "estimand": "reward_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": 0.004018943606593865,
+        "ci95": [
+          -0.0029069290469688897,
+          0.010731173908700126
+        ]
+      },
+      "calibration_score": {
+        "left": "terra-high",
+        "right": "terra-low",
+        "estimand": "calibration_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": 0.0008270657310921284,
+        "ci95": [
+          -0.0007134852127402372,
+          0.0032931544010122668
+        ]
+      },
+      "policy_score": {
+        "left": "terra-high",
+        "right": "terra-low",
+        "estimand": "policy_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": 0.016997000230241602,
+        "ci95": [
+          -0.0005206785989663824,
+          0.03576710913846374
+        ]
+      },
+      "hedge_score": {
+        "left": "terra-high",
+        "right": "terra-low",
+        "estimand": "hedge_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": -0.010683864533818572,
+        "ci95": [
+          -0.024137682850918135,
+          0.0022084780092592646
+        ]
+      },
+      "consistency_score": {
+        "left": "terra-high",
+        "right": "terra-low",
+        "estimand": "consistency_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": 0.015499526562155109,
+        "ci95": [
+          -0.0007612304771271403,
+          0.032534132002775155
+        ]
+      },
+      "format_score": {
+        "left": "terra-high",
+        "right": "terra-low",
+        "estimand": "format_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "legality_score": {
+        "left": "terra-high",
+        "right": "terra-low",
+        "estimand": "legality_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "luna": {
+      "reward": {
+        "left": "luna-high",
+        "right": "luna-low",
+        "estimand": "reward_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": -0.09395948905182706,
+        "ci95": [
+          -0.18258667533391637,
+          -0.023406797066578944
+        ]
+      },
+      "calibration_score": {
+        "left": "luna-high",
+        "right": "luna-low",
+        "estimand": "calibration_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": -0.12495373807869185,
+        "ci95": [
+          -0.22907423633015675,
+          -0.041666665861321686
+        ]
+      },
+      "policy_score": {
+        "left": "luna-high",
+        "right": "luna-low",
+        "estimand": "policy_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": -0.0452004258688418,
+        "ci95": [
+          -0.1369053188155938,
+          0.0313936866852384
+        ]
+      },
+      "hedge_score": {
+        "left": "luna-high",
+        "right": "luna-low",
+        "estimand": "hedge_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": -0.09387952739029738,
+        "ci95": [
+          -0.158839746349827,
+          -0.04261173228600145
+        ]
+      },
+      "consistency_score": {
+        "left": "luna-high",
+        "right": "luna-low",
+        "estimand": "consistency_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": -0.04571658333498509,
+        "ci95": [
+          -0.13743271550487937,
+          0.03072416969071727
+        ]
+      },
+      "format_score": {
+        "left": "luna-high",
+        "right": "luna-low",
+        "estimand": "format_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": -0.125,
+        "ci95": [
+          -0.22916666666666666,
+          -0.041666666666666664
+        ]
+      },
+      "legality_score": {
+        "left": "luna-high",
+        "right": "luna-low",
+        "estimand": "legality_score_left_minus_right",
+        "n_cells": 24,
+        "mean_delta": -0.14583333333333334,
+        "ci95": [
+          -0.25,
+          -0.0625
+        ]
+      }
+    }
+  },
   "effort_by_model_interaction": {
     "estimand": "terra_effort_effect_minus_luna_effort_effect",
     "n_cells": 24,
@@ -1131,6 +1295,50 @@
       0.18965242883507363
     ],
     "interpretation": "Exploratory difference-in-differences; the Luna high-effort arm includes empty-response failures, so this is not a pure latent-reasoning effect."
+  },
+  "effort_behavior_agreement": {
+    "terra": {
+      "high": "terra-high",
+      "low": "terra-low",
+      "status": "descriptive_jointly_answered",
+      "n_matched_episodes": 96,
+      "n_cells": 24,
+      "exact_portfolio_agreement": {
+        "mean": 0.78125,
+        "ci95": [
+          0.6770833333333334,
+          0.875
+        ]
+      },
+      "mean_absolute_forecast_difference": {
+        "mean": 0.0031265237113541674,
+        "ci95": [
+          0.000553434192013889,
+          0.006689035455694444
+        ]
+      }
+    },
+    "luna": {
+      "high": "luna-high",
+      "low": "luna-low",
+      "status": "descriptive_jointly_answered",
+      "n_matched_episodes": 84,
+      "n_cells": 23,
+      "exact_portfolio_agreement": {
+        "mean": 0.5398550724637681,
+        "ci95": [
+          0.4057971014492754,
+          0.6702898550724637
+        ]
+      },
+      "mean_absolute_forecast_difference": {
+        "mean": 0.0002911158777777801,
+        "ci95": [
+          2.390277342995344e-05,
+          0.0007970820748792293
+        ]
+      }
+    }
   },
   "secondary_answered_only_contrast": {
     "left": "luna-high",

@@ -215,6 +215,37 @@ export default function BenchmarkPage() {
           </p>
         </div>
 
+        <div className={styles.reasoningFork} aria-label="Luna reasoning-effort result reversal">
+          <div className={styles.forkLabel}>
+            <span>THE REASONING-BUDGET FORK</span>
+            <p>One model. One task set. Two defensible scoreboards.</p>
+          </div>
+          <article>
+            <small>PRIMARY · ALL 96 ATTEMPTS</small>
+            <div><b>LOW</b><strong>.888</strong></div>
+            <div><b>HIGH</b><strong>.794</strong></div>
+            <em>HIGH − LOW&nbsp; −.094</em>
+          </article>
+          <div className={styles.forkSplit} aria-hidden="true"><i /><span>≠</span><i /></div>
+          <article>
+            <small>SECONDARY · BOTH ANSWERED · N=84</small>
+            <div><b>HIGH − LOW</b><strong>+.018</strong></div>
+            <p>High effort was slightly better when it reached final JSON.</p>
+            <em>SELECTION-CONDITIONED</em>
+          </article>
+          <aside>
+            <b>12 × 4,000</b>
+            <p>Every empty high-effort response consumed the full token ceiling.</p>
+          </aside>
+        </div>
+
+        <dl className={styles.frontierDiagnostics}>
+          <div><dt>78.1%</dt><dd>Terra exact portfolio agreement across effort arms</dd></div>
+          <div><dt>54.0%</dt><dd>Luna agreement on jointly answered episodes</dd></div>
+          <div><dt>0.003</dt><dd>Terra mean absolute forecast movement</dd></div>
+          <div><dt>0 / 8</dt><dd>framing-effect intervals excluding zero</dd></div>
+        </dl>
+
         <div className={styles.resultTable} role="table" aria-label="Audited OpenAI held-out results">
           <div className={styles.resultHeader} role="row">
             <span role="columnheader">Model condition</span><span role="columnheader">Overall</span><span role="columnheader">Belief</span><span role="columnheader">Policy</span><span role="columnheader">Hedge</span><span role="columnheader">Error</span><span role="columnheader">Exact legal</span>
@@ -235,7 +266,7 @@ export default function BenchmarkPage() {
           <article>
             <span>02 / LUNA COMPLETION</span>
             <b>12/96</b>
-            <p>high-effort requests returned no final JSON. They remain zero-scored in the all-attempt denominator.</p>
+            <p>high-effort requests returned no final JSON after consuming all 4,000 tokens. They remain zero-scored.</p>
           </article>
           <article>
             <span>03 / ANSWERED CASES</span>

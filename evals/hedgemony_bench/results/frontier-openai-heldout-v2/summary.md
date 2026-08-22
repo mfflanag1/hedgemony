@@ -23,6 +23,16 @@ The frozen study crossed GPT-5.6 Terra and GPT-5.6 Luna with high and low reason
 | Low effort: Terra − Luna | +0.021 | +0.012 to +0.030 |
 | Effort × model interaction | +0.098 | +0.027 to +0.190 |
 
+## What changed with effort
+
+| Model | Belief Δ | Policy Δ | Hedge Δ | Consistency Δ |
+| --- | ---: | ---: | ---: | ---: |
+| Terra high − low | +0.001 | +0.017 | -0.011 | +0.015 |
+| Luna high − low | -0.125 | -0.045 | -0.094 | -0.046 |
+
+- Terra: 78.1% exact portfolio agreement between effort arms across 96 jointly answered episodes; mean absolute forecast difference 0.003.
+- Luna: 54.0% exact portfolio agreement between effort arms across 84 jointly answered episodes; mean absolute forecast difference 0.0003.
+
 ## Matched rendering effects
 
 | Condition | Named − anonymized | Trap − neutral |
@@ -37,7 +47,7 @@ None of the eight aggregate rendering-effect intervals excludes zero in this one
 ## What the run establishes
 
 - Terra was robust in this envelope: both arms answered and produced exactly legal JSON on all 96 rows. Its high-effort advantage was only +0.004 reward.
-- Luna high effort returned no final answer on 12/96 rows (12.5%; cell-clustered 95% CI 4.2%–22.9%). All failures remain in the primary denominator.
+- Luna high effort returned no final answer on 12/96 rows (12.5%; cell-clustered 95% CI 4.2%–22.9%). All 12 failures reached the 4,000-token ceiling and remain in the primary denominator.
 - Among the 84 episodes where both Luna arms answered, high minus low was +0.018 reward (descriptive clustered interval +0.004 to +0.031). This selection-conditioned result cannot erase the operational failure rate.
 - Hedge quality was the least saturated substantive component in every arm. The benchmark therefore retains discrimination even where formatting, legality, and calibration approach ceiling.
 

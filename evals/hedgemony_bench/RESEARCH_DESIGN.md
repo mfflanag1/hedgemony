@@ -85,6 +85,52 @@ The implemented campaign release contains twenty underlying five-turn campaigns,
 
 The underlying decision cell—not a rendering or repeated rollout—is the inferential unit. Primary score intervals bootstrap cell means while keeping all four renderings and every repeat together. Named/anonymized and salience/neutral effects are first differenced within each matched cell and then bootstrapped across the twelve cell-level deltas. Reliability reports within-episode reward dispersion, modal portfolio share, pairwise exact portfolio agreement, and forecast dispersion. Cross-model rank stability uses the same twelve-cell cluster bootstrap, with ties split rather than broken arbitrarily. No analysis treats 240 repeated rows as 240 independent strategic problems.
 
+## Held-out-v2 construct findings
+
+The 2026-08-22 OpenAI pilot treats all attempted rows as the primary estimand:
+an empty provider response is an operational failure, not missing data. All
+uncertainty intervals resample the 24 underlying cells and retain their four
+matched renderings as a cluster. Answered-only comparisons are secondary because
+conditioning on successful completion selects away the failure mechanism.
+
+| Condition contrast | Reward difference | Cell-clustered 95% CI |
+| --- | ---: | ---: |
+| Terra high − low | +0.004 | −0.003 to +0.011 |
+| Luna high − low | −0.094 | −0.183 to −0.024 |
+| Terra − Luna at low effort | +0.021 | +0.012 to +0.030 |
+| Terra − Luna at high effort | +0.119 | +0.049 to +0.210 |
+
+The Luna result is a completion-budget interaction. Every one of its twelve
+high-effort failures consumed the complete 4,000-token allowance without a final
+JSON answer. On the 84 episodes where both Luna arms answered, high effort was
+descriptively +0.018. This reversal is exactly why the evaluation reports both
+all-attempt reliability and selection-conditioned answer quality without pooling
+them into one causal story.
+
+The component pattern also informs construct validity:
+
+- calibration is nearly saturated among completed frontier responses, so these
+  tasks currently discriminate frontier systems more through allocation,
+  worst-world hedging, and reliable completion than through Bayes arithmetic;
+- Terra's effort arms differed by only 0.003 mean absolute forecast probability
+  and chose the identical portfolio on 78.1% of episodes, yet high effort moved
+  policy quality +0.017 and hedge quality −0.011, an unresolved expected-loss
+  versus option-preservation tradeoff;
+- Luna's jointly answered arms had only a 0.0003 mean absolute forecast
+  difference but 54.0% exact portfolio agreement, locating most behavioral
+  variation downstream of belief formation; and
+- none of the eight aggregate named/anonymized or salience/neutral reward
+  intervals excluded zero. The one-pass pilot therefore does not support a
+  frontier framing-sensitivity claim.
+
+These observations strengthen the benchmark's use as an operational strategic
+decision eval, but not its external military validity. One rollout per rendering
+does not estimate provider-time variance, synthetic payoffs remain authored,
+and the two OpenAI endpoints do not substitute for the planned multi-provider,
+human, and practitioner validation matrix. The complete estimates and immutable
+artifact hashes are in
+[`results/frontier-openai-heldout-v2/summary.md`](results/frontier-openai-heldout-v2/summary.md).
+
 ## Validation gates
 
 The benchmark should not support publication-grade frontier, human-comparison, or practitioner-validity claims until all of the following are true. These are external-validity gates, not prerequisites for submitting the concrete protocol to an evaluation-design contest:

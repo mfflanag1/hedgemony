@@ -48,7 +48,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "1bdc6e8559dc13de5071e09f993ec1d6e239942c0b3c03a73e9e15201537282b",
+    "root_sha256": "ed3ca4c9329de086764beafaf0a72ae7f3e436061ad436ec61a68124c1817e80",
     "files": [
       {
         "path": "CLASSIC_FIDELITY.md",
@@ -116,7 +116,7 @@
       },
       {
         "path": "hedgemony_bench/frontier_results.py",
-        "sha256": "100bd8ad4a39227f299e0cf8ee87c1d332ff9fda1c117a57fc899638133a5c54"
+        "sha256": "583bbc5d83b04fde2a003ff4ab9653c864ea991fade2701bc50690904e0fceb7"
       },
       {
         "path": "hedgemony_bench/hedgemony_bench.py",
@@ -160,11 +160,11 @@
       },
       {
         "path": "results/frontier-openai-heldout-v2/summary.json",
-        "sha256": "184522198c6801d735aedf8d1177f3a486709d8e7603364542dc849f41f0153a"
+        "sha256": "706c8415a8ec313b7599ef571db48c4503842a46f5d031702a54d343e0fdfded"
       },
       {
         "path": "results/frontier-openai-heldout-v2/summary.md",
-        "sha256": "74653a6eb37964d596cbbbe08f64e0f189daee0fd5b6424443daa1c5eafc265b"
+        "sha256": "5adb657b9073f7e6f4b123d21cf6e3c813879119714610da1e80fca46d8411c0"
       },
       {
         "path": "runners/Modelfile.deepseek-r1-1.5b-8k",
@@ -361,8 +361,8 @@
     "verified": true,
     "rows_audited_from_private_receipt": 384,
     "score_rows_recomputed_at_freeze": 384,
-    "summary_json_sha256": "184522198c6801d735aedf8d1177f3a486709d8e7603364542dc849f41f0153a",
-    "summary_markdown_sha256": "74653a6eb37964d596cbbbe08f64e0f189daee0fd5b6424443daa1c5eafc265b",
+    "summary_json_sha256": "706c8415a8ec313b7599ef571db48c4503842a46f5d031702a54d343e0fdfded",
+    "summary_markdown_sha256": "5adb657b9073f7e6f4b123d21cf6e3c813879119714610da1e80fca46d8411c0",
     "run_receipt_sha256": "1323bdc7243c417f42ede3c868a10675876f9a9beba46e5af82c5ea01e31b78f",
     "raw_results_withheld": true
   }
