@@ -49,6 +49,8 @@ See [TASK_CONTRACT.md](TASK_CONTRACT.md) for the controlled-cell contract and [C
 | `overall_reward` | 100% | Weighted composite above |
 
 No model judge is used. The complete data-generating process and scorer ship with the environment.
+The exact mapping to—and deliberate departures from—the tabletop game are in
+[CLASSIC_FIDELITY.md](CLASSIC_FIDELITY.md).
 
 ## Contamination-resistant held-out split
 
@@ -58,6 +60,15 @@ tasks, and cryptographic commitments, while the actual derivation key, seeds,
 task manifest, answers, and traces remain outside Git. See
 [HELDOUT_POLICY.md](HELDOUT_POLICY.md). The public split can be verified without
 revealing it; running it requires an explicit external `private_dir`.
+
+The active v2 commitment contains 96 served core episodes and 48 served
+five-turn campaigns (336 scored decisions total). Its core generator rejects
+cells unless the oracle materially improves on reserve, the optimum is
+separated from the runner-up, probabilities differ enough to require
+discrimination, and four preregistered static policies all remain below 0.75.
+The earlier v1 commitment was superseded before any model saw it and is retained
+under `superseded/`. The exact dry-by-default Terra/Luna collection contract is
+in [FRONTIER_RUNBOOK.md](FRONTIER_RUNBOOK.md).
 
 Metric failures do not cascade unnecessarily. A valid forecast vector can still receive calibration credit when a portfolio is illegal. A valid, non-overspending portfolio can still receive policy and hedge credit when `reserve_rp` is miscomputed; exact legality remains zero. This makes bookkeeping failures observable without erasing the strategic measurements.
 

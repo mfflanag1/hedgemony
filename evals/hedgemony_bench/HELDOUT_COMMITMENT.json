@@ -1,16 +1,48 @@
 {
-  "schema_version": "hedgemony-heldout-commitment-v1",
-  "protocol_version": "heldout-v1-hmac-sha256",
-  "commitment_date": "2026-08-21",
-  "manifest_root_sha256": "82a691f186f68fdeb3fd8aae05b96b5bc7cad9c85b769100cb527774121eed6c",
-  "derivation_key_sha256": "48fe4bd12f84b3a71d40ccdd7193d74324e716b2cc6e8953dfff76da39d258f6",
-  "sample_root_sha256": "bada5e4b46c82487ddc52d690f8d2233dfd42f5169cb0e478aaca787fb1ba7f0",
+  "schema_version": "hedgemony-heldout-commitment-v2",
+  "protocol_version": "heldout-v2-qualified-hmac-sha256",
+  "supersedes_protocol": "heldout-v1-hmac-sha256",
+  "supersession_reason": "pre-evaluation quality audit found weak strategic discrimination",
+  "commitment_date": "2026-08-22",
+  "manifest_root_sha256": "3f8e745d6552e062895185650d832e028c6ef4cca182d4ab59e1d936b49b709c",
+  "derivation_key_sha256": "0459f87a59e0af6a24a4b7942e249d5ca1c888aead1fc2e27cec242f87e52b5b",
+  "sample_root_sha256": "bbab3f1487a84fbd035ed09096aa0a74936629ebbcaa4749aa1c2f3ca2d4fd08",
   "counts": {
     "core_underlying": 24,
     "core_served": 96,
     "campaign_underlying": 24,
     "campaign_served": 48,
     "campaign_decisions": 240
+  },
+  "core_quality_receipt": {
+    "criteria": {
+      "minimum_oracle_gain": 3.0,
+      "minimum_runner_up_gap": 0.25,
+      "minimum_probability_spread": 0.2,
+      "maximum_static_policy_score": 0.75
+    },
+    "cells": 24,
+    "all_cells_pass": true,
+    "observed": {
+      "minimum_oracle_gain": 3.3563812837000477,
+      "minimum_runner_up_gap": 0.3120000000000003,
+      "minimum_probability_spread": 0.2587601078167116,
+      "maximum_static_policy_score": 0.748909599510643,
+      "mean_static_policy_scores": {
+        "all_reserve": 0.0,
+        "broad_first": 0.37947995225284464,
+        "expected_harm_targeted": 0.6672538292711366,
+        "probability_targeted": 0.6672538292711366
+      },
+      "oracle_action_frequency": {
+        "A1": 14,
+        "A2": 7,
+        "A3": 9,
+        "A4": 9,
+        "A5": 7,
+        "A6": 10
+      }
+    }
   },
   "public_release": [
     "generator and verifier source",

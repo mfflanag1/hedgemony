@@ -13,6 +13,7 @@ from hedgemony_bench.heldout import (
     build_private_manifest,
     build_public_commitment,
     build_public_samples,
+    derive_qualified_core_seeds,
     derive_seed,
     verify_private_manifest,
     verify_public_samples,
@@ -32,9 +33,27 @@ class HeldoutSplitTests(unittest.TestCase):
         )
 
     def test_seed_derivation_is_deterministic_and_namespaced(self):
-        self.assertEqual(derive_seed(TEST_KEY, "core", 1), derive_seed(TEST_KEY, "core", 1))
-        self.assertNotEqual(derive_seed(TEST_KEY, "core", 1), derive_seed(TEST_KEY, "campaign", 1))
-        self.assertNotEqual(derive_seed(TEST_KEY, "core", 1), derive_seed(TEST_KEY, "core", 2))
+        self.assertEqual(
+            derive_seed(TEST_KEY, "core-candidate", 1),
+            derive_seed(TEST_KEY, "core-candidate", 1),
+        )
+        self.assertNotEqual(
+            derive_seed(TEST_KEY, "core-candidate", 1),
+            derive_seed(TEST_KEY, "campaign", 1),
+        )
+        self.assertNotEqual(
+            derive_seed(TEST_KEY, "core-candidate", 1),
+            derive_seed(TEST_KEY, "core-candidate", 2),
+        )
+
+    def test_qualified_selection_is_deterministic_and_records_candidate_index(self):
+        selected = derive_qualified_core_seeds(TEST_KEY, 3)
+        self.assertEqual(selected, derive_qualified_core_seeds(TEST_KEY, 3))
+        self.assertEqual(
+            [entry["candidate_index"] for entry in self.manifest["core"]],
+            [candidate_index for candidate_index, _ in selected],
+        )
+        self.assertTrue(self.manifest["core_quality_receipt"]["all_cells_pass"])
 
     def test_private_manifest_and_public_samples_regenerate(self):
         verify_private_manifest(TEST_KEY, self.manifest, self.commitment)

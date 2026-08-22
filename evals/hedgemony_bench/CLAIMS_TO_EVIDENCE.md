@@ -16,6 +16,8 @@ This table is the authoritative short list for contest copy. A claim not listed 
 | The interactive uses the same fixed-cell equations and recorded traces | `DecisionLab.tsx`, included family raw rows | Production build executes four scoring-parity fixtures | “browser scorer mirrors the Python scorer for this cell” | The interactive is an explainer, not an additional evaluation sample. |
 | No LLM judge determines reward | `hedgemony_bench/scoring.py`, `campaign.py` | Code inspection and tests | “deterministic public scoring” | Normative loss values and composite weights are authored choices. |
 | A keyed held-out split was frozen before evaluation without publishing its seeds | `HELDOUT_COMMITMENT.json`, `samples/heldout-samples.json`, `HELDOUT_POLICY.md` | `scripts/heldout_split.py audit-release` with the external private directory | “precommitted held-out split” | The public generator distribution is visible; provider retention remains a separate risk. |
+| Every active heldout-v2 core cell passes four published strategic-discrimination gates | `HELDOUT_COMMITMENT.json`, `strategic_core.py` | Regenerate the private manifest and run `tests/test_strategic_core.py` | “24/24 committed cells pass preregistered quality gates” | These are authored synthetic-payoff criteria, not external military validity. |
+| The exact Terra/Luna pilot is frozen but unexecuted under a conservative $19.008 preflight ceiling | `OPENAI_HELDOUT_V2_CONTRACT.json`, `FRONTIER_RUNBOOK.md` | Run `scripts/run_openai_heldout.py` without `--execute` | “frozen, dry-run-verified collection contract” | This is protocol evidence, not model-performance evidence. |
 
 ## Claims prohibited by current evidence
 

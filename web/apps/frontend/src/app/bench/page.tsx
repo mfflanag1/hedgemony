@@ -20,7 +20,7 @@ const metrics = [
 
 
 const gates = [
-  { label: "112 fixed decisions + frozen manifest", done: true },
+  { label: "336 held-out decisions + v2 commitment", done: true },
   { label: "Human and expert baselines", done: false },
   { label: "Six current model families", done: false },
   { label: "Two Chinese-developed model families", done: false },

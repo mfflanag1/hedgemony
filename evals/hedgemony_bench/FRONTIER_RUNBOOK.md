@@ -1,58 +1,92 @@
-# Frontier-provider runbook
+# Frozen OpenAI held-out-v2 runbook
 
-Selection date: 2026-08-10. This runbook closes the provider-evidence ambiguity without claiming that unrun conditions exist. No provider call may begin until the exact model list, pricing, account access, and output controls have been rechecked and frozen in a new registry commit.
+Freeze date: 2026-08-22. Status: **frozen, unexecuted**. The machine-readable
+contract is `OPENAI_HELDOUT_V2_CONTRACT.json`. Changing a model, effort,
+episode count, prompt, score, output limit, retry rule, or held-out root requires
+a new contract before any affected score is observed.
 
-## Frozen minimum matrix
+## Experimental question
 
-| Developer | First-party API condition | Capability setting | Bounded-operation setting | Selection evidence |
-| --- | --- | --- | --- | --- |
-| OpenAI | `gpt-5.5` | `reasoning_effort=xhigh` | `reasoning_effort=low` | OpenAI says GPT-5.5 is available in the API and identifies `gpt-5.5` as the model ID: [release](https://openai.com/index/introducing-gpt-5-5/) |
-| Anthropic | `claude-fable-5` | adaptive thinking, `effort=xhigh` | adaptive thinking, `effort=low` | Anthropic lists Fable 5 as its most capable widely released model; adaptive thinking is always on and supports effort control: [models](https://platform.claude.com/docs/en/about-claude/models/overview), [thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking) |
-| Google | `gemini-3.1-pro-preview` | `thinking_level=high` | `thinking_level=low` | Google identifies 3.1 Pro as its advanced-intelligence model and documents both levels: [models](https://ai.google.dev/gemini-api/docs/models), [thinking](https://ai.google.dev/gemini-api/docs/generate-content/gemini-3) |
-| DeepSeek | `deepseek-v4-pro` | thinking enabled/default | non-thinking | DeepSeek lists V4 Pro on its first-party API with dual modes and JSON output: [models and pricing](https://api-docs.deepseek.com/quick_start/pricing), [release](https://api-docs.deepseek.com/news/news260424) |
-| Alibaba | `qwen3.7-max-2026-06-08` | thinking | non-thinking | Alibaba lists the dated 3.7 Max snapshot and both modes: [model pricing](https://help.aliyun.com/en/model-studio/model-pricing) |
-| xAI | `grok-4.5` | `reasoning_effort=high` | `reasoning_effort=low` | xAI identifies Grok 4.5 as its current frontier API model and documents its effort levels: [model page](https://docs.x.ai/developers/grok-4-5) |
+Can a current model convert calibrated warning evidence into a legal,
+resource-constrained hedge, and how much do model scale and reasoning effort
+change that ability? The design crosses two models with two effort settings:
 
-This yields three U.S.-developed conditions, two Chinese-developed conditions, and one additional independent family. It satisfies geographic coverage without treating developer origin as a causal explanation for behavior.
+| Condition | Effort | Episodes | Purpose |
+| --- | --- | ---: | --- |
+| `gpt-5.6-terra` | `high` | 96 | primary capability condition |
+| `gpt-5.6-terra` | `low` | 96 | bounded-reasoning comparison |
+| `gpt-5.6-luna` | `high` | 96 | model-scale comparison |
+| `gpt-5.6-luna` | `low` | 96 | low-cost/low-effort corner |
 
-## Shared collection envelope
+Every condition receives the same 96 committed core episodes in manifest order:
+24 underlying strategic cells crossed with named/anonymized labels and
+neutral/salience-trap framing. Conditions are reported separately. Paired
+within-cell contrasts estimate label and salience sensitivity; Terra–Luna and
+high–low contrasts are descriptive, not causal claims about model internals.
 
-- Frozen release manifest root `2e0e8780fe8b7f3d765681611db2d0d9cc914fdd8596ce5aea2faa4d802522a2`, containing the unchanged `core-v2-blind-fluent` cells and current campaign protocol.
-- All 48 episodes exactly once per condition, in manifest order.
-- The exact benchmark system message; no provider-specific prompt rewriting.
-- A 4,000-token total-output ceiling unless a provider counts hidden reasoning outside that limit. Record both requested and observed accounting.
-- Provider-native temperature/default sampling. Current frontier APIs do not share a safe temperature-zero contract; omitting temperature is more comparable than sending a value some providers reject or warn against.
-- Native JSON/schema mode where officially supported. Do not add an extraction model, tool call, repair prompt, or human correction.
-- One request at a time for the initial run. Once all conditions finish, execute `reliability-v1` with five repeats and the same cell-clustered analysis.
-- A provider error, refusal, empty final answer, malformed JSON, or token-limit exhaustion remains in the denominator.
-- A transport failure before provider acceptance may be retried once and must retain both attempt records.
+The exact IDs, supported effort levels, and prices were checked against official
+OpenAI documentation at freeze time: [Terra](https://developers.openai.com/api/docs/models/gpt-5.6-terra),
+[Luna](https://developers.openai.com/api/docs/models/gpt-5.6-luna), and
+[model guidance](https://developers.openai.com/api/docs/guides/latest-model).
 
-## Prescore freeze
+## Frozen evaluation envelope
 
-Before the first benchmark request for a provider:
+- Held-out protocol: `heldout-v2-qualified-hmac-sha256`.
+- Manifest root: `3f8e745d6552e062895185650d832e028c6ef4cca182d4ab59e1d936b49b709c`.
+- Generator: `strategic-core-v3-discriminating`; all 24 underlying cells pass
+  the published quality gates in `HELDOUT_POLICY.md`.
+- One rollout per episode; 384 successful requests in total.
+- Exact shared benchmark system prompt; no model-specific rewriting.
+- JSON-object response mode, provider-default temperature, 4,000 maximum
+  completion tokens, one request at a time, and zero benchmark-level retries.
+- Errors, refusals, malformed JSON, empty answers, and token exhaustion remain
+  in the denominator. No repair model, repair prompt, or human correction.
+- Results stay local (`--skip-upload`) until disclosure.
 
-1. Query the provider's authenticated model-list endpoint and save the raw response.
-2. Resolve aliases to a dated or provider-guaranteed pinned ID when available.
-3. Run one arithmetic JSON smoke prompt that is not a benchmark cell.
-4. Record access UTC, API base URL, SDK/runtime version, model ID, response fingerprint/version, reasoning fields, schema fields, output ceiling, default sampling behavior, and pricing URL.
-5. Create the registry entry with `status: pending`; do not inspect benchmark scores until all 48 rows finish.
+## Spending boundary
 
-If a model or control differs from this table, amend the runbook before any benchmark score is returned. Never substitute a checkpoint after viewing its reward.
+At the frozen public rates—Terra $2/M input and $12/M output, Luna $0.20/M
+input and $1.20/M output—the preflight assumes an intentionally loose 12,000
+input-token and full 4,000 completion-token ceiling for every request. The raw
+worst case is $15.2064; a 25% safety multiplier yields $19.008, below the $25
+authorization. The OpenAI project itself should also have a $25 budget because
+local token bounds cannot prevent every provider-side retry or billing anomaly.
 
-## Result acceptance
+The runner is dry-run by default and will not make a provider request unless all
+of these are true:
 
-A condition is publishable only when its raw directory proves:
+1. the private manifest regenerates and matches the public commitment;
+2. every split/leakage-independent quality check passes;
+3. literal prompt sizes remain inside the conservative input bound;
+4. `OPENAI_API_KEY` is set locally;
+5. both `--execute` and `--approved-budget-usd 25` are supplied.
 
-- 48 unique `episode_id` values and one row per episode;
-- `core-v2-blind-fluent` in every row;
-- the frozen system prompt and manifest root;
-- exact request body minus the secret key;
-- response ID/fingerprint, latency, token usage, finish reason, and error for every row;
-- SHA-256 digests for metadata and raw results; and
-- an inclusion entry in a dedicated `FRONTIER_RUN_REGISTRY.json`.
+Dry preflight:
 
-Capability and bounded-operation conditions are analyzed separately first. A within-family delta may then be reported; conditions are never silently averaged.
+```bash
+cd /path/to/hedgemony
+export HEDGEMONY_PRIVATE_DIR=/secure/path/hedgemony-heldout-v2
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/run_openai_heldout.py
+```
 
-## Credential and spending boundary
+Authorized execution, only after the user states the authorization:
 
-No matching provider credentials are configured in the current workspace. Running this matrix requires user-supplied first-party API access and authorization to incur usage charges. The benchmark code and local evidence remain useful without those credentials, but the submission must keep the frontier-provider gate open until real raw rows pass the release audit.
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/run_openai_heldout.py \
+  --execute --approved-budget-usd 25
+```
+
+## Acceptance and disclosure
+
+Before scores are compared, preserve the raw Prime output directory and verify
+96 unique episode IDs per condition, the exact model and effort fields, the
+manifest root, prompt/completion payloads, errors, latency, token usage, finish
+reason, and artifact hashes. Then add a dedicated held-out registry, recompute
+scores from raw completions, and report legality, calibration, policy quality,
+hedging, overall reward, pair-clustered uncertainty, and all serving failures.
+
+After the contest freeze, disclose the key, private manifest, raw requests and
+responses, registry, and analysis together. Until that point, do not inspect or
+debug individual private prompts.

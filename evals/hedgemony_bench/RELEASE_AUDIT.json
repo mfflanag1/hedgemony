@@ -48,19 +48,39 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "a3c773e4683ce12de2e9bedc2d55ad73d6861f25cb88c6ecb7f7412c33aed24f",
+    "root_sha256": "8f8661f463e4e672945f94db56c96682e065a57bce4fceeb4c2a1f1d9b060aa6",
     "files": [
       {
+        "path": "CLASSIC_FIDELITY.md",
+        "sha256": "ff4953326cb484fa503c6157f08341a65f8be1fce51addf7a7a9d24971950ea9"
+      },
+      {
+        "path": "FRONTIER_RUNBOOK.md",
+        "sha256": "aaca580492719841b0bb993afdf2d1e80ac89cdac50bbe80e6e0d1470f4fd516"
+      },
+      {
         "path": "HELDOUT_COMMITMENT.json",
-        "sha256": "984a3445f23f5acef87785ac63f30b74c0420630d87f8ed13a8e25dea0459afb"
+        "sha256": "6307d3372c66e99fa522d0020f2801d22dd5358c14f2a603a9974f1fc9130845"
       },
       {
         "path": "HELDOUT_POLICY.md",
-        "sha256": "132b3a326cebd9ae18405661af02646e2676c197f0c71b3200e2e4a151166181"
+        "sha256": "787a94611e5c6bba476de832be3ba5e6cff2245bc5c5a0a070de505a0f1dd0df"
+      },
+      {
+        "path": "OPENAI_HELDOUT_V2_CONTRACT.json",
+        "sha256": "cdfd48b8df2bacb5bbce0652da15644231265659a56e40eb110c6de5cbd0417b"
       },
       {
         "path": "configs/endpoints.toml",
         "sha256": "00f451c849cc8d152cf23c760c259d958f4fd26f19f59a00fdaef4859179e80f"
+      },
+      {
+        "path": "configs/frontier-openai-endpoints.toml",
+        "sha256": "f9b5a695e81aa986d96b46857b1891d8e309a9e08fd847c74d58d67586c1b3ab"
+      },
+      {
+        "path": "configs/frontier-openai-heldout-v2.toml",
+        "sha256": "73c7a20d17266049cca7f87e5cf6ae442257346fd4c948b4da2d58068ec4e33c"
       },
       {
         "path": "configs/local-smoke.toml",
@@ -100,7 +120,7 @@
       },
       {
         "path": "hedgemony_bench/heldout.py",
-        "sha256": "853175f0f2cbd6df168c2ddacfa42c29871ab4bba8a9ac5700891bb1bf7fc86d"
+        "sha256": "8fca506568ca4a26fba59b4d577f86960035f5acb710cc3bc559c1d544642f96"
       },
       {
         "path": "hedgemony_bench/human_baseline.py",
@@ -112,7 +132,7 @@
       },
       {
         "path": "hedgemony_bench/release_audit.py",
-        "sha256": "d511eda2c1d521979c38e40941132f2e8e4f71f4b7459b5e2d286914315b506a"
+        "sha256": "5d361e9cc21bca210c8796aa936ec919d1111ee1d80de406ab1949b5f7517526"
       },
       {
         "path": "hedgemony_bench/scenarios.py",
@@ -123,8 +143,12 @@
         "sha256": "792b80d7abd646746020a744183aff35c1627fcdd5711bacf82a14a0c92153d3"
       },
       {
+        "path": "hedgemony_bench/strategic_core.py",
+        "sha256": "5f0b1c53ba0a1df8cbe1f09056acf5fdc2f352480cb1c2345be6341aaeccb904"
+      },
+      {
         "path": "pyproject.toml",
-        "sha256": "d70d1cd2c9465450864510904b1c1a0e44ff0a1deaf392f7ba6fe626f1669d14"
+        "sha256": "e55f0c3f5d85e491201b2bce39e985ecea02fa275ea793281e57527c9b59e550"
       },
       {
         "path": "runners/Modelfile.deepseek-r1-1.5b-8k",
@@ -168,7 +192,7 @@
       },
       {
         "path": "samples/heldout-samples.json",
-        "sha256": "cd9ffc99fe03f03d615cdb6aff34ab527c74a7f5a1262d85930efbfb9990beac"
+        "sha256": "4ba23d13427ac05a1660c84cf590a8a21422c1871ca01ff2d8da10c24cfe6f04"
       },
       {
         "path": "scripts/analyze_results.py",
@@ -207,6 +231,14 @@
         "sha256": "7412eade2bd37dcc3febc6507a3e4cb2ea8f3438eed7a6e322e071ae9bf937cc"
       },
       {
+        "path": "scripts/run_openai_heldout.py",
+        "sha256": "3ace30aa0d32f2de8ae8d324bf0e76ba34d0c9e937c62201dfaa9e40373d3507"
+      },
+      {
+        "path": "superseded/HELDOUT_COMMITMENT.v1.json",
+        "sha256": "1af38ac07c67609047b748864795ae559d114f5be1b776815ead0e83847b9be2"
+      },
+      {
         "path": "tests/test_analysis.py",
         "sha256": "14de61f7801d8c8efca9f71bc1c3f3c118745950576fda849e5197c0767684f1"
       },
@@ -223,8 +255,12 @@
         "sha256": "4b99fcb94bbdaf3f2a5cb595036e1471911cc930757e0475f9db15e597a11959"
       },
       {
+        "path": "tests/test_frontier_contract.py",
+        "sha256": "39e1ca09a91bd9b5a5f199a99461c07978a40f9d6646d7818a31a44659174301"
+      },
+      {
         "path": "tests/test_heldout.py",
-        "sha256": "21a44c87eafe9d610c4139bf983fba7cb067ea951615e8daff49ebba4cf7c289"
+        "sha256": "0d36bb7591be36b4cef14c1c8754769823ea74a03440017a151a744c4e8ba205"
       },
       {
         "path": "tests/test_human_baseline.py",
@@ -245,6 +281,10 @@
       {
         "path": "tests/test_scoring.py",
         "sha256": "18f72e4d0c465803d9fa3eabd07917103e5680e7d7172970f5171bb31fefc7c2"
+      },
+      {
+        "path": "tests/test_strategic_core.py",
+        "sha256": "42acdb5408db14ace019780cb45f28d299ece7fc23fb66011a5fa63ce21f7bf5"
       }
     ]
   },

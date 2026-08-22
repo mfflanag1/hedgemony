@@ -23,7 +23,9 @@ The research and local package are complete enough to submit as a concrete eval 
 
 ## Publication-grade follow-up, not required to propose the eval
 
-- [ ] Run the preregistered provider-hosted frontier matrix under a user-approved spending ceiling.
+- [x] Freeze the exact Terra/Luna heldout-v2 contract below a $25 ceiling without executing it.
+- [ ] Run the frozen Terra/Luna contract after explicit user authorization, then audit and register every raw row.
+- [ ] Run the broader preregistered provider-hosted frontier matrix under separate approval.
 - [ ] Collect blinded generalist-human baselines.
 - [ ] Complete outcome-blinded practitioner review.
 - [x] Freeze a keyed held-out split outside Git and publish only its generator, samples, and commitment hashes.

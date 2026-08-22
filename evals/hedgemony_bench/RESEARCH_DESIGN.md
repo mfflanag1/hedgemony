@@ -89,13 +89,16 @@ The underlying decision cell—not a rendering or repeated rollout—is the infe
 
 The benchmark should not support publication-grade frontier, human-comparison, or practitioner-validity claims until all of the following are true. These are external-validity gates, not prerequisites for submitting the concrete protocol to an evaluation-design contest:
 
-1. At least 100 decision points exist across held-out procedural seeds.
-2. Every answer key is regenerated from public task parameters and passes invariant tests.
+1. At least 100 decision points exist across held-out procedural seeds. **Met:**
+   heldout-v2 freezes 96 core decisions plus 240 campaign turns.
+2. Every answer key is regenerated from committed task parameters and passes
+   invariant tests. **Met for the frozen synthetic suites.**
 3. At least one national-security or wargaming expert reviews scenario plausibility.
 4. At least five humans complete a representative subset, including at least two domain experts.
 5. At least six model families are tested, including two Chinese-developed models.
 6. Scores do not saturate; repeated-rollout rank stability is quantified, and any uncertain ordering is reported rather than forced into a leaderboard.
 7. Paired perturbation results include confidence intervals, not only anecdotes.
+   **Met for bundled public-suite results; pending for heldout-v2.**
 8. The public repository, methodology, raw results, analysis code, and microsite reproduce one another.
 
 ## Related work and design implications

@@ -7,6 +7,7 @@ requires-python = ">=3.10"
 dependencies = [
     "datasets>=4.4,<5",
     "verifiers>=0.1.10,<0.2",
+    "tomli>=2,<3; python_version < '3.11'",
 ]
 
 [build-system]

@@ -24,14 +24,21 @@ The rendering pair substitutes a complete bundle of names and theater labels. It
 
 Each of 20 underlying campaigns has two renderings and one seeded outcome trajectory, with one rollout per model/rendering. The clustered bootstrap estimates variation across campaign seeds; it does not estimate behavioral repeatability or outcome-seed sensitivity. The final contest study should repeat model rollouts and outcome seeds within campaign.
 
-### Protocol-bound: the public core is not contamination-resistant
+### Resolved for future comparisons: a contamination-resistant split is frozen
 
 The deterministic cells, generator, and scorer are intentionally public for reproducibility. They are suitable for research and engineering comparisons, but not a durable capability leaderboard once widely circulated. A final leaderboard needs held-out private seeds or a public-generator/private-manifest split.
+
+Heldout-v2 now supplies that split: a new keyed namespace, external private
+manifest, public commitment, leakage audit, and 24/24 quality-gated core cells.
+The public-suite results remain engineering evidence; no held-out model result
+exists yet. Heldout-v1 is preserved as superseded-before-evaluation after its
+strategic-discrimination audit failed eight cells.
 
 ## P2 findings
 
 - No human or domain-expert baseline has been collected. Tooling exists, but the site correctly marks both gates open.
 - The current runs are local compact or quantized models, not a six-family frontier-provider matrix. They support mechanism discovery, not frontier ranking.
+- A Terra/Luna high/low pilot is frozen and dry-run verified below a $25 authorization, but remains unexecuted and therefore supports no performance claim.
 - Two native local serving failures are preserved as engineering evidence only; they are not capability results.
 - The campaign outcome component clips loss at 100. Raw total loss remains available, but saturated cases should be reported when interpreting tails.
 - Direct dependencies are now declared with major-version bounds (`datasets>=4.4,<5`, `verifiers>=0.1.10,<0.2`) to reduce environment drift.

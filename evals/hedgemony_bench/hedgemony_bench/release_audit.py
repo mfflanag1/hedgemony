@@ -55,9 +55,13 @@ IMPLEMENTATION_GLOBS = (
     "runners/Modelfile.*",
     "configs/*.toml",
     "pyproject.toml",
+    "CLASSIC_FIDELITY.md",
+    "FRONTIER_RUNBOOK.md",
     "HELDOUT_COMMITMENT.json",
     "HELDOUT_POLICY.md",
+    "OPENAI_HELDOUT_V2_CONTRACT.json",
     "samples/*.json",
+    "superseded/*.json",
 )
 
 
