@@ -125,6 +125,43 @@ def render_runtime_config(private_dir: Path, contract: dict) -> str:
     return rendered
 
 
+def find_resume_path(model: str, effort: str) -> Path | None:
+    output_root = PACKAGE_ROOT / "hedgemony_bench/outputs/evals"
+    candidates: list[Path] = []
+    for metadata_path in output_root.glob("hedgemony-bench--*/*/metadata.json"):
+        metadata = json.loads(metadata_path.read_text())
+        if (
+            metadata.get("model") == model
+            and metadata.get("sampling_args", {}).get("reasoning_effort") == effort
+            and metadata.get("env_args", {}).get("suite") == "heldout_core"
+            and metadata.get("num_examples") == 96
+        ):
+            candidates.append(metadata_path.parent)
+    if len(candidates) > 1:
+        raise AssertionError(f"multiple resume candidates for {model}/{effort}")
+    return candidates[0] if candidates else None
+
+
+def sequential_configs(rendered: str) -> list[tuple[str, str, str]]:
+    global_config, *eval_blocks = rendered.split("[[eval]]")
+    configs = []
+    for block in eval_blocks:
+        parsed = tomllib.loads(global_config + "[[eval]]" + block)
+        condition = parsed["eval"][0]
+        endpoints = tomllib.loads(
+            (PACKAGE_ROOT / "configs/frontier-openai-endpoints.toml").read_text()
+        )["endpoint"]
+        endpoint_models = {item["endpoint_id"]: item["model"] for item in endpoints}
+        model = endpoint_models[condition["endpoint_id"]]
+        effort = condition["sampling_args"]["reasoning_effort"]
+        resume_path = find_resume_path(model, effort)
+        resume_line = (
+            f"resume = {json.dumps(str(resume_path))}\n" if resume_path else ""
+        )
+        configs.append((model, effort, global_config + resume_line + "[[eval]]" + block))
+    return configs
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -158,23 +195,31 @@ def main() -> None:
     if not os.environ.get("OPENAI_API_KEY"):
         parser.error("OPENAI_API_KEY is not set")
 
-    with tempfile.NamedTemporaryFile(
-        mode="w",
-        suffix=".toml",
-        prefix="hedgemony-openai-v2-",
-        dir=PACKAGE_ROOT / "configs",
-        delete=False,
-    ) as handle:
-        handle.write(runtime_config)
-        runtime_path = Path(handle.name)
-    try:
-        subprocess.run(
-            ["prime", "eval", "run", str(runtime_path), "--skip-upload"],
-            cwd=PACKAGE_ROOT,
-            check=True,
-        )
-    finally:
-        runtime_path.unlink(missing_ok=True)
+    child_env = os.environ.copy()
+    existing_pythonpath = child_env.get("PYTHONPATH")
+    child_env["PYTHONPATH"] = str(PACKAGE_ROOT) + (
+        os.pathsep + existing_pythonpath if existing_pythonpath else ""
+    )
+    for model, effort, condition_config in sequential_configs(runtime_config):
+        print(f"Starting sequential condition: {model} / {effort}", flush=True)
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            suffix=".toml",
+            prefix="hedgemony-openai-v2-",
+            dir=PACKAGE_ROOT / "configs",
+            delete=False,
+        ) as handle:
+            handle.write(condition_config)
+            runtime_path = Path(handle.name)
+        try:
+            subprocess.run(
+                ["vf-eval", str(runtime_path)],
+                cwd=PACKAGE_ROOT,
+                env=child_env,
+                check=True,
+            )
+        finally:
+            runtime_path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

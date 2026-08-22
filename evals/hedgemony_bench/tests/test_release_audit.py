@@ -18,6 +18,11 @@ class ReleaseAuditTests(unittest.TestCase):
         self.assertGreater(len(report["implementation_integrity"]["files"]), 20)
         self.assertEqual(report["zero_row_serving_failures"]["attempts"], 4)
         self.assertTrue(report["generated_analysis_integrity"]["verified"])
+        self.assertTrue(report["frontier_heldout_results_integrity"]["verified"])
+        self.assertEqual(
+            report["frontier_heldout_results_integrity"]["rows_audited_from_private_receipt"],
+            384,
+        )
 
 
 if __name__ == "__main__":

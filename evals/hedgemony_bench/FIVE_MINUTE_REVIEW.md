@@ -10,7 +10,14 @@ What to notice: belief, policy, hedge, and exact legality are scored separately.
 
 Read the recorded Gemma, Granite, and Llama traces below the score. Gemma and Llama choose the same admissible hedge but misstate reserve. Granite reconciles its budget but selects a weaker policy. The comparison is the benchmark in miniature.
 
-## 3:30–4:20 — Inspect the replicated mechanism
+## 3:30–4:20 — Inspect held-out frontier behavior
+
+Open the Terra/Luna held-out report. Terra's high-effort advantage was only
++0.004 (95% CI −0.003 to +0.011). Luna high effort lost 0.094 versus low effort
+because 12/96 requests exhausted the bounded response without final JSON; on
+jointly answered episodes, its descriptive difference was +0.018.
+
+## 4:20–4:40 — Inspect the replicated mechanism
 
 Jump to the matched-family and campaign findings:
 
@@ -18,6 +25,6 @@ Jump to the matched-family and campaign findings:
 - across 600 campaign turns, only 31 applied an active policy; and
 - the apparent campaign winner mainly stayed legally inactive, with its rank depending on the chosen legality weight.
 
-## 4:20–5:00 — Verify rather than trust
+## 4:40–5:00 — Verify rather than trust
 
-Open `CLAIMS_TO_EVIDENCE.md`, then run the single command in `REPRODUCIBILITY.md`. The receipt independently recalculates all 976 included rows and reproduces five reports. Finish with the claim boundary: this is a concrete protocol and local operational screen, not a frontier leaderboard or real-world policy oracle.
+Open `CLAIMS_TO_EVIDENCE.md`, then run the command in `REPRODUCIBILITY.md`. The public receipt independently recalculates all 976 bundled rows, reproduces the generated reports, and checks the frontier aggregate receipt. Maintainers can additionally re-audit all 384 private held-out rows. Finish with the boundary: this is a two-model held-out pilot, not a universal frontier leaderboard or real-world policy oracle.

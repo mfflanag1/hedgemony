@@ -6,11 +6,11 @@ The collection tooling is ready; real responses and independent review are not y
 
 1. Recruit the five human-baseline participants and one outcome-blinded domain reviewer first; these gates depend on other people's calendars and can run while technical work continues.
 2. Confirm contributor identity fields and authorize publishing the benchmark directory plus deploying `/bench`, so every contest-form link can be tested before submission day.
-3. Set a frontier-API spending ceiling, then execute the frozen provider matrix without changing prompts, retries, or analysis after seeing scores.
+3. Treat the completed Terra/Luna pilot as bounded evidence; authorize a separate contract before expanding to the broader provider matrix or repeated rollouts.
 4. Seek a narrow RAND naming/IP review while model collection runs; the package already separates original mechanics from RAND physical-game materials.
 5. Rebuild `RELEASE_AUDIT.json`, rerun the full test/build/visual suite, replace every pending link, and freeze the final contest copy only after the evidence gates close.
 
-Current internal checkpoint: the preregistered Qwen3 4B campaign extension is sealed, the release audit binds 976 included rows across four registries and five generated reports, all 64 tests pass, and the microsite production build is green. No repository publication, deployment, paid provider call, recruitment message, or contest submission has been performed.
+Current internal checkpoint: the preregistered Qwen3 4B campaign extension is sealed, the public release audit binds 976 bundled rows, and the separately committed Terra/Luna pilot has 384 audited held-out rows plus a disclosure-safe receipt. No repository publication, deployment, recruitment message, or contest submission has been performed.
 
 ## Minimum collection
 

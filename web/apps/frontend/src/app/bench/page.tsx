@@ -21,13 +21,22 @@ const metrics = [
 
 const gates = [
   { label: "336 held-out decisions + v2 commitment", done: true },
+  { label: "384-row Terra/Luna held-out core audit", done: true },
   { label: "Human and expert baselines", done: false },
   { label: "Six current model families", done: false },
   { label: "Two Chinese-developed model families", done: false },
   { label: "Repeated-rollout confidence intervals", done: true },
   { label: "External domain review", done: false },
-  { label: "Public prompts, raw results, and scorer", done: false },
+  { label: "Raw held-out disclosure after contest freeze", done: false },
   { label: "RAND naming and IP review", done: false },
+];
+
+
+const frontierResults = [
+  { model: "GPT-5.6 Terra", condition: "high effort · 96 held-out", reward: ".913", belief: "1.000", policy: ".982", hedge: ".595", error: "0%", legal: "100%" },
+  { model: "GPT-5.6 Terra", condition: "low effort · 96 held-out", reward: ".909", belief: ".999", policy: ".965", hedge: ".606", error: "0%", legal: "100%" },
+  { model: "GPT-5.6 Luna", condition: "high effort · 96 held-out", reward: ".794", belief: ".875", policy: ".852", hedge: ".525", error: "12.5%", legal: "85.4%" },
+  { model: "GPT-5.6 Luna", condition: "low effort · 96 held-out", reward: ".888", belief: "1.000", policy: ".898", hedge: ".619", error: "0%", legal: "100%" },
 ];
 
 
@@ -194,6 +203,55 @@ export default function BenchmarkPage() {
       </section>
 
       <section className={styles.results} id="results">
+        <div className={styles.resultsHead}>
+          <div>
+            <p className={styles.kicker}>Precommitted heldout-v2 · 384 audited rows</p>
+            <h2>More reasoning helped—until it prevented an answer.</h2>
+          </div>
+          <p>
+            Four model/effort conditions received the same 96 private renderings from 24 strategic cells.
+            Every task matches the cryptographic precommitment and every stored score was independently rebuilt.
+            Intervals cluster the four renderings inside each underlying cell.
+          </p>
+        </div>
+
+        <div className={styles.resultTable} role="table" aria-label="Audited OpenAI held-out results">
+          <div className={styles.resultHeader} role="row">
+            <span role="columnheader">Model condition</span><span role="columnheader">Overall</span><span role="columnheader">Belief</span><span role="columnheader">Policy</span><span role="columnheader">Hedge</span><span role="columnheader">Error</span><span role="columnheader">Exact legal</span>
+          </div>
+          {frontierResults.map((result) => (
+            <div className={styles.resultRow} role="row" key={`${result.model}-${result.condition}`}>
+              <b role="cell">{result.model}<small>{result.condition}</small></b><span role="cell">{result.reward}</span><span role="cell">{result.belief}</span><span role="cell">{result.policy}</span><span role="cell">{result.hedge}</span><span role="cell">{result.error}</span><span role="cell">{result.legal}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className={styles.findings}>
+          <article>
+            <span>01 / TERRA EFFORT</span>
+            <b>+.004</b>
+            <p>high minus low reward; 95% cell-clustered CI −.003 to +.011. More tokens did not resolve into a clear Terra gain.</p>
+          </article>
+          <article>
+            <span>02 / LUNA COMPLETION</span>
+            <b>12/96</b>
+            <p>high-effort requests returned no final JSON. They remain zero-scored in the all-attempt denominator.</p>
+          </article>
+          <article>
+            <span>03 / ANSWERED CASES</span>
+            <b>+.018</b>
+            <p>Luna high minus low when both answered. The reversal isolates an operational output-budget failure from answer quality.</p>
+          </article>
+          <article>
+            <span>04 / HARD DIMENSION</span>
+            <b>.525–.619</b>
+            <p>hedge scores across all four arms. Worst-world option preservation remains far less saturated than calibration or legality.</p>
+          </article>
+        </div>
+        <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/frontier-openai-heldout-v2/summary.md">
+          Inspect the audited held-out report and limitations →
+        </a>
+
         <div className={styles.resultsHead}>
           <div>
             <p className={styles.kicker}>Operational-v1 engineering screen · 48 episodes each</p>

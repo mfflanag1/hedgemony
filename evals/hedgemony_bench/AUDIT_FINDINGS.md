@@ -1,6 +1,21 @@
 # Skeptical research and release audit
 
-Audit date: 2026-08-20. Scope: benchmark package, frozen evidence, generated analyses, scorer, and `/bench` research surface. No new model inference was purchased or run.
+Audit dates: 2026-08-20 and 2026-08-22. Scope: benchmark package, frozen evidence, generated analyses, scorer, `/bench` research surface, and the paid OpenAI held-out run.
+
+## 2026-08-22 frontier addendum
+
+The precommitted Terra/Luna matrix completed all 384 scored rows for a recorded
+$2.5895132. Every condition contains the same 96 episode IDs; each saved prompt
+and answer matches the private manifest receipt; and all component scores and
+rewards independently recompute. Aggregate results and raw-artifact hashes are
+published without disclosing prompts, answers, seeds, or traces.
+
+The startup wrapper briefly allowed four cross-condition requests in flight.
+Three completed rows were retained; one Luna/high request was canceled before a
+row was saved and later collected once. The remaining collection was sequential.
+This is a documented protocol deviation from `max_concurrent=1`, not silently
+normalized away. It limits claims about perfect execution fidelity but does not
+alter the matched saved dataset or score reconstruction.
 
 ## P0 / P1 findings
 
@@ -38,7 +53,7 @@ strategic-discrimination audit failed eight cells.
 
 - No human or domain-expert baseline has been collected. Tooling exists, but the site correctly marks both gates open.
 - The current runs are local compact or quantized models, not a six-family frontier-provider matrix. They support mechanism discovery, not frontier ranking.
-- A Terra/Luna high/low pilot is frozen and dry-run verified below a $25 authorization, but remains unexecuted and therefore supports no performance claim.
+- The Terra/Luna high/low pilot is complete and audited. Its one-pass design supports bounded condition comparisons, not a stable universal model ranking.
 - Two native local serving failures are preserved as engineering evidence only; they are not capability results.
 - The campaign outcome component clips loss at 100. Raw total loss remains available, but saturated cases should be reported when interpreting tails.
 - Direct dependencies are now declared with major-version bounds (`datasets>=4.4,<5`, `verifiers>=0.1.10,<0.2`) to reduce environment drift.

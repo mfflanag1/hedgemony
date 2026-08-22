@@ -22,7 +22,7 @@ The current evidence bundle contains 976 included raw result rows selected by fo
 
 The central empirical finding is a belief–execution gap. Models often estimate the synthetic probabilities well and sometimes choose an admissible strategic portfolio, yet fail exact resource accounting or otherwise submit a plan that cannot legally reach the simulated state. In the matched five-turn screen, only 31 of 600 turns—5.2%—applied any active policy. The highest aggregate-scoring model mostly remained legally inactive. A separately preregistered Qwen3 4B extension reproduced the intention–execution gap in a Chinese-developed family while also achieving the strongest observed strategic outcome; because its elicitation differed, it is reported separately and never used to make a cross-track ranking claim.
 
-The project now includes the environment, deterministic generators and graders, campaign engine, statistical analysis, raw-run provenance, release audit, human-baseline and expert-review tooling, contest-ready copy, and a polished interactive microsite route. It has not yet collected real human or external-expert evidence, run the full current frontier-provider matrix, published the benchmark directory, deployed the microsite, obtained RAND naming/IP review, or submitted either contest entry.
+The project now includes the environment, deterministic generators and graders, campaign engine, statistical analysis, raw-run provenance, release audit, human-baseline and expert-review tooling, contest-ready copy, a polished interactive microsite route, and an audited 384-row Terra/Luna held-out pilot. It has not yet collected real human or external-expert evidence, run the broader current frontier-provider matrix, published the benchmark directory, deployed the microsite, obtained RAND naming/IP review, or submitted either contest entry.
 
 ## 1. Origin and intended use
 
@@ -417,7 +417,8 @@ Each included run records protocol, expected row count, elicitation envelope, re
 | Included raw rows | 976 |
 | Excluded/quarantined raw rows | 394 |
 | Registries | 4 |
-| Generated reports rebuilt byte for byte | 5 |
+| Bundled reports rebuilt byte for byte | 5 |
+| Private held-out rows audited and rescored | 384 |
 | Zero-row serving failures verified | 4 |
 
 The release audit regenerates the manifest, verifies every included file digest and row count, checks campaign trajectory completeness and matched-pair balance, confirms excluded runs remain quarantined, proves zero-row serving failures were never scored, and rebuilds every published analysis report exactly.
@@ -564,7 +565,8 @@ npm run build
 These items are **not complete** and should not be implied otherwise in public copy:
 
 - [ ] Run at least six current model families under the final comparison design.
-- [ ] Complete the provider-hosted frontier matrix, including at least two Chinese-developed frontier families and separate native/bounded conditions where supported.
+- [x] Complete and audit the precommitted two-model Terra/Luna held-out pilot.
+- [ ] Complete the broader provider-hosted frontier matrix, including at least two Chinese-developed frontier families and separate native/bounded conditions where supported.
 - [ ] Collect five blinded human baselines: at least three generalists and two domain experts.
 - [ ] Obtain and disposition at least one outcome-blinded national-security or wargaming review.
 - [ ] Publish the benchmark directory, raw evidence, analysis, and model metadata to the public repository.
@@ -573,13 +575,13 @@ These items are **not complete** and should not be implied otherwise in public c
 - [ ] Supply contributor identity, biography, prior-work link, work-interest preference, and optional profile fields.
 - [ ] Perform the final post-publication audit and submit the contest forms.
 
-The current public GitHub repository exists, but the benchmark directory is not present on its default branch. The microsite is local only. No paid provider calls, recruitment messages, repository publication, deployment, or contest submission have been performed.
+The current public GitHub repository exists, but the benchmark directory is not present on its default branch. The microsite is local only. The authorized Terra/Luna calls are complete; no recruitment messages, repository publication, deployment, or contest submission has been performed.
 
 ## 14. Recommended resumption order
 
 1. Recruit humans and the outcome-blinded reviewer immediately because other people's calendars are the longest lead-time dependency.
 2. Confirm contributor fields and authorize publication plus deployment so public links can be tested early.
-3. Set a frontier-API spending ceiling and execute the frozen provider matrix without changing the protocol after seeing scores.
+3. Decide whether the completed two-model pilot is sufficient for submission or freeze a separate budget and contract for broader provider coverage; never alter the completed protocol after seeing scores.
 4. Seek narrow RAND naming/IP review while model and human collection runs.
 5. Rebuild the audit, rerun tests/build/visual QA, replace every pending link, and freeze submission copy.
 6. Submit Idea 1 first to the broader contest, with Ideas 2 and 3 as optional extensions. Submit the benchmark to the evaluation contest as a concrete protocol with local operational evidence once the two required public links are live; do not wait on external gates by relabeling local evidence as frontier evidence.
@@ -594,4 +596,4 @@ Public language should say **“inspired by the publicly described structure of 
 
 At the close of the current work session, HedgemonyBench is a substantial, functioning research artifact rather than a proposal. Its strongest assets are the clean separation of beliefs from decisions, deterministic ground truth, matched counterfactuals, sequential campaign state, honest handling of operational failures, repeated-rollout evidence, cryptographic provenance, and a reviewer-friendly interactive presentation.
 
-Its strongest current result is also its strongest editorial hook: models can read the odds yet fail to produce an executable strategy, and the apparent campaign winner mainly succeeds by doing almost nothing. The protocol package is locally submission-ready. Public URLs and submitter identity fields remain last-mile dependencies; frontier, human, practitioner, and private-seed evidence remain prerequisites for stronger capability and policy-validity claims, not for proposing the concrete eval.
+Its strongest current result is also its strongest editorial hook: models can read the odds yet fail to produce an executable strategy. In the held-out pilot, Luna high effort beat low effort on jointly answered episodes but lost decisively on the all-attempt estimand because twelve requests produced no final answer. The protocol package is locally submission-ready. Public URLs and submitter identity fields remain last-mile dependencies; broader frontier, human, practitioner, and eventual raw held-out disclosure remain prerequisites for stronger capability and policy-validity claims.

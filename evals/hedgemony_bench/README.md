@@ -70,6 +70,20 @@ The earlier v1 commitment was superseded before any model saw it and is retained
 under `superseded/`. The exact dry-by-default Terra/Luna collection contract is
 in [FRONTIER_RUNBOOK.md](FRONTIER_RUNBOOK.md).
 
+## Audited frontier held-out result
+
+The frozen Terra/Luna study is complete: four model/effort conditions received
+the same 96 held-out renderings from 24 underlying cells. Terra scored 0.913 at
+high effort and 0.909 at low effort; their paired difference was +0.004 (95%
+cell-clustered CI −0.003 to +0.011). Luna scored 0.794 at high effort versus
+0.888 at low effort, a −0.094 difference (CI −0.183 to −0.024), because high
+effort produced twelve empty final responses under the 4,000-token ceiling.
+Conditional on both arms answering, Luna high was descriptively +0.018, making
+the result an operational output-budget interaction rather than evidence that
+additional reasoning is intrinsically worse. See the audited
+[aggregate report](results/frontier-openai-heldout-v2/summary.md) and
+[artifact receipt](outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json).
+
 Metric failures do not cascade unnecessarily. A valid forecast vector can still receive calibration credit when a portfolio is illegal. A valid, non-overspending portfolio can still receive policy and hedge credit when `reserve_rp` is miscomputed; exact legality remains zero. This makes bookkeeping failures observable without erasing the strategic measurements.
 
 ## Quickstart

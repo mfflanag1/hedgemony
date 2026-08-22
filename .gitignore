@@ -4,3 +4,7 @@
 .vscode/
 .idea/
 __pycache__/
+
+# Private held-out traces and provider logs. Publish aggregate receipts only.
+evals/hedgemony_bench/hedgemony_bench/outputs/
+evals/hedgemony_bench/logs/

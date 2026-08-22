@@ -15,7 +15,21 @@ PYTHONPATH=evals/hedgemony_bench python \
 
 This rebuilds the frozen prompt-and-answer manifest, verifies every included raw-result digest and row count, confirms excluded runs remain quarantined, proves zero-row serving failures were never scored, and regenerates all five published analysis summaries byte for byte. The resulting evidence receipt is [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json).
 
-## 2. Inspect the headline claim
+## 2. Inspect the held-out frontier result
+
+Open [`results/frontier-openai-heldout-v2/summary.md`](results/frontier-openai-heldout-v2/summary.md).
+The same 96 held-out episodes were served to four conditions. Terra high minus
+low was +0.004 reward (95% cell-clustered CI −0.003 to +0.011). Luna high minus
+low was −0.094 (CI −0.183 to −0.024), with twelve empty high-effort responses;
+among jointly answered episodes the descriptive difference reversed to +0.018.
+The report therefore identifies an operational reasoning/output-budget
+interaction, not a universal benefit or harm from more reasoning.
+
+The public release audit verifies that the summary and raw-artifact receipt are
+internally consistent. Maintainers can use the sealed private directory to bind
+all 384 rows to the commitment and recompute every score.
+
+## 3. Inspect the local execution mechanism
 
 Open [`results/local-capability-v1/summary.md`](results/local-capability-v1/summary.md). The matched native-chat screen shows:
 
@@ -26,7 +40,7 @@ Open [`results/local-capability-v1/summary.md`](results/local-capability-v1/summ
 
 Those claims are calculated from 144 raw outputs selected by [`outputs/FAMILY_RUN_REGISTRY.json`](outputs/FAMILY_RUN_REGISTRY.json), not copied into the report by hand.
 
-## 3. Inspect the five-turn campaign finding
+## 4. Inspect the five-turn campaign finding
 
 Open [`results/campaign-local-v1/summary.md`](results/campaign-local-v1/summary.md). Across 120 complete campaigns and 600 decisions:
 
@@ -36,19 +50,19 @@ Open [`results/campaign-local-v1/summary.md`](results/campaign-local-v1/summary.
 - the post-hoc weight diagnostic reports that, with format fixed at 5% and the published outcome-to-belief ratio preserved, Llama overtakes Gemma at 7.5% legality weight versus the published 15%; and
 - every raw trajectory is bound to [`outputs/CAMPAIGN_RUN_REGISTRY.json`](outputs/CAMPAIGN_RUN_REGISTRY.json) and checked for five complete turns, balanced matched pairs, and exact file hashes.
 
-## 4. Inspect the Chinese-family extension
+## 5. Inspect the Chinese-family extension
 
 Before leaving the campaign evidence, open [`results/campaign-china-v1/summary.md`](results/campaign-china-v1/summary.md). This separately preregistered bounded Qwen3 4B extension adds 40 complete campaigns and shows that the execution mechanism transfers to a Chinese-developed family: 86.0% of turns submitted an active policy, but only 11.5% applied one after legality. Its 0.319 outcome is higher than every native-chat condition, but it is deliberately absent from the `campaign-local-v1` rank analysis because the elicitation template differs.
 
-## 5. Check repeated-rollout evidence
+## 6. Check repeated-rollout evidence
 
 Open [`results/core-v2-reliability-qwen/summary.md`](results/core-v2-reliability-qwen/summary.md). Five repeats per served episode show that Qwen3 8B is steadier than 4B but not decisively better overall. The bootstrap resamples twelve underlying decisions while preserving all matched renderings and repeats.
 
-## 6. Inspect the scorer
+## 7. Inspect the scorer
 
 The task contract is in [`TASK_CONTRACT.md`](TASK_CONTRACT.md); deterministic scoring lives in [`hedgemony_bench/scoring.py`](hedgemony_bench/scoring.py). Metric failures are deliberately non-cascading: a bookkeeping error loses legality credit without erasing measurable belief or portfolio quality.
 
-## 7. Run the test suite
+## 8. Run the test suite
 
 ```bash
 python -m pytest -q evals/hedgemony_bench/tests
@@ -58,4 +72,4 @@ The tests cover scenario invariants, oracle separation, scorer behavior, campaig
 
 ## Claim boundary
 
-The bundled local artifacts are architecture and operational screens, not a frontier-service leaderboard. Provider-hosted frontier comparisons, real human baselines, external domain review, deployment, and RAND naming review remain explicit release gates in [`SUBMISSION.md`](SUBMISSION.md). The exact future collection conditions are recorded in [`FRONTIER_RUNBOOK.md`](FRONTIER_RUNBOOK.md) and [`EXTERNAL_HANDOFF.md`](EXTERNAL_HANDOFF.md).
+The Terra/Luna result is a precommitted two-model pilot, not the broader six-family frontier matrix or a universal leaderboard. Real human baselines, external domain review, deployment, broader provider coverage, and RAND naming review remain explicit release gates in [`SUBMISSION.md`](SUBMISSION.md). The exact completed collection conditions are recorded in [`FRONTIER_RUNBOOK.md`](FRONTIER_RUNBOOK.md).

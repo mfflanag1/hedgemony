@@ -17,7 +17,21 @@ PYTHONPATH=evals/hedgemony_bench python \
   --check
 ```
 
-This reconstructs the frozen task manifest, verifies all included raw-file hashes and registry decisions, independently recalculates 976 score rows, reconstructs every generated report, and checks the implementation receipt.
+This reconstructs the public task manifest, verifies all bundled raw-file hashes and registry decisions, independently recalculates 976 bundled score rows, reconstructs every generated report, checks the implementation receipt, and verifies internal consistency of the disclosure-safe frontier summary and artifact receipt.
+
+Maintainers with the sealed private directory can additionally reproduce the
+384-row frontier audit without making model calls:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/audit_frontier_results.py \
+  --private-dir /secure/path/hedgemony-heldout-v2 \
+  --package-root evals/hedgemony_bench
+```
+
+That check binds every stored prompt and answer to the precommitment and
+independently recomputes all 384 scores. Public reviewers can verify the frozen
+hash receipt now; raw traces are released only under the disclosure policy.
 
 ## Install and test the environment
 

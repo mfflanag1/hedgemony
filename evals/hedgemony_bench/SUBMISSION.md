@@ -51,6 +51,17 @@ Other geopolitical benchmarks ask what a model recommends; HedgemonyBench can te
 
 ## Preliminary protocol-validation evidence
 
+The precommitted OpenAI held-out pilot adds 384 audited rows over 24 underlying
+cells. Terra scored 0.913 at high effort and 0.909 at low effort (paired
+high-minus-low +0.004, 95% cell-clustered CI −0.003 to +0.011). Luna scored
+0.794 at high effort and 0.888 at low effort (−0.094, CI −0.183 to −0.024).
+The primary gap is operational: Luna high effort produced twelve empty final
+responses under the 4,000-token ceiling. Among the 84 jointly answered episodes,
+high effort was descriptively +0.018. The defensible conclusion is an
+endpoint/output-budget interaction, not that reasoning is intrinsically harmful.
+All 384 prompt and answer hashes match the private precommitment and every score
+recomputes; one startup concurrency deviation is preserved in the public receipt.
+
 Three bounded structured-output runs across two model families expose two different gaps between apparent competence and operational reliability. gpt-oss-20B MXFP4 at low reasoning scored 0.827 on the 33 episodes where it answered, but exhausted its 800-token ceiling without returning an answer in 15 of 48 episodes. Those failures were not retried or discarded, reducing its primary all-episode score to 0.568. A clean deterministic rerun reproduced every overlapping completion and failure exactly. Within Qwen3 no-think, 8B improved belief skill (0.942 versus 0.920) relative to 4B, but had lower policy quality (0.638 versus 0.683), lower overall reward (0.672 versus 0.703), and worse exact accounting legality (22.9% versus 37.5%). Exact reserve bookkeeping alone failed in 75.0% of 8B episodes. Its inverse-salience condition reduced reward by 0.030 (paired bootstrap 95% CI −0.066 to −0.005 across twelve fixed cells), while the complete named rendering reduced reward by 0.040 relative to the anonymized rendering (−0.079 to −0.010).
 
 These are `operational-v1` engineering results, not a final capability leaderboard: reasoning conditions and token ceilings are labeled rather than pooled, and each episode has only one rollout. The preregistered `local-capability-v1` and five-repeat `reliability-v1` protocols define the release comparison.
@@ -71,6 +82,7 @@ The current `core-v2-blind-fluent` protocol and SHA-256 prompt/answer manifest a
 
 - [ ] Run at least six current model families.
 - [ ] Include at least two Chinese-developed models and both instruct/reasoning conditions.
+- [x] Complete and audit the precommitted Terra/Luna held-out pilot.
 - [x] Collect five-repeat Qwen rollouts with cell-clustered confidence intervals.
 - [ ] Collect generalist-human and domain-expert baselines.
 - [ ] Obtain at least one external wargaming/national-security review.

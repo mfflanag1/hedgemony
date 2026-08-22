@@ -10,6 +10,7 @@ from typing import Any
 
 from .analysis import relabel_summary_runs, summarize_paths
 from .campaign import campaign_metrics
+from .frontier_results import public_receipt, render_frontier_markdown
 from .manifest import build_protocol_manifest
 from .scoring import component_scores, overall_reward
 
@@ -62,6 +63,9 @@ IMPLEMENTATION_GLOBS = (
     "OPENAI_HELDOUT_V2_CONTRACT.json",
     "samples/*.json",
     "superseded/*.json",
+    "outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json",
+    "results/frontier-openai-heldout-v2/*.json",
+    "results/frontier-openai-heldout-v2/*.md",
 )
 
 
@@ -287,6 +291,16 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
             }
         )
 
+    frontier_summary_path = root / "results/frontier-openai-heldout-v2/summary.json"
+    frontier_markdown_path = root / "results/frontier-openai-heldout-v2/summary.md"
+    frontier_receipt_path = root / "outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json"
+    frontier_summary = json.loads(frontier_summary_path.read_text())
+    frontier_receipt = json.loads(frontier_receipt_path.read_text())
+    if frontier_receipt != public_receipt(frontier_summary):
+        raise AssertionError("frontier held-out receipt differs from audited summary")
+    if frontier_markdown_path.read_text() != render_frontier_markdown(frontier_summary):
+        raise AssertionError("stale frontier held-out Markdown report")
+
     return {
         "schema_version": "hedgemony-release-audit-v2",
         "protocol": {
@@ -311,5 +325,16 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
         "generated_analysis_integrity": {
             "verified": True,
             "summaries": summary_reports,
+        },
+        "frontier_heldout_results_integrity": {
+            "verified": True,
+            "rows_audited_from_private_receipt": frontier_receipt["rows_verified"],
+            "score_rows_recomputed_at_freeze": frontier_receipt[
+                "score_rows_recomputed"
+            ],
+            "summary_json_sha256": _sha256(frontier_summary_path),
+            "summary_markdown_sha256": _sha256(frontier_markdown_path),
+            "run_receipt_sha256": _sha256(frontier_receipt_path),
+            "raw_results_withheld": True,
         },
     }

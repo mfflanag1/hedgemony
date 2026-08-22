@@ -48,7 +48,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "8f8661f463e4e672945f94db56c96682e065a57bce4fceeb4c2a1f1d9b060aa6",
+    "root_sha256": "1bdc6e8559dc13de5071e09f993ec1d6e239942c0b3c03a73e9e15201537282b",
     "files": [
       {
         "path": "CLASSIC_FIDELITY.md",
@@ -56,7 +56,7 @@
       },
       {
         "path": "FRONTIER_RUNBOOK.md",
-        "sha256": "aaca580492719841b0bb993afdf2d1e80ac89cdac50bbe80e6e0d1470f4fd516"
+        "sha256": "4201dff5381a42dd5a0f48686eec178c97832cd7a840b1b339439047ff6ea0ce"
       },
       {
         "path": "HELDOUT_COMMITMENT.json",
@@ -68,7 +68,7 @@
       },
       {
         "path": "OPENAI_HELDOUT_V2_CONTRACT.json",
-        "sha256": "cdfd48b8df2bacb5bbce0652da15644231265659a56e40eb110c6de5cbd0417b"
+        "sha256": "f2cfb24f16a9dbe324cfd1c80721de24941821d959e301bf38e745a4c2fb3468"
       },
       {
         "path": "configs/endpoints.toml",
@@ -115,6 +115,10 @@
         "sha256": "839d2592d92a330e5ce071348d8a1cc36b1d4e73bf87ded34d56d68cdc873617"
       },
       {
+        "path": "hedgemony_bench/frontier_results.py",
+        "sha256": "100bd8ad4a39227f299e0cf8ee87c1d332ff9fda1c117a57fc899638133a5c54"
+      },
+      {
         "path": "hedgemony_bench/hedgemony_bench.py",
         "sha256": "53760ef526e6a898d39ce5894898801495acf6bafd3df0c9db3fd43e738a5151"
       },
@@ -132,7 +136,7 @@
       },
       {
         "path": "hedgemony_bench/release_audit.py",
-        "sha256": "5d361e9cc21bca210c8796aa936ec919d1111ee1d80de406ab1949b5f7517526"
+        "sha256": "542bbce2a740db260dfb1d7e0657a2fd8c1d4fed88474d85f56f957e72a781b8"
       },
       {
         "path": "hedgemony_bench/scenarios.py",
@@ -147,8 +151,20 @@
         "sha256": "5f0b1c53ba0a1df8cbe1f09056acf5fdc2f352480cb1c2345be6341aaeccb904"
       },
       {
+        "path": "outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json",
+        "sha256": "1323bdc7243c417f42ede3c868a10675876f9a9beba46e5af82c5ea01e31b78f"
+      },
+      {
         "path": "pyproject.toml",
         "sha256": "e55f0c3f5d85e491201b2bce39e985ecea02fa275ea793281e57527c9b59e550"
+      },
+      {
+        "path": "results/frontier-openai-heldout-v2/summary.json",
+        "sha256": "184522198c6801d735aedf8d1177f3a486709d8e7603364542dc849f41f0153a"
+      },
+      {
+        "path": "results/frontier-openai-heldout-v2/summary.md",
+        "sha256": "74653a6eb37964d596cbbbe08f64e0f189daee0fd5b6424443daa1c5eafc265b"
       },
       {
         "path": "runners/Modelfile.deepseek-r1-1.5b-8k",
@@ -203,6 +219,10 @@
         "sha256": "af3d9d11f38396f94829858222b9adeba285b3e6fc51e26e710977b51d571093"
       },
       {
+        "path": "scripts/audit_frontier_results.py",
+        "sha256": "f5bf1528c828a1bf4092fe8eb4d647fc0661e51c03ca57e5ad7430828ac79975"
+      },
+      {
         "path": "scripts/expert_review.py",
         "sha256": "55493957599622fd001a1cb7a089a05ab16502f7e7fa37aee3edb189975dd7b2"
       },
@@ -232,7 +252,7 @@
       },
       {
         "path": "scripts/run_openai_heldout.py",
-        "sha256": "3ace30aa0d32f2de8ae8d324bf0e76ba34d0c9e937c62201dfaa9e40373d3507"
+        "sha256": "e0501e494087f84554d4a851645684cf6ec979e2224d1b6c985763d9bd82e3ac"
       },
       {
         "path": "superseded/HELDOUT_COMMITMENT.v1.json",
@@ -256,7 +276,11 @@
       },
       {
         "path": "tests/test_frontier_contract.py",
-        "sha256": "39e1ca09a91bd9b5a5f199a99461c07978a40f9d6646d7818a31a44659174301"
+        "sha256": "6a7980e700437dcf442f5cf2de1d9c8c76386ff8fe422ea79322abd99de2a616"
+      },
+      {
+        "path": "tests/test_frontier_results.py",
+        "sha256": "acc0dd0d632f675641ae78eb1a9e611921569cdcd083c864e8e0b55f282ed633"
       },
       {
         "path": "tests/test_heldout.py",
@@ -272,7 +296,7 @@
       },
       {
         "path": "tests/test_release_audit.py",
-        "sha256": "3c0e8a0ee3cd04dcb0890e1a66cf6a89c91d48ea1d252ccd07ea3ab1a667de43"
+        "sha256": "a43f43cfb52c9ffb25ca7982855f6eae6f39c1a95551de38d31d5e6d659ca723"
       },
       {
         "path": "tests/test_run_registry.py",
@@ -332,5 +356,14 @@
         "summary_markdown_sha256": "90704f97d6b74f14fae4dd0ba27848608c82239ad7405a54b3f7eb20bcb40ba5"
       }
     ]
+  },
+  "frontier_heldout_results_integrity": {
+    "verified": true,
+    "rows_audited_from_private_receipt": 384,
+    "score_rows_recomputed_at_freeze": 384,
+    "summary_json_sha256": "184522198c6801d735aedf8d1177f3a486709d8e7603364542dc849f41f0153a",
+    "summary_markdown_sha256": "74653a6eb37964d596cbbbe08f64e0f189daee0fd5b6424443daa1c5eafc265b",
+    "run_receipt_sha256": "1323bdc7243c417f42ede3c868a10675876f9a9beba46e5af82c5ea01e31b78f",
+    "raw_results_withheld": true
   }
 }

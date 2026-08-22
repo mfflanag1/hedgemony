@@ -56,10 +56,10 @@ These are simulated red-team reviews, not endorsements by the announced contest 
 
 ## Residual risks that copy cannot fix
 
-1. No hosted-frontier provider results.
+1. The hosted-frontier evidence is a two-model, one-rollout-per-rendering pilot, not the preregistered broad provider matrix or a provider-time reliability study.
 2. No human baseline or independent practitioner review.
 3. No deployed microsite or benchmark directory on the public default branch.
-4. Public deterministic cells are not contamination-resistant.
+4. Held-out prompts and traces remain sealed, so public reviewers can verify hashes now but cannot reproduce row-level results until disclosure.
 5. The RAND-derived name should receive narrow naming/IP review before broad publication, or be replaced while retaining the original mechanics and attribution boundary.
 
 None invalidates the contest proposal as a concrete evaluation protocol. All limit empirical claims about current frontier systems or real-world strategic competence.

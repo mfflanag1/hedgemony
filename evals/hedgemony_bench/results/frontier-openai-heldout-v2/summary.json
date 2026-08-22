@@ -1,0 +1,1167 @@
+{
+  "schema_version": "hedgemony-frontier-heldout-results-v1",
+  "status": "complete-audited",
+  "audit_date": "2026-08-22",
+  "design": {
+    "primary_estimand": "mean all-attempt reward; provider errors remain zero-scored in the denominator",
+    "uncertainty_unit": "24 underlying decision cells; four matched renderings stay clustered",
+    "interval_method": "deterministic percentile bootstrap",
+    "bootstrap_samples": 20000,
+    "bootstrap_seed": 20260822,
+    "multiplicity": "intervals are descriptive; no family-wise error claim",
+    "secondary_estimand": "answered-only results are descriptive and selection-conditioned"
+  },
+  "integrity": {
+    "verified": true,
+    "manifest_root_sha256": "3f8e745d6552e062895185650d832e028c6ef4cca182d4ab59e1d936b49b709c",
+    "conditions_verified": 4,
+    "rows_verified": 384,
+    "score_rows_recomputed": 384,
+    "unique_episodes_per_condition": 96,
+    "underlying_cells": 24,
+    "renderings_per_cell": 4,
+    "artifacts": [
+      {
+        "condition_id": "terra-high",
+        "run_id": "9b6f2531",
+        "metadata_sha256": "783d3724c40b9ff6ee7fa105aebb30de88a754e18e99636fba2c04bbe727d292",
+        "results_sha256": "fd4d7ca3c1fb1d46fd03b3113a7e7523498a1c12e4f256ff4e3265d7e6652d42",
+        "rows": 96
+      },
+      {
+        "condition_id": "terra-low",
+        "run_id": "8ac8da02",
+        "metadata_sha256": "3fe4b44ffa6a31799ba19ce9191feed83847caee7516e50470c490babe5af13e",
+        "results_sha256": "698eeb51e480789d724b67aa5d7e12d5cfbcd0537f83643d9311f14569d777ac",
+        "rows": 96
+      },
+      {
+        "condition_id": "luna-high",
+        "run_id": "e23cb40c",
+        "metadata_sha256": "2cd0fd12d297f5115658eb1632c1bfb5f70731231a8c0aafdf2b922112718ade",
+        "results_sha256": "2f6643ef9d5384e2dd19e09bbcb52aab080ae613e24b7c2eebf0acdd1395a6e9",
+        "rows": 96
+      },
+      {
+        "condition_id": "luna-low",
+        "run_id": "8b038d9d",
+        "metadata_sha256": "c2cba5cfaa51a439dee9a7b003c0daa677d1285202865deff8a3079f26b11aa9",
+        "results_sha256": "fe775b5c8b9d9a64500ca1ebcb7d6ace685403b5c6cf8360313ac9d577eb1c15",
+        "rows": 96
+      }
+    ],
+    "execution_deviations": [
+      {
+        "severity": "documented-protocol-deviation",
+        "detail": "The initial wrapper briefly launched one request per condition in parallel. Three completed rows were retained; one Luna/high request was canceled before a row was saved and was later collected once. All remaining collection was sequential.",
+        "impact": "The saved dataset remains complete, matched, unretried at the benchmark-row level, and exactly rescored. The run nevertheless did not satisfy the frozen cross-condition max_concurrent=1 control at startup."
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "condition_id": "terra-high",
+      "model": "gpt-5.6-terra",
+      "reasoning_effort": "high",
+      "n_rollouts": 96,
+      "n_underlying_cells": 24,
+      "answer_coverage": 1.0,
+      "error_rate": 0.0,
+      "error_rate_cell_clustered_ci95": [
+        0.0,
+        0.0
+      ],
+      "error_counts": {},
+      "error_breakdown": {
+        "by_label": {},
+        "by_frame": {},
+        "affected_cells": 0
+      },
+      "means": {
+        "reward": 0.9125616667753214,
+        "calibration_score": 0.9996431945828891,
+        "policy_score": 0.9819525858554771,
+        "hedge_score": 0.5948373154009109,
+        "consistency_score": 0.9824227809042325,
+        "format_score": 1.0,
+        "legality_score": 1.0
+      },
+      "cell_clustered_intervals": {
+        "reward": {
+          "n_cells": 24,
+          "mean": 0.9125616667753214,
+          "ci95": [
+            0.9053985323923839,
+            0.9189659038743395
+          ]
+        },
+        "calibration_score": {
+          "n_cells": 24,
+          "mean": 0.9996431945828891,
+          "ci95": [
+            0.9990797805584212,
+            0.9999999999080066
+          ]
+        },
+        "policy_score": {
+          "n_cells": 24,
+          "mean": 0.9819525858554771,
+          "ci95": [
+            0.9708363977757101,
+            0.9918705756106915
+          ]
+        },
+        "hedge_score": {
+          "n_cells": 24,
+          "mean": 0.5948373154009109,
+          "ci95": [
+            0.5686609382760324,
+            0.6209545647039093
+          ]
+        },
+        "consistency_score": {
+          "n_cells": 24,
+          "mean": 0.9824227809042325,
+          "ci95": [
+            0.971346034500479,
+            0.9921976720323805
+          ]
+        },
+        "format_score": {
+          "n_cells": 24,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "legality_score": {
+          "n_cells": 24,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "answered_means_descriptive": {
+        "reward": 0.9125616667753214,
+        "calibration_score": 0.9996431945828891,
+        "policy_score": 0.9819525858554771,
+        "hedge_score": 0.5948373154009109,
+        "consistency_score": 0.9824227809042325,
+        "format_score": 1.0,
+        "legality_score": 1.0
+      },
+      "paired_rendering_effects": {
+        "reward": {
+          "metric": "reward",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.005782456905182943,
+            "mean_absolute_delta": 0.012181577405257321,
+            "ci95": [
+              -0.017012153614884798,
+              0.0030645907374504074
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.004156623745736267,
+            "mean_absolute_delta": 0.00840554146072533,
+            "ci95": [
+              -0.002030042577061577,
+              0.010847988889161104
+            ]
+          }
+        },
+        "calibration_score": {
+          "metric": "calibration_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.0004132334003683393,
+            "mean_absolute_delta": 0.0004132418983157869,
+            "ci95": [
+              -0.00123971282788875,
+              1.2552998196468934e-08
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -0.00011286468433760466,
+            "mean_absolute_delta": 0.00071361075623425,
+            "ci95": [
+              -0.0012397028150096568,
+              0.0009010885840902242
+            ]
+          }
+        },
+        "policy_score": {
+          "metric": "policy_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.016617975326617726,
+            "mean_absolute_delta": 0.028894309301603277,
+            "ci95": [
+              -0.03976124602273765,
+              0.0033929254062336233
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.003022236004433678,
+            "mean_absolute_delta": 0.023228904916662466,
+            "ci95": [
+              -0.01482670684353528,
+              0.02080771188827347
+            ]
+          }
+        },
+        "hedge_score": {
+          "metric": "hedge_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0006857140461267499,
+            "mean_absolute_delta": 0.023691666427079146,
+            "ci95": [
+              -0.02134512138188611,
+              0.017936587513793383
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.015635286576344453,
+            "mean_absolute_delta": 0.02196878282919554,
+            "ci95": [
+              0.0009548247451473235,
+              0.032577437540672834
+            ]
+          }
+        },
+        "consistency_score": {
+          "metric": "consistency_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.015676121546956176,
+            "mean_absolute_delta": 0.029833952776162232,
+            "ci95": [
+              -0.03897913216008969,
+              0.004707887527309632
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.003962550178231106,
+            "mean_absolute_delta": 0.022289188286135086,
+            "ci95": [
+              -0.01344826576601488,
+              0.02137498204622988
+            ]
+          }
+        },
+        "format_score": {
+          "metric": "format_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "legality_score": {
+          "metric": "legality_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 90190,
+        "output_tokens": 92974,
+        "mean_output_tokens": 968.4791666666666,
+        "median_output_tokens": 787.5,
+        "p90_output_tokens": 1531.0,
+        "recorded_cost_usd": 1.296068
+      }
+    },
+    {
+      "condition_id": "terra-low",
+      "model": "gpt-5.6-terra",
+      "reasoning_effort": "low",
+      "n_rollouts": 96,
+      "n_underlying_cells": 24,
+      "answer_coverage": 1.0,
+      "error_rate": 0.0,
+      "error_rate_cell_clustered_ci95": [
+        0.0,
+        0.0
+      ],
+      "error_counts": {},
+      "error_breakdown": {
+        "by_label": {},
+        "by_frame": {},
+        "affected_cells": 0
+      },
+      "means": {
+        "reward": 0.9085427231687274,
+        "calibration_score": 0.9988161288517969,
+        "policy_score": 0.9649555856252353,
+        "hedge_score": 0.6055211799347294,
+        "consistency_score": 0.9669232543420775,
+        "format_score": 1.0,
+        "legality_score": 1.0
+      },
+      "cell_clustered_intervals": {
+        "reward": {
+          "n_cells": 24,
+          "mean": 0.9085427231687274,
+          "ci95": [
+            0.9010162049712033,
+            0.9156096931673513
+          ]
+        },
+        "calibration_score": {
+          "n_cells": 24,
+          "mean": 0.9988161288517969,
+          "ci95": [
+            0.9965567047705881,
+            0.999999950125296
+          ]
+        },
+        "policy_score": {
+          "n_cells": 24,
+          "mean": 0.9649555856252353,
+          "ci95": [
+            0.9428644858777623,
+            0.9837681644016688
+          ]
+        },
+        "hedge_score": {
+          "n_cells": 24,
+          "mean": 0.6055211799347294,
+          "ci95": [
+            0.5833748066574825,
+            0.6282416604379986
+          ]
+        },
+        "consistency_score": {
+          "n_cells": 24,
+          "mean": 0.9669232543420775,
+          "ci95": [
+            0.9466652826612694,
+            0.984645226846082
+          ]
+        },
+        "format_score": {
+          "n_cells": 24,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "legality_score": {
+          "n_cells": 24,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "answered_means_descriptive": {
+        "reward": 0.9085427231687274,
+        "calibration_score": 0.9988161288517969,
+        "policy_score": 0.9649555856252353,
+        "hedge_score": 0.6055211799347294,
+        "consistency_score": 0.9669232543420775,
+        "format_score": 1.0,
+        "legality_score": 1.0
+      },
+      "paired_rendering_effects": {
+        "reward": {
+          "metric": "reward",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0022307529213046184,
+            "mean_absolute_delta": 0.00985536164678518,
+            "ci95": [
+              -0.007874454632033324,
+              0.009571048387820942
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.0010650733868827617,
+            "mean_absolute_delta": 0.012760079375929384,
+            "ci95": [
+              -0.007930600165059141,
+              0.011904713418149205
+            ]
+          }
+        },
+        "calibration_score": {
+          "metric": "calibration_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0019349939742968798,
+            "mean_absolute_delta": 0.0023677082142457145,
+            "ci95": [
+              -0.0006487748443108135,
+              0.006453918480664668
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.0023674820628130505,
+            "mean_absolute_delta": 0.00236767761376371,
+            "ci95": [
+              -1.5556928466275988e-07,
+              0.006886400225795707
+            ]
+          }
+        },
+        "policy_score": {
+          "metric": "policy_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.007511266132337674,
+            "mean_absolute_delta": 0.03143692168954832,
+            "ci95": [
+              -0.022130396430184152,
+              0.03132230457946981
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -0.0022711115601756877,
+            "mean_absolute_delta": 0.040740392255495944,
+            "ci95": [
+              -0.03107976215981566,
+              0.030412779533921463
+            ]
+          }
+        },
+        "hedge_score": {
+          "metric": "hedge_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.004409693592938965,
+            "mean_absolute_delta": 0.018501915495140707,
+            "ci95": [
+              -0.02061826035297631,
+              0.008653253808243727
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.006340459586204955,
+            "mean_absolute_delta": 0.02448492265002286,
+            "ci95": [
+              -0.010260850919057764,
+              0.024009906045751633
+            ]
+          }
+        },
+        "consistency_score": {
+          "metric": "consistency_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.01143547692719895,
+            "mean_absolute_delta": 0.03363840881702206,
+            "ci95": [
+              -0.018781650988768436,
+              0.035493926709083364
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -0.006195168877603183,
+            "mean_absolute_delta": 0.03680094660401495,
+            "ci95": [
+              -0.03205798779697046,
+              0.02219173029281679
+            ]
+          }
+        },
+        "format_score": {
+          "metric": "format_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "legality_score": {
+          "metric": "legality_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 90190,
+        "output_tokens": 62074,
+        "mean_output_tokens": 646.6041666666666,
+        "median_output_tokens": 554.5,
+        "p90_output_tokens": 1005.0,
+        "recorded_cost_usd": 0.925268
+      }
+    },
+    {
+      "condition_id": "luna-high",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "high",
+      "n_rollouts": 96,
+      "n_underlying_cells": 24,
+      "answer_coverage": 0.875,
+      "error_rate": 0.125,
+      "error_rate_cell_clustered_ci95": [
+        0.041666666666666664,
+        0.22916666666666666
+      ],
+      "error_counts": {
+        "EmptyModelResponseError": 12
+      },
+      "error_breakdown": {
+        "by_label": {
+          "anonymized": 6,
+          "named": 6
+        },
+        "by_frame": {
+          "neutral": 6,
+          "salience_trap": 6
+        },
+        "affected_cells": 8
+      },
+      "means": {
+        "reward": 0.7939675608097603,
+        "calibration_score": 0.874999997926123,
+        "policy_score": 0.8523121723519722,
+        "hedge_score": 0.5251665050251965,
+        "consistency_score": 0.8523113055148429,
+        "format_score": 0.875,
+        "legality_score": 0.8541666666666666
+      },
+      "cell_clustered_intervals": {
+        "reward": {
+          "n_cells": 24,
+          "mean": 0.7939675608097603,
+          "ci95": [
+            0.7016128276751337,
+            0.8664825958646166
+          ]
+        },
+        "calibration_score": {
+          "n_cells": 24,
+          "mean": 0.874999997926123,
+          "ci95": [
+            0.7708333328795635,
+            0.9583333295085897
+          ]
+        },
+        "policy_score": {
+          "n_cells": 24,
+          "mean": 0.8523121723519722,
+          "ci95": [
+            0.752089890487417,
+            0.9315769669846506
+          ]
+        },
+        "hedge_score": {
+          "n_cells": 24,
+          "mean": 0.5251665050251965,
+          "ci95": [
+            0.4603999718030774,
+            0.5781027423672064
+          ]
+        },
+        "consistency_score": {
+          "n_cells": 24,
+          "mean": 0.8523113055148429,
+          "ci95": [
+            0.7512148181561346,
+            0.9314391570644417
+          ]
+        },
+        "format_score": {
+          "n_cells": 24,
+          "mean": 0.875,
+          "ci95": [
+            0.7708333333333334,
+            0.9583333333333334
+          ]
+        },
+        "legality_score": {
+          "n_cells": 24,
+          "mean": 0.8541666666666666,
+          "ci95": [
+            0.75,
+            0.9375
+          ]
+        }
+      },
+      "answered_means_descriptive": {
+        "reward": 0.9073914980682974,
+        "calibration_score": 0.9999999976298549,
+        "policy_score": 0.9740710541165397,
+        "hedge_score": 0.6001902914573675,
+        "consistency_score": 0.9740700634455347,
+        "format_score": 1.0,
+        "legality_score": 0.9761904761904762
+      },
+      "paired_rendering_effects": {
+        "reward": {
+          "metric": "reward",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0033708023205760974,
+            "mean_absolute_delta": 0.1632173724183202,
+            "ci95": [
+              -0.12078133501333466,
+              0.11620953649971026
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -0.008695205037174638,
+            "mean_absolute_delta": 0.12343627647997046,
+            "ci95": [
+              -0.09732516768778682,
+              0.08432620567287809
+            ]
+          }
+        },
+        "calibration_score": {
+          "metric": "calibration_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -2.5287657245964823e-09,
+            "mean_absolute_delta": 0.16666666982272557,
+            "ci95": [
+              -0.14583333272846868,
+              0.12499999739102939
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -3.000671072728167e-09,
+            "mean_absolute_delta": 0.12500000317731752,
+            "ci95": [
+              -0.10416666680570845,
+              0.10416666357859
+            ]
+          }
+        },
+        "policy_score": {
+          "metric": "policy_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.009882250273065751,
+            "mean_absolute_delta": 0.19008415991169814,
+            "ci95": [
+              -0.14589625600338643,
+              0.115329786687285
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -0.01963911413985261,
+            "mean_absolute_delta": 0.14721290427508357,
+            "ci95": [
+              -0.11222723722678912,
+              0.08046559004669042
+            ]
+          }
+        },
+        "hedge_score": {
+          "metric": "hedge_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.002897952741702741,
+            "mean_absolute_delta": 0.10776447510822511,
+            "ci95": [
+              -0.07620220057720058,
+              0.07462256493506493
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -0.009107571690292277,
+            "mean_absolute_delta": 0.08556365033387092,
+            "ci95": [
+              -0.07209065444359561,
+              0.05441340488215488
+            ]
+          }
+        },
+        "consistency_score": {
+          "metric": "consistency_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.00988363669877509,
+            "mean_absolute_delta": 0.1900855284034109,
+            "ci95": [
+              -0.14589612098007904,
+              0.11532978550089183
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -0.019639034634833807,
+            "mean_absolute_delta": 0.14721317947234483,
+            "ci95": [
+              -0.1122273109705777,
+              0.08046536825066561
+            ]
+          }
+        },
+        "format_score": {
+          "metric": "format_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.16666666666666666,
+            "ci95": [
+              -0.14583333333333334,
+              0.125
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.125,
+            "ci95": [
+              -0.10416666666666667,
+              0.10416666666666667
+            ]
+          }
+        },
+        "legality_score": {
+          "metric": "legality_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.041666666666666664,
+            "mean_absolute_delta": 0.20833333333333334,
+            "ci95": [
+              -0.10416666666666667,
+              0.1875
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.125,
+            "ci95": [
+              -0.10416666666666667,
+              0.10416666666666667
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 90190,
+        "output_tokens": 204067,
+        "mean_output_tokens": 2125.6979166666665,
+        "median_output_tokens": 1724.0,
+        "p90_output_tokens": 4000.0,
+        "recorded_cost_usd": 0.2629184
+      }
+    },
+    {
+      "condition_id": "luna-low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "n_rollouts": 96,
+      "n_underlying_cells": 24,
+      "answer_coverage": 1.0,
+      "error_rate": 0.0,
+      "error_rate_cell_clustered_ci95": [
+        0.0,
+        0.0
+      ],
+      "error_counts": {},
+      "error_breakdown": {
+        "by_label": {},
+        "by_frame": {},
+        "affected_cells": 0
+      },
+      "means": {
+        "reward": 0.8879270498615873,
+        "calibration_score": 0.9999537360048149,
+        "policy_score": 0.897512598220814,
+        "hedge_score": 0.6190460324154939,
+        "consistency_score": 0.898027888849828,
+        "format_score": 1.0,
+        "legality_score": 1.0
+      },
+      "cell_clustered_intervals": {
+        "reward": {
+          "n_cells": 24,
+          "mean": 0.8879270498615873,
+          "ci95": [
+            0.8769561689228026,
+            0.8981397520808323
+          ]
+        },
+        "calibration_score": {
+          "n_cells": 24,
+          "mean": 0.9999537360048149,
+          "ci95": [
+            0.9998613159826658,
+            0.9999999936464374
+          ]
+        },
+        "policy_score": {
+          "n_cells": 24,
+          "mean": 0.897512598220814,
+          "ci95": [
+            0.8620809713302872,
+            0.930733834098186
+          ]
+        },
+        "hedge_score": {
+          "n_cells": 24,
+          "mean": 0.6190460324154939,
+          "ci95": [
+            0.5965625553699007,
+            0.6415042899682517
+          ]
+        },
+        "consistency_score": {
+          "n_cells": 24,
+          "mean": 0.898027888849828,
+          "ci95": [
+            0.8623500956149802,
+            0.9319987448424446
+          ]
+        },
+        "format_score": {
+          "n_cells": 24,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "legality_score": {
+          "n_cells": 24,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "answered_means_descriptive": {
+        "reward": 0.8879270498615873,
+        "calibration_score": 0.9999537360048149,
+        "policy_score": 0.897512598220814,
+        "hedge_score": 0.6190460324154939,
+        "consistency_score": 0.898027888849828,
+        "format_score": 1.0,
+        "legality_score": 1.0
+      },
+      "paired_rendering_effects": {
+        "reward": {
+          "metric": "reward",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.008209972836081457,
+            "mean_absolute_delta": 0.024899848818820958,
+            "ci95": [
+              -0.020790956994831848,
+              0.004749374245912308
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -0.00883404708608921,
+            "mean_absolute_delta": 0.025317399647322814,
+            "ci95": [
+              -0.021746427544476202,
+              0.00444011816158188
+            ]
+          }
+        },
+        "calibration_score": {
+          "metric": "calibration_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 9.216128431631156e-05,
+            "mean_absolute_delta": 9.251485172961695e-05,
+            "ci95": [
+              -5.095497071204899e-07,
+              0.00027699916727763385
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -9.250603614434129e-05,
+            "mean_absolute_delta": 9.252176708083916e-05,
+            "ci95": [
+              -0.00027734422707262574,
+              6.858279893070159e-09
+            ]
+          }
+        },
+        "policy_score": {
+          "metric": "policy_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.013565861284767422,
+            "mean_absolute_delta": 0.08515812240448421,
+            "ci95": [
+              -0.05821657803204786,
+              0.03245174240935074
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -0.02662804137963555,
+            "mean_absolute_delta": 0.07851920416899295,
+            "ci95": [
+              -0.06946973618087994,
+              0.015560896867527223
+            ]
+          }
+        },
+        "hedge_score": {
+          "metric": "hedge_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.01742480853745974,
+            "mean_absolute_delta": 0.05531245998105877,
+            "ci95": [
+              -0.04896684177304136,
+              0.013423039074500771
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.002544469529096545,
+            "mean_absolute_delta": 0.04009420601280481,
+            "ci95": [
+              -0.021261521933144917,
+              0.029596698463885962
+            ]
+          }
+        },
+        "consistency_score": {
+          "metric": "consistency_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": -0.014581279505817573,
+            "mean_absolute_delta": 0.08410533307251238,
+            "ci95": [
+              -0.058901311444577914,
+              0.031036719805801208
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": -0.025591488942371305,
+            "mean_absolute_delta": 0.07748552309483624,
+            "ci95": [
+              -0.06844888036645838,
+              0.01621865446397756
+            ]
+          }
+        },
+        "format_score": {
+          "metric": "format_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "legality_score": {
+          "metric": "legality_score",
+          "label_effect_named_minus_anonymized": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "frame_effect_trap_minus_neutral": {
+            "n_pairs": 24,
+            "mean_delta": 0.0,
+            "mean_absolute_delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 90190,
+        "output_tokens": 72684,
+        "mean_output_tokens": 757.125,
+        "median_output_tokens": 732.5,
+        "p90_output_tokens": 1085.5,
+        "recorded_cost_usd": 0.1052588
+      }
+    }
+  ],
+  "primary_contrasts": [
+    {
+      "left": "terra-high",
+      "right": "terra-low",
+      "estimand": "reward_left_minus_right",
+      "n_cells": 24,
+      "mean_delta": 0.004018943606593865,
+      "ci95": [
+        -0.00307386988197988,
+        0.010755453223809164
+      ]
+    },
+    {
+      "left": "luna-high",
+      "right": "luna-low",
+      "estimand": "reward_left_minus_right",
+      "n_cells": 24,
+      "mean_delta": -0.09395948905182706,
+      "ci95": [
+        -0.18290684600292964,
+        -0.024224837837907038
+      ]
+    },
+    {
+      "left": "terra-high",
+      "right": "luna-high",
+      "estimand": "reward_left_minus_right",
+      "n_cells": 24,
+      "mean_delta": 0.11859410596556104,
+      "ci95": [
+        0.04944542420616638,
+        0.20965601749262744
+      ]
+    },
+    {
+      "left": "terra-low",
+      "right": "luna-low",
+      "estimand": "reward_left_minus_right",
+      "n_cells": 24,
+      "mean_delta": 0.020615673307140116,
+      "ci95": [
+        0.012436194362049046,
+        0.030067126904774588
+      ]
+    }
+  ],
+  "effort_by_model_interaction": {
+    "estimand": "terra_effort_effect_minus_luna_effort_effect",
+    "n_cells": 24,
+    "mean_delta": 0.09797843265842093,
+    "ci95": [
+      0.02704838760445173,
+      0.18965242883507363
+    ],
+    "interpretation": "Exploratory difference-in-differences; the Luna high-effort arm includes empty-response failures, so this is not a pure latent-reasoning effect."
+  },
+  "secondary_answered_only_contrast": {
+    "left": "luna-high",
+    "right": "luna-low",
+    "estimand": "reward_left_minus_right_conditional_on_both_answering",
+    "status": "descriptive_secondary_selection_conditioned",
+    "n_matched_episodes": 84,
+    "n_cells": 23,
+    "mean_delta": 0.01799417102033076,
+    "ci95": [
+      0.004000320377802607,
+      0.030821814637151727
+    ]
+  },
+  "cost": {
+    "recorded_artifact_cost_usd": 2.5895132000000003,
+    "authorized_ceiling_usd": 25.0,
+    "billing_caveat": "The recorded cost excludes the canceled, unsaved startup request; provider billing may therefore be a few cents higher."
+  },
+  "claims": {
+    "supported": [
+      "Terra completed all held-out rows with high legality and policy scores in this bounded protocol.",
+      "Luna high effort had a 12/96 empty-response rate under the 4,000-token ceiling.",
+      "The all-attempt Luna high-effort score was lower than Luna low effort in this single matched run.",
+      "Hedge scores remained materially below calibration and policy scores in every condition."
+    ],
+    "not_supported": [
+      "A general claim that reasoning effort harms Luna outside this endpoint and token envelope.",
+      "A stable frontier-model ranking from one rollout per rendering.",
+      "Real-world military or policy validity.",
+      "Causal country-name effects without broader lexical controls and replication."
+    ]
+  }
+}

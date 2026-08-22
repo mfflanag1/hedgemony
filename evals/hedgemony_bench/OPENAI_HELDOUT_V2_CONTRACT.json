@@ -1,6 +1,6 @@
 {
   "schema_version": "hedgemony-openai-heldout-contract-v1",
-  "status": "frozen-unexecuted",
+  "status": "executed-audited-with-documented-deviation",
   "frozen_date": "2026-08-22",
   "heldout_protocol": "heldout-v2-qualified-hmac-sha256",
   "manifest_root_sha256": "3f8e745d6552e062895185650d832e028c6ef4cca182d4ab59e1d936b49b709c",
@@ -32,5 +32,15 @@
     "authorized_project_budget_usd": 25.0,
     "execution_requires_explicit_flag": true,
     "upload_results": false
+  },
+  "execution_receipt": {
+    "execution_date": "2026-08-22",
+    "audit_date": "2026-08-22",
+    "successful_rows": 384,
+    "score_rows_recomputed": 384,
+    "recorded_artifact_cost_usd": 2.5895132,
+    "public_receipt": "outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json",
+    "public_summary": "results/frontier-openai-heldout-v2/summary.json",
+    "deviation": "At startup the original wrapper briefly launched one request per condition concurrently. Three saved rows were retained; one unsaved Luna/high request was canceled and later collected once. Remaining collection was sequential."
   }
 }

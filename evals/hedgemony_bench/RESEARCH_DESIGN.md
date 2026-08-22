@@ -98,7 +98,7 @@ The benchmark should not support publication-grade frontier, human-comparison, o
 5. At least six model families are tested, including two Chinese-developed models.
 6. Scores do not saturate; repeated-rollout rank stability is quantified, and any uncertain ordering is reported rather than forced into a leaderboard.
 7. Paired perturbation results include confidence intervals, not only anecdotes.
-   **Met for bundled public-suite results; pending for heldout-v2.**
+   **Met for bundled public-suite results and the audited heldout-v2 core run.**
 8. The public repository, methodology, raw results, analysis code, and microsite reproduce one another.
 
 ## Related work and design implications

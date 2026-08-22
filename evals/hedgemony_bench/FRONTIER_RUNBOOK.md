@@ -1,7 +1,8 @@
 # Frozen OpenAI held-out-v2 runbook
 
-Freeze date: 2026-08-22. Status: **frozen, unexecuted**. The machine-readable
-contract is `OPENAI_HELDOUT_V2_CONTRACT.json`. Changing a model, effort,
+Freeze date: 2026-08-22. Status: **executed and audited with one documented
+collection-control deviation**. The machine-readable contract is
+`OPENAI_HELDOUT_V2_CONTRACT.json`. Changing a model, effort,
 episode count, prompt, score, output limit, retry rule, or held-out root requires
 a new contract before any affected score is observed.
 
@@ -52,8 +53,8 @@ worst case is $15.2064; a 25% safety multiplier yields $19.008, below the $25
 authorization. The OpenAI project itself should also have a $25 budget because
 local token bounds cannot prevent every provider-side retry or billing anomaly.
 
-The runner is dry-run by default and will not make a provider request unless all
-of these are true:
+Before execution, the runner was dry-run by default and would not make a provider
+request unless all of these were true:
 
 1. the private manifest regenerates and matches the public commitment;
 2. every split/leakage-independent quality check passes;
@@ -61,7 +62,7 @@ of these are true:
 4. `OPENAI_API_KEY` is set locally;
 5. both `--execute` and `--approved-budget-usd 25` are supplied.
 
-Dry preflight:
+Historical dry preflight:
 
 ```bash
 cd /path/to/hedgemony
@@ -70,7 +71,7 @@ PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/run_openai_heldout.py
 ```
 
-Authorized execution, only after the user states the authorization:
+Historical authorized execution, used only after the user stated the authorization:
 
 ```bash
 PYTHONPATH=evals/hedgemony_bench python \
@@ -78,14 +79,28 @@ PYTHONPATH=evals/hedgemony_bench python \
   --execute --approved-budget-usd 25
 ```
 
-## Acceptance and disclosure
+The contract status is now `executed-audited-with-documented-deviation`, so the
+runner deliberately refuses another execution. Any replication or extension
+requires a new contract and explicit budget rather than reusing these commands.
 
-Before scores are compared, preserve the raw Prime output directory and verify
-96 unique episode IDs per condition, the exact model and effort fields, the
-manifest root, prompt/completion payloads, errors, latency, token usage, finish
-reason, and artifact hashes. Then add a dedicated held-out registry, recompute
-scores from raw completions, and report legality, calibration, policy quality,
-hedging, overall reward, pair-clustered uncertainty, and all serving failures.
+## Completed acceptance audit
+
+The audit verified 96 unique matched episode IDs in each condition, exact model
+and effort metadata, all 384 prompt and answer hashes against the committed
+private manifest, and all 384 stored scores by independent recomputation. The
+disclosure-safe [result report](results/frontier-openai-heldout-v2/summary.md)
+uses cell-clustered intervals and keeps all twelve Luna/high empty responses in
+the denominator. Raw artifact hashes and the collection deviation are frozen in
+[`outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json`](outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json).
+
+Recorded artifact cost was $2.5895132. The initial wrapper briefly launched one
+request per condition concurrently before it was stopped; three completed rows
+were retained and one unsaved Luna/high request was canceled and later collected
+once. All remaining requests ran sequentially. This violates the frozen
+cross-condition concurrency control but does not change the saved prompt set,
+condition settings, denominator, or exact score reproducibility.
+
+## Disclosure
 
 After the contest freeze, disclose the key, private manifest, raw requests and
 responses, registry, and analysis together. Until that point, do not inspect or

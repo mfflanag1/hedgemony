@@ -46,11 +46,11 @@ It does not establish a frontier-model ranking, real-world policy competence, pu
 
 1. Run a blinded five-person usability test of the demo; target 80% completion without explanation and record every hesitation.
 2. Collect a preregistered human baseline and independent domain review using the existing packet tools.
-3. Build a held-out private-seed contest split and publish only the generator plus training examples.
-4. Run the same frozen protocol on six current model families, including two Chinese-developed families, with repeated rollouts and a fixed elicitation matrix.
+3. Preserve and eventually disclose the completed heldout-v2 private split under its published policy.
+4. Extend the completed Terra/Luna pilot to six current model families, including two Chinese-developed families, with repeated rollouts and a separately frozen elicitation matrix.
 5. Add campaign outcome-seed repeats and report component-first intervals before any composite ranking.
 6. Produce a concise contest submission centered on one claim: calibrated beliefs do not guarantee executable strategy.
 
 ## Cost and operational status
 
-This work used existing local files, existing recorded model traces, deterministic Python/TypeScript computation, and local build/test tooling. No paid model inference, cloud deployment, or external purchase was made. The intended checkpoint is a local Git branch and commit only; nothing is pushed or published.
+The original build used local tooling. On 2026-08-22, an explicitly authorized paid OpenAI pilot added 384 held-out rows for a recorded artifact cost of $2.5895132; one canceled unsaved startup request may add a few cents on the provider bill. No cloud deployment or external publication has been performed. The checkpoint remains a local Git branch and commit only.
