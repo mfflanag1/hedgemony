@@ -139,6 +139,12 @@ Terra/Luna validation contract with a conservative $4.6464 maximum token
 envelope. See [`OPENAI_CONSTRUCT_V2_CONTRACT.json`](OPENAI_CONSTRUCT_V2_CONTRACT.json);
 running its preflight makes no provider request.
 
+The distinct reliability experiment is likewise preregistered in
+[`OPENAI_REASONING_BUDGET_CONTRACT.json`](OPENAI_REASONING_BUDGET_CONTRACT.json):
+low/high Luna reasoning crossed with 1K/2K/4K/8K output ceilings, five repeats,
+and 1,920 all-attempt observations. Its buffered $13.20 preflight requires a
+separate $15 authorization; it cannot reuse the current sub-$5 approval.
+
 Running a new provider model is optional, outside the bundled reproduction path, and may incur cost. If authorized, limit the environment during development:
 
 ```bash

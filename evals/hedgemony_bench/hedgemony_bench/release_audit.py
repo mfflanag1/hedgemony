@@ -69,6 +69,7 @@ IMPLEMENTATION_GLOBS = (
     "HELDOUT_POLICY.md",
     "OPENAI_HELDOUT_V2_CONTRACT.json",
     "OPENAI_CONSTRUCT_V2_CONTRACT.json",
+    "OPENAI_REASONING_BUDGET_CONTRACT.json",
     "CLEAN_CHECKOUT_RECEIPT.json",
     "CONSTRUCT_VALIDITY_COMMITMENT.json",
     "CONSTRUCT_VALIDITY_V2_COMMITMENT.json",
@@ -215,6 +216,19 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
         or construct_run_contract["cost_controls"]["total_worst_case_usd"] >= 5
     ):
         raise AssertionError("OpenAI construct-v2 run contract failed release gates")
+    reasoning_budget_path = root / "OPENAI_REASONING_BUDGET_CONTRACT.json"
+    reasoning_budget_contract = json.loads(reasoning_budget_path.read_text())
+    if (
+        reasoning_budget_contract["status"]
+        != "frozen-unexecuted-awaiting-separate-authorization"
+        or reasoning_budget_contract["factorial"]["total_attempts"] != 1_920
+        or reasoning_budget_contract["cost_controls"]["preflight_ceiling_usd"]
+        >= reasoning_budget_contract["cost_controls"]["required_authorization_usd"]
+        or reasoning_budget_contract["cost_controls"][
+            "current_five_dollar_authorization_is_sufficient"
+        ]
+    ):
+        raise AssertionError("reasoning-budget run contract failed release gates")
 
     registry_reports = []
     total_included_rows = 0
@@ -416,6 +430,18 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
                 "total_worst_case_usd"
             ],
             "contract_sha256": _sha256(construct_run_contract_path),
+        },
+        "reasoning_budget_contract_integrity": {
+            "verified": True,
+            "status": reasoning_budget_contract["status"],
+            "attempts": reasoning_budget_contract["factorial"]["total_attempts"],
+            "preflight_ceiling_usd": reasoning_budget_contract["cost_controls"][
+                "preflight_ceiling_usd"
+            ],
+            "required_authorization_usd": reasoning_budget_contract[
+                "cost_controls"
+            ]["required_authorization_usd"],
+            "contract_sha256": _sha256(reasoning_budget_path),
         },
         "privacy_integrity": {
             "verified": True,

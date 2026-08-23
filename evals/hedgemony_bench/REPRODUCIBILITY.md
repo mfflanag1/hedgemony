@@ -103,6 +103,22 @@ PYTHONPATH=evals/hedgemony_bench python \
 Execution additionally requires `OPENAI_API_KEY`, `--execute`, and the exact
 approved-budget flag. The dry run deliberately remains the public default.
 
+## Dry-run the frozen reasoning × output-budget factorial
+
+The larger repeated study has its own contract and cannot consume the sub-$5
+authorization. Verify its task hashes, 2×4×5 matrix, counterbalanced serial
+batches, and $13.20 buffered preflight without a provider request:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/freeze_reasoning_budget.py --check
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/run_reasoning_budget.py
+```
+
+Execution is intentionally rejected unless a later user separately authorizes
+exactly $15 and the key is present in that execution shell.
+
 The production build also executes fixed-cell scoring-parity fixtures for the Bayes reference and the three recorded model traces. Desktop and 390-pixel mobile layouts have been visually inspected; the mobile page has no horizontal overflow.
 
 ## Regenerate the submission figures

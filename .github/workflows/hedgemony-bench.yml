@@ -46,6 +46,7 @@ jobs:
         run: |
           python evals/hedgemony_bench/scripts/freeze_construct_validation_v2.py --check --verify-search
           python evals/hedgemony_bench/scripts/freeze_openai_construct_v2.py --check
+          python evals/hedgemony_bench/scripts/freeze_reasoning_budget.py --check
           python evals/hedgemony_bench/scripts/privacy_audit.py --check
           python evals/hedgemony_bench/scripts/release_audit.py \
             --package-root evals/hedgemony_bench \

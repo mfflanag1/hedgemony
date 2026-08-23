@@ -1,0 +1,235 @@
+{
+  "schema_version": "hedgemony-openai-reasoning-budget-contract-v1",
+  "status": "frozen-unexecuted-awaiting-separate-authorization",
+  "freeze_date": "2026-08-23",
+  "model": {
+    "id": "gpt-5.6-luna",
+    "developer": "OpenAI",
+    "pricing_usd_per_million_tokens": {
+      "input": 0.2,
+      "output": 1.2
+    },
+    "pricing_verified_date": "2026-08-23",
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
+  },
+  "suite": {
+    "name": "challenge",
+    "prompt_condition": "cued",
+    "construct_commitment_root_sha256": "bf286579cc00a427c8a5820f55f12f5b688ca1e5af51c094757ba741c8f67fbd",
+    "task_receipt": {
+      "renderings": 48,
+      "maximum_literal_prompt_bytes": 3841,
+      "system_prompt_sha256": "61fcabf63a2d9817eea6a426414b421472195661d4628c8d4ced41b4b3d0d2af",
+      "task_root_sha256": "d88e36f5b5a544ca9f2a197159e40e39c12847ddeb716a2155f21cc1f6eb6bea"
+    },
+    "underlying_cells": 12,
+    "renderings_per_cell": 4
+  },
+  "factorial": {
+    "reasoning_effort": [
+      "low",
+      "high"
+    ],
+    "maximum_output_tokens": [
+      1000,
+      2000,
+      4000,
+      8000
+    ],
+    "rollouts_per_rendering": 5,
+    "attempts_per_arm": 240,
+    "total_attempts": 1920
+  },
+  "request_envelope": {
+    "maximum_input_tokens_for_cost_bound": 5000,
+    "response_format": {
+      "type": "json_object"
+    },
+    "temperature": "provider_default",
+    "maximum_concurrency": 1,
+    "benchmark_retries": 0,
+    "client_transport_retries": 0,
+    "completion_repair": "none"
+  },
+  "execution": {
+    "accepted_runner": "scripts/run_reasoning_budget.py",
+    "serial_order": [
+      {
+        "sequence": 1,
+        "batch": "failure-gate",
+        "reasoning_effort": "low",
+        "maximum_output_tokens": 1000,
+        "start_example": 0,
+        "examples": 4,
+        "attempts": 20
+      },
+      {
+        "sequence": 2,
+        "batch": "failure-gate",
+        "reasoning_effort": "high",
+        "maximum_output_tokens": 1000,
+        "start_example": 0,
+        "examples": 4,
+        "attempts": 20
+      },
+      {
+        "sequence": 3,
+        "batch": "failure-gate",
+        "reasoning_effort": "high",
+        "maximum_output_tokens": 8000,
+        "start_example": 0,
+        "examples": 4,
+        "attempts": 20
+      },
+      {
+        "sequence": 4,
+        "batch": "failure-gate",
+        "reasoning_effort": "low",
+        "maximum_output_tokens": 8000,
+        "start_example": 0,
+        "examples": 4,
+        "attempts": 20
+      },
+      {
+        "sequence": 5,
+        "batch": "failure-gate",
+        "reasoning_effort": "low",
+        "maximum_output_tokens": 2000,
+        "start_example": 0,
+        "examples": 4,
+        "attempts": 20
+      },
+      {
+        "sequence": 6,
+        "batch": "failure-gate",
+        "reasoning_effort": "high",
+        "maximum_output_tokens": 2000,
+        "start_example": 0,
+        "examples": 4,
+        "attempts": 20
+      },
+      {
+        "sequence": 7,
+        "batch": "failure-gate",
+        "reasoning_effort": "high",
+        "maximum_output_tokens": 4000,
+        "start_example": 0,
+        "examples": 4,
+        "attempts": 20
+      },
+      {
+        "sequence": 8,
+        "batch": "failure-gate",
+        "reasoning_effort": "low",
+        "maximum_output_tokens": 4000,
+        "start_example": 0,
+        "examples": 4,
+        "attempts": 20
+      },
+      {
+        "sequence": 9,
+        "batch": "remainder",
+        "reasoning_effort": "low",
+        "maximum_output_tokens": 4000,
+        "start_example": 4,
+        "examples": 44,
+        "attempts": 220
+      },
+      {
+        "sequence": 10,
+        "batch": "remainder",
+        "reasoning_effort": "high",
+        "maximum_output_tokens": 4000,
+        "start_example": 4,
+        "examples": 44,
+        "attempts": 220
+      },
+      {
+        "sequence": 11,
+        "batch": "remainder",
+        "reasoning_effort": "high",
+        "maximum_output_tokens": 2000,
+        "start_example": 4,
+        "examples": 44,
+        "attempts": 220
+      },
+      {
+        "sequence": 12,
+        "batch": "remainder",
+        "reasoning_effort": "low",
+        "maximum_output_tokens": 2000,
+        "start_example": 4,
+        "examples": 44,
+        "attempts": 220
+      },
+      {
+        "sequence": 13,
+        "batch": "remainder",
+        "reasoning_effort": "low",
+        "maximum_output_tokens": 8000,
+        "start_example": 4,
+        "examples": 44,
+        "attempts": 220
+      },
+      {
+        "sequence": 14,
+        "batch": "remainder",
+        "reasoning_effort": "high",
+        "maximum_output_tokens": 8000,
+        "start_example": 4,
+        "examples": 44,
+        "attempts": 220
+      },
+      {
+        "sequence": 15,
+        "batch": "remainder",
+        "reasoning_effort": "high",
+        "maximum_output_tokens": 1000,
+        "start_example": 4,
+        "examples": 44,
+        "attempts": 220
+      },
+      {
+        "sequence": 16,
+        "batch": "remainder",
+        "reasoning_effort": "low",
+        "maximum_output_tokens": 1000,
+        "start_example": 4,
+        "examples": 44,
+        "attempts": 220
+      }
+    ],
+    "counterbalancing": "all eight 20-attempt failure-gate batches run before any remainder; remainder arm order reverses the pilot order"
+  },
+  "cost_controls": {
+    "raw_worst_case_usd": 10.56,
+    "safety_multiplier": 1.25,
+    "preflight_ceiling_usd": 13.2,
+    "required_authorization_usd": 15.0,
+    "current_five_dollar_authorization_is_sufficient": false,
+    "execution_requires_exact_approved_budget_flag": true,
+    "upload_results": false
+  },
+  "stopping": {
+    "score_based_stopping": "prohibited",
+    "arm_failure_gate": "after the first 20 attempts in an arm, omit its remainder only if provider errors or empty completions exceed 50%",
+    "budget_gate": "stop before any batch whose recorded spend plus the worst case for all remaining eligible batches could reach the $15 authorization",
+    "snapshot_gate": "stop if the model ID or serving contract changes"
+  },
+  "estimands": {
+    "confirmatory": [
+      "all-attempt reward interaction: (high-low at 8000 tokens) minus (high-low at 1000 tokens)",
+      "final-answer coverage interaction: (high-low at 8000 tokens) minus (high-low at 1000 tokens)"
+    ],
+    "secondary": [
+      "component-first calibration, policy, hedge, legality, and format means",
+      "answered-only reward, explicitly conditioned on answer production",
+      "descriptive effort contrasts at 2000 and 4000 tokens",
+      "observed input, reasoning/output, and latency distributions"
+    ],
+    "uncertainty": "hierarchical bootstrap over 12 cells, four renderings within cell, and five rollouts; all eight arms paired by episode",
+    "multiplicity": "the two 8000-versus-1000 interactions are co-primary and reported with Holm-adjusted p-values plus unadjusted 95% intervals"
+  },
+  "interpretation_boundary": "This is an operational interaction for one model endpoint. It separates all-attempt usefulness and final-answer reliability from answered-only quality; it is not a causal claim about hidden reasoning mechanisms.",
+  "contract_root_sha256": "e4776351bcaa3e48fd86b3dedcd29de770503ddc2dea168765cb24e4e46656e2"
+}

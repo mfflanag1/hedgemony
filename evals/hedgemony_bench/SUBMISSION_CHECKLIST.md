@@ -18,6 +18,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Reproduce installation, 110 tests, release/privacy audits, deterministic baselines, seven figures, and the production frontend build from detached commit `5bedd68`; retain `CLEAN_CHECKOUT_RECEIPT.json`.
 - [x] Freeze a repeated 384-attempt Terra/Luna v2 validation with a conservative $4.6464 worst-case envelope and a 20-attempt failure gate before any accepted API call.
 - [x] Commit a read-only, secret-free CI workflow plus locked Vercel build configuration and production acceptance runbook; do not execute publication or deployment without approval.
+- [x] Freeze the full 1,920-attempt Luna low/high reasoning × 1K/2K/4K/8K output-budget factorial, five repeats, co-primary reliability/quality interactions, and a separately gated $13.20 buffered preflight before collection.
 
 ## Before August 23 — broader submission contest
 

@@ -18,7 +18,7 @@ severity findings still require external action or explicit user authority.
 | --- | --- | --- |
 | No blinded human or practitioner result | Open — external contact approval required | Deidentified baseline summary, locked review, issue dispositions |
 | No live public repository or microsite | Open — publication/deployment approval required | Live URLs plus clean-checkout and production QA receipts |
-| No repeated hosted reasoning × output-budget factorial | Open — paid-run design and sufficient budget required | Frozen factorial contract, raw registry, repeated hierarchical analysis |
+| No repeated hosted reasoning × output-budget result | Open — the 1,920-attempt contract is frozen; separate $15 approval and collection are required | Raw registry, repeated hierarchical analysis, reliability/quality interaction figure |
 | Public name remains close to RAND *Hedgemony* | Open — owner decision required | Written clearance or complete Strategic Hedge Bench rename |
 
 There are **zero unresolved high-severity findings addressable without one of
@@ -79,7 +79,7 @@ findings have been closed locally.
 
 ## Residual risks that copy cannot fix
 
-1. The hosted-frontier evidence is a two-model, one-rollout-per-rendering pilot. The completed matched local prompt ablation does not substitute for the still-open hosted reasoning × output-budget study.
+1. The hosted-frontier evidence is a two-model, one-rollout-per-rendering pilot. The completed matched local prompt ablation and frozen 1,920-attempt factorial contract do not substitute for actually collecting the still-open hosted reasoning × output-budget study.
 2. No human baseline or independent practitioner review has been collected.
 3. The verified local microsite and benchmark branch do not yet have live public URLs.
 4. Held-out prompts and traces remain sealed, so public reviewers can verify hashes now but cannot reproduce row-level results until disclosure.
