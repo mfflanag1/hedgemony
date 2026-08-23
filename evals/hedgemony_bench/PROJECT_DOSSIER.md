@@ -193,9 +193,11 @@ The external evidence has not been collected, but the full collection path exist
 - scoring through the same deterministic model scorer; and
 - cohort-aware crossed bootstrap summaries.
 
-The preregistered minimum is three probability-literate generalists and two domain experts.
+The preregistered confirmatory minimum is 24 probability-literate generalists
+and 12 domain experts, evenly allocated across four private assignment blocks.
+The earlier 3+2 floor is now explicitly operational-pilot evidence only.
 
-[EXPERT_REVIEW.md](EXPERT_REVIEW.md) and [expert_review.py](hedgemony_bench/expert_review.py) support an outcome-blinded review of scenario plausibility, decision relevance, information clarity, and scoring alignment. Review packets exclude model identities, completions, scores, answer keys, and condition-effect labels. The validator requires complete item coverage, locked pre-results attestation, rating bounds, and disposition of every major issue.
+[EXPERT_REVIEW.md](EXPERT_REVIEW.md) and [expert_review.py](hedgemony_bench/expert_review.py) support two separately outcome-blinded reviews of scenario plausibility, decision relevance, information clarity, and scoring alignment. Review packets exclude model identities, completions, scores, answer keys, and condition-effect labels. The validator requires complete item coverage, locked pre-results attestation, rating bounds, and disposition of every major issue; the panel gate additionally requires unique, conflict-free reviewers covering operations/wargaming and analysis/policy expertise.
 
 ### 3.8 Interactive microsite
 
@@ -606,7 +608,7 @@ npm run build
 - [x] Produce six generated analysis reports and a reviewer evidence path.
 - [x] Draft both ChinaTalk contest entries against the live forms and word limits.
 - [x] Build and visually verify the interactive `/bench` microsite.
-- [x] Pass all 136 tests, manifest verification, release-audit verification, and the production site build.
+- [x] Pass all 138 tests, manifest verification, release-audit verification, and the production site build.
 
 ## 13. Remaining external-evidence and publication gates
 
@@ -617,7 +619,10 @@ These items are **not complete** and should not be implied otherwise in public c
 - [ ] Complete the broader provider-hosted frontier matrix, including at least two Chinese-developed frontier families and separate native/bounded conditions where supported.
 - [ ] Complete a hosted repeated reasoning × output-budget factorial under a separate frozen paid contract.
 - [ ] Collect the frozen v2 complementarity suite under a separately locked run contract; never pool it with v1.
-- [ ] Collect five blinded human baselines: at least three generalists and two domain experts.
+- [ ] Collect 36 blinded human baselines: 24 generalists and 12 domain experts,
+  balanced across four private assignment blocks.
+- [ ] Complete two conflict-free, complementary, outcome-blinded practitioner
+  reviews and publish the machine-bound panel gate.
 - [ ] Obtain and disposition at least one outcome-blinded national-security or wargaming review.
 - [ ] Publish the benchmark directory, raw evidence, analysis, and model metadata to the public repository.
 - [ ] Deploy the `/bench` microsite and verify every public link.

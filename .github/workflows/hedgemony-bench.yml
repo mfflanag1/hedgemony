@@ -48,6 +48,7 @@ jobs:
           python evals/hedgemony_bench/scripts/freeze_openai_construct_v2.py --check
           python evals/hedgemony_bench/scripts/freeze_reasoning_budget.py --check
           python evals/hedgemony_bench/scripts/external_validation_rehearsal.py --check
+          python evals/hedgemony_bench/scripts/freeze_external_validation.py --check
           python evals/hedgemony_bench/scripts/human_governance.py audit --check
           python evals/hedgemony_bench/scripts/naming_audit.py --check
           python evals/hedgemony_bench/scripts/privacy_audit.py --check

@@ -10,6 +10,7 @@ from .expert_review import (
     CROSS_CUTTING_QUESTIONS,
     EXPERT_PACKET_SCHEMA,
     RUBRIC_DIMENSIONS,
+    finalize_expert_panel,
     finalize_expert_review,
     make_expert_disposition_template,
     make_expert_review_packet,
@@ -18,6 +19,7 @@ from .expert_review import (
 from .hedgemony_bench import build_dataset
 from .human_baseline import (
     HUMAN_CONFIRMATORY_ATTESTATIONS,
+    HUMAN_COHORT_TARGETS,
     HUMAN_PACKET_SCHEMA,
     make_human_packet,
     score_human_responses,
@@ -54,8 +56,9 @@ def _human_bundle(
     *,
     eligible: bool,
     governance_record_sha256: str,
+    assignment_block: int,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
-    packet, key = make_human_packet(participant_code)
+    packet, key = make_human_packet(participant_code, assignment_block)
     source = {str(row["info"]["episode_id"]): row for row in build_dataset()}
     episode_by_item = {
         str(item["item_id"]): str(item["episode_id"]) for item in key["items"]
@@ -153,6 +156,30 @@ def _expert_rehearsal(
         entry["reviewer_followup_confirmed"] = False
     final = finalize_expert_review(summary, disposition)
 
+    second_reviewer_code = "SYNTHETIC-REHEARSAL-REVIEWER-2"
+    second_packet, second_key, second_form = make_expert_review_packet(
+        second_reviewer_code, governance_record_sha256
+    )
+    second_form["expertise_category"] = "policy"
+    second_form["experience_band"] = "11–20"
+    second_form["conflict_category"] = "none"
+    second_form["locked_before_results"] = True
+    second_form["consent_to_participate_and_publish_deidentified_review"] = True
+    second_form["cross_cutting"] = {
+        name: f"Second synthetic response for {name}; not practitioner evidence."
+        for name in CROSS_CUTTING_QUESTIONS
+    }
+    for rating in second_form["ratings"]:
+        for dimension in RUBRIC_DIMENSIONS:
+            rating[dimension] = 4
+        rating["severity_if_below_3"] = None
+        rating["comment"] = ""
+    second_summary = validate_expert_review(second_packet, second_key, second_form)
+    second_disposition = make_expert_disposition_template(second_summary)
+    second_disposition["change_log_ready_for_publication"] = True
+    second_final = finalize_expert_review(second_summary, second_disposition)
+    panel = finalize_expert_panel([final, second_final])
+
     fatal_form = json.loads(json.dumps(form))
     fatal_form["ratings"][0]["severity_if_below_3"] = "fatal"
     fatal_form["ratings"][0]["comment"] = (
@@ -163,11 +190,16 @@ def _expert_rehearsal(
     fatal_disposition["change_log_ready_for_publication"] = True
     fatal_final = finalize_expert_review(fatal_summary, fatal_disposition)
 
-    public_text = json.dumps(packet, sort_keys=True)
+    public_text = json.dumps([packet, second_packet], sort_keys=True)
     blinding = {
-        "reviewer_code_absent": reviewer_code not in public_text,
+        "reviewer_codes_absent": all(
+            code not in public_text for code in (reviewer_code, second_reviewer_code)
+        ),
         "episode_ids_absent": all(
             str(item["episode_id"]) not in public_text for item in key["items"]
+        )
+        and all(
+            str(item["episode_id"]) not in public_text for item in second_key["items"]
         ),
         "model_result_terms_absent": all(
             token not in public_text
@@ -181,14 +213,29 @@ def _expert_rehearsal(
         "summary": summary,
         "disposition": disposition,
         "final": final,
+        "second_packet": second_packet,
+        "second_key": second_key,
+        "second_form": second_form,
+        "second_summary": second_summary,
+        "second_disposition": second_disposition,
+        "second_final": second_final,
+        "panel": panel,
         "fatal_summary": fatal_summary,
         "fatal_disposition": fatal_disposition,
         "fatal_final": fatal_final,
     }
     result = {
         "packet_schema": EXPERT_PACKET_SCHEMA,
-        "items": len(packet["items"]),
+        "synthetic_reviewers_created": 2,
+        "items_per_reviewer": len(packet["items"]),
         "blinding": blinding,
+        "panel_branch": {
+            "expertise_coverage": panel["expertise_coverage"],
+            "all_reviewers_conflict_free": panel["all_reviewers_conflict_free"],
+            "practitioner_panel_gate_rehearsed": panel[
+                "practitioner_panel_gate_closed"
+            ],
+        },
         "major_issue_branch": {
             "numeric_gate_passes": summary["numeric_gate_passes"],
             "major_items": len(summary["major_items_requiring_disposition"]),
@@ -222,24 +269,42 @@ def build_external_validation_rehearsal() -> dict[str, Any]:
     governance["data_management"]["retention_days"] = 365
     governance["external_recruitment_authorized"] = True
     governance_receipt = validate_governance(governance)
-    specifications = [
-        ("SYNTH-G-01", "generalist", "general quantitative", True),
-        ("SYNTH-G-02", "generalist", "general quantitative", True),
-        ("SYNTH-G-03", "generalist", "general quantitative", True),
-        ("SYNTH-E-01", "domain-expert", "defense analysis", True),
-        ("SYNTH-E-02", "domain-expert", "wargaming", True),
-        ("SYNTH-X-01", "generalist", "general quantitative", False),
-    ]
+    specifications = (
+        [
+            (
+                f"SYNTH-G-{index + 1:02d}",
+                "generalist",
+                "general quantitative",
+                True,
+                index % 4,
+            )
+            for index in range(HUMAN_COHORT_TARGETS["generalist"])
+        ]
+        + [
+            (
+                f"SYNTH-E-{index + 1:02d}",
+                "domain-expert",
+                "defense analysis" if index % 2 == 0 else "wargaming",
+                True,
+                index % 4,
+            )
+            for index in range(HUMAN_COHORT_TARGETS["domain-expert"])
+        ]
+        + [
+            ("SYNTH-X-01", "generalist", "general quantitative", False, 0),
+        ]
+    )
     eligible: list[tuple[dict[str, Any], list[dict[str, Any]]]] = []
     all_bundles: list[tuple[dict[str, Any], list[dict[str, Any]]]] = []
     artifacts: list[dict[str, Any]] = []
-    for code, cohort, expertise, is_eligible in specifications:
+    for code, cohort, expertise, is_eligible, assignment_block in specifications:
         metadata, rows, artifact = _human_bundle(
             code,
             cohort,
             expertise,
             eligible=is_eligible,
             governance_record_sha256=governance_receipt["governance_record_sha256"],
+            assignment_block=assignment_block,
         )
         all_bundles.append((metadata, rows))
         artifacts.append(artifact)
@@ -268,6 +333,7 @@ def build_external_validation_rehearsal() -> dict[str, Any]:
             ineligible_rejected,
             all_human_blinding,
             all_expert_blinding,
+            expert_result["panel_branch"]["practitioner_panel_gate_rehearsed"],
             expert_result["major_issue_branch"]["summary_bound_disposition_accepted"],
             expert_result["fatal_issue_branch"]["author_disposition_cannot_close_gate"],
         )
@@ -292,6 +358,9 @@ def build_external_validation_rehearsal() -> dict[str, Any]:
             ),
             "blinding_checks_passed": all_human_blinding,
             "synthetic_target_gate_rehearsed": summary["confirmatory_gate"]["passes"],
+            "assignment_balance_rehearsed": summary["confirmatory_gate"][
+                "assignment_balance_passes"
+            ],
             "ineligible_bundle_rejected_from_summary": ineligible_rejected,
         },
         "practitioner_pipeline": expert_result,

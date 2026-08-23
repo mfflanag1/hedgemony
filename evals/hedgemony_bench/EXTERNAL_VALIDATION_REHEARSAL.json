@@ -7,25 +7,35 @@
     "real_owner_governance_gate_closed": false
   },
   "human_pipeline": {
-    "packet_schema": "hedgemony-human-v3",
-    "synthetic_participants_created": 6,
-    "eligible_synthetic_participants": 5,
+    "packet_schema": "hedgemony-human-v4",
+    "synthetic_participants_created": 37,
+    "eligible_synthetic_participants": 36,
     "eligible_cohort_counts": {
-      "generalist": 3,
-      "domain-expert": 2
+      "generalist": 24,
+      "domain-expert": 12
     },
     "twelve_items_per_participant": true,
     "blinding_checks_passed": true,
     "synthetic_target_gate_rehearsed": true,
+    "assignment_balance_rehearsed": true,
     "ineligible_bundle_rejected_from_summary": true
   },
   "practitioner_pipeline": {
-    "packet_schema": "hedgemony-expert-review-v3",
-    "items": 10,
+    "packet_schema": "hedgemony-expert-review-v4",
+    "synthetic_reviewers_created": 2,
+    "items_per_reviewer": 10,
     "blinding": {
-      "reviewer_code_absent": true,
+      "reviewer_codes_absent": true,
       "episode_ids_absent": true,
       "model_result_terms_absent": true
+    },
+    "panel_branch": {
+      "expertise_coverage": {
+        "operations_or_wargaming": true,
+        "analysis_or_policy": true
+      },
+      "all_reviewers_conflict_free": true,
+      "practitioner_panel_gate_rehearsed": true
     },
     "major_issue_branch": {
       "numeric_gate_passes": true,
@@ -37,7 +47,7 @@
       "author_disposition_cannot_close_gate": true
     }
   },
-  "synthetic_artifact_root_sha256": "20948d1f2ed8909a155582ced05eead475d29a7dfa5b6f6d95bf46efe33bc072",
+  "synthetic_artifact_root_sha256": "0479aa876392ab9d6a9ad43f1958ab80bdd0964db24bec305bc1f851397fa4b5",
   "evidence_guardrails": {
     "human_baseline_evidence_collected": false,
     "practitioner_evidence_collected": false,

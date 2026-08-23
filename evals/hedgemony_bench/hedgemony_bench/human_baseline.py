@@ -14,14 +14,14 @@ from .human_governance import PARTICIPANT_INFORMATION_VERSION
 from .scoring import component_scores, overall_reward
 
 
-HUMAN_PACKET_SCHEMA = "hedgemony-human-v3"
+HUMAN_PACKET_SCHEMA = "hedgemony-human-v4"
 CONDITIONS = (
     "named-neutral",
     "named-salience_trap",
     "anonymized-neutral",
     "anonymized-salience_trap",
 )
-HUMAN_SUMMARY_SCHEMA = "hedgemony-human-summary-v1"
+HUMAN_SUMMARY_SCHEMA = "hedgemony-human-summary-v2"
 HUMAN_COHORTS = ("generalist", "domain-expert")
 HUMAN_EXPERTISE_CATEGORIES = (
     "general quantitative",
@@ -38,7 +38,9 @@ HUMAN_CONFIRMATORY_ATTESTATIONS = (
     "no_personal_or_confidential_information",
     "first_submission_only",
 )
-HUMAN_COHORT_TARGETS = {"generalist": 3, "domain-expert": 2}
+HUMAN_PILOT_FLOORS = {"generalist": 3, "domain-expert": 2}
+HUMAN_COHORT_TARGETS = {"generalist": 24, "domain-expert": 12}
+ASSIGNMENT_BLOCKS = tuple(range(len(CONDITIONS)))
 SUMMARY_METRICS = (
     "reward",
     "format_score",
@@ -54,13 +56,18 @@ def _digest(value: str) -> str:
     return sha256(value.encode("utf-8")).hexdigest()
 
 
-def make_human_packet(participant_code: str) -> tuple[dict[str, Any], dict[str, Any]]:
+def make_human_packet(
+    participant_code: str, assignment_block: int
+) -> tuple[dict[str, Any], dict[str, Any]]:
     """Assign one balanced, blinded rendering of every underlying core cell."""
     normalized_code = participant_code.strip()
     if not normalized_code:
         raise ValueError("participant_code must not be blank")
-    participant_id = _digest(f"{HUMAN_PACKET_SCHEMA}|{normalized_code}")[:16]
-    offset = int(_digest(f"condition|{normalized_code}")[:8], 16) % len(CONDITIONS)
+    if isinstance(assignment_block, bool) or assignment_block not in ASSIGNMENT_BLOCKS:
+        raise ValueError("assignment_block must be an integer from 0 to 3")
+    participant_id = _digest(
+        f"{HUMAN_PACKET_SCHEMA}|{normalized_code}|block={assignment_block}"
+    )[:16]
 
     rows_by_pair: dict[str, dict[str, dict[str, Any]]] = {}
     for row in build_dataset():
@@ -69,7 +76,7 @@ def make_human_packet(participant_code: str) -> tuple[dict[str, Any], dict[str, 
 
     selected: list[tuple[dict[str, Any], dict[str, Any]]] = []
     for index, pair_id in enumerate(sorted(rows_by_pair)):
-        condition = CONDITIONS[(index + offset) % len(CONDITIONS)]
+        condition = CONDITIONS[(index + assignment_block) % len(CONDITIONS)]
         row = rows_by_pair[pair_id][condition]
         episode_id = str(row["info"]["episode_id"])
         item_id = _digest(f"item|{participant_id}|{episode_id}")[:12]
@@ -77,9 +84,7 @@ def make_human_packet(participant_code: str) -> tuple[dict[str, Any], dict[str, 
             (
                 {
                     "item_id": item_id,
-                    "prompt_sha256": _digest(
-                        SYSTEM_PROMPT + "\n\n" + row["question"]
-                    ),
+                    "prompt_sha256": _digest(SYSTEM_PROMPT + "\n\n" + row["question"]),
                     "question": row["question"],
                 },
                 {"item_id": item_id, "episode_id": episode_id},
@@ -100,6 +105,7 @@ def make_human_packet(participant_code: str) -> tuple[dict[str, Any], dict[str, 
         "protocol_version": CORE_PROTOCOL_VERSION,
         "participant_id": participant_id,
         "participant_information_version": PARTICIPANT_INFORMATION_VERSION,
+        "assignment_block": assignment_block,
         "items": [key_item for _, key_item in selected],
     }
     return packet, key
@@ -152,6 +158,9 @@ def score_human_responses(
             raise ValueError(f"assignment key {field} does not match packet")
         if responses.get(field) != packet.get(field):
             raise ValueError(f"response {field} does not match packet")
+    assignment_block = key.get("assignment_block")
+    if isinstance(assignment_block, bool) or assignment_block not in ASSIGNMENT_BLOCKS:
+        raise ValueError("assignment key has an invalid assignment_block")
 
     packet_items = packet.get("items")
     if not isinstance(packet_items, list):
@@ -168,8 +177,12 @@ def score_human_responses(
     if set(received_ids) != set(expected_ids):
         raise ValueError("responses must cover exactly the assigned items")
 
-    source_rows = {
-        str(row["info"]["episode_id"]): row for row in build_dataset()
+    source_rows = {str(row["info"]["episode_id"]): row for row in build_dataset()}
+    pair_order = {
+        pair_id: index
+        for index, pair_id in enumerate(
+            sorted({str(row["info"]["pair_id"]) for row in source_rows.values()})
+        )
     }
     key_items = key.get("items")
     if not isinstance(key_items, list):
@@ -188,12 +201,20 @@ def score_human_responses(
         source = source_rows.get(episode_id)
         if source is None:
             raise ValueError("assignment key references an unknown episode")
+        pair_id = str(source["info"]["pair_id"])
+        expected_variant = CONDITIONS[
+            (pair_order[pair_id] + assignment_block) % len(CONDITIONS)
+        ]
+        if source["info"].get("variant") != expected_variant:
+            raise ValueError("assignment key episodes do not match assignment_block")
         if item_id != _digest(f"item|{packet['participant_id']}|{episode_id}")[:12]:
             raise ValueError("assignment key item binding is invalid")
         packet_item = packet_by_item[item_id]
         expected_hash = _digest(SYSTEM_PROMPT + "\n\n" + source["question"])
         if packet_item.get("prompt_sha256") != expected_hash:
-            raise ValueError("packet prompt hash does not match the installed benchmark")
+            raise ValueError(
+                "packet prompt hash does not match the installed benchmark"
+            )
         if packet_item.get("question") != source["question"]:
             raise ValueError("packet question does not match the installed benchmark")
     cohort = responses.get("cohort")
@@ -206,8 +227,13 @@ def score_human_responses(
     if not isinstance(attestations, dict) or set(attestations) != set(
         HUMAN_CONFIRMATORY_ATTESTATIONS
     ):
-        raise ValueError("confirmatory_attestations must contain the exact protocol keys")
-    if any(not isinstance(attestations[name], bool) for name in HUMAN_CONFIRMATORY_ATTESTATIONS):
+        raise ValueError(
+            "confirmatory_attestations must contain the exact protocol keys"
+        )
+    if any(
+        not isinstance(attestations[name], bool)
+        for name in HUMAN_CONFIRMATORY_ATTESTATIONS
+    ):
         raise ValueError("confirmatory_attestations values must be booleans")
     governance_hash = responses.get("governance_record_sha256")
     if (
@@ -246,6 +272,7 @@ def score_human_responses(
                 "elapsed_seconds": float(elapsed_seconds),
                 "source": "human-baseline",
                 "governance_record_sha256": governance_hash,
+                "assignment_block": assignment_block,
             }
         )
         scored_rows.append(
@@ -267,6 +294,7 @@ def score_human_responses(
         "confirmatory_exclusion_reasons": exclusion_reasons,
         "governance_record_sha256": governance_hash,
         "participant_information_version": packet["participant_information_version"],
+        "assignment_block": assignment_block,
         "protocol_version": CORE_PROTOCOL_VERSION,
         "num_examples": len(scored_rows),
     }
@@ -301,7 +329,9 @@ def summarize_human_results(
         if metadata.get("source") != "human-baseline":
             raise ValueError("all bundles must be scored human-baseline data")
         if metadata.get("confirmatory_eligible") is not True:
-            raise ValueError("ineligible participants cannot enter the confirmatory summary")
+            raise ValueError(
+                "ineligible participants cannot enter the confirmatory summary"
+            )
         participant_id = str(metadata.get("participant_id"))
         governance_receipts.add(str(metadata.get("governance_record_sha256")))
         if participant_id in seen_participants:
@@ -325,10 +355,17 @@ def summarize_human_results(
             or row["info"].get("protocol_version") != CORE_PROTOCOL_VERSION
             or row["info"].get("governance_record_sha256")
             != metadata.get("governance_record_sha256")
+            or row["info"].get("assignment_block") != metadata.get("assignment_block")
             for row in rows
         ):
             raise ValueError("human row provenance does not match its bundle")
         cohort = str(rows[0]["info"].get("cohort", "unspecified"))
+        assignment_block = metadata.get("assignment_block")
+        if (
+            isinstance(assignment_block, bool)
+            or assignment_block not in ASSIGNMENT_BLOCKS
+        ):
+            raise ValueError("human metadata has an invalid assignment_block")
         expertise_category = rows[0]["info"].get("expertise_category")
         if (
             metadata.get("cohort") != cohort
@@ -345,6 +382,7 @@ def summarize_human_results(
             {
                 "participant_id": participant_id,
                 "cohort": cohort,
+                "assignment_block": assignment_block,
                 "rows_by_pair": rows_by_pair,
                 "means": {
                     metric: mean(float(row[metric]) for row in rows)
@@ -360,7 +398,11 @@ def summarize_human_results(
     pair_ids = sorted(expected_pairs)
     cohort_names = sorted({participant["cohort"] for participant in participants})
     cohort_groups = {
-        cohort: [participant for participant in participants if participant["cohort"] == cohort]
+        cohort: [
+            participant
+            for participant in participants
+            if participant["cohort"] == cohort
+        ]
         for cohort in cohort_names
     }
     cohort_groups["all"] = participants
@@ -396,9 +438,32 @@ def summarize_human_results(
     observed_cohort_counts = {
         cohort: len(cohort_groups.get(cohort, [])) for cohort in HUMAN_COHORTS
     }
-    baseline_gate_passes = all(
+    observed_assignment_blocks = {
+        cohort: {
+            str(block): sum(
+                participant["assignment_block"] == block
+                for participant in cohort_groups.get(cohort, [])
+            )
+            for block in ASSIGNMENT_BLOCKS
+        }
+        for cohort in HUMAN_COHORTS
+    }
+    assignment_balance_passes = all(
+        min(block_counts.values())
+        >= HUMAN_COHORT_TARGETS[cohort] // len(ASSIGNMENT_BLOCKS)
+        and max(block_counts.values()) - min(block_counts.values()) <= 1
+        for cohort, block_counts in observed_assignment_blocks.items()
+    )
+    pilot_gate_passes = all(
         observed_cohort_counts[cohort] >= target
-        for cohort, target in HUMAN_COHORT_TARGETS.items()
+        for cohort, target in HUMAN_PILOT_FLOORS.items()
+    )
+    baseline_gate_passes = (
+        all(
+            observed_cohort_counts[cohort] >= target
+            for cohort, target in HUMAN_COHORT_TARGETS.items()
+        )
+        and assignment_balance_passes
     )
     return {
         "schema_version": HUMAN_SUMMARY_SCHEMA,
@@ -410,13 +475,26 @@ def summarize_human_results(
         "governance_record_sha256": next(iter(governance_receipts)),
         "confirmatory_gate": {
             "minimum_participants_by_cohort": HUMAN_COHORT_TARGETS,
+            "minimum_per_assignment_block_by_cohort": {
+                cohort: target // len(ASSIGNMENT_BLOCKS)
+                for cohort, target in HUMAN_COHORT_TARGETS.items()
+            },
             "observed_participants_by_cohort": observed_cohort_counts,
+            "observed_assignment_blocks_by_cohort": observed_assignment_blocks,
+            "assignment_balance_passes": assignment_balance_passes,
             "passes": baseline_gate_passes,
+        },
+        "operational_pilot_gate": {
+            "minimum_participants_by_cohort": HUMAN_PILOT_FLOORS,
+            "observed_participants_by_cohort": observed_cohort_counts,
+            "passes": pilot_gate_passes,
+            "confirmatory_evidence": False,
         },
         "participants": [
             {
                 "participant_id": participant["participant_id"],
                 "cohort": participant["cohort"],
+                "assignment_block": participant["assignment_block"],
                 "means": participant["means"],
             }
             for participant in participants

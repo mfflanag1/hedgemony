@@ -135,7 +135,10 @@ confirmatory interaction rather than silently changing the denominator.
 The human packet and practitioner packet already have blinded, deterministic
 generation and validation scripts. Close the gates only after:
 
-- at least five humans, including two domain experts, complete the packet;
+- at least 36 humans—24 generalists and 12 domain experts—complete the packet
+  with balanced four-block assignment;
+- two conflict-free practitioners with complementary expertise complete
+  separately blinded packets and the combined panel gate closes;
 - the crossed participant × cell bootstrap is published with participant-level
   means;
 - a practitioner locks pre-result ratings, every fatal issue triggers a corrected

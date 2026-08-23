@@ -27,7 +27,8 @@ From the repository root, generate one packet per participant with a random assi
 ```bash
 PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/human_baseline.py create \
-  --participant-code P001 --output-dir private-human/P001
+  --participant-code P001 --assignment-block 0 \
+  --output-dir private-human/P001
 ```
 
 Move `assignment-key.json` outside the participant-facing folder before delivery. Collect the preregistered cohort, one coarse expertise category, exact eligibility attestations, the first submitted JSON, and elapsed time without correctness feedback. Do not substitute a free-form expertise field:
@@ -68,7 +69,10 @@ Recruitment logistics and consent records should remain separate from benchmark 
 
 ## Evidence required to close the gates
 
-- De-identified scored bundles for at least three generalists and two experts.
+- Deidentified scored bundles for at least 24 generalists and 12 domain experts,
+  balanced across the four private assignment blocks.
+- Two separately blinded, conflict-free practitioner reviews with complementary
+  operations/wargaming and analysis/policy expertise, plus the panel-gate artifact.
 - A generated cohort summary reporting participant-level means and crossed-bootstrap intervals.
 - A validated expert-review form meeting the preregistered median/severity thresholds in [`EXPERT_REVIEW.md`](EXPERT_REVIEW.md).
 - A summary-bound disposition/change log and `external_review_gate_closed: true` final artifact; an author-authored rationale alone cannot close a fatal issue.

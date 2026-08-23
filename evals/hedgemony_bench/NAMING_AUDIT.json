@@ -317,13 +317,13 @@
       }
     },
     "technical_identifiers": {
-      "files": 124,
-      "occurrences": 471,
-      "path_manifest_sha256": "d496e25fd4ebecc075b6035df031abe4f653f48b1216959fdafe1997ff87410f",
+      "files": 126,
+      "occurrences": 479,
+      "path_manifest_sha256": "7e9fc1c909da5c941f018dcc0bfe4fc6c4bc2600da154e778c5c79f71253fc52",
       "manifest": [
         {
           "path": ".github/workflows/hedgemony-bench.yml",
-          "occurrences": 25
+          "occurrences": 26
         },
         {
           "path": "evals/hedgemony_bench/CAMPAIGN_MATRIX.md",
@@ -339,7 +339,7 @@
         },
         {
           "path": "evals/hedgemony_bench/EXPERT_REVIEW.md",
-          "occurrences": 8
+          "occurrences": 10
         },
         {
           "path": "evals/hedgemony_bench/EXTERNAL_HANDOFF.md",
@@ -387,7 +387,7 @@
         },
         {
           "path": "evals/hedgemony_bench/REPRODUCIBILITY.md",
-          "occurrences": 40
+          "occurrences": 42
         },
         {
           "path": "evals/hedgemony_bench/REVIEWER_GUIDE.md",
@@ -662,6 +662,10 @@
           "occurrences": 2
         },
         {
+          "path": "evals/hedgemony_bench/scripts/freeze_external_validation.py",
+          "occurrences": 2
+        },
+        {
           "path": "evals/hedgemony_bench/scripts/freeze_manifest.py",
           "occurrences": 2
         },
@@ -751,6 +755,10 @@
         },
         {
           "path": "evals/hedgemony_bench/tests/test_expert_review.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_external_validation_contract.py",
           "occurrences": 1
         },
         {

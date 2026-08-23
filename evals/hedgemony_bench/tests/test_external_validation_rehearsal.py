@@ -15,8 +15,14 @@ class ExternalValidationRehearsalTests(unittest.TestCase):
         report = build_external_validation_rehearsal()
         self.assertTrue(report["rehearsal_passed"])
         self.assertTrue(report["human_pipeline"]["synthetic_target_gate_rehearsed"])
+        self.assertTrue(report["human_pipeline"]["assignment_balance_rehearsed"])
         self.assertTrue(
             report["human_pipeline"]["ineligible_bundle_rejected_from_summary"]
+        )
+        self.assertTrue(
+            report["practitioner_pipeline"]["panel_branch"][
+                "practitioner_panel_gate_rehearsed"
+            ]
         )
         self.assertTrue(
             report["practitioner_pipeline"]["fatal_issue_branch"][

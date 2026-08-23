@@ -16,7 +16,7 @@ severity findings still require external action or explicit user authority.
 
 | High-severity finding | Status | Closure evidence |
 | --- | --- | --- |
-| No blinded human or practitioner result | Open — privacy-restricted v2 packets and machine-closed gates are ready; external contact approval required | Deidentified 3+2 baseline summary, locked review, bound issue dispositions, final gate artifact |
+| No blinded human or practitioner result | Open — consent-bound v4 packets, a balanced 24+12 human gate, and a two-practitioner complementary/conflict-free panel gate are ready; external contact approval required | Deidentified human summary, two locked reviews, bound issue dispositions, final panel artifact |
 | No live public repository or microsite | Open — publication/deployment approval required | Live URLs plus clean-checkout and production QA receipts |
 | No repeated hosted reasoning × output-budget result | Open — the 1,920-attempt contract is frozen; separate $15 approval and collection are required | Raw registry, repeated hierarchical analysis, reliability/quality interaction figure |
 | Former public name remained close to RAND *Hedgemony* | **Closed** — reader-facing copy, submission materials, workflow label, generated figures, and microsite now use Strategic Hedge Bench; frozen technical IDs retain disclosed provenance | `NAMING_DECISION.md`, machine-rebuilt `NAMING_AUDIT.json`, release/privacy audits |

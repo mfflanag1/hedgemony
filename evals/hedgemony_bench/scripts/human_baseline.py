@@ -15,7 +15,10 @@ from hedgemony_bench.human_baseline import (
     score_human_responses,
     summarize_human_results,
 )
-from hedgemony_bench.human_governance import PARTICIPANT_INFORMATION, validate_governance
+from hedgemony_bench.human_governance import (
+    PARTICIPANT_INFORMATION,
+    validate_governance,
+)
 
 
 def _read(path: str) -> dict:
@@ -49,7 +52,7 @@ def _yes_no(prompt: str) -> bool:
 
 
 def create_packet(args: argparse.Namespace) -> None:
-    packet, key = make_human_packet(args.participant_code)
+    packet, key = make_human_packet(args.participant_code, args.assignment_block)
     output_dir = Path(args.output_dir)
     _write(output_dir / "packet.json", packet)
     _write(output_dir / "assignment-key.json", key)
@@ -70,7 +73,9 @@ def collect_responses(args: argparse.Namespace) -> None:
         raise SystemExit("consent declined; no decisions were collected")
     print(packet["instructions"])
     print("\nThis is a synthetic decision exercise, not a forecast of real conflict.")
-    print("Do not enter names, employers, contact details, classified material, or other personal information.")
+    print(
+        "Do not enter names, employers, contact details, classified material, or other personal information."
+    )
     cohort = _select("Select the preregistered cohort:", HUMAN_COHORTS)
     expertise_category = _select(
         "Select one coarse expertise category:", HUMAN_EXPERTISE_CATEGORIES
@@ -92,7 +97,9 @@ def collect_responses(args: argparse.Namespace) -> None:
     for index, item in enumerate(packet["items"], start=1):
         print(f"\n--- Decision {index} of {len(packet['items'])} ---\n")
         print(item["question"])
-        print("\nEnter one JSON object on a single line. Your first submission is recorded.")
+        print(
+            "\nEnter one JSON object on a single line. Your first submission is recorded."
+        )
         started = time.monotonic()
         raw = input("> ")
         elapsed = round(time.monotonic() - started, 3)
@@ -157,7 +164,7 @@ def summarize_packets(args: argparse.Namespace) -> None:
         "# Strategic Hedge Bench human baseline",
         "",
         f"Participants: {summary['participant_count']}; underlying cells per participant: {summary['underlying_cell_count']}.",
-        f"Confirmatory 3-generalist/2-domain-expert gate: {'PASSED' if summary['confirmatory_gate']['passes'] else 'OPEN'}.",
+        f"Confirmatory 24-generalist/12-domain-expert balanced-block gate: {'PASSED' if summary['confirmatory_gate']['passes'] else 'OPEN'}.",
         "",
         "Intervals use a crossed bootstrap over participants and underlying decision cells. Renderings are not treated as independent strategic problems.",
         "",
@@ -167,7 +174,8 @@ def summarize_packets(args: argparse.Namespace) -> None:
     for cohort, values in summary["cohorts"].items():
         metrics = values["metrics"]
         lines.append(
-            "| " + " | ".join(
+            "| "
+            + " | ".join(
                 [
                     cohort,
                     str(values["participant_count"]),
@@ -177,7 +185,8 @@ def summarize_packets(args: argparse.Namespace) -> None:
                     f"{metrics['hedge_score']['mean']:.3f}",
                     f"{metrics['legality_score']['mean']:.1%}",
                 ]
-            ) + " |"
+            )
+            + " |"
         )
     (output_dir / "summary.md").write_text("\n".join(lines) + "\n")
     print(output_dir / "summary.md")
@@ -189,6 +198,7 @@ def main() -> None:
 
     create = commands.add_parser("create")
     create.add_argument("--participant-code", required=True)
+    create.add_argument("--assignment-block", type=int, choices=range(4), required=True)
     create.add_argument("--output-dir", required=True)
     create.set_defaults(func=create_packet)
 

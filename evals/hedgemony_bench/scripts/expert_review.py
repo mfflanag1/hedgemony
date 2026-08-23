@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from hedgemony_bench.expert_review import (
+    finalize_expert_panel,
     finalize_expert_review,
     make_expert_disposition_template,
     make_expert_review_packet,
@@ -56,6 +57,12 @@ def finalize_review(args: argparse.Namespace) -> None:
     print(args.output)
 
 
+def finalize_panel(args: argparse.Namespace) -> None:
+    result = finalize_expert_panel([_read(path) for path in args.final_reviews])
+    _write(Path(args.output), result)
+    print(args.output)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
@@ -83,6 +90,11 @@ def main() -> None:
     finalize.add_argument("--disposition", required=True)
     finalize.add_argument("--output", required=True)
     finalize.set_defaults(func=finalize_review)
+
+    panel = commands.add_parser("finalize-panel")
+    panel.add_argument("final_reviews", nargs="+")
+    panel.add_argument("--output", required=True)
+    panel.set_defaults(func=finalize_panel)
 
     args = parser.parse_args()
     args.func(args)

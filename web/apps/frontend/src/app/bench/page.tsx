@@ -22,7 +22,7 @@ const metrics = [
 const gates = [
   { label: "336 held-out decisions + v2 commitment", done: true },
   { label: "384-row Terra/Luna held-out core audit", done: true },
-  { label: "Human and expert baselines", done: false },
+  { label: "Balanced 24+12 human baseline — contract frozen, uncollected", done: false },
   { label: "Broader hosted-family matrix", done: false },
   { label: "Two Chinese-developed families in matched local probe", done: true },
   { label: "V1 cued/uncued challenge completed", done: true },
@@ -32,7 +32,7 @@ const gates = [
   { label: "Repeated + hierarchical uncertainty", done: true },
   { label: "Public CI + deployment manifest", done: true },
   { label: "Live repository + production microsite", done: false },
-  { label: "External domain review", done: false },
+  { label: "Two-reviewer practitioner panel — contract frozen, uncollected", done: false },
   { label: "Raw held-out disclosure after contest freeze", done: false },
   { label: "Strategic Hedge Bench public-brand rename", done: true },
 ];

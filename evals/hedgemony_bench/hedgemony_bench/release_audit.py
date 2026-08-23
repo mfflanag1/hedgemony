@@ -12,6 +12,7 @@ from .analysis import relabel_summary_runs, summarize_paths
 from .construct_challenges_v2 import build_construct_v2_commitment
 from .campaign import campaign_metrics
 from .external_validation_rehearsal import build_external_validation_rehearsal
+from .external_validation_contract import build_external_validation_contract
 from .frontier_results import public_receipt, render_frontier_markdown
 from .human_governance import build_governance_audit
 from .local_challenge import (
@@ -75,6 +76,7 @@ IMPLEMENTATION_GLOBS = (
     "OPENAI_REASONING_BUDGET_CONTRACT.json",
     "CLEAN_CHECKOUT_RECEIPT.json",
     "EXTERNAL_VALIDATION_REHEARSAL.json",
+    "EXTERNAL_VALIDATION_CONTRACT.json",
     "HUMAN_GOVERNANCE_AUDIT.json",
     "HUMAN_RESEARCH_GOVERNANCE.md",
     "HUMAN_RESEARCH_GOVERNANCE_TEMPLATE.json",
@@ -159,7 +161,9 @@ def _verify_row_scores(run: dict[str, Any], rows: list[dict[str, Any]]) -> int:
                 _assert_close(
                     row.get("metrics", {}).get(name), value, f"{prefix}:metrics.{name}"
                 )
-            _assert_close(row.get("reward"), rebuilt["campaign_reward"], f"{prefix}:reward")
+            _assert_close(
+                row.get("reward"), rebuilt["campaign_reward"], f"{prefix}:reward"
+            )
             continue
 
         rebuilt_components = component_scores(row.get("completion"), row["answer"])
@@ -172,7 +176,9 @@ def _verify_row_scores(run: dict[str, Any], rows: list[dict[str, Any]]) -> int:
                 f"{prefix}:metrics.{metric_name}",
             )
         rebuilt_reward = overall_reward(row.get("completion"), row["answer"])
-        _assert_close(row.get("overall_reward"), rebuilt_reward, f"{prefix}:overall_reward")
+        _assert_close(
+            row.get("overall_reward"), rebuilt_reward, f"{prefix}:overall_reward"
+        )
         _assert_close(
             row.get("metrics", {}).get("overall_reward"),
             rebuilt_reward,
@@ -192,12 +198,8 @@ def _included_runs(registry: dict[str, Any], track: str | None) -> list[dict[str
 
 
 def _rebuild_summary(package_root: Path, runs: list[dict[str, Any]]) -> dict[str, Any]:
-    summary = summarize_paths(
-        [package_root / run["result_dir"] for run in runs]
-    )
-    display_names = [
-        str(run.get("display_name", run["model"])) for run in runs
-    ]
+    summary = summarize_paths([package_root / run["result_dir"] for run in runs])
+    display_names = [str(run.get("display_name", run["model"])) for run in runs]
     return relabel_summary_runs(summary, display_names)
 
 
@@ -277,7 +279,9 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
                     raise AssertionError(f"protocol mismatch for {run['run_id']}")
                 artifact = run["artifact"]
                 if _sha256(metadata_path) != artifact.get("metadata_sha256"):
-                    raise AssertionError(f"metadata digest mismatch for {run['run_id']}")
+                    raise AssertionError(
+                        f"metadata digest mismatch for {run['run_id']}"
+                    )
                 if _sha256(results_path) != artifact.get("results_sha256"):
                     raise AssertionError(f"results digest mismatch for {run['run_id']}")
                 total_recomputed_rows += _verify_row_scores(run, rows)
@@ -286,9 +290,7 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
                         row
                         for row in rows
                         if row.get("campaign_state", {}).get("turn_index") == 5
-                        and len(
-                            row.get("campaign_state", {}).get("turn_records", [])
-                        )
+                        and len(row.get("campaign_state", {}).get("turn_records", []))
                         == 5
                     ]
                     if len(completed) != len(rows):
@@ -337,7 +339,9 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
         results_path = result_dir / "results.jsonl"
         rows = _load_rows(results_path) if results_path.exists() else []
         if rows or failure["rows_returned"] != 0:
-            raise AssertionError(f"score-bearing serving failure {failure['attempt_id']}")
+            raise AssertionError(
+                f"score-bearing serving failure {failure['attempt_id']}"
+            )
 
     summary_reports = []
     for registry_name, track, summary_json, summary_markdown in REGISTRY_SUMMARIES:
@@ -350,7 +354,10 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
         summary_markdown_path = root / summary_markdown
         from .analysis import render_markdown
 
-        if summary_markdown_path.read_text() != render_markdown(rebuilt).rstrip() + "\n":
+        if (
+            summary_markdown_path.read_text()
+            != render_markdown(rebuilt).rstrip() + "\n"
+        ):
             raise AssertionError(f"stale generated report: {summary_markdown}")
         summary_reports.append(
             {
@@ -414,16 +421,26 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
     rehearsal_path = root / "EXTERNAL_VALIDATION_REHEARSAL.json"
     rehearsal_report = json.loads(rehearsal_path.read_text())
     regenerated_rehearsal = build_external_validation_rehearsal()
-    if rehearsal_report != regenerated_rehearsal or not rehearsal_report[
-        "rehearsal_passed"
-    ]:
+    if (
+        rehearsal_report != regenerated_rehearsal
+        or not rehearsal_report["rehearsal_passed"]
+    ):
         raise AssertionError("stale or failing external-validation rehearsal")
+
+    external_contract_path = root / "EXTERNAL_VALIDATION_CONTRACT.json"
+    external_contract = json.loads(external_contract_path.read_text())
+    if (
+        external_contract != build_external_validation_contract()
+        or external_contract["status"] != "frozen-uncollected"
+    ):
+        raise AssertionError("stale or failing external-validation contract")
 
     governance_path = root / "HUMAN_GOVERNANCE_AUDIT.json"
     governance_report = json.loads(governance_path.read_text())
-    if governance_report != build_governance_audit() or not governance_report[
-        "audit_passed"
-    ]:
+    if (
+        governance_report != build_governance_audit()
+        or not governance_report["audit_passed"]
+    ):
         raise AssertionError("stale or failing human-governance audit")
 
     return {
@@ -471,9 +488,9 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
             "preflight_ceiling_usd": reasoning_budget_contract["cost_controls"][
                 "preflight_ceiling_usd"
             ],
-            "required_authorization_usd": reasoning_budget_contract[
-                "cost_controls"
-            ]["required_authorization_usd"],
+            "required_authorization_usd": reasoning_budget_contract["cost_controls"][
+                "required_authorization_usd"
+            ],
             "contract_sha256": _sha256(reasoning_budget_path),
         },
         "privacy_integrity": {
@@ -486,9 +503,7 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
             "verified": True,
             "technical_audit_passed": naming_report["technical_audit_passed"],
             "release_name_gate_closed": naming_report["release_name_gate_closed"],
-            "public_brand_files": naming_report["impact"]["public_brand_copy"][
-                "files"
-            ],
+            "public_brand_files": naming_report["impact"]["public_brand_copy"]["files"],
             "report_sha256": _sha256(naming_path),
         },
         "external_validation_rehearsal_integrity": {
@@ -497,19 +512,29 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
             "synthetic_participants": rehearsal_report["human_pipeline"][
                 "synthetic_participants_created"
             ],
-            "external_validation_gate_closed": rehearsal_report[
-                "evidence_guardrails"
-            ]["external_validation_gate_closed"],
+            "external_validation_gate_closed": rehearsal_report["evidence_guardrails"][
+                "external_validation_gate_closed"
+            ],
             "external_people_contacted": rehearsal_report["evidence_guardrails"][
                 "external_people_contacted"
             ],
             "report_sha256": _sha256(rehearsal_path),
         },
+        "external_validation_contract_integrity": {
+            "verified": True,
+            "status": external_contract["status"],
+            "human_confirmatory_minimum": external_contract["human_baseline"][
+                "confirmatory_minimum_by_cohort"
+            ],
+            "practitioner_minimum": external_contract["practitioner_panel"][
+                "minimum_unique_reviewers"
+            ],
+            "contract_root_sha256": external_contract["contract_root_sha256"],
+            "report_sha256": _sha256(external_contract_path),
+        },
         "human_governance_integrity": {
             "verified": True,
-            "governance_gate_closed": governance_report[
-                "governance_gate_closed"
-            ],
+            "governance_gate_closed": governance_report["governance_gate_closed"],
             "external_recruitment_authorized": governance_report[
                 "external_recruitment_authorized"
             ],

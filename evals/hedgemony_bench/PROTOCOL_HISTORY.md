@@ -20,9 +20,11 @@ changes were made.
 | Version | Status | Change | Treatment |
 | --- | --- | --- | --- |
 | `hedgemony-human-v1` | superseded before collection | Accepted free-form expertise, arbitrary cohort labels, and lacked an explicit 3+2 completion gate. | Do not recruit or publish v1 packets. |
-| `hedgemony-human-v3` | current, uncollected | Restricts cohort/expertise fields, binds responses to a validated governance receipt and versioned participant information, records prospective consent and exact eligibility attestations, validates timing, rejects ineligible bundles from confirmatory inference, and exposes the target-floor gate. | Use for all human recruitment after the governance gate closes. |
+| `hedgemony-human-v3` | superseded before collection | Added governance-bound consent but retained a 3+2 floor too small for confirmatory human claims. | Use only as historical synthetic-rehearsal provenance. |
+| `hedgemony-human-v4` | current, uncollected | Adds four coordinator-controlled assignment blocks, a 24-generalist/12-domain-expert confirmatory floor, exact block-balance enforcement, and a separately labeled non-confirmatory 3+2 pilot gate. | Use for all human recruitment after the governance gate closes. |
 | `hedgemony-expert-review-v1` | superseded before collection | Did not require completed cross-cutting answers or a machine-bound major-issue disposition. | Do not send v1 packets. |
-| `hedgemony-expert-review-v3` | current, uncollected | Binds review forms to a validated governance receipt and versioned practitioner information, records prospective consent, restricts conflict disclosure, requires complete deidentified substance, publishes item-level issue metadata, and binds final dispositions to the locked summary. Fatal issues require a new blinded review. | Use for all practitioner recruitment after the governance gate closes. |
+| `hedgemony-expert-review-v3` | superseded before collection | Added governance-bound consent but allowed one reviewer to close the practitioner gate. | Use only as historical synthetic-rehearsal provenance. |
+| `hedgemony-expert-review-v4` | current, uncollected | Requires two unique, conflict-free, complementary practitioners, separately blinded packets, governance-bound consent, complete deidentified substance, summary-bound dispositions, and a machine-closed panel gate. Fatal issues require a new blinded review. | Use for all practitioner recruitment after the governance gate closes. |
 
 ## Why v1 scores are not “adjusted”
 

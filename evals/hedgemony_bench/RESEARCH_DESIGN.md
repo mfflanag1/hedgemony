@@ -193,7 +193,9 @@ The benchmark should not support publication-grade frontier, human-comparison, o
 2. Every answer key is regenerated from committed task parameters and passes
    invariant tests. **Met for the frozen synthetic suites.**
 3. At least one national-security or wargaming expert reviews scenario plausibility.
-4. At least five humans complete a representative subset, including at least two domain experts.
+4. At least 36 humans complete the balanced packet: 24 generalists and 12
+   domain experts across four assignment blocks; two complementary,
+   conflict-free practitioners separately complete outcome-blinded reviews.
 5. At least six current model families are tested, including two Chinese-developed models. **Matched origin floor met locally:** two Chinese-developed and two U.S.-developed families completed the challenge; the six-current-family hosted breadth gate remains open.
 6. Scores do not saturate; repeated-rollout rank stability is quantified, and any uncertain ordering is reported rather than forced into a leaderboard.
 7. Paired perturbation results include confidence intervals, not only anecdotes.

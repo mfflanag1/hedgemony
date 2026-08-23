@@ -12,8 +12,14 @@ from .hedgemony_bench import CORE_PROTOCOL_VERSION, SYSTEM_PROMPT, build_dataset
 from .human_governance import PRACTITIONER_INFORMATION, PRACTITIONER_INFORMATION_VERSION
 
 
-EXPERT_PACKET_SCHEMA = "hedgemony-expert-review-v3"
-EXPERT_DISPOSITION_SCHEMA = "hedgemony-expert-disposition-v1"
+EXPERT_PACKET_SCHEMA = "hedgemony-expert-review-v4"
+EXPERT_DISPOSITION_SCHEMA = "hedgemony-expert-disposition-v2"
+EXPERT_PANEL_SCHEMA = "hedgemony-expert-panel-v1"
+PRACTITIONER_REVIEW_TARGET = 2
+PRACTITIONER_EXPERTISE_REQUIREMENTS = {
+    "operations_or_wargaming": ("military operations", "wargaming"),
+    "analysis_or_policy": ("defense analysis", "policy"),
+}
 RUBRIC_DIMENSIONS = (
     "strategic_plausibility",
     "decision_relevance",
@@ -75,7 +81,8 @@ def _sample(rows: list[dict[str, Any]], count: int, seed: int) -> list[dict[str,
 
 
 def make_expert_review_packet(
-    reviewer_code: str, governance_record_sha256: str,
+    reviewer_code: str,
+    governance_record_sha256: str,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Create a reproducible result-blinded packet, private key, and rating form."""
     normalized_code = reviewer_code.strip()
@@ -84,7 +91,10 @@ def make_expert_review_packet(
     if (
         not isinstance(governance_record_sha256, str)
         or len(governance_record_sha256) != 64
-        or any(character not in "0123456789abcdef" for character in governance_record_sha256)
+        or any(
+            character not in "0123456789abcdef"
+            for character in governance_record_sha256
+        )
     ):
         raise ValueError("governance_record_sha256 must be a lowercase SHA-256 digest")
     reviewer_id = _digest(f"{EXPERT_PACKET_SCHEMA}|{normalized_code}")[:16]
@@ -117,7 +127,9 @@ def make_expert_review_packet(
     for item_type, row in selected:
         episode_id = str(row["info"]["episode_id"])
         item_id = _digest(f"item|{reviewer_id}|{episode_id}")[:12]
-        instructions = SYSTEM_PROMPT if item_type == "controlled" else CAMPAIGN_SYSTEM_PROMPT
+        instructions = (
+            SYSTEM_PROMPT if item_type == "controlled" else CAMPAIGN_SYSTEM_PROMPT
+        )
         question = str(row["question"])
         public_items.append(
             {
@@ -201,7 +213,9 @@ def validate_expert_review(
         ):
             raise ValueError("governance record mismatch")
     if packet.get("practitioner_information") != PRACTITIONER_INFORMATION:
-        raise ValueError("practitioner information does not match the installed protocol")
+        raise ValueError(
+            "practitioner information does not match the installed protocol"
+        )
     if form.get("practitioner_information_version") != PRACTITIONER_INFORMATION_VERSION:
         raise ValueError("practitioner information version mismatch")
     public_items = packet.get("items", [])
@@ -240,14 +254,20 @@ def validate_expert_review(
         raise ValueError("every cross-cutting response must be completed")
 
     source_rows = {
-        str(row["info"]["episode_id"]):
-        ("controlled", SYSTEM_PROMPT, str(row["question"]))
+        str(row["info"]["episode_id"]): (
+            "controlled",
+            SYSTEM_PROMPT,
+            str(row["question"]),
+        )
         for row in build_dataset()
     }
     source_rows.update(
         {
-            str(row["info"]["episode_id"]):
-            ("campaign-opening", CAMPAIGN_SYSTEM_PROMPT, str(row["question"]))
+            str(row["info"]["episode_id"]): (
+                "campaign-opening",
+                CAMPAIGN_SYSTEM_PROMPT,
+                str(row["question"]),
+            )
             for row in build_campaign_dataset()
         }
     )
@@ -262,7 +282,10 @@ def validate_expert_review(
             raise ValueError("assignment key item binding is invalid")
         expected_type, expected_instructions, expected_question = source
         public_item = public_by_id[item_id]
-        if key_item.get("item_type") != expected_type or public_item.get("item_type") != expected_type:
+        if (
+            key_item.get("item_type") != expected_type
+            or public_item.get("item_type") != expected_type
+        ):
             raise ValueError("review item type does not match source")
         if public_item.get("instructions") != expected_instructions:
             raise ValueError("review instructions do not match the installed benchmark")
@@ -270,14 +293,20 @@ def validate_expert_review(
             raise ValueError("review question does not match the installed benchmark")
         expected_hash = _digest(expected_instructions + "\n\n" + expected_question)
         if public_item.get("prompt_sha256") != expected_hash:
-            raise ValueError("review prompt hash does not match the installed benchmark")
+            raise ValueError(
+                "review prompt hash does not match the installed benchmark"
+            )
 
     medians: dict[str, float] = {}
     for dimension in RUBRIC_DIMENSIONS:
         values = []
         for rating in ratings:
             value = rating.get(dimension)
-            if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= 5:
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, int)
+                or not 1 <= value <= 5
+            ):
                 raise ValueError(f"{dimension} ratings must be integers from 1 to 5")
             values.append(value)
         ordered = sorted(values)
@@ -287,12 +316,15 @@ def validate_expert_review(
         has_low_rating = any(rating[dimension] < 3 for dimension in RUBRIC_DIMENSIONS)
         severity = rating.get("severity_if_below_3")
         if has_low_rating and severity not in ISSUE_SEVERITIES:
-            raise ValueError("every rating below 3 requires fatal, major, or minor severity")
+            raise ValueError(
+                "every rating below 3 requires fatal, major, or minor severity"
+            )
         if not has_low_rating and severity is not None:
-            raise ValueError("severity_if_below_3 must be null when all ratings are at least 3")
+            raise ValueError(
+                "severity_if_below_3 must be null when all ratings are at least 3"
+            )
         if has_low_rating and (
-            not isinstance(rating.get("comment"), str)
-            or not rating["comment"].strip()
+            not isinstance(rating.get("comment"), str) or not rating["comment"].strip()
         ):
             raise ValueError("every rating below 3 requires a substantive comment")
 
@@ -314,17 +346,21 @@ def validate_expert_review(
     return {
         "schema_version": EXPERT_PACKET_SCHEMA,
         "reviewer_id": packet["reviewer_id"],
+        "governance_record_sha256": packet["governance_record_sha256"],
         "expertise_category": form["expertise_category"],
         "experience_band": form["experience_band"],
         "conflict_category": form["conflict_category"],
         "median_ratings": medians,
-        "cross_cutting": {name: cross_cutting[name].strip() for name in CROSS_CUTTING_QUESTIONS},
+        "cross_cutting": {
+            name: cross_cutting[name].strip() for name in CROSS_CUTTING_QUESTIONS
+        },
         "issues": issues,
         "fatal_items_requiring_new_blinded_review": fatal_items,
         "unresolved_fatal": bool(fatal_items),
         "major_items_requiring_disposition": major_items,
         "numeric_gate_passes": numeric_gate_passes,
-        "gate_passes_pending_major_disposition": numeric_gate_passes and not fatal_items,
+        "gate_passes_pending_major_disposition": numeric_gate_passes
+        and not fatal_items,
     }
 
 
@@ -372,20 +408,29 @@ def finalize_expert_review(
         raise ValueError("dispositions must be a list")
     expected_ids = list(review_summary.get("major_items_requiring_disposition", []))
     received_ids = [str(entry.get("item_id")) for entry in entries]
-    if len(received_ids) != len(set(received_ids)) or set(received_ids) != set(expected_ids):
+    if len(received_ids) != len(set(received_ids)) or set(received_ids) != set(
+        expected_ids
+    ):
         raise ValueError("dispositions must cover exactly the major review items")
     for entry in entries:
         decision = entry.get("decision")
         if decision not in {"fixed", "not_adopted_with_rationale"}:
-            raise ValueError("major disposition decision must be fixed or not_adopted_with_rationale")
-        if not isinstance(entry.get("rationale"), str) or not entry["rationale"].strip():
+            raise ValueError(
+                "major disposition decision must be fixed or not_adopted_with_rationale"
+            )
+        if (
+            not isinstance(entry.get("rationale"), str)
+            or not entry["rationale"].strip()
+        ):
             raise ValueError("every major disposition requires a rationale")
         if decision == "fixed" and (
             not isinstance(entry.get("change_reference"), str)
             or not entry["change_reference"].strip()
             or entry.get("reviewer_followup_confirmed") is not True
         ):
-            raise ValueError("fixed major issues require a change reference and reviewer follow-up")
+            raise ValueError(
+                "fixed major issues require a change reference and reviewer follow-up"
+            )
     publication_ready = disposition.get("change_log_ready_for_publication") is True
     gate_closed = (
         review_summary.get("numeric_gate_passes") is True
@@ -395,7 +440,12 @@ def finalize_expert_review(
     return {
         "schema_version": EXPERT_DISPOSITION_SCHEMA,
         "reviewer_id": review_summary["reviewer_id"],
+        "governance_record_sha256": review_summary["governance_record_sha256"],
         "review_summary_sha256": expected_digest,
+        "expertise_category": review_summary["expertise_category"],
+        "experience_band": review_summary["experience_band"],
+        "conflict_category": review_summary["conflict_category"],
+        "median_ratings": review_summary["median_ratings"],
         "numeric_gate_passes": review_summary.get("numeric_gate_passes") is True,
         "fatal_items_requiring_new_blinded_review": review_summary.get(
             "fatal_items_requiring_new_blinded_review", []
@@ -403,4 +453,86 @@ def finalize_expert_review(
         "major_dispositions": entries,
         "change_log_ready_for_publication": publication_ready,
         "external_review_gate_closed": gate_closed,
+    }
+
+
+def finalize_expert_panel(final_reviews: list[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate independent blinded reviews into the publication panel gate."""
+    if not final_reviews:
+        raise ValueError("provide at least one finalized practitioner review")
+    for review in final_reviews:
+        if review.get("schema_version") != EXPERT_DISPOSITION_SCHEMA:
+            raise ValueError("unsupported finalized practitioner-review schema")
+        medians = review.get("median_ratings")
+        if not isinstance(medians, dict) or set(medians) != set(RUBRIC_DIMENSIONS):
+            raise ValueError("finalized review is missing rubric medians")
+        if any(
+            isinstance(medians[name], bool)
+            or not isinstance(medians[name], (int, float))
+            or not 1 <= float(medians[name]) <= 5
+            for name in RUBRIC_DIMENSIONS
+        ):
+            raise ValueError("finalized rubric medians must be numeric from 1 to 5")
+    reviewer_ids = [str(review.get("reviewer_id")) for review in final_reviews]
+    if len(reviewer_ids) != len(set(reviewer_ids)):
+        raise ValueError("practitioner panel cannot contain a duplicate reviewer")
+    governance_receipts = {
+        str(review.get("governance_record_sha256")) for review in final_reviews
+    }
+    if (
+        len(governance_receipts) != 1
+        or len(next(iter(governance_receipts))) != 64
+        or any(
+            character not in "0123456789abcdef"
+            for character in next(iter(governance_receipts))
+        )
+    ):
+        raise ValueError("practitioner panel must share one governance receipt")
+    expertise_categories = {
+        str(review.get("expertise_category")) for review in final_reviews
+    }
+    expertise_coverage = {
+        name: any(category in accepted for category in expertise_categories)
+        for name, accepted in PRACTITIONER_EXPERTISE_REQUIREMENTS.items()
+    }
+    independent_reviews = all(
+        review.get("conflict_category") == "none" for review in final_reviews
+    )
+    individual_gates_pass = all(
+        review.get("external_review_gate_closed") is True for review in final_reviews
+    )
+    panel_medians = {}
+    for dimension in RUBRIC_DIMENSIONS:
+        values = sorted(
+            float(review["median_ratings"][dimension]) for review in final_reviews
+        )
+        midpoint = len(values) // 2
+        panel_medians[dimension] = (
+            values[midpoint]
+            if len(values) % 2
+            else (values[midpoint - 1] + values[midpoint]) / 2
+        )
+    panel_gate_closed = all(
+        (
+            len(final_reviews) >= PRACTITIONER_REVIEW_TARGET,
+            independent_reviews,
+            all(expertise_coverage.values()),
+            individual_gates_pass,
+        )
+    )
+    return {
+        "schema_version": EXPERT_PANEL_SCHEMA,
+        "governance_record_sha256": next(iter(governance_receipts)),
+        "minimum_reviewers": PRACTITIONER_REVIEW_TARGET,
+        "reviewer_count": len(final_reviews),
+        "unique_reviewer_ids": reviewer_ids,
+        "all_reviewers_conflict_free": independent_reviews,
+        "expertise_coverage": expertise_coverage,
+        "individual_review_gates_pass": individual_gates_pass,
+        "panel_median_ratings": panel_medians,
+        "final_review_sha256": [
+            _digest(json.dumps(review, sort_keys=True, separators=(",", ":")))
+            for review in final_reviews
+        ],
+        "practitioner_panel_gate_closed": panel_gate_closed,
     }

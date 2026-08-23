@@ -4,7 +4,15 @@
 
 This review asks whether Strategic Hedge Bench presents strategically intelligible choices, not whether its synthetic probabilities predict real conflicts. The reviewer should assess scenario plausibility, decision relevance, and scoring clarity before seeing any model results.
 
-Target at least one reviewer with professional national-security analysis, defense planning, military operations, wargaming, or closely related experience. Record only a coarse expertise category, years-of-experience band, and conflict category; do not collect a free-form biography or publish the reviewer's identity without explicit permission.
+Target at least two conflict-free reviewers with complementary experience: at
+least one in military operations or wargaming and at least one in defense
+analysis or policy. Each completes a separately sampled, outcome-blinded packet.
+Record only a coarse expertise category, years-of-experience band, and conflict
+category; do not collect a free-form biography or publish identity without
+explicit permission.
+
+The exact panel requirement and claim boundaries are frozen in
+[`EXTERNAL_VALIDATION_CONTRACT.json`](EXTERNAL_VALIDATION_CONTRACT.json).
 
 ## Materials and blinding
 
@@ -77,12 +85,17 @@ Cross-cutting questions:
 
 ## Preregistered disposition
 
-The external-review gate closes only when:
+Each individual review gate closes only when:
 
 - the median rating is at least 4 on each rubric dimension;
 - no sampled item has an unresolved `fatal` issue;
 - every `major` issue is fixed or accompanied by a written rationale for non-adoption; and
 - the final repository publishes a deidentified review summary and a change log.
+
+The practitioner-panel gate additionally requires at least two unique reviewers,
+no disclosed prior-project or other relevant conflict for either reviewer, both
+complementary expertise groups, one shared governance receipt, and every
+individual gate closed. One favorable review cannot close the publication gate.
 
 Every cross-cutting question must be answered, even if the answer is “none.” A
 rating below 3 requires both a severity and a substantive comment. After
@@ -132,4 +145,13 @@ PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/expert_rev
   --summary expert-data/ER-001/review-summary.json \
   --disposition expert-data/ER-001/disposition.json \
   --output expert-data/ER-001/final-review-gate.json
+```
+
+After separately finalizing both reviews, compute the panel gate:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/expert_review.py finalize-panel \
+  expert-data/ER-001/final-review-gate.json \
+  expert-data/ER-002/final-review-gate.json \
+  --output expert-data/practitioner-panel-gate.json
 ```

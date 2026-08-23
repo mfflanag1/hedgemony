@@ -15,12 +15,9 @@ from hedgemony_bench.scoring import expected_loss, execution_rates, legal_action
 class HumanBaselineTests(unittest.TestCase):
     GOVERNANCE_HASH = "a" * 64
 
-    def _oracle_bundle(self, code, cohort="generalist"):
-        packet, key = make_human_packet(code)
-        rows = {
-            str(row["info"]["episode_id"]): row
-            for row in build_dataset()
-        }
+    def _oracle_bundle(self, code, cohort="generalist", assignment_block=0):
+        packet, key = make_human_packet(code, assignment_block)
+        rows = {str(row["info"]["episode_id"]): row for row in build_dataset()}
         responses = []
         for item in key["items"]:
             source = rows[item["episode_id"]]
@@ -46,11 +43,15 @@ class HumanBaselineTests(unittest.TestCase):
             "schema_version": packet["schema_version"],
             "protocol_version": packet["protocol_version"],
             "participant_id": packet["participant_id"],
-            "participant_information_version": packet["participant_information_version"],
+            "participant_information_version": packet[
+                "participant_information_version"
+            ],
             "governance_record_sha256": self.GOVERNANCE_HASH,
             "cohort": cohort,
             "expertise_category": (
-                "defense analysis" if cohort == "domain-expert" else "general quantitative"
+                "defense analysis"
+                if cohort == "domain-expert"
+                else "general quantitative"
             ),
             "confirmatory_attestations": {
                 "informed_consent_and_deidentified_publication": True,
@@ -64,8 +65,8 @@ class HumanBaselineTests(unittest.TestCase):
         return score_human_responses(packet, key, response_bundle)
 
     def test_assignment_is_balanced_deterministic_and_blinded(self):
-        packet, key = make_human_packet("HB-TEST-001")
-        repeated_packet, repeated_key = make_human_packet("HB-TEST-001")
+        packet, key = make_human_packet("HB-TEST-001", 2)
+        repeated_packet, repeated_key = make_human_packet("HB-TEST-001", 2)
         self.assertEqual(packet, repeated_packet)
         self.assertEqual(key, repeated_key)
         self.assertEqual(len(packet["items"]), 12)
@@ -77,10 +78,18 @@ class HumanBaselineTests(unittest.TestCase):
             )
             for item in key["items"]
         ]
-        self.assertEqual({condition: conditions.count(condition) for condition in CONDITIONS},
-                         {condition: 3 for condition in CONDITIONS})
+        self.assertEqual(
+            {condition: conditions.count(condition) for condition in CONDITIONS},
+            {condition: 3 for condition in CONDITIONS},
+        )
         public_packet = json.dumps(packet)
-        for leaked in ("episode_id", "pair_id", "salience_trap", "named-neutral", "anonymized"):
+        for leaked in (
+            "episode_id",
+            "pair_id",
+            "salience_trap",
+            "named-neutral",
+            "anonymized",
+        ):
             self.assertNotIn(leaked, public_packet)
 
     def test_oracle_human_bundle_scores_with_model_grader(self):
@@ -96,9 +105,7 @@ class HumanBaselineTests(unittest.TestCase):
             self._oracle_bundle("HB-SUMMARY-2", "generalist"),
             self._oracle_bundle("HB-SUMMARY-3", "domain-expert"),
         ]
-        summary = summarize_human_results(
-            bundles, bootstrap_samples=200, seed=7
-        )
+        summary = summarize_human_results(bundles, bootstrap_samples=200, seed=7)
         self.assertEqual(summary["participant_count"], 3)
         self.assertEqual(summary["underlying_cell_count"], 12)
         self.assertEqual(summary["cohorts"]["generalist"]["participant_count"], 2)
@@ -107,23 +114,35 @@ class HumanBaselineTests(unittest.TestCase):
         self.assertGreater(summary["cohorts"]["all"]["metrics"]["reward"]["mean"], 0.8)
         self.assertFalse(summary["confirmatory_gate"]["passes"])
 
-    def test_summary_gate_requires_three_generalists_and_two_domain_experts(self):
+    def test_summary_gate_requires_balanced_24_plus_12_confirmatory_cohort(self):
         bundles = [
-            self._oracle_bundle(f"HB-GATE-G-{index}", "generalist")
-            for index in range(3)
+            self._oracle_bundle(
+                f"HB-GATE-G-{index}", "generalist", assignment_block=index % 4
+            )
+            for index in range(24)
         ] + [
-            self._oracle_bundle(f"HB-GATE-E-{index}", "domain-expert")
-            for index in range(2)
+            self._oracle_bundle(
+                f"HB-GATE-E-{index}", "domain-expert", assignment_block=index % 4
+            )
+            for index in range(12)
         ]
         summary = summarize_human_results(bundles, bootstrap_samples=20, seed=9)
         self.assertTrue(summary["confirmatory_gate"]["passes"])
+        self.assertTrue(summary["confirmatory_gate"]["assignment_balance_passes"])
         self.assertEqual(
             summary["confirmatory_gate"]["observed_participants_by_cohort"],
-            {"generalist": 3, "domain-expert": 2},
+            {"generalist": 24, "domain-expert": 12},
+        )
+        self.assertEqual(
+            summary["confirmatory_gate"]["observed_assignment_blocks_by_cohort"],
+            {
+                "generalist": {"0": 6, "1": 6, "2": 6, "3": 6},
+                "domain-expert": {"0": 3, "1": 3, "2": 3, "3": 3},
+            },
         )
 
     def test_free_text_expertise_and_ineligible_bundle_are_rejected(self):
-        packet, key = make_human_packet("HB-TEST-PRIVACY")
+        packet, key = make_human_packet("HB-TEST-PRIVACY", 0)
         rows = [
             {
                 "item_id": item["item_id"],
@@ -136,7 +155,9 @@ class HumanBaselineTests(unittest.TestCase):
             "schema_version": packet["schema_version"],
             "protocol_version": packet["protocol_version"],
             "participant_id": packet["participant_id"],
-            "participant_information_version": packet["participant_information_version"],
+            "participant_information_version": packet[
+                "participant_information_version"
+            ],
             "governance_record_sha256": self.GOVERNANCE_HASH,
             "cohort": "generalist",
             "expertise_category": "My employer and job title",
@@ -166,12 +187,14 @@ class HumanBaselineTests(unittest.TestCase):
             summarize_human_results([bundle, bundle], bootstrap_samples=10)
 
     def test_scorer_rejects_tampered_packet_and_assignment_key(self):
-        packet, key = make_human_packet("HB-TEST-TAMPER")
+        packet, key = make_human_packet("HB-TEST-TAMPER", 0)
         responses = {
             "schema_version": packet["schema_version"],
             "protocol_version": packet["protocol_version"],
             "participant_id": packet["participant_id"],
-            "participant_information_version": packet["participant_information_version"],
+            "participant_information_version": packet[
+                "participant_information_version"
+            ],
             "governance_record_sha256": self.GOVERNANCE_HASH,
             "cohort": "generalist",
             "expertise_category": "general quantitative",
@@ -199,6 +222,11 @@ class HumanBaselineTests(unittest.TestCase):
         tampered_key["items"][1]["episode_id"] = first_episode
         with self.assertRaisesRegex(ValueError, "item binding"):
             score_human_responses(packet, tampered_key, responses)
+
+        tampered_block = deepcopy(key)
+        tampered_block["assignment_block"] = 1
+        with self.assertRaisesRegex(ValueError, "assignment_block"):
+            score_human_responses(packet, tampered_block, responses)
 
 
 if __name__ == "__main__":

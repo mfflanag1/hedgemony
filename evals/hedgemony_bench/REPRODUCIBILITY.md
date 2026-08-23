@@ -49,10 +49,21 @@ PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/external_validation_rehearsal.py --check
 ```
 
-The receipt tests the exact 3+2 human gate, ineligible-participant rejection,
+The receipt tests the exact balanced 24+12 human gate, four-block assignment,
+ineligible-participant rejection, two-reviewer expertise/conflict coverage,
 blinding, major-issue disposition, and fatal-issue stop. It deliberately reports
 that no external person was contacted and no human or practitioner evidence was
 collected.
+
+Verify the preregistered 24+12 human design, four assignment blocks,
+performance-independent stopping rule, and two-reviewer practitioner panel:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/freeze_external_validation.py --check
+```
+
+This is a frozen collection contract, not evidence that collection occurred.
 
 Verify that the public governance template remains non-authorizing, the
 participant/practitioner information remains versioned, and Codex has not
