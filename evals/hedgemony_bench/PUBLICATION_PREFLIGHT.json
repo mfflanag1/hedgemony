@@ -10,14 +10,14 @@
     "release_branch_remote_exists": false
   },
   "release_delta": {
-    "verified_commit": "5eb8b1b1e4c22cf9cb721e504208ce5a0af733c3",
+    "verified_commit": "0cbd400d6cb4ee19247de038cbdb91b17ef97b92",
     "base_is_ancestor": true,
-    "commits_ahead": 38,
+    "commits_ahead": 40,
     "changed_files": 273,
-    "added_lines": 42522,
+    "added_lines": 42609,
     "deleted_lines": 0,
-    "changed_blob_bytes": 28946438,
-    "path_manifest_sha256": "bf9a043501d4d260178ae39ea7dcc85bcab89894f8e7e5066bfa9ca807f90240",
+    "changed_blob_bytes": 28950384,
+    "path_manifest_sha256": "94e5b2d1a6c4120ef3ae91f6dd64d7b6f2e3a9474e5dabb91549312f45ad469f",
     "category_counts": {
       "benchmark_package": 266,
       "microsite": 4,
@@ -72,10 +72,10 @@
   "integrity": {
     "scope_passed": true,
     "privacy_audit_passed": true,
-    "privacy_audit_sha256": "d2a5ae7fb78264e07790c8cb42f7daf37781f78d581a096fac230d9b8af4d5ba",
-    "public_tree_content_root_sha256": "f4635a6b08f108045277e51a38bd7d1f716d13e8df6a75a5890432c7eef5a2ee",
+    "privacy_audit_sha256": "85cb40c81835556bdfd8c8689c6164705e6e611627322453f85067dedba0a8c2",
+    "public_tree_content_root_sha256": "806a2a7ce026895019f657303692f06e82abaa47a591a6b17ac3f74fe8390e13",
     "release_audit_passed": true,
-    "release_audit_sha256": "cc1082b19d0fbdf8bcec0196889714db167a2d5a194290626149978d6d6eaa92",
+    "release_audit_sha256": "48ec265971bc6feda34db578f5f6178596975f97a2b517f50647141400c62880",
     "score_rows_recomputed": 2128,
     "committed_tree_only": true,
     "worktree_changes_cannot_enter_without_a_new_commit_and_preflight": true
@@ -87,8 +87,7 @@
     "microsite_deployed": false
   },
   "blocking_gates": [
-    "explicit publication and deployment approval",
-    "owner naming decision or documented clearance"
+    "explicit publication and deployment approval"
   ],
   "technical_preflight_passed": true,
   "publication_gate_closed": false
