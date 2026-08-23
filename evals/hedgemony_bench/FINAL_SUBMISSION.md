@@ -30,6 +30,12 @@ The five-minute path is deliberate: play one decision, reveal the deterministic 
 
 ## Broader ChinaTalk contest: recommended first-round pitch
 
+**Name:** `[CONTRIBUTOR NAME]`
+
+**Email (optional):** `[EMAIL OR LEAVE BLANK]`
+
+**LinkedIn/personal site/prior work:** `[REQUIRED URL]`
+
 **Title:** **The AI That Knew the Odds and Still Made the Wrong Move**
 
 **Pitch (under 300 words):**
@@ -45,6 +51,12 @@ The existing evidence already gives the story a sharp opening. In 29 of 48 match
 The benchmark, raw traces, deterministic scorer, release audit, interactive, precommitted Terra/Luna pilot, and four-family local prompt ablation are implemented. A commissioned version would broaden the provider matrix while keeping one-pass, repeated, local, and hosted evidence explicitly separate.
 
 The completed public challenge defeats four policies frozen before model output. Disclosed post-hoc audits found marginal-gain and pair-aware arithmetic easy, so an uncollected v2 suite was frozen against fourteen stronger shortcuts.
+
+**Work interest:** `[FULL TIME / PART TIME / NO, JUST WANNA SUBMIT FOR THIS CONTEST]`
+
+**Optional anonymity/employment context:** `[LEAVE BLANK UNLESS APPLICABLE]`
+
+**Optional Chinese level:** `[BEGINNER / SERIOUSLY STUDIED FOR YEARS / APPROACHING TRUE FLUENCY-NATIVE / LEAVE BLANK]`
 
 ## Non-negotiable claim boundary
 

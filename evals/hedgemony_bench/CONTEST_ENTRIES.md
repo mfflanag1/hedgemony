@@ -7,9 +7,12 @@ This file keeps the two ChinaTalk contests separate. The evaluation contest asks
 
 ## Form audit status
 
-The evaluation form was rechecked on August 21, 2026. The broader Fillout fields were last interactively audited on August 10, 2026 and must be rechecked at submission time.
+Both live forms were rechecked read-only on August 23, 2026. They remained open;
+no field was filled and no response was submitted. The broader brief gives no
+time-of-day or time-zone cutoff, so availability should not be assumed beyond
+August 23.
 
-The evaluation form requires contributor name, email, a two-sentence publication bio, title, approximately 150-word abstract, public microsite URL, GitHub URL, and work-interest preference; LinkedIn is optional. The first-round form requires name, a prior-work or personal-site link, Pitch 1 title and description, and work-interest preference; email, Pitches 2–3, anonymity/employment context, and Chinese level are optional. Pitch 1 explicitly asks what the idea is, why it matters, what the finished project looks like, and what would help execute it.
+The evaluation form requires contributor name, email, a two-sentence publication bio, title, approximately 150-word abstract, public microsite URL, GitHub URL, and one of `Yes, full time`, `Yes, part time`, or `No thanks`; LinkedIn is optional. The first-round form requires name, a LinkedIn/personal-site/prior-work link, Pitch 1 title and description, and one of `Full time`, `Part time`, or `No, just wanna submit for this contest`; email, Pitches 2–3, anonymity/employment context, and Chinese level are optional. Pitch 1 explicitly asks what the idea is, why it matters, what the finished project looks like, and what would help execute it.
 
 | Gate | Evaluation contest | Broader contest |
 | --- | --- | --- |
@@ -25,11 +28,11 @@ The referenced GitHub repository is public, but the benchmark directory is not y
 
 ### Title
 
-**HedgemonyBench: Can Frontier Models Hedge?**
+**HedgemonyBench: Can AI Turn Warnings into Executable Strategy?**
 
 ### Form-ready abstract (150 words)
 
-Models can calculate the odds and still fail to produce an executable strategy. HedgemonyBench is a playable evaluation of national-security decisions under uncertainty. Each episode gives a model three warnings, intelligence, six responses, and nine resource points. The model must forecast which threats will materialize and commit a legal portfolio before uncertainty resolves. Deterministic rules score forecasting, expected loss, worst-case regret, and exact execution—without an LLM judge. Matched versions change geopolitical names and rhetorical vividness while holding every strategic quantity fixed; five-turn campaigns add readiness depletion and delayed investment. In a matched local screen, three model families produced valid forecasts and admissible actions on 29 of 48 shared cases, yet all three misreported the budget, making their plans unexecutable. The release includes an installable Verifiers environment, prompt manifest, raw traces, repeated-rollout analysis, and a five-minute interactive. It maps where models help, where they fail, and what users must verify.
+Models can calculate the odds and still fail to produce executable strategy. HedgemonyBench tests strategic decisions under uncertainty: forecast three threats, choose responses, and reconcile a resource budget before uncertainty resolves. Deterministic rules score calibration, expected loss, worst-case regret, and execution without an LLM judge. In a 384-row held-out pilot, Terra scored 0.913 at high effort and 0.909 at low effort. Luna scored 0.794 at high effort versus 0.888 at low because twelve high-effort requests returned no final answer. A frozen 1,152-attempt local challenge crossed cued and uncued prompts with two Chinese-developed and two U.S.-developed families. Gemma fell 0.146 without thesis-like guidance; Qwen and Llama effects were unresolved, while DeepSeek produced no scoreable JSON. The release includes an installable Verifiers environment, cryptographic commitments, hierarchical uncertainty, weight sensitivity, audited artifacts, and a decision demo that shows where model advice needs independent operational verification.
 
 The evaluation form additionally requires contributor name(s), email, an optional LinkedIn URL, a two-sentence publication bio, the deployed microsite URL, the GitHub URL, and work-interest preference. Do not submit placeholders for those identity and deployment fields.
 
@@ -72,9 +75,19 @@ The form permits up to three first-round ideas. These are deliberately three edi
 
 The required first-round fields are name, a link to prior work, Pitch 1 title, a description of at most 300 words, and work-interest preference. Email is optional on the current form; Pitches 2 and 3, an anonymity/employment note, and Chinese level are optional. Every description below is within the stated 300-word ceiling.
 
-### Idea 1 — The model that knew the odds and still made the wrong move
+### Idea 1 — The AI That Knew the Odds and Still Made the Wrong Move
 
-I propose an interactive ChinaTalk investigation built around HedgemonyBench, a strategic decision game that separates what an AI believes from what it actually chooses. Readers and leading Western- and Chinese-developed models receive the same simultaneous warning signals, public evidence, response costs, and scarce defense budget; they must forecast which threats are real and commit a portfolio before the answer is revealed. The article would show why benchmark “intelligence” can be a Potemkin capability: a model may calculate the right probabilities but select an incoherent response, miscount its reserve, overreact to vivid prose, or fail to produce a usable answer under a real output limit. Readers could play several cases, compare their choices with the models, then inspect a transparent loss calculation rather than an LLM judge's opinion. The finished package would combine reported analysis, an open benchmark, raw auditable results, and a polished interactive explaining exactly when a situation-room user should trust, verify, or ignore model advice. The benchmark, data pipeline, local results, and interactive already exist. To execute the definitive comparison, I would benefit from a modest frontier-API budget and introductions to one or two wargaming practitioners for outcome-blinded review.
+What if the most dangerous failure in AI-assisted strategy is not a bad prediction, but a good prediction that never becomes an executable plan?
+
+I propose an interactive ChinaTalk investigation built around HedgemonyBench, a strategic decision game that separates what an AI believes from what it actually chooses. Readers and leading Chinese- and Western-developed models receive the same simultaneous warnings, public intelligence evidence, response costs, and nine-point defense budget. They must estimate which threats are real and commit a portfolio before the answer is revealed.
+
+The piece would let readers play a five-minute case, compare their decision with recorded model traces, and inspect a transparent loss calculation rather than an LLM judge's opinion. It would then widen into analysis of when models should be trusted for forecasting, when their resource recommendations require verification, and when operational constraints make apparently intelligent advice unusable.
+
+The existing evidence already gives the story a sharp opening. In 29 of 48 matched cases, three unrelated local model families all produced valid forecasts and admissible action sets, then independently misstated their remaining budget and made the plans unexecutable. Across 600 five-turn decisions, only 5.2% of turns applied any active policy; the apparent winner mostly remained legally inactive. A separately analyzed Qwen3 extension shows that the intention–execution gap crosses developer origin, without pretending differently elicited models belong in one ranking.
+
+The benchmark, raw traces, deterministic scorer, release audit, interactive, precommitted Terra/Luna pilot, and four-family local prompt ablation are implemented. A commissioned version would broaden the provider matrix while keeping one-pass, repeated, local, and hosted evidence explicitly separate.
+
+The completed public challenge defeats four policies frozen before model output. Disclosed post-hoc audits found marginal-gain and pair-aware arithmetic easy, so an uncollected v2 suite was frozen against fourteen stronger shortcuts.
 
 ### Idea 2 — Do Chinese and Western models see the same crisis?
 

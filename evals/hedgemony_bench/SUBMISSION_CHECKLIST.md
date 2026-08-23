@@ -50,7 +50,7 @@ not mean an approval-gated action has occurred.
 - [ ] Choose whether to submit the optional broader-contest pitch in `FINAL_SUBMISSION.md`.
 - [ ] Supply name, prior-work link, work-interest preference, and any optional employment/language context.
 - [ ] Paste the title and sub-300-word pitch exactly; do not replace the local-screen language with frontier claims.
-- [ ] Review the live Fillout form once more for changed fields before submitting.
+- [x] Recheck the live Fillout and evaluation forms read-only on August 23; confirm both remained open and reconcile exact required fields/options without entering data.
 
 ## Before September 1 — evaluation contest
 

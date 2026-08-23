@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "405df1a97a1cdf7908ea426ad73e566f63d8a4f0307844d6811b522b7984e906",
+    "root_sha256": "830d3df010b9368a9fbebee67c288b5148c3c7540eeac0b05f3992948868761d",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -86,7 +86,7 @@
       },
       {
         "path": "FINAL_SUBMISSION.md",
-        "sha256": "717c047e4c63ae494f27a0d8ed826bc967a511fa15f80bb686660249b1213960"
+        "sha256": "99408ea109d3bb18eeb4d3bd0757d69fb81fc6b214437c3a25831941180d7fd4"
       },
       {
         "path": "FRONTIER_RUNBOOK.md",
@@ -130,7 +130,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "f5a330b4ccb4652cd16ae520a227ecc9328d1824f046cc3c1fe7b2b46ac56d38"
+        "sha256": "1d85f6437fcad6d8e3d9a195bd4c75231f6c80998cf282b10d0e020a59334299"
       },
       {
         "path": "PUBLICATION_RUNBOOK.md",
@@ -146,7 +146,7 @@
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "ae05cabcb7b16b9b217fd660691d8caf08751700f2ad0caa01b0233fff25ad72"
+        "sha256": "68aeeddc8bb41f5650c5446009c9634c54d7a847f04ee957f1d5fbe25c065f5f"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
@@ -486,7 +486,7 @@
       },
       {
         "path": "tests/test_documentation.py",
-        "sha256": "47d4aac6ba140b13c8c694d855fb577fe416f2db826d5147d89ee576f4f816d2"
+        "sha256": "2cb5c14f85ab6226deca2d178e8d34450270c52ab10d8c23c470491400dc78a8"
       },
       {
         "path": "tests/test_expert_review.py",
@@ -579,7 +579,7 @@
     "verified": true,
     "files_scanned": 252,
     "findings": 0,
-    "report_sha256": "f5a330b4ccb4652cd16ae520a227ecc9328d1824f046cc3c1fe7b2b46ac56d38"
+    "report_sha256": "1d85f6437fcad6d8e3d9a195bd4c75231f6c80998cf282b10d0e020a59334299"
   },
   "zero_row_serving_failures": {
     "verified": true,

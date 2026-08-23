@@ -53,9 +53,46 @@ class DocumentationTests(unittest.TestCase):
     def test_recommended_broader_contest_pitch_stays_within_300_words(self):
         text = (PACKAGE_ROOT / "FINAL_SUBMISSION.md").read_text()
         pitch = text.split("**Pitch (under 300 words):**\n\n", 1)[1].split(
-            "\n\n## Non-negotiable", 1
+            "\n\n**Work interest:**", 1
         )[0]
         self.assertLessEqual(len(_words(pitch)), 300)
+
+    def test_live_form_audit_and_canonical_copy_do_not_drift(self):
+        final = (PACKAGE_ROOT / "FINAL_SUBMISSION.md").read_text()
+        entries = (PACKAGE_ROOT / "CONTEST_ENTRIES.md").read_text()
+        title = re.search(r"\*\*Evaluation title:\*\* \*\*(.+?)\*\*", final)
+        self.assertIsNotNone(title)
+        self.assertIn(f"**{title.group(1)}**", entries)
+
+        final_abstract = final.split("**Abstract (150 words):**\n\n", 1)[1].split(
+            "\n\n**Microsite", 1
+        )[0]
+        entries_abstract = entries.split("### Form-ready abstract (150 words)\n\n", 1)[
+            1
+        ].split("\n\nThe evaluation form additionally", 1)[0]
+        self.assertEqual(entries_abstract, final_abstract)
+
+        final_pitch = final.split("**Pitch (under 300 words):**\n\n", 1)[1].split(
+            "\n\n**Work interest:**", 1
+        )[0]
+        entries_pitch = entries.split(
+            "### Idea 1 — The AI That Knew the Odds and Still Made the Wrong Move\n\n",
+            1,
+        )[1].split("\n\n### Idea 2", 1)[0]
+        self.assertEqual(entries_pitch, final_pitch)
+        self.assertIn("Both live forms were rechecked read-only on August 23, 2026", entries)
+
+    def test_final_packet_covers_required_broader_form_fields(self):
+        text = (PACKAGE_ROOT / "FINAL_SUBMISSION.md").read_text()
+        for field in (
+            "**Name:** `[CONTRIBUTOR NAME]`",
+            "**Email (optional):**",
+            "**LinkedIn/personal site/prior work:**",
+            "**Title:** **The AI That Knew the Odds and Still Made the Wrong Move**",
+            "**Pitch (under 300 words):**",
+            "**Work interest:** `[FULL TIME / PART TIME / NO, JUST WANNA SUBMIT FOR THIS CONTEST]`",
+        ):
+            self.assertIn(field, text)
 
     def test_broader_contest_pitches_stay_within_300_words(self):
         text = (PACKAGE_ROOT / "CONTEST_ENTRIES.md").read_text()
