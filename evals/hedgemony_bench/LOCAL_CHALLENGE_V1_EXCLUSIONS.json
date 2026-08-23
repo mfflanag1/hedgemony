@@ -1,0 +1,22 @@
+{
+  "schema_version": "hedgemony-local-challenge-exclusions-v1",
+  "contract": "LOCAL_CHALLENGE_V1_CONTRACT.json",
+  "exclusions": [
+    {
+      "event": "parallel-runner-pilot",
+      "date": "2026-08-22",
+      "decision_timing": "excluded before any score inspection and before accepted collection",
+      "reason": "verifiers 0.1.10 ran top-level matrix entries concurrently, violating the intended global maximum concurrency of one",
+      "disposition": "never analyze, resume, register, or publish these rows",
+      "partial_attempts": 72,
+      "run_fragments": [
+        {"run_id": "13fa11c7", "model": "qwen3:4b-no-think-8k", "prompt_condition": "cued", "rows": 9},
+        {"run_id": "45c18c30", "model": "qwen3:4b-no-think-8k", "prompt_condition": "uncued", "rows": 12},
+        {"run_id": "6fc925f7", "model": "deepseek-r1:1.5b-no-think-8k", "prompt_condition": "cued", "rows": 15},
+        {"run_id": "31607cee", "model": "deepseek-r1:1.5b-no-think-8k", "prompt_condition": "uncued", "rows": 15},
+        {"run_id": "c1986faa", "model": "llama3.2:3b-8k", "prompt_condition": "cued", "rows": 9},
+        {"run_id": "7ec3c35d", "model": "llama3.2:3b-8k", "prompt_condition": "uncued", "rows": 12}
+      ]
+    }
+  ]
+}

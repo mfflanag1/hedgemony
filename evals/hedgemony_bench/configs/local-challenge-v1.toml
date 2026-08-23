@@ -1,3 +1,6 @@
+# Declarative matrix manifest. Do not execute this file directly: verifiers 0.1.10
+# runs top-level [[eval]] entries concurrently. Accepted collection must use
+# scripts/run_local_challenge_serial.py, which executes these entries in order.
 endpoints_path = "local-challenge-endpoints.toml"
 env_dir_path = "."
 rollouts_per_example = 3
@@ -56,4 +59,3 @@ env_id = "hedgemony-bench"
 endpoint_id = "local-llama3.2-3b-native"
 num_examples = 48
 env_args = { suite = "challenge", prompt_condition = "uncued" }
-

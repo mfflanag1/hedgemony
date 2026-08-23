@@ -67,10 +67,26 @@ def canonical_json(value: Any) -> str:
 
 def build_contract() -> dict[str, Any]:
     construct = json.loads(CONSTRUCT.read_text())
+    serial_order = [
+        {
+            "sequence": sequence,
+            "endpoint_id": model["endpoint_id"],
+            "prompt_condition": prompt_condition,
+        }
+        for sequence, (model, prompt_condition) in enumerate(
+            (
+                (model, prompt_condition)
+                for model in MODEL_ARTIFACTS
+                for prompt_condition in ("cued", "uncued")
+            ),
+            start=1,
+        )
+    ]
     body = {
         "schema_version": "hedgemony-local-challenge-contract-v1",
-        "status": "frozen-before-nontrivial-model-collection",
+        "status": "amended-before-accepted-collection-after-excluded-pilot",
         "freeze_date": "2026-08-22",
+        "amendment_date": "2026-08-22",
         "cost_ceiling_usd": 0,
         "suite": {
             "name": "challenge",
@@ -94,9 +110,19 @@ def build_contract() -> dict[str, Any]:
             "response_format": {"type": "json_object"},
             "rollouts_per_rendering": 3,
             "maximum_concurrency": 1,
+            "maximum_concurrency_scope": "global across the complete matrix",
             "selective_retries": 0,
             "completion_repair": "none",
             "reasoning_mode_prompt_argument": "default",
+        },
+        "execution": {
+            "accepted_runner": "scripts/run_local_challenge_serial.py",
+            "serial_order": serial_order,
+            "pilot_exclusion_registry": "LOCAL_CHALLENGE_V1_EXCLUSIONS.json",
+            "matrix_toml_role": (
+                "declarative matrix only; do not execute directly because verifiers 0.1.10 "
+                "runs top-level [[eval]] entries concurrently"
+            ),
         },
         "counts": {
             "model_conditions": 4,
@@ -127,6 +153,15 @@ def build_contract() -> dict[str, Any]:
             "Run every accepted attempt. Stop only for host instability, artifact digest "
             "mismatch, or a runtime/configuration change; never stop on benchmark score."
         ),
+        "amendment_reason": (
+            "The first launch revealed before completion that verifiers 0.1.10 applies "
+            "max_concurrent within each [[eval]] and runs the eight top-level entries with "
+            "asyncio.gather. It was interrupted after 72 partial rows. Those rows are "
+            "irrevocably excluded; no scores were inspected before this amendment. The "
+            "accepted runner launches one condition process at a time. Model artifacts, "
+            "tasks, prompts, sampling arguments, estimands, counts, and stopping rule are "
+            "unchanged."
+        ),
     }
     return {
         **body,
@@ -153,4 +188,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

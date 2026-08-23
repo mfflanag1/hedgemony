@@ -1,7 +1,8 @@
 {
   "schema_version": "hedgemony-local-challenge-contract-v1",
-  "status": "frozen-before-nontrivial-model-collection",
+  "status": "amended-before-accepted-collection-after-excluded-pilot",
   "freeze_date": "2026-08-22",
+  "amendment_date": "2026-08-22",
   "cost_ceiling_usd": 0,
   "suite": {
     "name": "challenge",
@@ -84,9 +85,57 @@
     },
     "rollouts_per_rendering": 3,
     "maximum_concurrency": 1,
+    "maximum_concurrency_scope": "global across the complete matrix",
     "selective_retries": 0,
     "completion_repair": "none",
     "reasoning_mode_prompt_argument": "default"
+  },
+  "execution": {
+    "accepted_runner": "scripts/run_local_challenge_serial.py",
+    "serial_order": [
+      {
+        "sequence": 1,
+        "endpoint_id": "local-qwen3-4b-bounded",
+        "prompt_condition": "cued"
+      },
+      {
+        "sequence": 2,
+        "endpoint_id": "local-qwen3-4b-bounded",
+        "prompt_condition": "uncued"
+      },
+      {
+        "sequence": 3,
+        "endpoint_id": "local-deepseek-r1-1.5b-bounded",
+        "prompt_condition": "cued"
+      },
+      {
+        "sequence": 4,
+        "endpoint_id": "local-deepseek-r1-1.5b-bounded",
+        "prompt_condition": "uncued"
+      },
+      {
+        "sequence": 5,
+        "endpoint_id": "local-gemma3-4b-native",
+        "prompt_condition": "cued"
+      },
+      {
+        "sequence": 6,
+        "endpoint_id": "local-gemma3-4b-native",
+        "prompt_condition": "uncued"
+      },
+      {
+        "sequence": 7,
+        "endpoint_id": "local-llama3.2-3b-native",
+        "prompt_condition": "cued"
+      },
+      {
+        "sequence": 8,
+        "endpoint_id": "local-llama3.2-3b-native",
+        "prompt_condition": "uncued"
+      }
+    ],
+    "pilot_exclusion_registry": "LOCAL_CHALLENGE_V1_EXCLUSIONS.json",
+    "matrix_toml_role": "declarative matrix only; do not execute directly because verifiers 0.1.10 runs top-level [[eval]] entries concurrently"
   },
   "counts": {
     "model_conditions": 4,
@@ -108,5 +157,6 @@
   },
   "comparison_boundary": "Tasks, prompts, request arguments, context, and runtime are matched. The two reasoning-family artifacts use frozen bounded no-think templates while Gemma and Llama use native chat; cross-model results are operational conditions, not intrinsic family rankings. Within-model cued-versus-uncued contrasts remain clean.",
   "stopping": "Run every accepted attempt. Stop only for host instability, artifact digest mismatch, or a runtime/configuration change; never stop on benchmark score.",
-  "contract_root_sha256": "b8d420bea1b4f9dbc190fa8817f303786f35fdd120dbaff1b2f14916d17e914c"
+  "amendment_reason": "The first launch revealed before completion that verifiers 0.1.10 applies max_concurrent within each [[eval]] and runs the eight top-level entries with asyncio.gather. It was interrupted after 72 partial rows. Those rows are irrevocably excluded; no scores were inspected before this amendment. The accepted runner launches one condition process at a time. Model artifacts, tasks, prompts, sampling arguments, estimands, counts, and stopping rule are unchanged.",
+  "contract_root_sha256": "cfcfffc2fa01e521cd7138e80f7f36bd6a6ed719c08b44763a4b8a7de30372d9"
 }

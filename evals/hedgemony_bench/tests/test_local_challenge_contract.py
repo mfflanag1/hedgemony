@@ -65,6 +65,39 @@ class LocalChallengeContractTests(unittest.TestCase):
         )
         self.assertTrue(all(item["num_examples"] == 48 for item in config["eval"]))
 
+    def test_serial_runner_order_matches_declarative_matrix(self):
+        contract = json.loads(
+            (PACKAGE_ROOT / "LOCAL_CHALLENGE_V1_CONTRACT.json").read_text()
+        )
+        config = tomllib.loads(
+            (PACKAGE_ROOT / "configs/local-challenge-v1.toml").read_text()
+        )
+        serial = contract["execution"]["serial_order"]
+        self.assertEqual([item["sequence"] for item in serial], list(range(1, 9)))
+        self.assertEqual(
+            [
+                (item["endpoint_id"], item["prompt_condition"])
+                for item in serial
+            ],
+            [
+                (item["endpoint_id"], item["env_args"]["prompt_condition"])
+                for item in config["eval"]
+            ],
+        )
+        self.assertEqual(
+            contract["serving"]["maximum_concurrency_scope"],
+            "global across the complete matrix",
+        )
+
+    def test_excluded_parallel_pilot_is_complete_and_disjoint(self):
+        exclusions = json.loads(
+            (PACKAGE_ROOT / "LOCAL_CHALLENGE_V1_EXCLUSIONS.json").read_text()
+        )["exclusions"][0]
+        fragments = exclusions["run_fragments"]
+        self.assertEqual(sum(item["rows"] for item in fragments), 72)
+        self.assertEqual(len({item["run_id"] for item in fragments}), len(fragments))
+        self.assertEqual(exclusions["disposition"].split()[0], "never")
+
 
 if __name__ == "__main__":
     unittest.main()
