@@ -11,6 +11,11 @@ from typing import Any
 from .analysis import relabel_summary_runs, summarize_paths
 from .campaign import campaign_metrics
 from .frontier_results import public_receipt, render_frontier_markdown
+from .local_challenge import (
+    build_registry as build_local_challenge_registry,
+    build_summary as build_local_challenge_summary,
+    render_markdown as render_local_challenge_markdown,
+)
 from .manifest import build_protocol_manifest
 from .privacy_audit import build_privacy_audit
 from .scoring import component_scores, overall_reward
@@ -64,6 +69,7 @@ IMPLEMENTATION_GLOBS = (
     "OPENAI_HELDOUT_V2_CONTRACT.json",
     "CONSTRUCT_VALIDITY_COMMITMENT.json",
     "LOCAL_CHALLENGE_V1_CONTRACT.json",
+    "LOCAL_CHALLENGE_V1_EXCLUSIONS.json",
     "CONSTRUCT_VALIDITY.md",
     "VALIDATION_CAMPAIGN.md",
     "NAMING_DECISION.md",
@@ -80,8 +86,11 @@ IMPLEMENTATION_GLOBS = (
     "samples/*.json",
     "superseded/*.json",
     "outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json",
+    "outputs/LOCAL_CHALLENGE_RUN_REGISTRY.json",
     "results/frontier-openai-heldout-v2/*.json",
     "results/frontier-openai-heldout-v2/*.md",
+    "results/local-challenge-v1/*.json",
+    "results/local-challenge-v1/*.md",
 )
 
 
@@ -194,6 +203,7 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
         "RELIABILITY_RUN_REGISTRY.json",
         "FAMILY_RUN_REGISTRY.json",
         "CAMPAIGN_RUN_REGISTRY.json",
+        "LOCAL_CHALLENGE_RUN_REGISTRY.json",
     ):
         registry_path = root / "outputs" / registry_name
         registry = json.loads(registry_path.read_text())
@@ -306,6 +316,30 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
                 "summary_markdown_sha256": _sha256(summary_markdown_path),
             }
         )
+
+    local_registry_path = root / "outputs/LOCAL_CHALLENGE_RUN_REGISTRY.json"
+    local_registry = json.loads(local_registry_path.read_text())
+    rebuilt_local_registry = build_local_challenge_registry(root)
+    if local_registry != rebuilt_local_registry:
+        raise AssertionError("stale local challenge run registry")
+    rebuilt_local_summary = build_local_challenge_summary(root, local_registry)
+    local_summary_path = root / "results/local-challenge-v1/summary.json"
+    local_markdown_path = root / "results/local-challenge-v1/summary.md"
+    if json.loads(local_summary_path.read_text()) != rebuilt_local_summary:
+        raise AssertionError("stale generated analysis: local challenge summary")
+    if local_markdown_path.read_text() != render_local_challenge_markdown(
+        rebuilt_local_summary
+    ):
+        raise AssertionError("stale generated report: local challenge summary")
+    summary_reports.append(
+        {
+            "registry": "LOCAL_CHALLENGE_RUN_REGISTRY.json",
+            "track": "local-challenge-v1",
+            "included_conditions": len(local_registry["runs"]),
+            "summary_json_sha256": _sha256(local_summary_path),
+            "summary_markdown_sha256": _sha256(local_markdown_path),
+        }
+    )
 
     frontier_summary_path = root / "results/frontier-openai-heldout-v2/summary.json"
     frontier_markdown_path = root / "results/frontier-openai-heldout-v2/summary.md"
