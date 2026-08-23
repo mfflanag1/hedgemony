@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "8b07b4016a4bb2d352dfbddb18768882374d842cb28ceb542ea248de99b24844",
+    "root_sha256": "f9d815d35de657c19debd2b588cdc6e8cc3bfbd5bf54593aae03b618aadcf32f",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -154,7 +154,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "6e581d5e1f574c774f0125a4f67bc225a34354fb6bce44bd0a28ab87c15f988f"
+        "sha256": "19a5dfbeae72759f5ebc477c76ffccc80646a0f1593d4c9affe706367ce9cea2"
       },
       {
         "path": "PUBLICATION_PREFLIGHT.json",
@@ -162,7 +162,7 @@
       },
       {
         "path": "PUBLICATION_RUNBOOK.md",
-        "sha256": "d56924316e1c258bad136bb7dbcb55a805fc6b39e2cfc74c2448834da5b6d250"
+        "sha256": "373452cce2bb0e6b20300b92c9df32fbabd3129b0330ad7bf9f6e918fa2a4df6"
       },
       {
         "path": "README.md",
@@ -562,7 +562,7 @@
       },
       {
         "path": "tests/test_external_validation_contract.py",
-        "sha256": "7da610509f62220f73b4898a34e56e826aae3f12f31c830286823b47e314e4f4"
+        "sha256": "4bed7d0067697f4c60994e3981f1b75fe2147a1b3c356aeac72f15889f571aa5"
       },
       {
         "path": "tests/test_external_validation_rehearsal.py",
@@ -667,7 +667,7 @@
     "verified": true,
     "files_scanned": 274,
     "findings": 0,
-    "report_sha256": "6e581d5e1f574c774f0125a4f67bc225a34354fb6bce44bd0a28ab87c15f988f"
+    "report_sha256": "19a5dfbeae72759f5ebc477c76ffccc80646a0f1593d4c9affe706367ce9cea2"
   },
   "naming_integrity": {
     "verified": true,

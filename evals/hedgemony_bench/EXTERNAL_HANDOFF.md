@@ -4,7 +4,7 @@ The collection tooling is ready; real responses and independent review are not y
 
 ## Recommended resumption order
 
-1. Recruit the five human-baseline participants and one outcome-blinded domain reviewer first; these gates depend on other people's calendars and can run while technical work continues.
+1. After the governance gate closes, recruit the balanced 24-generalist/12-domain-expert human cohort and two separately outcome-blinded practitioners; these gates depend on other people's calendars and can run while technical work continues.
 2. Confirm contributor identity fields and authorize publishing the benchmark directory plus deploying `/bench`, so every contest-form link can be tested before submission day.
 3. Treat the completed Terra/Luna pilot as bounded evidence; authorize a separate contract before expanding to the broader provider matrix or repeated rollouts.
 4. Verify the completed Strategic Hedge Bench public-brand rename and preserve the original-materials/non-endorsement boundary during any public release.
@@ -12,17 +12,24 @@ The collection tooling is ready; real responses and independent review are not y
 
 Current internal checkpoint: the preregistered Qwen3 4B campaign extension is sealed, the public release audit binds 2,128 bundled rows including a completed 1,152-attempt four-family prompt ablation, and the separately committed Terra/Luna pilot has 384 audited held-out rows plus a disclosure-safe receipt. No repository publication, deployment, recruitment message, or contest submission has been performed.
 
-## Minimum collection
+## Confirmatory collection floor
 
-- Three generalist participants, each completing one blinded rendering of all twelve underlying cells.
-- Two domain-expert participants under the same balanced design.
-- One outcome-blinded wargaming or national-security reviewer completing the preregistered realism rubric before seeing any model results.
+- Twenty-four generalist participants, six in each private assignment block, each completing one blinded rendering of all twelve underlying cells.
+- Twelve domain-expert participants, three in each assignment block, under the same blinded design.
+- Two separately sampled, outcome-blinded, conflict-free practitioners completing the preregistered realism rubric before seeing any model results: at least one with operations or wargaming expertise and at least one with defense-analysis or policy expertise.
 
-These are minimum credibility gates, not targets for precise population estimates. Wider recruitment is welcome, but the analysis continues to weight participants equally and bootstrap participants crossed with underlying cells.
+The earlier three-generalist/two-domain-expert cohort is an operational pilot
+only. It may verify packet delivery and analysis plumbing, but it cannot support
+confirmatory human claims. The 24+12 floor is itself a preregistered credibility
+gate, not a power claim for small population differences. Wider recruitment is
+welcome, but the stopping rule cannot depend on observed performance; the
+analysis continues to weight participants equally and bootstrap participants
+crossed with underlying cells.
 
 ## Human packet workflow
 
-From the repository root, generate one packet per participant with a random assignment seed:
+From the repository root, generate one packet per participant using the next
+coordinator-controlled block in the balanced assignment schedule:
 
 ```bash
 PYTHONPATH=evals/hedgemony_bench python \
@@ -37,6 +44,7 @@ Move `assignment-key.json` outside the participant-facing folder before delivery
 PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/human_baseline.py collect \
   --packet private-human/P001/packet.json \
+  --governance /private/path/governance.json \
   --output private-human/P001/responses-collected.json
 
 PYTHONPATH=evals/hedgemony_bench python \
@@ -56,7 +64,9 @@ Generate the outcome-blinded packet and private key:
 ```bash
 PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/expert_review.py create \
-  --reviewer-code R001 --output-dir private-review/R001
+  --reviewer-code R001 \
+  --governance /private/path/governance.json \
+  --output-dir private-review/R001
 ```
 
 The reviewer rates strategic intelligibility, realism, decision relevance, and scoring clarity before receiving model names or results. Validate the locked form, generate the summary-bound disposition template, and run the finalizer using the commands in [`EXPERT_REVIEW.md`](EXPERT_REVIEW.md). Retain only the deidentified summary, disposition/change log, and final gate artifact in the eventual public release. Any fatal first-pass issue requires a corrected packet and a new blinded review.

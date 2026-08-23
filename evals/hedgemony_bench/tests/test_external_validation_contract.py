@@ -28,6 +28,20 @@ class ExternalValidationContractTests(unittest.TestCase):
             report["practitioner_panel"]["one_favorable_review_can_close_gate"]
         )
 
+    def test_operator_handoff_matches_confirmatory_contract(self):
+        handoff = (PACKAGE_ROOT / "EXTERNAL_HANDOFF.md").read_text()
+        self.assertIn("24-generalist/12-domain-expert", handoff)
+        self.assertIn("six in each private assignment block", handoff)
+        self.assertIn("three in each assignment block", handoff)
+        self.assertIn("Two separately sampled, outcome-blinded", handoff)
+        self.assertIn("operational pilot", handoff)
+        self.assertIn("cannot support\nconfirmatory human claims", handoff)
+        self.assertEqual(
+            handoff.count("--governance /private/path/governance.json"), 2
+        )
+        self.assertNotIn("Recruit the five human-baseline participants", handoff)
+        self.assertNotIn("One outcome-blinded wargaming", handoff)
+
 
 if __name__ == "__main__":
     unittest.main()
