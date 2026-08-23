@@ -23,12 +23,15 @@ const gates = [
   { label: "336 held-out decisions + v2 commitment", done: true },
   { label: "384-row Terra/Luna held-out core audit", done: true },
   { label: "Human and expert baselines", done: false },
-  { label: "Six current model families", done: false },
+  { label: "Broader hosted-family matrix", done: false },
   { label: "Two Chinese-developed families in matched local probe", done: true },
   { label: "V1 cued/uncued challenge completed", done: true },
   { label: "V2 fourteen-shortcut challenge frozen", done: true },
-  { label: "V2 model collection", done: false },
+  { label: "V2 Terra/Luna collection — frozen, awaiting execution", done: false },
+  { label: "Reasoning × output-budget result — analysis locked, uncollected", done: false },
   { label: "Repeated + hierarchical uncertainty", done: true },
+  { label: "Public CI + deployment manifest", done: true },
+  { label: "Live repository + production microsite", done: false },
   { label: "External domain review", done: false },
   { label: "Raw held-out disclosure after contest freeze", done: false },
   { label: "RAND naming and IP review", done: false },
@@ -232,12 +235,17 @@ export default function BenchmarkPage() {
             <p>cued and uncued prompts alter only thesis-like warnings. Gemma's resolved reward effect was −.146.</p>
           </article>
           <article>
-            <span>WEIGHT ROBUSTNESS</span>
-            <b>48.9%</b>
-            <p>largest winner share over 10,626 core weight vectors. Components stay visible because rank is normative.</p>
+            <span>V2 MODEL VALIDATION · LOCKED, NOT A RESULT</span>
+            <b>384 ATTEMPTS</b>
+            <p>Terra and Luna, both cue arms, two repeats. Worst-case envelope $4.65; registry and analysis hashes frozen before collection.</p>
           </article>
-          <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/CONSTRUCT_VALIDITY.md">
-            Inspect the frozen validity protocol →
+          <article>
+            <span>REASONING × BUDGET · LOCKED, NOT A RESULT</span>
+            <b>1,920 ATTEMPTS</b>
+            <p>low/high reasoning × 1K/2K/4K/8K output ceilings × five repeats. Buffered preflight $13.20; separate approval required.</p>
+          </article>
+          <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/VALIDATION_CAMPAIGN.md">
+            Inspect the completed evidence, frozen contracts, and locked analysis boundaries →
           </a>
         </div>
       </section>

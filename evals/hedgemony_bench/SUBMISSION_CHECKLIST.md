@@ -20,6 +20,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Commit a read-only, secret-free CI workflow plus locked Vercel build configuration and production acceptance runbook; do not execute publication or deployment without approval.
 - [x] Freeze the full 1,920-attempt Luna low/high reasoning × 1K/2K/4K/8K output-budget factorial, five repeats, co-primary reliability/quality interactions, and a separately gated $13.20 buffered preflight before collection.
 - [x] Hash-lock the prospective registry/finalizer before either new hosted run; enforce raw-artifact hashes, independent rescoring, exact grids, paired hierarchical inference, and no confirmatory estimate after an operational stop.
+- [x] Synchronize `/bench` with the prospective contracts using explicit “locked, not a result” labels and retain every displayed count and cost envelope in the claims ledger.
 
 ## Before August 23 — broader submission contest
 
