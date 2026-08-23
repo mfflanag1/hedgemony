@@ -11,6 +11,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] No-cost reproducibility path, release audit, and private held-out verification.
 - [x] Desktop and 390-pixel mobile microsite QA with no console errors or horizontal overflow.
 - [x] Freeze the 12-cell anti-heuristic challenge and cued/uncued prompt ablation before collection.
+- [x] Audit v1 and an early v2 draft against budget-aware greedy, knapsack, and pair-aware shortcuts; disclose both failures and freeze a separate 12-cell v2 complementarity suite against fourteen defined shortcuts before collection.
 - [x] Complete the 1,152-attempt challenge across two Chinese-developed and two U.S.-developed local families; publish the paired hierarchical analysis and exclusions.
 - [x] Publish hierarchical intervals and the full 10,626-point core weight simplex in generated summaries.
 - [x] Pass a reproducible privacy/secret scan over the benchmark package and `/bench` public surface.
@@ -41,6 +42,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [ ] Run the broader preregistered provider-hosted frontier matrix under separate approval.
 - [x] Run the frozen cued/uncued local challenge with three repeats per rendering.
 - [ ] Run the separate hosted reasoning × output-budget factorial under a frozen paid contract.
+- [ ] Collect the separately frozen v2 complementarity suite under a new run contract; do not pool it with the completed v1 prompt ablation.
 - [ ] Collect blinded generalist-human baselines.
 - [ ] Complete outcome-blinded practitioner review.
 - [x] Freeze a keyed held-out split outside Git and publish only its generator, samples, and commitment hashes.

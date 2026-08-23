@@ -62,6 +62,14 @@ Open [`results/core-v2-reliability-qwen/summary.md`](results/core-v2-reliability
 
 The task contract is in [`TASK_CONTRACT.md`](TASK_CONTRACT.md); deterministic scoring lives in [`hedgemony_bench/scoring.py`](hedgemony_bench/scoring.py). Metric failures are deliberately non-cascading: a bookkeeping error loses legality credit without erasing measurable belief or portfolio quality.
 
+Before accepting the construct-hardness claim, open
+[`CONSTRUCT_VALIDITY.md`](CONSTRUCT_VALIDITY.md). It records a deliberately
+unflattering post-hoc result: v1 marginal-gain arithmetic averaged 0.981 and
+matched the oracle on 11/12 cells. Then run the v2 commitment check in
+[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). The separately frozen v2 suite holds
+fourteen defined shortcuts below 0.75 in every cell, but has no model results and
+remains exactly solvable by exhaustive enumeration.
+
 ## 8. Run the test suite
 
 ```bash

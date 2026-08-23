@@ -25,7 +25,9 @@ const gates = [
   { label: "Human and expert baselines", done: false },
   { label: "Six current model families", done: false },
   { label: "Two Chinese-developed families in matched local probe", done: true },
-  { label: "Cued/uncued anti-heuristic challenge completed", done: true },
+  { label: "V1 cued/uncued challenge completed", done: true },
+  { label: "V2 fourteen-shortcut challenge frozen", done: true },
+  { label: "V2 model collection", done: false },
   { label: "Repeated + hierarchical uncertainty", done: true },
   { label: "External domain review", done: false },
   { label: "Raw held-out disclosure after contest freeze", done: false },
@@ -220,9 +222,9 @@ export default function BenchmarkPage() {
         </div>
         <div className={styles.validityStrip} aria-label="Construct and score validity controls">
           <article>
-            <span>HARDNESS GATE</span>
-            <b>12 / 12</b>
-            <p>fixed challenge cells defeat four preregistered static policies without model-based selection.</p>
+            <span>V2 HARDNESS GATE</span>
+            <b>14 / 14</b>
+            <p>Post-hoc audits broke v1 and an early v2 draft; frozen, uncollected v2 holds all 14 defined shortcuts below .75.</p>
           </article>
           <article>
             <span>PROMPT ABLATION</span>
@@ -328,7 +330,7 @@ export default function BenchmarkPage() {
           </div>
           <p>
             Four exact local artifacts—two Chinese-developed and two U.S.-developed families—received the same
-            anti-heuristic cells with or without thesis-like warnings. Each prompt arm contains 12 cells × four
+            v1 challenge cells with or without thesis-like warnings. Each prompt arm contains 12 cells × four
             matched renderings × three repeats. Intervals resample cells, renderings, and rollouts.
           </p>
         </div>

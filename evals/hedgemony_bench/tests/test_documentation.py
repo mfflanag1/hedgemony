@@ -78,6 +78,7 @@ class DocumentationTests(unittest.TestCase):
             "figures/04-weight-sensitivity.svg",
             "figures/05-construct-challenge.svg",
             "figures/06-prompt-ablation.svg",
+            "figures/07-shortcut-audit.svg",
         ):
             self.assertTrue((submission / relative).is_file(), relative)
 

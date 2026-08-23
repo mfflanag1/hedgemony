@@ -58,6 +58,16 @@ cued and uncued prompts that differ only in thesis-like warnings, enabling a
 construct-validity test without changing facts or scoring. See
 [CONSTRUCT_VALIDITY.md](CONSTRUCT_VALIDITY.md).
 
+A post-hoc audit found the v1 cells were still easy for budget-aware greedy
+arithmetic: marginal-gain selection averaged 0.981 policy score and hit the
+oracle in 11/12 cells. The separately frozen, uncollected `challenge_v2` suite
+adds disclosed cross-category complementarities and holds fourteen static,
+greedy, knapsack, and interaction-ranking shortcuts below 0.75 in every cell.
+The strongest rule evaluates every affordable joint pair before greedily
+filling the budget; it invalidated an earlier v2 draft before this freeze.
+This strengthens the future construct test without rewriting the completed v1
+ablation or claiming hardness against exhaustive optimization.
+
 The frozen challenge collection is now complete. Four exact local artifacts—
 Alibaba Qwen 4B and DeepSeek-R1 1.8B from Chinese developers, plus Google Gemma
 4B and Meta Llama 3B from U.S. developers—each received 144 cued and 144 uncued

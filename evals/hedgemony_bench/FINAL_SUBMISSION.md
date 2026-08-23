@@ -44,7 +44,7 @@ The existing evidence already gives the story a sharp opening. In 29 of 48 match
 
 The benchmark, raw traces, deterministic scorer, release audit, interactive, precommitted Terra/Luna pilot, and four-family local prompt ablation are implemented. A commissioned version would broaden the provider matrix while keeping one-pass, repeated, local, and hosted evidence explicitly separate.
 
-The public challenge was fixed without using model output: twelve cells defeat four static policies and retain material oracle advantage. Its completed ablation found a resolved Gemma cue effect but not resolved Qwen or Llama effects.
+The completed public challenge defeats four policies frozen before model output. Disclosed post-hoc audits found marginal-gain and pair-aware arithmetic easy, so an uncollected v2 suite was frozen against fourteen stronger shortcuts.
 
 ## Non-negotiable claim boundary
 

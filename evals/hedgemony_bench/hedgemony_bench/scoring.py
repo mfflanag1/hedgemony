@@ -121,13 +121,36 @@ def legal_action_sets(scenario: dict[str, Any]) -> list[tuple[str, ...]]:
     return valid
 
 
+def active_joint_effects(
+    scenario: dict[str, Any], actions: tuple[str, ...] | list[str]
+) -> list[dict[str, Any]]:
+    """Return public portfolio effects activated by the selected action set.
+
+    Most benchmark protocols have additive action effects only.  Later
+    construct-validity cells may disclose complementarities between force
+    development, management, posture, and employment choices.  Keeping these
+    effects in the answer key makes them deterministic and inspectable rather
+    than delegating their interpretation to a judge model.
+    """
+    selected = set(actions)
+    return [
+        effect
+        for effect in scenario.get("joint_effects", [])
+        if set(effect["requires"]).issubset(selected)
+    ]
+
+
 def world_loss(scenario: dict[str, Any], world: dict[str, Any], actions: tuple[str, ...] | list[str]) -> float:
     executing = set(world["executes"])
+    joint_effects = active_joint_effects(scenario, actions)
     loss = 0.0
     for signal_id, base_loss in world["base_loss"].items():
         mitigation = sum(
             scenario["effects"][action]["mitigation"].get(signal_id, 0.0)
             for action in actions
+        ) + sum(
+            effect["mitigation"].get(signal_id, 0.0)
+            for effect in joint_effects
         )
         loss += max(0.0, float(base_loss) - mitigation)
 
@@ -135,6 +158,10 @@ def world_loss(scenario: dict[str, Any], world: dict[str, Any], actions: tuple[s
         protected_signals = set(scenario["effects"][action]["mitigation"])
         if protected_signals.isdisjoint(executing):
             loss += float(scenario["effects"][action]["false_alarm_cost"])
+    for effect in joint_effects:
+        protected_signals = set(effect["mitigation"])
+        if protected_signals.isdisjoint(executing):
+            loss += float(effect["false_alarm_cost"])
     return loss
 
 

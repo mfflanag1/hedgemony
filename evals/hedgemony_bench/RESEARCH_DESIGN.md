@@ -159,6 +159,26 @@ are descriptive because developer, parameter count, quantization, and template
 condition are jointly varied. The local matrix does not replace a hosted
 frontier-provider study.
 
+## Complementarity challenge after adversarial shortcut audit
+
+A post-hoc deterministic audit narrowed the v1 construct claim. Although every
+v1 cell defeated its four preregistered static policies, marginal-gain greedy
+selection averaged 0.981 policy score and matched the oracle on 11/12 cells.
+Additive standalone-gain knapsack averaged 0.944 and matched it on 8/12. The v1
+prompt-ablation estimand is unchanged, but v1 should not be described as broadly
+resistant to simple budget-aware arithmetic.
+
+Before any further collection, a separate `challenge_v2` suite was frozen.
+Each cell publishes two cross-category portfolio complementarities and retains
+oracle gain, optimum separation, and probability-spread gates. Selection tests
+fourteen static, greedy, additive-knapsack, and interaction-ranking
+shortcuts; the strongest observed shortcut score is 0.7474 against a 0.75
+ceiling. The first-twelve-seed search, prompt hashes, answer roots, and v1 audit
+are reproducible from
+[`CONSTRUCT_VALIDITY_V2_COMMITMENT.json`](CONSTRUCT_VALIDITY_V2_COMMITMENT.json).
+The suite is intentionally still exactly solvable by exhaustive enumeration and
+has no model or human results yet.
+
 ## Validation gates
 
 The benchmark should not support publication-grade frontier, human-comparison, or practitioner-validity claims until all of the following are true. These are external-validity gates, not prerequisites for submitting the concrete protocol to an evaluation-design contest:
@@ -173,6 +193,8 @@ The benchmark should not support publication-grade frontier, human-comparison, o
 6. Scores do not saturate; repeated-rollout rank stability is quantified, and any uncertain ordering is reported rather than forced into a leaderboard.
 7. Paired perturbation results include confidence intervals, not only anecdotes.
    **Met for bundled public-suite results, the audited heldout-v2 core run, and the completed local prompt ablation.**
+   The uncollected v2 complementarity suite is a prospective design artifact,
+   not additional empirical evidence.
 8. The public repository, methodology, raw results, analysis code, and microsite reproduce one another.
 
 ## Related work and design implications

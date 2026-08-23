@@ -15,8 +15,8 @@ This directory is the judge-facing publication bundle for **HedgemonyBench: Can 
 
 - The 150-word contest abstract and evaluation title are final-form.
 - The essay and methodology appendix contain no private held-out prompts, answer keys, or traces.
-- All six figures are generated from committed aggregate JSON, not hand-entered values.
-- A fixed 12-cell challenge defeats four preregistered static policies; its completed four-family cued/uncued ablation contains 1,152 retained attempts.
+- All seven figures are generated from committed aggregate JSON, not hand-entered values.
+- The completed v1 challenge defeats four preregistered static policies and contains 1,152 cued/uncued attempts; disclosed post-hoc failures against greedy and pair-aware arithmetic are corrected in a separately frozen, uncollected v2 suite that defeats fourteen defined shortcuts.
 - Core result packages publish hierarchical intervals and the complete 10,626-point component-weight simplex.
 - The Terra/Luna study contains 384 audited rows, 96 per condition, over 24 underlying held-out cells.
 - Public claims distinguish all-attempt results from selection-conditioned answered-only analysis.

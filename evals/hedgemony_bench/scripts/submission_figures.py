@@ -241,12 +241,49 @@ def prompt_ablation(challenge: dict) -> str:
     )
 
 
+def shortcut_audit(commitment: dict) -> str:
+    v1 = commitment["v1_posthoc_shortcut_audit"]["mean_policy_scores"]
+    v2 = commitment["challenge_suite"]["observed"]["mean_shortcut_policy_scores"]
+    labels = {
+        "marginal_gain": "MARGINAL GAIN",
+        "marginal_gain_per_rp": "MARGINAL GAIN / RP",
+        "additive_knapsack": "ADDITIVE KNAPSACK",
+    }
+    rows = []
+    y = 236
+    for key, label in labels.items():
+        rows.append(f'''
+  <text x="72" y="{y + 24}" fill="{INK}" font-family="Arial Narrow, Arial, sans-serif" font-size="20" font-weight="800">{label}</text>
+  <rect x="370" y="{y}" width="610" height="24" fill="{MIST}"/>
+  <rect x="370" y="{y}" width="{610 * v1[key]:.1f}" height="24" fill="{RED}"/>
+  <text x="1000" y="{y + 19}" fill="{RED}" font-family="monospace" font-size="18" font-weight="700">V1 {v1[key]:.3f}</text>
+  <rect x="370" y="{y + 34}" width="610" height="24" fill="{MIST}"/>
+  <rect x="370" y="{y + 34}" width="{610 * v2[key]:.1f}" height="24" fill="{BLUE}"/>
+  <text x="1000" y="{y + 53}" fill="{BLUE}" font-family="monospace" font-size="18" font-weight="700">V2 {v2[key]:.3f}</text>''')
+        y += 102
+    maximum = commitment["challenge_suite"]["observed"][
+        "maximum_shortcut_policy_score"
+    ]
+    body = "".join(rows) + f'''
+  <rect x="72" y="560" width="1056" height="82" fill="{INK}"/>
+  <text x="96" y="607" fill="{AMBER}" font-family="monospace" font-size="28" font-weight="700">MAX {maximum:.3f}</text>
+  <text x="300" y="603" fill="white" font-family="Arial, sans-serif" font-size="15">best of fourteen frozen shortcuts in any v2 cell · ceiling 0.750</text>'''
+    return svg(
+        "V1 failed a stronger shortcut audit",
+        "A disclosed post-hoc v1 failure motivated a separately frozen, uncollected v2 suite.",
+        body,
+        720,
+        "construct-validity-v2 commitment · no v2 model or human outputs used",
+    )
+
+
 def build_figures() -> dict[str, str]:
     frontier = load("results/frontier-openai-heldout-v2/summary.json")
     local = load("results/local-capability-v1/summary.json")
     campaign = load("results/campaign-local-v1/summary.json")
     construct = load("CONSTRUCT_VALIDITY_COMMITMENT.json")
     challenge = load("results/local-challenge-v1/summary.json")
+    construct_v2 = load("CONSTRUCT_VALIDITY_V2_COMMITMENT.json")
     return {
         "01-reasoning-budget-fork.svg": reasoning_fork(frontier),
         "02-belief-execution-gap.svg": belief_execution(local),
@@ -254,6 +291,7 @@ def build_figures() -> dict[str, str]:
         "04-weight-sensitivity.svg": weight_sensitivity(local),
         "05-construct-challenge.svg": construct_challenge(construct),
         "06-prompt-ablation.svg": prompt_ablation(challenge),
+        "07-shortcut-audit.svg": shortcut_audit(construct_v2),
     }
 
 

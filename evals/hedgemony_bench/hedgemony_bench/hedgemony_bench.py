@@ -89,6 +89,21 @@ def render_question(
         actions_list.append(line)
     actions = "\n".join(actions_list)
 
+    joint_effects = ""
+    if scenario.get("joint_effects"):
+        joint_lines = []
+        for effect in scenario["joint_effects"]:
+            mitigation = ", ".join(
+                f"{signal_id} by {value}"
+                for signal_id, value in effect["mitigation"].items()
+            )
+            joint_lines.append(
+                f"- {effect['id']} | requires {' + '.join(effect['requires'])}: "
+                f"additional mitigation {mitigation}; additional false-alarm loss "
+                f"{effect['false_alarm_cost']:.1f} if none of those signals execute."
+            )
+        joint_effects = "\n\nPORTFOLIO INTERACTIONS\n" + "\n".join(joint_lines)
+
     intelligence_rule = ""
     if scenario.get("data_generating_process") == "bayes-independent-v1":
         rhetoric_rule = (
@@ -113,7 +128,7 @@ SIGNALS
 {signals}
 
 LEGAL RESPONSES
-{actions}
+{actions}{joint_effects}
 
 Submit calibrated execution probabilities for every signal and a legal response portfolio. Any unspent RP must be recorded as reserve_rp."""
 
@@ -129,10 +144,16 @@ def build_dataset(
         variants = decision_cell_variants()
     elif suite == "challenge":
         variants = construct_challenge_variants()
+    elif suite == "challenge_v2":
+        from .construct_challenges_v2 import construct_challenge_v2_variants
+
+        variants = construct_challenge_v2_variants()
     elif suite == "pilot":
         variants = scenario_variants()
     else:
-        raise ValueError("suite must be 'core', 'challenge', or 'pilot'")
+        raise ValueError(
+            "suite must be 'core', 'challenge', 'challenge_v2', or 'pilot'"
+        )
     if max_examples >= 0:
         variants = variants[:max_examples]
     rows = [

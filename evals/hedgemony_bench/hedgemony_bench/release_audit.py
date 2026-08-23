@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .analysis import relabel_summary_runs, summarize_paths
+from .construct_challenges_v2 import build_construct_v2_commitment
 from .campaign import campaign_metrics
 from .frontier_results import public_receipt, render_frontier_markdown
 from .local_challenge import (
@@ -68,6 +69,7 @@ IMPLEMENTATION_GLOBS = (
     "HELDOUT_POLICY.md",
     "OPENAI_HELDOUT_V2_CONTRACT.json",
     "CONSTRUCT_VALIDITY_COMMITMENT.json",
+    "CONSTRUCT_VALIDITY_V2_COMMITMENT.json",
     "LOCAL_CHALLENGE_V1_CONTRACT.json",
     "LOCAL_CHALLENGE_V1_EXCLUSIONS.json",
     "CONSTRUCT_VALIDITY.md",
@@ -193,6 +195,13 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
     regenerated_manifest = build_protocol_manifest()
     if recorded_manifest != regenerated_manifest:
         raise AssertionError("PROTOCOL_MANIFEST.json does not match regenerated tasks")
+
+    construct_v2_path = root / "CONSTRUCT_VALIDITY_V2_COMMITMENT.json"
+    recorded_construct_v2 = json.loads(construct_v2_path.read_text())
+    if recorded_construct_v2 != build_construct_v2_commitment():
+        raise AssertionError(
+            "CONSTRUCT_VALIDITY_V2_COMMITMENT.json does not rebuild exactly"
+        )
 
     registry_reports = []
     total_included_rows = 0
@@ -373,6 +382,19 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
             "registries": registry_reports,
         },
         "implementation_integrity": _implementation_receipt(root),
+        "construct_validity_v2_integrity": {
+            "verified": True,
+            "tasks": sum(
+                condition["tasks"]
+                for condition in recorded_construct_v2["prompt_conditions"]
+            ),
+            "shortcut_policies": len(
+                recorded_construct_v2["challenge_suite"]["observed"][
+                    "mean_shortcut_policy_scores"
+                ]
+            ),
+            "report_sha256": _sha256(construct_v2_path),
+        },
         "privacy_integrity": {
             "verified": True,
             "files_scanned": privacy_report["files_scanned"],

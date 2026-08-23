@@ -54,15 +54,15 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "2c02b49f2ae4ae966be240fa136eb6ee32a1ea8b32394787a636f2089725d123",
+    "root_sha256": "a621bb0fe8e29755afed45dac6adf25c6fa70536dcd06ad7fa8849e8f31ef2f3",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
-        "sha256": "e289e77c4ab361e53a2baec6be1bdd8d7d7487c1048bad6284c95a8e5a533022"
+        "sha256": "fc7fcf354878d0a661aa6f07fc199849c56e051db91d66b42bffd2316a93dae3"
       },
       {
         "path": "CLAIMS_TO_EVIDENCE.md",
-        "sha256": "b6191e740808143ab1abf92ba41e2cb27084c7031196baedc578e2e0e06989be"
+        "sha256": "686bfc5e1acfa45a225be0bf11732d63f91f690619ddddddc7ed4fb4771b7959"
       },
       {
         "path": "CLASSIC_FIDELITY.md",
@@ -70,15 +70,19 @@
       },
       {
         "path": "CONSTRUCT_VALIDITY.md",
-        "sha256": "9d5f8d3c04918ec1ccea0df4bb8ea33e23e399ff28ee39a1dcba3f9ad785bd03"
+        "sha256": "9f5e95a22b85f7ba29f2846294bfa7c70a7ecbe31e549251e82ed613a1ccfab4"
       },
       {
         "path": "CONSTRUCT_VALIDITY_COMMITMENT.json",
         "sha256": "0e8346e3a4a8d5421d4a8de8150a4f978e99dce64bde6e03fc7e16a40b925be4"
       },
       {
+        "path": "CONSTRUCT_VALIDITY_V2_COMMITMENT.json",
+        "sha256": "7a235222abbfb2ec1a4a40fb77dff05ed73598d12034a9feb704219f5d79338c"
+      },
+      {
         "path": "FINAL_SUBMISSION.md",
-        "sha256": "acfe53eff6670753cffdc0b9c3f217d23c7d9e52773e3fe549f4c72d182b4510"
+        "sha256": "717c047e4c63ae494f27a0d8ed826bc967a511fa15f80bb686660249b1213960"
       },
       {
         "path": "FRONTIER_RUNBOOK.md",
@@ -94,7 +98,7 @@
       },
       {
         "path": "HOSTILE_JUDGE_REVIEW.md",
-        "sha256": "5d18d436e26ef6e4963103a8a79f0c59ae4503ba252fcf20c8eff80216295141"
+        "sha256": "645d9724d38626b21183ec1ad97fcaa84c229762a1522a918e2d289c7ddc00ac"
       },
       {
         "path": "LOCAL_CHALLENGE_V1_CONTRACT.json",
@@ -114,19 +118,19 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "de675b9ac18715bfb4f3e056d715966af227a15cd5238747b890f7a5c3484122"
+        "sha256": "a342710dc9e2c37a50d78e9c178c7df2f70e9abd5a75af3835edfad44d13f60f"
       },
       {
         "path": "README.md",
-        "sha256": "7742a2ababd19064903d2acf4c32a61dd74841b36da453d07978d1fbb556d244"
+        "sha256": "352aa2c6248929f44c1615903e1850c7f0c18a04e5478b29c808d309d1acb4a2"
       },
       {
         "path": "REPRODUCIBILITY.md",
-        "sha256": "8c8718448f81a4450c99abda4144fa1ad94b0cc501a095950e647d7bfdcf698a"
+        "sha256": "bc1eea286632f8885f8b72507b4663bcb9aa21653ac54f6588089f3f9d00b806"
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "715b53764a8e42382e91a0186f46f804c78ca2a4dd021c9096406a92455d9be1"
+        "sha256": "75d020ebc1cd4ee9c6c07bf8c4cdb9d1170f2f62962e68b7a2ff1804c27cb740"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
@@ -181,8 +185,12 @@
         "sha256": "7168a2f3359760127c21f8c9a34edc4b974af82dc641ab2eb878a79e7726730f"
       },
       {
+        "path": "hedgemony_bench/construct_challenges_v2.py",
+        "sha256": "bf37b9ac20e2c115838eeaeaa03ed6fec80e3aa9179cc855d1032b21c3a184bd"
+      },
+      {
         "path": "hedgemony_bench/decision_cells.py",
-        "sha256": "68a318f6fc50abf24e89d35d65a6b51b96ae7348a17818b9bd8f0e391f928f8a"
+        "sha256": "fbef13015d62b22c2582928a7f62f2be707b38bd9c3a38f90accdd6b77ce04b1"
       },
       {
         "path": "hedgemony_bench/expert_review.py",
@@ -194,7 +202,7 @@
       },
       {
         "path": "hedgemony_bench/hedgemony_bench.py",
-        "sha256": "5ac95e480ed1be49eb752915296895dec2b2a8df962af07d033cd0d369386451"
+        "sha256": "50bd63a3c46650527f88b711398bf3f6982058720b6b181910bf3aaced4a0081"
       },
       {
         "path": "hedgemony_bench/heldout.py",
@@ -218,7 +226,7 @@
       },
       {
         "path": "hedgemony_bench/release_audit.py",
-        "sha256": "929d341dbcce3b7e9a1ab575a94ae987dc7b4ba84d32d9ef3699a529e6cc5d2e"
+        "sha256": "23193f0ff39b7fb286a0016f911e57cccd062ab39c2cb5ee269ed91cd7e163df"
       },
       {
         "path": "hedgemony_bench/scenarios.py",
@@ -226,7 +234,7 @@
       },
       {
         "path": "hedgemony_bench/scoring.py",
-        "sha256": "792b80d7abd646746020a744183aff35c1627fcdd5711bacf82a14a0c92153d3"
+        "sha256": "cb892d00d58102125e65fc71f13f5e8daa46dfc0275162af27fad477eb6da85e"
       },
       {
         "path": "hedgemony_bench/strategic_core.py",
@@ -329,6 +337,10 @@
         "sha256": "3ed864076d82329686827ada950152dc5d39ee4b227bea04fb66dda6c0fffaa9"
       },
       {
+        "path": "scripts/freeze_construct_validation_v2.py",
+        "sha256": "370a728b89ffdb1d4ca7b7d0194832790bfceb666536d9485bdbd6113cf4ac3c"
+      },
+      {
         "path": "scripts/freeze_local_challenge.py",
         "sha256": "3fc372692dc20769b8672959aac0a7aa944de8eb39f23d1256f61e2fa5984a71"
       },
@@ -370,19 +382,19 @@
       },
       {
         "path": "scripts/submission_figures.py",
-        "sha256": "2dbb6e246767c04da2b3537d712e32887f92b2cf3ab5a1a7bcb1a10020239694"
+        "sha256": "98f600f718414dc97fa1444e0ad0b817ebc1ed45b4230ccc5fae7ce9753ee816"
       },
       {
         "path": "submission/ESSAY.md",
-        "sha256": "8438fe284589b0a71382bba40cff1859eabb4034c48a065fe9449048c6ea49f8"
+        "sha256": "e96b587f3e74b51fb724b8d1439e8203f0040aa6a00dcdd54a87d85e4c1ec511"
       },
       {
         "path": "submission/METHODOLOGY_APPENDIX.md",
-        "sha256": "a0c765ea64d14e0cfdaf309b1330849f0971268aefb5b1d5aa7b9269c6dc8982"
+        "sha256": "b50907dcea628d38b1daebdbb139d404d8f008771ab8a447a28b2cf7e15e161e"
       },
       {
         "path": "submission/README.md",
-        "sha256": "767b32c6c3352fad58615d953abf9b8113a0d314e68b377358e7432217d011a0"
+        "sha256": "299d210ada5e36903ecd1da340f3bbca5175929a382cda35837d4a770ee3218b"
       },
       {
         "path": "submission/figures/01-reasoning-budget-fork.svg",
@@ -409,6 +421,10 @@
         "sha256": "d9a9cd6ea8b24481dd67318779a08aed7ce7ba810ca0a3372a4acb10e2c76537"
       },
       {
+        "path": "submission/figures/07-shortcut-audit.svg",
+        "sha256": "5dd4172d587261a31c9c1ca5826de9d08b1294305979fe58f5eb0ddaf2afb13c"
+      },
+      {
         "path": "superseded/HELDOUT_COMMITMENT.v1.json",
         "sha256": "1af38ac07c67609047b748864795ae559d114f5be1b776815ead0e83847b9be2"
       },
@@ -425,8 +441,12 @@
         "sha256": "56c8d70b7ac95e27b18659c37ac92b55bf45d4786c6554b6e5576c82eeb91b0d"
       },
       {
+        "path": "tests/test_construct_challenges_v2.py",
+        "sha256": "0b87cc5d699dafdb9e4ee9ea7b89e963361cefe6ca3769880cf677bdb99bce0a"
+      },
+      {
         "path": "tests/test_documentation.py",
-        "sha256": "542fd85299fb954cb7d20748fcfc0d27b339563f3b432e0686d4e0a08210b613"
+        "sha256": "47d4aac6ba140b13c8c694d855fb577fe416f2db826d5147d89ee576f4f816d2"
       },
       {
         "path": "tests/test_expert_review.py",
@@ -482,11 +502,17 @@
       }
     ]
   },
+  "construct_validity_v2_integrity": {
+    "verified": true,
+    "tasks": 96,
+    "shortcut_policies": 14,
+    "report_sha256": "7a235222abbfb2ec1a4a40fb77dff05ed73598d12034a9feb704219f5d79338c"
+  },
   "privacy_integrity": {
     "verified": true,
-    "files_scanned": 232,
+    "files_scanned": 237,
     "findings": 0,
-    "report_sha256": "de675b9ac18715bfb4f3e056d715966af227a15cd5238747b890f7a5c3484122"
+    "report_sha256": "a342710dc9e2c37a50d78e9c178c7df2f70e9abd5a75af3835edfad44d13f60f"
   },
   "zero_row_serving_failures": {
     "verified": true,

@@ -19,6 +19,15 @@ PYTHONPATH=evals/hedgemony_bench python \
 
 This reconstructs the public task manifest, verifies all bundled raw-file hashes and registry decisions, independently recalculates 2,128 bundled score rows, reconstructs every generated report—including the 1,152-attempt local challenge—checks the implementation receipt, and verifies internal consistency of the disclosure-safe frontier summary and artifact receipt.
 
+Verify the prospective complementarity suite and replay its deterministic
+first-twelve-seed search without any model call:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/freeze_construct_validation_v2.py \
+  --check --verify-search
+```
+
 The release audit also requires the recorded privacy scan to rebuild exactly.
 It covers every tracked or publication-candidate file in the benchmark package
 and `/bench`, rejects credential and personal-path patterns, and hashes binary
@@ -76,17 +85,17 @@ The production build also executes fixed-cell scoring-parity fixtures for the Ba
 python evals/hedgemony_bench/scripts/submission_figures.py --check
 ```
 
-The five SVGs are rebuilt only from committed disclosure-safe aggregate JSON
+The seven SVGs are rebuilt only from committed disclosure-safe aggregate JSON
 and the public construct commitment. The generator does not open the private
 held-out directory or raw hosted traces. A zero exit confirms byte-for-byte
 agreement with the source artifacts.
 
 The complete judge-facing bundle is indexed at
 `evals/hedgemony_bench/submission/README.md`. Quantitative essay identifiers
-`C1`–`C15` resolve through `CLAIMS_TO_EVIDENCE.md`.
+`C1`–`C16` resolve through `CLAIMS_TO_EVIDENCE.md`.
 
 ## Evidence selection
 
-Do not glob output directories into an analysis. The four versioned registries are the only authoritative inclusion lists. They record included, superseded, incomplete, and serving-failure conditions so unsuccessful attempts cannot disappear from the audit trail.
+Do not glob output directories into an analysis. The five versioned registries are the only authoritative inclusion lists. They record included, superseded, incomplete, and serving-failure conditions so unsuccessful attempts cannot disappear from the audit trail.
 
 Running a new model is optional and may incur provider cost. New results must use a declared elicitation track, remain outside the frozen evidence receipt until reviewed, and never overwrite the bundled raw artifacts.

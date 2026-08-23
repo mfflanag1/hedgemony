@@ -198,6 +198,15 @@ def structural_fingerprint(scenario: dict[str, Any]) -> tuple[Any, ...]:
             for action_id, effect in sorted(scenario["effects"].items())
         ),
         tuple(
+            (
+                effect["id"],
+                tuple(effect["requires"]),
+                tuple(sorted(effect["mitigation"].items())),
+                effect["false_alarm_cost"],
+            )
+            for effect in scenario.get("joint_effects", [])
+        ),
+        tuple(
             (world["id"], world["weight"], tuple(world["executes"]), tuple(sorted(world["base_loss"].items())))
             for world in scenario["worlds"]
         ),

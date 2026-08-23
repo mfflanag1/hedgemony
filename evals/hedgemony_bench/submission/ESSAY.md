@@ -34,7 +34,9 @@ Every underlying decision appears in four matched renderings. The first axis rep
 
 This does not magically isolate “country-name bias.” Complete anonymization changes multiple lexical tokens, while a vivid paragraph may interact with the rest of a prompt in ways no small experiment can fully identify. The defensible quantities are *rendering sensitivity* and *inverse-salience sensitivity*: how much the model's answer changes when strategy is fixed but presentation changes.
 
-A strategy evaluation can also look difficult while yielding to one static recipe. The fixed public challenge therefore admits a cell only when the optimal portfolio materially beats reserve, remains separated from the runner-up, spans meaningfully different probabilities, and defeats four preregistered rules: always reserve, act broadly first, target the most probable threat, and target the greatest expected harm. All twelve cells pass; none was selected using model or human output. The same commitment freezes a cued prompt that warns about rhetoric and hedging and an uncued prompt that removes those thesis-like hints while preserving every fact, equation, schema field, and score. [C14]
+A strategy evaluation can look difficult while yielding to one recipe. The completed public challenge was fixed before collection against four static rules, while its cued and uncued prompts preserve every fact, equation, schema field, and score. A later adversarial audit caught an important limit: marginal-gain arithmetic still averaged 0.981 policy score. The release does not bury that result. Before any new collection, it freezes a v2 complementarity suite against fourteen static, greedy, knapsack, and interaction-selection shortcuts—including a pair-aware rule that broke an earlier v2 draft. None scores above 0.748 on any final cell. Exhaustive optimization remains possible by design, and v2 has no model results yet. [C14]
+
+![Shortcut audit and v2 correction](figures/07-shortcut-audit.svg)
 
 ![Static-policy challenge](figures/05-construct-challenge.svg)
 

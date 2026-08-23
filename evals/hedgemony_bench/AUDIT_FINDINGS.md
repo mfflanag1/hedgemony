@@ -59,14 +59,22 @@ The published composite assigns 15% to exact legality. Holding the published out
 
 The rendering pair substitutes a complete bundle of names and theater labels. It identifies sensitivity to the named-versus-aliased rendering, not a pure country-name effect. Research and submission language now uses that bounded interpretation. A minimal-pair or factorial lexical design is required for a pure label claim.
 
-### Resolved: the controlled core could reward a static recipe
+### Superseded after post-hoc audit: v1 could reward budget-aware arithmetic
 
-The fixed 12-cell public challenge was selected before model or human
-collection. Every cell retains material oracle advantage, optimum separation,
-and probability spread while defeating four preregistered static policies below
-the 0.60 ceiling. Cued and uncued prompts are separately hash-bound; the
-completed local ablation now measures how much the production prompt teaches the
-thesis in four frozen artifact conditions.
+The fixed 12-cell v1 challenge was selected before model or human collection.
+Every cell defeats its four preregistered static policies, and the completed
+ablation remains a valid test of its frozen cue contrast. A later adversarial
+audit found that marginal-gain selection averaged 0.981 policy score and reached
+the oracle in 11/12 cells. The earlier broad “anti-heuristic” interpretation was
+therefore too strong.
+
+Before any new collection, a separately versioned v2 suite was frozen with
+disclosed cross-category complementarities. Its first twelve passing seeds hold
+fourteen static, greedy, additive-knapsack, and interaction-ranking shortcuts
+below 0.75 in every cell (observed maximum 0.7474). A pair-aware rule that
+evaluates both disclosed interactions and then fills the budget invalidated an
+earlier v2 draft before the final seed freeze. This resolves the design
+weakness prospectively; v2 model and human collection remains open.
 
 ### Resolved: core rank robustness was underreported
 

@@ -6,8 +6,9 @@ These are simulated red-team reviews, not endorsements by the announced contest 
 
 **92.3/100 across the three hostile simulations. Numeric gate: passed. Final-release gate: not passed.**
 
-The score improved because the public challenge now defeats four frozen static
-policies and includes a completed 1,152-attempt matched prompt ablation across
+The package now discloses that the completed v1 challenge defeats four frozen
+static policies but is easy for marginal-gain arithmetic. A separately frozen,
+uncollected v2 suite defeats fourteen stronger shortcuts. V1 still includes a completed 1,152-attempt matched prompt ablation across
 two Chinese-developed and two U.S.-developed local families. Every accepted row
 is hashed and independently rescored; hierarchical intervals and the complete
 weight simplex are published. This is not the final completion score: four high-
@@ -30,7 +31,7 @@ findings have been closed locally.
 
 | Criterion | Initial | Revised | Skeptical finding and disposition |
 | --- | ---: | ---: | --- |
-| Construct validity | 16/20 | 20/20 | Twelve fixed public cells defeat four frozen static policies without model-based selection; limits against other optimizers remain explicit. |
+| Construct validity | 16/20 | 20/20 | The post-hoc v1 greedy failure and rejected early-v2 pair-aware failure are disclosed rather than rationalized; twelve final v2 cells defeat fourteen defined shortcuts without model-based selection, while exhaustive optimization remains an explicit limit. |
 | Reward validity | 14/20 | 19/20 | Components lead every report; both campaign crossover and the full 10,626-point core simplex expose normative rank dependence. |
 | Controls and inference | 17/20 | 20/20 | The frozen 2×2 family-origin floor, matched cue arms, three repeats per rendering, cell hierarchy, and exclusions decided before analysis close the local design gap. Pure origin causality remains prohibited. |
 | Reproducibility | 20/20 | 20/20 | Deterministic scorer, frozen manifests, five raw registries, 2,128-row score recomputation, exact figure regeneration, and clean package installation are unusually strong. |
@@ -83,5 +84,6 @@ findings have been closed locally.
 3. The verified local microsite and benchmark branch do not yet have live public URLs.
 4. Held-out prompts and traces remain sealed, so public reviewers can verify hashes now but cannot reproduce row-level results until disclosure.
 5. The RAND-derived name requires the documented owner decision before broad publication.
+6. The stronger v2 complementarity suite is frozen but uncollected; current prompt-ablation results remain v1 results and cannot establish v2 model difficulty.
 
 None invalidates the contest proposal as a concrete evaluation protocol. All limit empirical claims about current frontier systems or real-world strategic competence.

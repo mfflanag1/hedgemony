@@ -26,7 +26,18 @@ effects were unresolved. DeepSeek produced no scoreable JSON. Notice the claim
 boundary: these compact local artifacts probe mechanisms, not regional or
 frontier capability.
 
-## 4:35–4:50 — Inspect the replicated mechanism
+## 4:35–4:50 — Inspect the adversarial self-correction
+
+Open `CONSTRUCT_VALIDITY.md`. The original v1 challenge defeated its four
+frozen static policies but a post-hoc marginal-gain shortcut averaged 0.981 and
+hit the oracle in 11/12 cells. Verify that this is disclosed, then inspect the
+separately frozen, uncollected v2 suite: fourteen defined shortcuts remain below
+0.75 in every cell, with a 0.7474 observed maximum. One pair-aware rule broke an
+earlier v2 draft before the final freeze. The point is not that the
+authors never found a weakness; it is that the weakness is reproducible and the
+fix was frozen before new results.
+
+## Optional deepening — Inspect the replicated mechanism
 
 Jump to the matched-family and campaign findings:
 

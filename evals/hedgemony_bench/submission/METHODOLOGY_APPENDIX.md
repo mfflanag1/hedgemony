@@ -117,6 +117,28 @@ runs, and excluded fragments are in `LOCAL_CHALLENGE_V1_CONTRACT.json`,
 `LOCAL_CHALLENGE_V1_EXCLUSIONS.json`. Because artifact size, template, and
 developer origin vary together, cross-family contrasts are descriptive only.
 
+### Post-collection adversarial audit and frozen v2
+
+After v1 collection, a broader deterministic shortcut audit found that exact
+one-step marginal-gain selection averaged 0.981 policy score and matched the
+oracle on 11/12 cells. Additive standalone-gain knapsack averaged 0.944 and
+matched it on 8/12. This does not alter the frozen prompt ablation, but it
+narrows the v1 construct claim to its four preregistered static policies.
+
+Before any further collection, `challenge_v2` was frozen with two disclosed
+cross-category complementarities per cell. Its first twelve passing seeds hold
+fourteen static, budget-aware greedy, additive-knapsack, and interaction-
+selection policies below 0.75 in every cell; the observed maximum is 0.7474.
+The strongest new adversary evaluates every affordable joint pair before
+greedily filling the remaining budget; it invalidated an earlier v2 draft and
+averages 0.710 in the final suite. The policy definitions produce at least five
+distinct portfolios in every cell, and every disclosed interaction is legally
+affordable under its cell budget.
+V2 remains exactly solvable by exhaustive portfolio enumeration and currently
+has no model or human results. Its seeds, prompt and answer roots, selection
+algorithm, v1 diagnostic, and interpretation boundary are committed in
+[`CONSTRUCT_VALIDITY_V2_COMMITMENT.json`](../CONSTRUCT_VALIDITY_V2_COMMITMENT.json).
+
 ## 8. Hosted Terra/Luna study
 
 ### Frozen factors

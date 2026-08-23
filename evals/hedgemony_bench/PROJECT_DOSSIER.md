@@ -357,7 +357,7 @@ Four zero-row serving attempts appear in [SERVING_FAILURES.json](outputs/SERVING
 
 ### 6.7 Four-family local prompt ablation
 
-The public anti-heuristic challenge was frozen before collection and then run
+The public v1 four-policy challenge was frozen before collection and then run
 under eight serial model/prompt conditions: Alibaba Qwen and DeepSeek from
 Chinese developers, plus Google Gemma and Meta Llama from U.S. developers. Each
 condition contains 144 attempts, yielding 1,152 accepted rows. Three repeats per
@@ -378,6 +378,28 @@ are in [LOCAL_CHALLENGE_RUN_REGISTRY.json](outputs/LOCAL_CHALLENGE_RUN_REGISTRY.
 all stopped or concurrent pilot fragments are locked in
 [LOCAL_CHALLENGE_V1_EXCLUSIONS.json](LOCAL_CHALLENGE_V1_EXCLUSIONS.json). These
 are local mechanism probes, not regional or frontier rankings.
+
+### 6.8 Adversarial shortcut audit and complementarity-v2 freeze
+
+After the v1 challenge was collected, a broader deterministic audit found that
+its four preregistered static baselines were not a sufficient hardness claim.
+Marginal-gain greedy selection averaged 0.981 policy score and reached the
+oracle in 11/12 cells; additive standalone-gain knapsack averaged 0.944 and
+reached it in 8/12. The v1 prompt contrast remains frozen and interpretable, but
+the dossier no longer calls those cells broadly anti-heuristic.
+
+Before any v2 model or human collection, a separate complementarity suite was
+frozen. Every cell publishes two cross-category joint effects and holds fourteen
+named static, greedy, knapsack, and interaction-ranking shortcuts below 0.75;
+the observed worst cell-policy score is 0.7474. The strongest adversary evaluates
+each affordable joint pair and greedily fills the remaining budget. It rejected
+an earlier v2 draft before the final seed set was frozen. The fourteen policy
+definitions generate at least five distinct portfolios per final cell, and both
+interactions are affordable under every final cell budget. The deterministic first-seed
+search, all 96 cued/uncued task hashes, and the supersession boundary are bound
+in [CONSTRUCT_VALIDITY_V2_COMMITMENT.json](CONSTRUCT_VALIDITY_V2_COMMITMENT.json).
+This closes the design weakness prospectively, not empirically: exhaustive
+enumeration remains the public oracle, and v2 currently has no collected result.
 
 ## 7. Principal findings
 
@@ -584,7 +606,7 @@ npm run build
 - [x] Produce six generated analysis reports and a reviewer evidence path.
 - [x] Draft both ChinaTalk contest entries against the live forms and word limits.
 - [x] Build and visually verify the interactive `/bench` microsite.
-- [x] Pass all 103 tests, manifest verification, release-audit verification, and the production site build.
+- [x] Pass all 110 tests, manifest verification, release-audit verification, and the production site build.
 
 ## 13. Remaining external-evidence and publication gates
 
@@ -594,6 +616,7 @@ These items are **not complete** and should not be implied otherwise in public c
 - [x] Complete and audit the precommitted two-model Terra/Luna held-out pilot.
 - [ ] Complete the broader provider-hosted frontier matrix, including at least two Chinese-developed frontier families and separate native/bounded conditions where supported.
 - [ ] Complete a hosted repeated reasoning × output-budget factorial under a separate frozen paid contract.
+- [ ] Collect the frozen v2 complementarity suite under a separately locked run contract; never pool it with v1.
 - [ ] Collect five blinded human baselines: at least three generalists and two domain experts.
 - [ ] Obtain and disposition at least one outcome-blinded national-security or wargaming review.
 - [ ] Publish the benchmark directory, raw evidence, analysis, and model metadata to the public repository.
