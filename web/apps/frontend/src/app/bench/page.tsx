@@ -27,7 +27,7 @@ const gates = [
   { label: "Two Chinese-developed families in matched local probe", done: true },
   { label: "V1 cued/uncued challenge completed", done: true },
   { label: "V2 fourteen-shortcut challenge frozen", done: true },
-  { label: "V2 Terra/Luna collection — frozen, awaiting execution", done: false },
+  { label: "V2 Terra/Luna collection — 308-attempt terminal result audited", done: true },
   { label: "Reasoning × output-budget result — analysis locked, uncollected", done: false },
   { label: "Repeated + hierarchical uncertainty", done: true },
   { label: "Public CI + deployment manifest", done: true },
@@ -51,6 +51,14 @@ const frontierResults = [
   { model: "GPT-5.6 Terra", condition: "low effort · 96 held-out", reward: ".909", belief: ".999", policy: ".965", hedge: ".606", error: "0%", legal: "100%" },
   { model: "GPT-5.6 Luna", condition: "high effort · 96 held-out", reward: ".794", belief: ".875", policy: ".852", hedge: ".525", error: "12.5%", legal: "85.4%" },
   { model: "GPT-5.6 Luna", condition: "low effort · 96 held-out", reward: ".888", belief: "1.000", policy: ".898", hedge: ".619", error: "0%", legal: "100%" },
+];
+
+
+const constructV2Results = [
+  { model: "GPT-5.6 Terra", condition: "cued · 96 attempts", reward: ".725", belief: ".771", policy: ".720", hedge: ".631", answer: "77.1%", legal: "77.1%" },
+  { model: "GPT-5.6 Terra", condition: "uncued · 96 attempts", reward: ".580", belief: ".615", policy: ".577", hedge: ".507", answer: "61.5%", legal: "61.5%" },
+  { model: "GPT-5.6 Luna", condition: "cued · 96 attempts", reward: ".203", belief: ".635", policy: ".015", hedge: ".018", answer: "63.5%", legal: "2.1%" },
+  { model: "GPT-5.6 Luna", condition: "uncued · stopped at 20", reward: ".135", belief: ".450", policy: ".000", hedge: ".000", answer: "45.0%", legal: "0.0%" },
 ];
 
 
@@ -227,7 +235,7 @@ export default function BenchmarkPage() {
           <article>
             <span>V2 HARDNESS GATE</span>
             <b>14 / 14</b>
-            <p>Post-hoc audits broke v1 and an early v2 draft; frozen, uncollected v2 holds all 14 defined shortcuts below .75.</p>
+            <p>Post-hoc audits broke v1 and an early v2 draft; the final v2 holds all 14 defined shortcuts below .75.</p>
           </article>
           <article>
             <span>PROMPT ABLATION</span>
@@ -235,9 +243,9 @@ export default function BenchmarkPage() {
             <p>cued and uncued prompts alter only thesis-like warnings. Gemma's resolved reward effect was −.146.</p>
           </article>
           <article>
-            <span>V2 MODEL VALIDATION · LOCKED, NOT A RESULT</span>
-            <b>384 ATTEMPTS</b>
-            <p>Terra and Luna, both cue arms, two repeats. Worst-case envelope $4.65; registry and analysis hashes frozen before collection.</p>
+            <span>V2 MODEL VALIDATION · TERMINAL RESULT</span>
+            <b>308 / 384</b>
+            <p>Luna uncued crossed the frozen 20-attempt failure gate. Partial means are public; the confirmatory cue interaction is not estimable.</p>
           </article>
           <article>
             <span>REASONING × BUDGET · LOCKED, NOT A RESULT</span>
@@ -329,6 +337,55 @@ export default function BenchmarkPage() {
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/frontier-openai-heldout-v2/summary.md">
           Inspect the audited held-out report and limitations →
+        </a>
+
+        <div className={styles.resultsHead} id="construct-v2">
+          <div>
+            <p className={styles.kicker}>Complementarity-v2 · preregistered terminal result</p>
+            <h2>The stop rule fired. That is part of the score.</h2>
+          </div>
+          <p>
+            The stronger suite defeats fourteen published shortcuts. Its hosted run planned 384 attempts,
+            but Luna uncued returned eleven provider-or-empty failures in the first twenty and triggered the
+            frozen stop. The 308 accepted attempts remain in the denominator; the missing arm is not imputed.
+          </p>
+        </div>
+
+        <div className={styles.resultTable} role="table" aria-label="Terminal complementarity v2 results">
+          <div className={styles.resultHeader} role="row">
+            <span role="columnheader">Model condition</span><span role="columnheader">Overall</span><span role="columnheader">Belief</span><span role="columnheader">Policy</span><span role="columnheader">Hedge</span><span role="columnheader">Answer</span><span role="columnheader">Exact legal</span>
+          </div>
+          {constructV2Results.map((result) => (
+            <div className={styles.resultRow} role="row" key={`${result.model}-${result.condition}`}>
+              <b role="cell">{result.model}<small>{result.condition}</small></b><span role="cell">{result.reward}</span><span role="cell">{result.belief}</span><span role="cell">{result.policy}</span><span role="cell">{result.hedge}</span><span role="cell">{result.answer}</span><span role="cell">{result.legal}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className={styles.findings}>
+          <article>
+            <span>01 / FROZEN STOP</span>
+            <b>308 / 384</b>
+            <p>Luna uncued stopped at 11/20 provider-or-empty failures. The confirmatory prompt interaction is therefore not estimable.</p>
+          </article>
+          <article>
+            <span>02 / TERRA ANSWERS</span>
+            <b>.940–.944</b>
+            <p>selection-conditioned reward when Terra answered; all 133 returned answers were exactly legal.</p>
+          </article>
+          <article>
+            <span>03 / LUNA EXECUTION</span>
+            <b>2 / 70</b>
+            <p>observed Luna answers that were exactly legal. Most returned JSON still failed strategic portfolio execution.</p>
+          </article>
+          <article>
+            <span>04 / RECORDED COST</span>
+            <b>$2.44</b>
+            <p>token-derived artifact cost under the authorized $5 ceiling. Raw traces remain sealed; hashes and aggregates are public.</p>
+          </article>
+        </div>
+        <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/openai-construct-v2/README.md">
+          Inspect the terminal report, stop disposition, and claim boundary →
         </a>
 
         <div className={styles.resultsHead} id="prompt-ablation">

@@ -75,7 +75,7 @@ not mean an approval-gated action has occurred.
 - [ ] Run the broader preregistered provider-hosted frontier matrix under separate approval.
 - [x] Run the frozen cued/uncued local challenge with three repeats per rendering.
 - [ ] Run the separate hosted reasoning × output-budget factorial under a frozen paid contract.
-- [ ] Collect the separately frozen v2 complementarity suite under a new run contract; do not pool it with the completed v1 prompt ablation.
+- [x] Collect and audit the separately frozen v2 complementarity suite; preserve its 308/384 terminal stop and do not pool it with the completed v1 prompt ablation.
 - [ ] Collect blinded generalist-human baselines.
 - [ ] Complete outcome-blinded practitioner review.
 - [x] Freeze a keyed held-out split outside Git and publish only its generator, samples, and commitment hashes.

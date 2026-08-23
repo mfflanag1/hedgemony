@@ -8,3 +8,7 @@ __pycache__/
 # Private held-out traces and provider logs. Publish aggregate receipts only.
 evals/hedgemony_bench/hedgemony_bench/outputs/
 evals/hedgemony_bench/logs/
+
+# Prospective hosted-run checkpoints and sealed raw provider traces.
+evals/hedgemony_bench/outputs/OPENAI_*_PROGRESS.json
+evals/hedgemony_bench/outputs/evals/hedgemony-bench--gpt-5.6-*/

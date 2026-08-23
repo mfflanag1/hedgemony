@@ -109,17 +109,18 @@ operational safety rule, not a significance-based stopping rule.
 
 ### Frozen sub-$5 v2 stage
 
-`OPENAI_CONSTRUCT_V2_CONTRACT.json` now freezes the smallest paid stage that
-directly validates the stronger complementarity construct: Terra and Luna,
-both prompt arms, all 48 v2 renderings, and two rollouts per rendering (384
-attempts). Low reasoning effort and a 1,000-token output ceiling keep the
-conservative token envelope at $4.6464. Each condition runs first as a serial
-20-attempt batch, so its remainder is stopped if provider or empty-completion
-failures exceed 50%. The default runner action is a no-call dry preflight.
+`OPENAI_CONSTRUCT_V2_CONTRACT.json` froze the smallest paid stage that directly
+tests the stronger complementarity construct: Terra and Luna, both prompt arms,
+all 48 v2 renderings, and two rollouts per rendering (384 planned attempts).
+Low reasoning effort and a 1,000-token output ceiling bounded worst-case spend
+at $4.6464. Luna uncued produced 11 provider-or-empty failures in its first 20
+attempts, triggering the frozen greater-than-50% stop. The run therefore
+accepted 308 attempts at a recorded artifact cost of $2.4423948.
 
-This stage can establish that v2 difficulty reaches evaluated models and can
-estimate cell-clustered model-wise performance. It cannot replace the larger
-reasoning × output-budget factorial or the four-family developer-origin matrix.
+The terminal result establishes serious endpoint reliability and structured
+decision-quality differences, but it cannot estimate the confirmatory prompt
+interaction because one arm stopped. It also cannot replace the larger
+reasoning × output-budget factorial or four-family developer-origin matrix.
 
 Both prospective hosted contracts bind the SHA-256 digests of
 `hedgemony_bench/prospective_analysis.py` and

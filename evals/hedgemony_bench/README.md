@@ -60,13 +60,14 @@ construct-validity test without changing facts or scoring. See
 
 A post-hoc audit found the v1 cells were still easy for budget-aware greedy
 arithmetic: marginal-gain selection averaged 0.981 policy score and hit the
-oracle in 11/12 cells. The separately frozen, uncollected `challenge_v2` suite
+oracle in 11/12 cells. The separately frozen `challenge_v2` suite
 adds disclosed cross-category complementarities and holds fourteen static,
 greedy, knapsack, and interaction-ranking shortcuts below 0.75 in every cell.
 The strongest rule evaluates every affordable joint pair before greedily
 filling the budget; it invalidated an earlier v2 draft before this freeze.
-This strengthens the future construct test without rewriting the completed v1
-ablation or claiming hardness against exhaustive optimization.
+Its hosted validation later ended at the frozen operational stop with 308/384
+accepted attempts. This strengthens the construct test without rewriting the
+completed v1 ablation or claiming hardness against exhaustive optimization.
 
 The frozen challenge collection is now complete. Four exact local artifacts—
 Alibaba Qwen 4B and DeepSeek-R1 1.8B from Chinese developers, plus Google Gemma
@@ -134,10 +135,16 @@ PYTHONPATH=evals/hedgemony_bench python -m pytest -q \
   evals/hedgemony_bench/tests
 ```
 
-The stronger v2 suite also has a frozen, dry-by-default 384-attempt
-Terra/Luna validation contract with a conservative $4.6464 maximum token
-envelope. See [`OPENAI_CONSTRUCT_V2_CONTRACT.json`](OPENAI_CONSTRUCT_V2_CONTRACT.json);
-running its preflight makes no provider request.
+The stronger v2 suite was tested under its frozen, dry-by-default 384-attempt
+Terra/Luna contract. The preregistered reliability gate stopped Luna uncued
+after 11/20 failures, so 308 attempts were accepted and the confirmatory cue
+interaction is not estimable. Descriptively, answer coverage was 77.1% for
+Terra cued, 61.5% for Terra uncued, 63.5% for Luna cued, and 45.0% for the
+stopped Luna uncued arm. Terra's answered outputs were exactly legal in every
+case; Luna's were almost never legal. Recorded artifact cost was $2.4423948.
+See the [terminal results note](results/openai-construct-v2/README.md), disclosure-safe
+[run registry](outputs/OPENAI_CONSTRUCT_V2_RUN_REGISTRY.json), and frozen
+[`OPENAI_CONSTRUCT_V2_CONTRACT.json`](OPENAI_CONSTRUCT_V2_CONTRACT.json).
 
 The distinct reliability experiment is likewise preregistered in
 [`OPENAI_REASONING_BUDGET_CONTRACT.json`](OPENAI_REASONING_BUDGET_CONTRACT.json):

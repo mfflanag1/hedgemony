@@ -30,15 +30,15 @@
     "human_and_expert_packet_blinding": "covered by test_human_baseline.py and test_expert_review.py",
     "private_heldout_material": "outside scanned public roots by design"
   },
-  "files_scanned": 274,
-  "text_files_scanned": 242,
+  "files_scanned": 278,
+  "text_files_scanned": 246,
   "binary_files_hashed": 30,
-  "total_bytes_scanned": 28958384,
+  "total_bytes_scanned": 28983513,
   "largest_file": {
     "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/32b37ca3/results.jsonl",
     "bytes": 2343363
   },
-  "public_tree_content_root_sha256": "ad9c8eafe12f7789bfab45638a0b8365e2c79064e235811eb5e61c2a9d7ff86d",
+  "public_tree_content_root_sha256": "1c1c340aa35b8b887bbf9652cbad8fb12e1c35c1de5bbdf123de8f086c54a0fe",
   "findings": [],
   "passed": true
 }

@@ -67,8 +67,10 @@ Before accepting the construct-hardness claim, open
 unflattering post-hoc result: v1 marginal-gain arithmetic averaged 0.981 and
 matched the oracle on 11/12 cells. Then run the v2 commitment check in
 [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). The separately frozen v2 suite holds
-fourteen defined shortcuts below 0.75 in every cell, but has no model results and
-remains exactly solvable by exhaustive enumeration.
+fourteen defined shortcuts below 0.75 in every cell and remains exactly solvable
+by exhaustive enumeration. Its hosted validation ended at the preregistered
+308/384 operational stop, so inspect partial means without claiming a
+confirmatory prompt effect.
 
 ## 8. Run the test suite
 

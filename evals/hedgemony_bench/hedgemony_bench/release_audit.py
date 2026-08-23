@@ -103,9 +103,12 @@ IMPLEMENTATION_GLOBS = (
     "samples/*.json",
     "superseded/*.json",
     "outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json",
+    "outputs/OPENAI_CONSTRUCT_V2_RUN_REGISTRY.json",
     "outputs/LOCAL_CHALLENGE_RUN_REGISTRY.json",
     "results/frontier-openai-heldout-v2/*.json",
     "results/frontier-openai-heldout-v2/*.md",
+    "results/openai-construct-v2/*.json",
+    "results/openai-construct-v2/*.md",
     "results/local-challenge-v1/*.json",
     "results/local-challenge-v1/*.md",
 )
@@ -203,6 +206,105 @@ def _rebuild_summary(package_root: Path, runs: list[dict[str, Any]]) -> dict[str
     return relabel_summary_runs(summary, display_names)
 
 
+def _verify_construct_v2_public_result(
+    root: Path, contract: dict[str, Any]
+) -> dict[str, Any]:
+    """Verify the disclosure-safe registry and terminal summary without raw traces."""
+    registry_path = root / "outputs/OPENAI_CONSTRUCT_V2_RUN_REGISTRY.json"
+    summary_path = root / "results/openai-construct-v2/summary.json"
+    markdown_path = root / "results/openai-construct-v2/summary.md"
+    registry = json.loads(registry_path.read_text())
+    summary = json.loads(summary_path.read_text())
+    if registry.get("schema_version") != "hedgemony-prospective-batch-registry-v1":
+        raise AssertionError("unsupported construct-v2 registry schema")
+    if registry.get("contract_root_sha256") != contract["contract_root_sha256"]:
+        raise AssertionError("construct-v2 registry differs from frozen contract")
+
+    expected = {
+        batch["sequence"]: batch for batch in contract["execution"]["serial_order"]
+    }
+    accepted = registry.get("accepted_batches", [])
+    if len({batch["sequence"] for batch in accepted}) != len(accepted):
+        raise AssertionError("duplicate construct-v2 accepted batch")
+    for batch in accepted:
+        frozen = expected.get(batch["sequence"])
+        if frozen is None or any(batch.get(key) != value for key, value in frozen.items()):
+            raise AssertionError("construct-v2 batch metadata differs from contract")
+        if batch.get("rows") != batch["attempts"]:
+            raise AssertionError("construct-v2 accepted batch row mismatch")
+        for digest in (batch.get("metadata_sha256"), batch.get("results_sha256")):
+            if not isinstance(digest, str) or len(digest) != 64:
+                raise AssertionError("construct-v2 batch lacks a SHA-256 receipt")
+
+    stopped = registry.get("stopped_conditions", [])
+    if stopped != [
+        {
+            "model": "gpt-5.6-luna",
+            "prompt_condition": "uncued",
+            "reason": "provider-or-empty failure rate exceeded 50% after 20 attempts",
+        }
+    ]:
+        raise AssertionError("unexpected construct-v2 stop disposition")
+    if [batch["sequence"] for batch in accepted] != [1, 2, 3, 5, 6, 7, 8]:
+        raise AssertionError("unexpected construct-v2 accepted sequence")
+    recorded_cost = sum(float(batch["recorded_cost_usd"]) for batch in accepted)
+    if not math.isclose(
+        recorded_cost, float(registry["recorded_cost_usd"]), rel_tol=0, abs_tol=1e-12
+    ):
+        raise AssertionError("construct-v2 batch costs do not reconcile")
+    if recorded_cost > contract["cost_controls"]["hard_authorization_usd"]:
+        raise AssertionError("construct-v2 recorded cost exceeds authorization")
+
+    attempts_by_arm: dict[str, int] = {}
+    failures_by_arm: dict[str, int] = {}
+    for batch in accepted:
+        arm = f"{batch['model']}-{batch['prompt_condition']}"
+        attempts_by_arm[arm] = attempts_by_arm.get(arm, 0) + int(batch["rows"])
+        failures_by_arm[arm] = failures_by_arm.get(arm, 0) + int(
+            batch["provider_or_empty_failures"]
+        )
+    if summary.get("confirmatory_status") != (
+        "not-estimable-after-preregistered-operational-stop"
+    ) or summary.get("stopped_conditions") != stopped:
+        raise AssertionError("construct-v2 terminal analysis boundary is stale")
+    if summary.get("included_attempts") != sum(attempts_by_arm.values()):
+        raise AssertionError("construct-v2 terminal attempt count is stale")
+    if set(summary.get("observed_batches", {})) != set(attempts_by_arm):
+        raise AssertionError("construct-v2 terminal arms are stale")
+    for arm, attempts in attempts_by_arm.items():
+        report = summary["observed_batches"][arm]
+        expected_coverage = (attempts - failures_by_arm[arm]) / attempts
+        if report.get("attempts") != attempts or not math.isclose(
+            float(report.get("answer_coverage")), expected_coverage, rel_tol=0, abs_tol=1e-12
+        ):
+            raise AssertionError(f"construct-v2 coverage mismatch for {arm}")
+        if any(
+            not isinstance(value, (int, float)) or not 0 <= float(value) <= 1
+            for value in report.get("means", {}).values()
+        ):
+            raise AssertionError(f"invalid construct-v2 component mean for {arm}")
+    expected_markdown = (
+        "# Prospective validation result\n\n"
+        "**not-estimable-after-preregistered-operational-stop**\n\n"
+        f"{summary['interpretation_boundary']}\n\n"
+        f"Included attempts: **{summary['included_attempts']:,}**.\n"
+    )
+    if markdown_path.read_text() != expected_markdown:
+        raise AssertionError("stale construct-v2 terminal Markdown")
+    return {
+        "verified": True,
+        "planned_attempts": contract["execution"]["total_attempts"],
+        "accepted_attempts": summary["included_attempts"],
+        "confirmatory_status": summary["confirmatory_status"],
+        "stopped_conditions": stopped,
+        "recorded_cost_usd": registry["recorded_cost_usd"],
+        "registry_sha256": _sha256(registry_path),
+        "summary_json_sha256": _sha256(summary_path),
+        "summary_markdown_sha256": _sha256(markdown_path),
+        "raw_results_withheld": True,
+    }
+
+
 def build_release_audit(package_root: str | Path) -> dict[str, Any]:
     """Verify frozen tasks, raw runs, digests, and generated analyses."""
     root = Path(package_root)
@@ -227,6 +329,9 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
         or construct_run_contract["cost_controls"]["total_worst_case_usd"] >= 5
     ):
         raise AssertionError("OpenAI construct-v2 run contract failed release gates")
+    construct_v2_result = _verify_construct_v2_public_result(
+        root, construct_run_contract
+    )
     reasoning_budget_path = root / "OPENAI_REASONING_BUDGET_CONTRACT.json"
     reasoning_budget_contract = json.loads(reasoning_budget_path.read_text())
     if (
@@ -481,6 +586,7 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
             ],
             "contract_sha256": _sha256(construct_run_contract_path),
         },
+        "construct_v2_results_integrity": construct_v2_result,
         "reasoning_budget_contract_integrity": {
             "verified": True,
             "status": reasoning_budget_contract["status"],

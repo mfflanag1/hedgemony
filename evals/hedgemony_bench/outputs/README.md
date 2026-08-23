@@ -1,5 +1,13 @@
 # Raw-run index
 
+The separately frozen complementarity-v2 hosted run is indexed by
+[`OPENAI_CONSTRUCT_V2_RUN_REGISTRY.json`](OPENAI_CONSTRUCT_V2_RUN_REGISTRY.json).
+It binds seven accepted raw batches and 308 attempts to SHA-256 receipts. Luna
+uncued stopped after its first 20 attempts under the preregistered failure gate;
+the remaining 76 attempts were never requested. Raw provider traces stay sealed,
+while the terminal aggregate is public in
+[`results/openai-construct-v2`](../results/openai-construct-v2/README.md).
+
 Verifiers assigns opaque run IDs. Use [RUN_REGISTRY.json](RUN_REGISTRY.json) as the authoritative inclusion list before aggregating these files. The registered elicitation fields are defined in [ELICITATION.md](../ELICITATION.md).
 
 | Run | Model | Suite | Protocol | Rows | Status |

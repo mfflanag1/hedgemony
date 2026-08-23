@@ -317,9 +317,9 @@
       }
     },
     "technical_identifiers": {
-      "files": 126,
-      "occurrences": 483,
-      "path_manifest_sha256": "7e9fc1c909da5c941f018dcc0bfe4fc6c4bc2600da154e778c5c79f71253fc52",
+      "files": 128,
+      "occurrences": 503,
+      "path_manifest_sha256": "d8715aa83c14223d5cc2e45106f8bf3b539336de98ee0aa5f3191ea110252ab7",
       "manifest": [
         {
           "path": ".github/workflows/hedgemony-bench.yml",
@@ -387,7 +387,7 @@
         },
         {
           "path": "evals/hedgemony_bench/REPRODUCIBILITY.md",
-          "occurrences": 42
+          "occurrences": 44
         },
         {
           "path": "evals/hedgemony_bench/REVIEWER_GUIDE.md",
@@ -480,6 +480,10 @@
         {
           "path": "evals/hedgemony_bench/outputs/LOCAL_CHALLENGE_RUN_REGISTRY.json",
           "occurrences": 8
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/OPENAI_CONSTRUCT_V2_RUN_REGISTRY.json",
+          "occurrences": 14
         },
         {
           "path": "evals/hedgemony_bench/outputs/RELIABILITY_RUN_REGISTRY.json",
@@ -619,6 +623,10 @@
         },
         {
           "path": "evals/hedgemony_bench/pyproject.toml",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/results/openai-construct-v2/README.md",
           "occurrences": 2
         },
         {
@@ -819,7 +827,7 @@
         },
         {
           "path": "web/apps/frontend/src/app/bench/page.tsx",
-          "occurrences": 26
+          "occurrences": 28
         },
         {
           "path": "web/vercel.json",

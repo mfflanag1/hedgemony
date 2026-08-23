@@ -1,16 +1,19 @@
 # Construct-validity and prompt-ablation protocol
 
-Status: **v1 frozen before collection and completed; v2 frozen before any new
-collection**. The immutable v1 commitment is
+Status: **v1 frozen and completed; v2 frozen before collection and completed at
+its preregistered operational stop**. The immutable v1 commitment is
 [`CONSTRUCT_VALIDITY_COMMITMENT.json`](CONSTRUCT_VALIDITY_COMMITMENT.json), its
 collection contract is [`LOCAL_CHALLENGE_V1_CONTRACT.json`](LOCAL_CHALLENGE_V1_CONTRACT.json),
 and its generated result is [`results/local-challenge-v1/summary.md`](results/local-challenge-v1/summary.md).
-The stronger, uncollected complementarity suite is bound by
+The stronger complementarity suite is bound by
 [`CONSTRUCT_VALIDITY_V2_COMMITMENT.json`](CONSTRUCT_VALIDITY_V2_COMMITMENT.json).
 Its first paid model collection is separately frozen in
 [`OPENAI_CONSTRUCT_V2_CONTRACT.json`](OPENAI_CONSTRUCT_V2_CONTRACT.json): two
 OpenAI tiers, both prompt arms, two repeats, 384 attempts, and a $4.6464
-worst-case envelope. The contract remains unexecuted.
+worst-case envelope. Collection accepted 308 attempts before Luna uncued crossed
+the frozen first-batch failure gate; the confirmatory prompt interaction is not
+estimable. The terminal report is
+[`results/openai-construct-v2/summary.md`](results/openai-construct-v2/summary.md).
 It also hashes the prospective registry/finalizer implementation, so acceptance
 rules and hierarchical analysis cannot be rewritten after model collection.
 

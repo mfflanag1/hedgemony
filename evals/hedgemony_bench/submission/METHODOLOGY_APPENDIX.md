@@ -134,8 +134,9 @@ greedily filling the remaining budget; it invalidated an earlier v2 draft and
 averages 0.710 in the final suite. The policy definitions produce at least five
 distinct portfolios in every cell, and every disclosed interaction is legally
 affordable under its cell budget.
-V2 remains exactly solvable by exhaustive portfolio enumeration and currently
-has no model or human results. Its seeds, prompt and answer roots, selection
+V2 remains exactly solvable by exhaustive portfolio enumeration. Its hosted
+Terra/Luna validation accepted 308 attempts before the frozen Luna-uncued
+failure gate fired; no human results exist. Its seeds, prompt and answer roots, selection
 algorithm, v1 diagnostic, and interpretation boundary are committed in
 [`CONSTRUCT_VALIDITY_V2_COMMITMENT.json`](../CONSTRUCT_VALIDITY_V2_COMMITMENT.json).
 
@@ -171,15 +172,17 @@ five-repeat Qwen study all three levels are active.
 
 ### Prospective hosted-analysis lock
 
-The unexecuted complementarity and reasoning-budget contracts hash the analysis
+The completed complementarity contract and unexecuted reasoning-budget contract hash the analysis
 module and finalizer before the first accepted call. The locked code validates
 contract/runtime metadata, hashes raw batches, independently recomputes every
 deterministic score, and requires the exact balanced cell × rendering × rollout
 grid. It reports components before composites and bootstraps paired cells,
 renderings, and rollouts. Final-answer coverage requires nonempty assistant
 content and no provider error. Answered-only reward is labeled
-selection-conditioned. If a preregistered failure gate stops an arm, partial
-means remain publishable but confirmatory interactions are not estimated.
+selection-conditioned. The complementarity run exercised the preregistered
+stop: Luna uncued failed on 11/20 first-batch attempts, leaving 308 accepted
+attempts. Partial means are published, but the confirmatory interaction is not
+estimated.
 
 ## 9. Public engineering studies
 

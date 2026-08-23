@@ -31,11 +31,13 @@ frontier capability.
 Open `CONSTRUCT_VALIDITY.md`. The original v1 challenge defeated its four
 frozen static policies but a post-hoc marginal-gain shortcut averaged 0.981 and
 hit the oracle in 11/12 cells. Verify that this is disclosed, then inspect the
-separately frozen, uncollected v2 suite: fourteen defined shortcuts remain below
-0.75 in every cell, with a 0.7474 observed maximum. One pair-aware rule broke an
-earlier v2 draft before the final freeze. The point is not that the
-authors never found a weakness; it is that the weakness is reproducible and the
-fix was frozen before new results.
+separately frozen v2 suite: fourteen defined shortcuts remain below 0.75 in
+every cell, with a 0.7474 observed maximum. One pair-aware rule broke an earlier
+v2 draft before the final freeze. Then inspect its terminal hosted result: Luna
+uncued crossed the frozen failure gate, leaving 308/384 accepted attempts and no
+confirmatory cue interaction. The point is not that the authors never found a
+weakness; it is that the weakness, correction, and operational stop are all
+reproducible.
 
 ## Optional deepening — Inspect the replicated mechanism
 

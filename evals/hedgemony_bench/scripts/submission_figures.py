@@ -270,10 +270,10 @@ def shortcut_audit(commitment: dict) -> str:
   <text x="300" y="603" fill="white" font-family="Arial, sans-serif" font-size="15">best of fourteen frozen shortcuts in any v2 cell · ceiling 0.750</text>'''
     return svg(
         "V1 failed a stronger shortcut audit",
-        "A disclosed post-hoc v1 failure motivated a separately frozen, uncollected v2 suite.",
+        "A disclosed post-hoc v1 failure motivated a separately frozen v2 suite.",
         body,
         720,
-        "construct-validity-v2 commitment · no v2 model or human outputs used",
+        "construct-validity-v2 commitment · hosted outputs excluded from this figure",
     )
 
 

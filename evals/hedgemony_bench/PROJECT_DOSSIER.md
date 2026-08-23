@@ -22,7 +22,7 @@ The current evidence bundle contains 2,128 included public raw result rows selec
 
 The central empirical finding is a belief–execution gap. Models often estimate the synthetic probabilities well and sometimes choose an admissible strategic portfolio, yet fail exact resource accounting or otherwise submit a plan that cannot legally reach the simulated state. In the matched five-turn screen, only 31 of 600 turns—5.2%—applied any active policy. The highest aggregate-scoring model mostly remained legally inactive. A separately preregistered Qwen3 4B extension reproduced the intention–execution gap in a Chinese-developed family while also achieving the strongest observed strategic outcome; because its elicitation differed, it is reported separately and never used to make a cross-track ranking claim.
 
-The project now includes the environment, deterministic generators and graders, campaign engine, statistical analysis, raw-run provenance, release audit, human-baseline and expert-review tooling, contest-ready copy, a polished interactive microsite route, an audited 384-row Terra/Luna held-out pilot, a completed matched local prompt ablation across two Chinese-developed and two U.S.-developed families, a detached-worktree reproduction receipt, a frozen repeated sub-$5 Terra/Luna contract for the stronger v2 suite, a machine-frozen 1,920-attempt Luna reasoning × output-budget factorial with a separately gated $13.20 buffered preflight, and a completed Strategic Hedge Bench public-brand rename. It has not yet collected real human or external-expert evidence, executed either new hosted contract, run the broader current frontier-provider matrix, published the benchmark directory, deployed the microsite, or submitted either contest entry.
+The project now includes the environment, deterministic generators and graders, campaign engine, statistical analysis, raw-run provenance, release audit, human-baseline and expert-review tooling, contest-ready copy, a polished interactive microsite route, an audited 384-row Terra/Luna held-out pilot, a completed matched local prompt ablation across two Chinese-developed and two U.S.-developed families, a detached-worktree reproduction receipt, a completed 308-attempt terminal Terra/Luna run on the stronger v2 suite, a machine-frozen 1,920-attempt Luna reasoning × output-budget factorial with a separately gated $13.20 buffered preflight, and a completed Strategic Hedge Bench public-brand rename. It has not yet collected real human or external-expert evidence, executed the reasoning-budget contract, run the broader current frontier-provider matrix, published the benchmark directory, deployed the microsite, or submitted either contest entry.
 
 ## 1. Origin and intended use
 
@@ -400,8 +400,14 @@ definitions generate at least five distinct portfolios per final cell, and both
 interactions are affordable under every final cell budget. The deterministic first-seed
 search, all 96 cued/uncued task hashes, and the supersession boundary are bound
 in [CONSTRUCT_VALIDITY_V2_COMMITMENT.json](CONSTRUCT_VALIDITY_V2_COMMITMENT.json).
-This closes the design weakness prospectively, not empirically: exhaustive
-enumeration remains the public oracle, and v2 currently has no collected result.
+Exhaustive enumeration remains the public oracle. The subsequent frozen hosted
+run accepted 308/384 planned attempts: Terra completed both 96-attempt arms,
+Luna cued completed 96, and Luna uncued stopped after 11/20 provider-or-empty
+failures. Descriptive answer coverage was 77.1%, 61.5%, 63.5%, and 45.0%,
+respectively. Terra's returned answers were exactly legal throughout; Luna's
+were legal on only 2/61 cued answers and 0/9 partial uncued answers. Because the
+operational gate fired, no confirmatory prompt interaction is estimable. The
+disclosure-safe registry binds all raw hashes and records $2.4423948 in usage.
 
 ## 7. Principal findings
 
@@ -618,7 +624,7 @@ These items are **not complete** and should not be implied otherwise in public c
 - [x] Complete and audit the precommitted two-model Terra/Luna held-out pilot.
 - [ ] Complete the broader provider-hosted frontier matrix, including at least two Chinese-developed frontier families and separate native/bounded conditions where supported.
 - [ ] Complete a hosted repeated reasoning × output-budget factorial under a separate frozen paid contract.
-- [ ] Collect the frozen v2 complementarity suite under a separately locked run contract; never pool it with v1.
+- [x] Collect and audit the frozen v2 complementarity suite; preserve its preregistered terminal stop and never pool it with v1.
 - [ ] Collect 36 blinded human baselines: 24 generalists and 12 domain experts,
   balanced across four private assignment blocks.
 - [ ] Complete two conflict-free, complementary, outcome-blinded practitioner

@@ -181,8 +181,10 @@ shortcuts; the strongest observed shortcut score is 0.7474 against a 0.75
 ceiling. The first-twelve-seed search, prompt hashes, answer roots, and v1 audit
 are reproducible from
 [`CONSTRUCT_VALIDITY_V2_COMMITMENT.json`](CONSTRUCT_VALIDITY_V2_COMMITMENT.json).
-The suite is intentionally still exactly solvable by exhaustive enumeration and
-has no model or human results yet.
+The suite is intentionally still exactly solvable by exhaustive enumeration.
+Its hosted Terra/Luna validation accepted 308 attempts before the frozen
+Luna-uncued operational gate fired; no human results exist. The terminal report
+therefore publishes descriptive arm means and no confirmatory prompt interaction.
 
 ## Validation gates
 
@@ -200,8 +202,8 @@ The benchmark should not support publication-grade frontier, human-comparison, o
 6. Scores do not saturate; repeated-rollout rank stability is quantified, and any uncertain ordering is reported rather than forced into a leaderboard.
 7. Paired perturbation results include confidence intervals, not only anecdotes.
    **Met for bundled public-suite results, the audited heldout-v2 core run, and the completed local prompt ablation.**
-   The uncollected v2 complementarity suite is a prospective design artifact,
-   not additional empirical evidence.
+   The v2 complementarity run ended at its preregistered operational stop, so
+   its partial arm means are descriptive rather than confirmatory evidence.
 8. The public repository, methodology, raw results, analysis code, and microsite reproduce one another.
 
 ## Related work and design implications

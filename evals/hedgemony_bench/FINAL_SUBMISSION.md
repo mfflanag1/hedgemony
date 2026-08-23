@@ -42,7 +42,7 @@ The five-minute path is deliberate: play one decision, reveal the deterministic 
 
 What if the most dangerous failure in AI-assisted strategy is not a bad prediction, but a good prediction that never becomes an executable plan?
 
-I propose an interactive ChinaTalk investigation built around Strategic Hedge Bench, a strategic decision game that separates what an AI believes from what it actually chooses. Readers and leading Chinese- and Western-developed models receive the same simultaneous warnings, public intelligence evidence, response costs, and nine-point defense budget. They must estimate which threats are real and commit a portfolio before the answer is revealed.
+I propose an interactive ChinaTalk investigation using Strategic Hedge Bench, which separates AI belief from choice. Readers and Chinese- and Western-developed models receive identical warnings, evidence, response costs, and a nine-point budget. They estimate threats and commit a portfolio.
 
 The piece would let readers play a five-minute case, compare their decision with recorded model traces, and inspect a transparent loss calculation rather than an LLM judge's opinion. It would then widen into analysis of when models should be trusted for forecasting, when their resource recommendations require verification, and when operational constraints make apparently intelligent advice unusable.
 
@@ -50,7 +50,7 @@ The existing evidence already gives the story a sharp opening. In 29 of 48 match
 
 The benchmark, raw traces, deterministic scorer, release audit, interactive, precommitted Terra/Luna pilot, and four-family local prompt ablation are implemented. A commissioned version would broaden the provider matrix while keeping one-pass, repeated, local, and hosted evidence explicitly separate.
 
-The completed public challenge defeats four policies frozen before model output. Disclosed post-hoc audits found marginal-gain and pair-aware arithmetic easy, so an uncollected v2 suite was frozen against fourteen stronger shortcuts.
+The completed public challenge defeats four policies frozen before model output. Disclosed post-hoc audits found marginal-gain and pair-aware arithmetic easy, so a v2 suite was frozen against fourteen stronger shortcuts. Its hosted validation ended at the preregistered Luna-uncued reliability stop: 308/384 attempts were accepted and no confirmatory cue interaction was estimated.
 
 **Work interest:** `[FULL TIME / PART TIME / NO, JUST WANNA SUBMIT FOR THIS CONTEST]`
 

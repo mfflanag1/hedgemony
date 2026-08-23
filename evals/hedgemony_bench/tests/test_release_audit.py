@@ -23,6 +23,16 @@ class ReleaseAuditTests(unittest.TestCase):
             report["frontier_heldout_results_integrity"]["rows_audited_from_private_receipt"],
             384,
         )
+        construct = report["construct_v2_results_integrity"]
+        self.assertTrue(construct["verified"])
+        self.assertEqual(construct["planned_attempts"], 384)
+        self.assertEqual(construct["accepted_attempts"], 308)
+        self.assertEqual(
+            construct["confirmatory_status"],
+            "not-estimable-after-preregistered-operational-stop",
+        )
+        self.assertLess(construct["recorded_cost_usd"], 5)
+        self.assertTrue(construct["raw_results_withheld"])
 
 
 if __name__ == "__main__":

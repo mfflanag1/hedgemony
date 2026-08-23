@@ -7,8 +7,9 @@ These are simulated red-team reviews, not endorsements by the announced contest 
 **92.3/100 across the three hostile simulations. Numeric gate: passed. Final-release gate: not passed.**
 
 The package now discloses that the completed v1 challenge defeats four frozen
-static policies but is easy for marginal-gain arithmetic. A separately frozen,
-uncollected v2 suite defeats fourteen stronger shortcuts. V1 still includes a completed 1,152-attempt matched prompt ablation across
+static policies but is easy for marginal-gain arithmetic. A separately frozen
+v2 suite defeats fourteen stronger shortcuts; its hosted validation ended at
+the preregistered 308/384 terminal stop. V1 still includes a completed 1,152-attempt matched prompt ablation across
 two Chinese-developed and two U.S.-developed local families. Every accepted row
 is hashed and independently rescored; hierarchical intervals and the complete
 weight simplex are published. This is not the final completion score: three high-
@@ -83,6 +84,6 @@ findings have been closed locally.
 2. No human baseline or independent practitioner review has been collected.
 3. The verified local microsite and benchmark branch do not yet have live public URLs.
 4. Held-out prompts and traces remain sealed, so public reviewers can verify hashes now but cannot reproduce row-level results until disclosure.
-5. The stronger v2 complementarity suite and its repeated sub-$5 Terra/Luna run contract are frozen but uncollected; current prompt-ablation results remain v1 results and cannot establish v2 model difficulty.
+5. The stronger v2 complementarity run ended at 308/384 attempts after the preregistered Luna-uncued failure gate fired. It supplies a sharp operational-reliability finding, but no confirmatory cue interaction; the completed local prompt-ablation result remains a separate v1 estimand.
 
 None invalidates the contest proposal as a concrete evaluation protocol. All limit empirical claims about current frontier systems or real-world strategic competence.
