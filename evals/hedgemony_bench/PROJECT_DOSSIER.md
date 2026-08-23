@@ -606,7 +606,7 @@ npm run build
 - [x] Produce six generated analysis reports and a reviewer evidence path.
 - [x] Draft both ChinaTalk contest entries against the live forms and word limits.
 - [x] Build and visually verify the interactive `/bench` microsite.
-- [x] Pass all 110 tests, manifest verification, release-audit verification, and the production site build.
+- [x] Pass all 121 tests, manifest verification, release-audit verification, and the production site build.
 
 ## 13. Remaining external-evidence and publication gates
 

@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "1ecbc469bbb1feba5a412d703231b5c89d2dc28983ef364f1833359a365c036a",
+    "root_sha256": "5697154cfdb567f09ec83552090ffc7370e9ca85d13e524e2036c493c4fc79ac",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -70,7 +70,7 @@
       },
       {
         "path": "CLEAN_CHECKOUT_RECEIPT.json",
-        "sha256": "7fc3a87056a8cc508904ebed2de235735844b3999360aeb37b1bab8d02cca96c"
+        "sha256": "fa1125fd5e2db3c2c7a0143a74b94854994b42be59d31963c950f7bf2e9b0653"
       },
       {
         "path": "CONSTRUCT_VALIDITY.md",
@@ -102,7 +102,7 @@
       },
       {
         "path": "HOSTILE_JUDGE_REVIEW.md",
-        "sha256": "a043c0928e1d4d2d236baf6293e4b461ad239e179a280638e43878d8f3be380e"
+        "sha256": "0a174e5a1188a2093759da2ee1aec22c9e4f71653fb8baed83fd07c3827a48ae"
       },
       {
         "path": "LOCAL_CHALLENGE_V1_CONTRACT.json",
@@ -130,7 +130,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "112f98d808f13b4edeb5bff414b2cc8fc7947d9b43f06b768b2b299f7d552cbc"
+        "sha256": "a57185511702938d74f129a127ab974a7348cd06920f5624086954361ed606f4"
       },
       {
         "path": "PUBLICATION_RUNBOOK.md",
@@ -142,11 +142,11 @@
       },
       {
         "path": "REPRODUCIBILITY.md",
-        "sha256": "bb29555ded10b4aa8976ae1b35bf725a3f23a84fe2cca8fe1ea101e544c97b2a"
+        "sha256": "c1d793a37f9873f17543734cac9d9b4065dade33c2d70badf7a5ad6dd7fbada7"
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "337a837efd564be5ed2e0302b911e133fa44873a7d327c52b15af4e057c44c76"
+        "sha256": "6e67717baac68af773c7860641b93835b51d3af52e4c3bc4c7b97cbe132a6e88"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
@@ -426,7 +426,7 @@
       },
       {
         "path": "submission/ESSAY.md",
-        "sha256": "e96b587f3e74b51fb724b8d1439e8203f0040aa6a00dcdd54a87d85e4c1ec511"
+        "sha256": "a4c356c0575bf32431ddfa9a03a8b41f93708d683383e7477837dc475748907c"
       },
       {
         "path": "submission/METHODOLOGY_APPENDIX.md",
@@ -434,7 +434,7 @@
       },
       {
         "path": "submission/README.md",
-        "sha256": "299d210ada5e36903ecd1da340f3bbca5175929a382cda35837d4a770ee3218b"
+        "sha256": "29aaef23222b0e8549d27078b68b4b84c0b7a4b1ada7e60df059649c9fdeb5af"
       },
       {
         "path": "submission/figures/01-reasoning-budget-fork.svg",
@@ -579,7 +579,7 @@
     "verified": true,
     "files_scanned": 252,
     "findings": 0,
-    "report_sha256": "112f98d808f13b4edeb5bff414b2cc8fc7947d9b43f06b768b2b299f7d552cbc"
+    "report_sha256": "a57185511702938d74f129a127ab974a7348cd06920f5624086954361ed606f4"
   },
   "zero_row_serving_failures": {
     "verified": true,

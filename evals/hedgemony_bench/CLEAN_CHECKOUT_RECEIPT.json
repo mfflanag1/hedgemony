@@ -1,7 +1,7 @@
 {
   "schema_version": "hedgemony-clean-checkout-receipt-v1",
   "verification_date": "2026-08-23",
-  "verified_commit": "5bedd689c3dd52a6dafc4b7a3497654981161f47",
+  "verified_commit": "323f3f30e06a92ca82631220f6e02b7715d1e626",
   "checkout_type": "detached Git worktree at the exact committed revision",
   "toolchain": {
     "python": "3.10.14",
@@ -25,6 +25,21 @@
       "result": "passed"
     },
     {
+      "name": "construct_v2_hosted_contract_dry_run",
+      "result": "passed",
+      "attempts": 384,
+      "worst_case_cost_usd": 4.6464,
+      "paid_calls_made": false
+    },
+    {
+      "name": "reasoning_budget_contract_dry_run",
+      "result": "passed",
+      "attempts": 1920,
+      "preflight_ceiling_usd": 13.2,
+      "required_authorization_usd": 15.0,
+      "paid_calls_made": false
+    },
+    {
       "name": "privacy_audit",
       "result": "passed",
       "findings": 0
@@ -32,7 +47,7 @@
     {
       "name": "python_tests",
       "result": "passed",
-      "tests": 110
+      "tests": 121
     },
     {
       "name": "deterministic_core_and_campaign_baselines",
@@ -53,6 +68,7 @@
   "limitations": [
     "This receipt verifies the committed local release, not a public deployment.",
     "The private held-out audit remains separately reproducible only by maintainers with the sealed directory.",
-    "The subsequent receipt-and-preflight commit must be rechecked after publication by public CI or a fresh clone."
+    "The subsequent receipt-refresh commit must be rechecked after publication by public CI or a fresh clone.",
+    "The first sandboxed prime install attempt hit a macOS uv system-configuration panic; the identical detached-checkout install passed with normal local system access."
   ]
 }
