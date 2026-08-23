@@ -8,6 +8,7 @@ the frozen public construct commitment:
 3. [`03-intent-execution-gap.svg`](03-intent-execution-gap.svg) — submitted versus legally applied active policy in the five-turn campaign.
 4. [`04-weight-sensitivity.svg`](04-weight-sensitivity.svg) — how often each matched local family leads across the complete five-component weight simplex.
 5. [`05-construct-challenge.svg`](05-construct-challenge.svg) — performance of four preregistered static policies on the fixed anti-heuristic challenge.
+6. [`06-prompt-ablation.svg`](06-prompt-ablation.svg) — cued and uncued challenge rewards for four frozen local-family probes with hierarchical intervals.
 
 Regenerate from the repository root:
 
@@ -21,5 +22,6 @@ The generator reads only:
 - `results/local-capability-v1/summary.json`
 - `results/campaign-local-v1/summary.json`
 - `CONSTRUCT_VALIDITY_COMMITMENT.json`
+- `results/local-challenge-v1/summary.json`
 
 It does not access the private held-out directory or raw hosted traces. SVG titles and descriptions provide basic accessibility metadata. Captions and claim boundaries are in [ESSAY.md](../ESSAY.md).

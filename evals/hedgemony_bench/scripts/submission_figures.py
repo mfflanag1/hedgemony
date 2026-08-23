@@ -210,17 +210,50 @@ def construct_challenge(commitment: dict) -> str:
     )
 
 
+def prompt_ablation(challenge: dict) -> str:
+    rows = []
+    y = 238
+    for model in challenge["models"]:
+        family = model["family"]
+        cued = model["conditions"]["cued"]["means"]["reward"]
+        uncued = model["conditions"]["uncued"]["means"]["reward"]
+        effect = model["prompt_ablation"]["reward"]["uncued_minus_cued"]
+        low, high = effect["ci95"]
+        rows.append(f'''
+  <text x="72" y="{y + 26}" fill="{INK}" font-family="Arial Narrow, Arial, sans-serif" font-size="22" font-weight="800">{esc(family)}</text>
+  <line x1="330" y1="{y + 17}" x2="880" y2="{y + 17}" stroke="{MIST}" stroke-width="12"/>
+  <line x1="{330 + 550 * cued:.1f}" y1="{y + 17}" x2="{330 + 550 * uncued:.1f}" y2="{y + 17}" stroke="{MUTED}" stroke-width="3"/>
+  <circle cx="{330 + 550 * cued:.1f}" cy="{y + 17}" r="11" fill="{BLUE}"/>
+  <circle cx="{330 + 550 * uncued:.1f}" cy="{y + 17}" r="11" fill="{RED}"/>
+  <text x="910" y="{y + 12}" fill="{INK}" font-family="monospace" font-size="16" font-weight="700">Δ {effect['estimate']:+.3f}</text>
+  <text x="910" y="{y + 34}" fill="{MUTED}" font-family="monospace" font-size="12">[{low:+.3f}, {high:+.3f}]</text>''')
+        y += 82
+    body = "".join(rows) + f'''
+  <circle cx="72" cy="594" r="8" fill="{BLUE}"/><text x="90" y="600" fill="{INK}" font-family="Arial, sans-serif" font-size="14">cued</text>
+  <circle cx="164" cy="594" r="8" fill="{RED}"/><text x="182" y="600" fill="{INK}" font-family="Arial, sans-serif" font-size="14">uncued</text>
+  <text x="330" y="600" fill="{MUTED}" font-family="Arial, sans-serif" font-size="14">Reward scale 0–1 · Δ is uncued minus cued · intervals resample 12 cells, renderings, and rollouts</text>'''
+    return svg(
+        "Does stating the lesson change the strategy?",
+        "Four frozen local-family probes; 144 retained attempts per prompt arm.",
+        body,
+        690,
+        "local-challenge-v1 registry and generated hierarchical analysis · 1,152 attempts",
+    )
+
+
 def build_figures() -> dict[str, str]:
     frontier = load("results/frontier-openai-heldout-v2/summary.json")
     local = load("results/local-capability-v1/summary.json")
     campaign = load("results/campaign-local-v1/summary.json")
     construct = load("CONSTRUCT_VALIDITY_COMMITMENT.json")
+    challenge = load("results/local-challenge-v1/summary.json")
     return {
         "01-reasoning-budget-fork.svg": reasoning_fork(frontier),
         "02-belief-execution-gap.svg": belief_execution(local),
         "03-intent-execution-gap.svg": intent_execution(campaign),
         "04-weight-sensitivity.svg": weight_sensitivity(local),
         "05-construct-challenge.svg": construct_challenge(construct),
+        "06-prompt-ablation.svg": prompt_ablation(challenge),
     }
 
 
