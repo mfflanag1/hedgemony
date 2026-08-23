@@ -1,7 +1,7 @@
 {
   "schema_version": "hedgemony-clean-checkout-receipt-v1",
   "verification_date": "2026-08-23",
-  "verified_commit": "028d50be3dc1c35f924b8b7e7976ce79b60806e3",
+  "verified_commit": "c8877177a87bba2f940ac91cf4303dffe317f6ce",
   "checkout_type": "detached Git worktree at the exact committed revision",
   "toolchain": {
     "python": "3.10.14",
@@ -63,6 +63,11 @@
       "recruitment_authorized": false
     },
     {
+      "name": "external_validation_contract",
+      "result": "passed",
+      "status": "frozen-uncollected"
+    },
+    {
       "name": "external_validation_synthetic_rehearsal",
       "result": "passed",
       "real_people_contacted": 0
@@ -70,7 +75,7 @@
     {
       "name": "python_tests",
       "result": "passed",
-      "tests": 136
+      "tests": 138
     },
     {
       "name": "deterministic_core_and_campaign_baselines",

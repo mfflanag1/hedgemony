@@ -117,7 +117,7 @@ PYTHONPATH=evals/hedgemony_bench python -m pytest -q \
 
 The committed [`CLEAN_CHECKOUT_RECEIPT.json`](CLEAN_CHECKOUT_RECEIPT.json)
 records the same sequence executed from a detached Git worktree at commit
-`028d50b`, including 136 tests, release/privacy/naming/governance checks, both
+`c887717`, including 138 tests, release/privacy/naming/governance checks, both
 prospective dry-run preflights, the exact toolchain, and all other results. It is local-release
 evidence, not a substitute for the required post-publication clone check.
 

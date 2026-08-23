@@ -34,7 +34,7 @@ findings have been closed locally.
 | Construct validity | 16/20 | 20/20 | The post-hoc v1 greedy failure and rejected early-v2 pair-aware failure are disclosed rather than rationalized; twelve final v2 cells defeat fourteen defined shortcuts without model-based selection, while exhaustive optimization remains an explicit limit. |
 | Reward validity | 14/20 | 19/20 | Components lead every report; both campaign crossover and the full 10,626-point core simplex expose normative rank dependence. |
 | Controls and inference | 17/20 | 20/20 | The frozen 2×2 family-origin floor, matched cue arms, three repeats per rendering, cell hierarchy, and exclusions decided before analysis close the local design gap. Pure origin causality remains prohibited. |
-| Reproducibility | 20/20 | 20/20 | Deterministic scorer, frozen manifests, five raw registries, 2,128-row score recomputation, exact figure regeneration, and a detached `028d50b` receipt covering installation, 136 tests, naming/governance checks, both prospective dry runs, and the production build are unusually strong. |
+| Reproducibility | 20/20 | 20/20 | Deterministic scorer, frozen manifests, five raw registries, 2,128-row score recomputation, exact figure regeneration, and a detached `c887717` receipt covering installation, 138 tests, naming/governance checks, both prospective dry runs, and the production build are unusually strong. |
 | External validity | 9/20 | 15/20 | Matched local developer-origin breadth now exists, while human, practitioner, hosted-family, and public-disclosure gates remain open. |
 
 **Hostile objection:** “Your headline result is mostly a bookkeeping test.”

@@ -15,7 +15,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Complete the 1,152-attempt challenge across two Chinese-developed and two U.S.-developed local families; publish the paired hierarchical analysis and exclusions.
 - [x] Publish hierarchical intervals and the full 10,626-point core weight simplex in generated summaries.
 - [x] Pass a reproducible privacy/secret scan over the benchmark package and `/bench` public surface.
-- [x] Reproduce installation, 136 tests, release/privacy/naming/governance/publication audits, both prospective dry runs, deterministic baselines, seven figures, and the production frontend build from detached commit `028d50b`; retain `CLEAN_CHECKOUT_RECEIPT.json`.
+- [x] Reproduce installation, 138 tests, release/privacy/naming/governance/publication audits, both prospective dry runs, deterministic baselines, seven figures, and the production frontend build from detached commit `c887717`; retain `CLEAN_CHECKOUT_RECEIPT.json`.
 - [x] Freeze a repeated 384-attempt Terra/Luna v2 validation with a conservative $4.6464 worst-case envelope and a 20-attempt failure gate before any accepted API call.
 - [x] Commit a read-only, secret-free CI workflow plus locked Vercel build configuration and production acceptance runbook; do not execute publication or deployment without approval.
 - [x] Freeze the full 1,920-attempt Luna low/high reasoning × 1K/2K/4K/8K output-budget factorial, five repeats, co-primary reliability/quality interactions, and a separately gated $13.20 buffered preflight before collection.
@@ -43,7 +43,7 @@ not mean an approval-gated action has occurred.
 | Component-first reporting, weight sensitivity, hierarchical uncertainty, figures | Generated reports, 10,626-point simplex, paired hierarchical intervals, seven checked SVGs | **Complete locally** |
 | Naming/IP resolution | Strategic Hedge Bench public-brand rename; source-backed `NAMING_DECISION.md`; machine-rebuilt `NAMING_AUDIT.json`; immutable legacy-ID policy | **Complete:** reader-facing copy rejects the former brand; no legal-clearance conclusion is asserted |
 | Essay, methodology, ledger, microsite, and form copy remain traceable | `C1`–`C16` ledger, checked submission bundle, explicit URL placeholders | **Complete locally;** public-link substitution and live-form recheck remain open |
-| Clean-checkout reproduction and release/privacy integrity | Detached `028d50b` receipt: install, 136 tests, publication/naming/governance preflights, 2,128-row audit, dry runs, figures, baselines, production build | **Complete locally;** post-publication clone/CI receipt remains open |
+| Clean-checkout reproduction and release/privacy integrity | Detached `c887717` receipt: install, 138 tests, publication/naming/governance preflights, 2,128-row audit, dry runs, figures, baselines, production build | **Complete locally;** post-publication clone/CI receipt remains open |
 | External-validation artifacts and repeated hosted results | Collection-ready protocols only | **Open** |
 | No unresolved high-severity adversarial findings | `HOSTILE_JUDGE_REVIEW.md` records three external-action findings; the naming finding is closed | **Not met** |
 | Final simulated hostile-judge score at least 90/100 | Integrated score 92.3/100 | **Numeric gate met; final-release gate not met** |
