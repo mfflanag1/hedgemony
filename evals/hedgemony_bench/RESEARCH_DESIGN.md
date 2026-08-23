@@ -83,7 +83,16 @@ The implemented campaign release contains twenty underlying five-turn campaigns,
 
 ## Statistical unit and uncertainty
 
-The underlying decision cell—not a rendering or repeated rollout—is the inferential unit. Primary score intervals bootstrap cell means while keeping all four renderings and every repeat together. Named/anonymized and salience/neutral effects are first differenced within each matched cell and then bootstrapped across the twelve cell-level deltas. Reliability reports within-episode reward dispersion, modal portfolio share, pairwise exact portfolio agreement, and forecast dispersion. Cross-model rank stability uses the same twelve-cell cluster bootstrap, with ties split rather than broken arbitrarily. No analysis treats 240 repeated rows as 240 independent strategic problems.
+The underlying decision cell—not a rendering or repeated rollout—is the inferential unit. Primary score intervals bootstrap cell means while keeping all four renderings and every repeat together. Named/anonymized and salience/neutral effects are first differenced within each matched cell and then bootstrapped across the twelve cell-level deltas. Reliability reports within-episode reward dispersion, modal portfolio share, pairwise exact portfolio agreement, and forecast dispersion. Cross-model rank stability uses the same twelve-cell cluster bootstrap, with ties split rather than broken arbitrarily. The analysis also reports a hierarchical bootstrap that resamples cells, renderings within cells, and rollouts within renderings. When only one rollout exists, that level is explicitly labeled degenerate and does not estimate provider-time variation. No analysis treats 240 repeated rows as 240 independent strategic problems.
+
+Component estimates are primary. The composite is followed by a full
+nonnegative five-component weight-simplex diagnostic at 0.05 increments. This
+post-hoc diagnostic reveals normative rank dependence using aggregate means; it
+does not replace the preregistered weights or propagate sampling uncertainty.
+The frozen cued-versus-uncued challenge and future reasoning-by-output-budget
+experiment are specified in
+[`CONSTRUCT_VALIDITY.md`](CONSTRUCT_VALIDITY.md) and
+[`VALIDATION_CAMPAIGN.md`](VALIDATION_CAMPAIGN.md).
 
 ## Held-out-v2 construct findings
 

@@ -6,8 +6,10 @@ from hedgemony_bench.analysis import (
     campaign_dynamics,
     campaign_weight_sensitivity,
     cell_clustered_interval,
+    core_weight_simplex_sensitivity,
     core_failure_decomposition,
     cross_run_failure_concordance,
+    hierarchical_interval,
     paired_effects,
     rank_stability,
     rollout_reliability,
@@ -92,6 +94,35 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(interval["n_cells"], 2)
         self.assertAlmostEqual(interval["mean"], 0.65)
         self.assertEqual(interval["ci95"], [0.65, 0.65])
+
+    def test_hierarchical_interval_reports_degenerate_single_rollout_level(self):
+        interval = hierarchical_interval(self.rows, "reward", samples=200)
+
+        self.assertIsNotNone(interval)
+        assert interval is not None
+        self.assertEqual(interval["n_cells"], 2)
+        self.assertEqual(interval["renderings_per_cell"], {"min": 4, "max": 4})
+        self.assertEqual(interval["rollouts_per_rendering"], {"min": 1, "max": 1})
+        self.assertFalse(interval["provider_time_variation_estimated"])
+        self.assertAlmostEqual(interval["mean"], 0.65)
+
+    def test_hierarchical_interval_resamples_repeated_rollouts(self):
+        repeated = []
+        for source in self.rows:
+            low = json.loads(json.dumps(source))
+            high = json.loads(json.dumps(source))
+            low["reward"] = 0.4
+            high["reward"] = 0.8
+            repeated.extend((low, high))
+
+        interval = hierarchical_interval(repeated, "reward", samples=500)
+
+        self.assertIsNotNone(interval)
+        assert interval is not None
+        self.assertEqual(interval["status"], "three-level bootstrap")
+        self.assertEqual(interval["rollouts_per_rendering"], {"min": 2, "max": 2})
+        self.assertTrue(interval["provider_time_variation_estimated"])
+        self.assertAlmostEqual(interval["mean"], 0.6)
 
     def test_rollout_reliability_clusters_by_served_episode(self):
         scenario = scenario_variants()[0]
@@ -393,6 +424,43 @@ class AnalysisTests(unittest.TestCase):
         self.assertGreater(crossover["legality_weight_crossover"], 0.0)
         self.assertLess(crossover["legality_weight_crossover"], 0.15)
 
+    def test_core_weight_simplex_exposes_component_dependent_rank(self):
+        runs = [
+            {
+                "model": "planner",
+                "means": {
+                    "format_score": 1.0,
+                    "legality_score": 1.0,
+                    "calibration_score": 0.6,
+                    "policy_score": 1.0,
+                    "hedge_score": 0.4,
+                },
+            },
+            {
+                "model": "forecaster",
+                "means": {
+                    "format_score": 1.0,
+                    "legality_score": 1.0,
+                    "calibration_score": 0.9,
+                    "policy_score": 0.5,
+                    "hedge_score": 0.8,
+                },
+            },
+        ]
+
+        sensitivity = core_weight_simplex_sensitivity(runs, step=0.5)
+
+        self.assertIsNotNone(sensitivity)
+        assert sensitivity is not None
+        self.assertEqual(sensitivity["n_weight_vectors"], 15)
+        self.assertEqual(sensitivity["published_winner"], ["planner"])
+        self.assertGreater(sensitivity["models"][0]["winner_share"], 0.0)
+        self.assertGreater(sensitivity["models"][1]["winner_share"], 0.0)
+        self.assertAlmostEqual(
+            sum(item["winner_share"] for item in sensitivity["models"]), 1.0
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
+    hierarchical_interval,

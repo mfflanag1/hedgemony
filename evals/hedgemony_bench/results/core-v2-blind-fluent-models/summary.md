@@ -20,6 +20,28 @@ Intervals resample underlying cells while keeping matched renderings and repeats
 | Qwen3 8B — no-think | 0.605–0.743 | 0.923–0.960 | 0.523–0.751 | 0.586–0.691 |
 | gpt-oss-20B MXFP4 — low reasoning | 0.419–0.720 | 0.479–0.812 | 0.380–0.687 | 0.349–0.574 |
 
+### Hierarchical uncertainty audit
+
+This diagnostic resamples cells, renderings within cells, and rollouts within renderings. A one-rollout design cannot estimate provider-time variation.
+
+| Model | Reward 95% CI | Rollouts / rendering | Provider-time variation estimated? |
+| --- | ---: | ---: | --- |
+| Qwen3 4B — no-think | 0.616–0.778 | 1–1 | no |
+| Qwen3 8B — no-think | 0.602–0.744 | 1–1 | no |
+| gpt-oss-20B MXFP4 — low reasoning | 0.389–0.742 | 1–1 | no |
+
+### Full core weight-simplex sensitivity
+
+Post-hoc descriptive grid over 10,626 nonnegative weight vectors at 5% increments. This uses aggregate component means and does not propagate sampling uncertainty.
+
+| Model | Published component score | Winner share | Strict-win share |
+| --- | ---: | ---: | ---: |
+| Qwen3 4B — no-think | 0.703 | 80.8% | 80.7% |
+| gpt-oss-20B MXFP4 — low reasoning | 0.568 | 10.3% | 10.3% |
+| Qwen3 8B — no-think | 0.672 | 9.0% | 9.0% |
+
+Published-weight winner(s): Qwen3 4B — no-think. Component estimates remain primary.
+
 ### Operational completion
 
 The primary reward keeps failures in the denominator. `Reward | answered` is diagnostic only and conditions on the model returning a response.

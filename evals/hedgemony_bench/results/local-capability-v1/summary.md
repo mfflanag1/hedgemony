@@ -20,6 +20,28 @@ Intervals resample underlying cells while keeping matched renderings and repeats
 | Granite 4 3B — native chat, 8k context | 0.591–0.659 | 0.850–0.932 | 0.556–0.688 | 0.587–0.725 |
 | Gemma 3 4B — native chat, 8k context | 0.528–0.629 | 0.909–0.959 | 0.419–0.561 | 0.445–0.620 |
 
+### Hierarchical uncertainty audit
+
+This diagnostic resamples cells, renderings within cells, and rollouts within renderings. A one-rollout design cannot estimate provider-time variation.
+
+| Model | Reward 95% CI | Rollouts / rendering | Provider-time variation estimated? |
+| --- | ---: | ---: | --- |
+| Llama 3.2 3B — native chat, 8k context | 0.592–0.665 | 1–1 | no |
+| Granite 4 3B — native chat, 8k context | 0.582–0.664 | 1–1 | no |
+| Gemma 3 4B — native chat, 8k context | 0.508–0.646 | 1–1 | no |
+
+### Full core weight-simplex sensitivity
+
+Post-hoc descriptive grid over 10,626 nonnegative weight vectors at 5% increments. This uses aggregate component means and does not propagate sampling uncertainty.
+
+| Model | Published component score | Winner share | Strict-win share |
+| --- | ---: | ---: | ---: |
+| Llama 3.2 3B — native chat, 8k context | 0.629 | 48.9% | 48.9% |
+| Gemma 3 4B — native chat, 8k context | 0.580 | 27.5% | 27.5% |
+| Granite 4 3B — native chat, 8k context | 0.628 | 23.6% | 23.6% |
+
+Published-weight winner(s): Llama 3.2 3B — native chat, 8k context. Component estimates remain primary.
+
 ### Core failure decomposition
 
 | Model | Format | Belief fields | Portfolio | Accounting only |

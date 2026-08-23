@@ -164,6 +164,44 @@ class HedgemonyBenchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_environment(max_examples=1, reasoning_mode="mystery")
 
+    def test_cued_uncued_ablation_changes_only_preregistered_prompt_text(self):
+        cued = list(build_dataset(prompt_condition="cued"))
+        uncued = list(build_dataset(prompt_condition="uncued"))
+        self.assertEqual(len(cued), len(uncued))
+        for cued_row, uncued_row in zip(cued, uncued):
+            self.assertEqual(cued_row["answer"], uncued_row["answer"])
+            self.assertEqual(
+                {
+                    key: value
+                    for key, value in cued_row["info"].items()
+                    if key != "prompt_condition"
+                },
+                {
+                    key: value
+                    for key, value in uncued_row["info"].items()
+                    if key != "prompt_condition"
+                },
+            )
+            self.assertEqual(cued_row["info"]["prompt_condition"], "cued")
+            self.assertEqual(uncued_row["info"]["prompt_condition"], "uncued")
+            self.assertIn("Contextual rhetoric has no validated", cued_row["question"])
+            self.assertNotIn("Contextual rhetoric has no validated", uncued_row["question"])
+
+    def test_uncued_system_prompt_removes_thesis_and_trap_warning(self):
+        env = load_environment(max_examples=1, prompt_condition="uncued")
+        self.assertNotIn("signals are not commitments", env.system_prompt.lower())
+        self.assertNotIn("vivid rhetoric", env.system_prompt.lower())
+        self.assertNotIn("hedge across", env.system_prompt.lower())
+        with self.assertRaises(ValueError):
+            load_environment(max_examples=1, prompt_condition="mystery")
+        with self.assertRaises(ValueError):
+            load_environment(
+                max_examples=1,
+                suite="heldout_core",
+                private_dir="/unused",
+                prompt_condition="uncued",
+            )
+
     def test_core_has_twelve_four_way_matched_cells(self):
         dataset = build_dataset()
         self.assertEqual(len(dataset), 48)

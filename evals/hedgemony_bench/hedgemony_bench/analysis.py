@@ -39,6 +39,22 @@ CAMPAIGN_METRICS = (
     "campaign_total_loss",
 )
 
+CORE_COMPOSITE_COMPONENTS = (
+    "format_score",
+    "legality_score",
+    "calibration_score",
+    "policy_score",
+    "hedge_score",
+)
+
+PUBLISHED_CORE_WEIGHTS = {
+    "format_score": 0.05,
+    "legality_score": 0.15,
+    "calibration_score": 0.25,
+    "policy_score": 0.35,
+    "hedge_score": 0.20,
+}
+
 
 def _mean(values: Iterable[float]) -> float:
     materialized = list(values)
@@ -577,6 +593,186 @@ def rollout_reliability(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def hierarchical_interval(
+    rows: list[dict[str, Any]],
+    metric: str,
+    samples: int = 10_000,
+    seed: int = 20260810,
+) -> dict[str, Any] | None:
+    """Bootstrap cells, renderings, and rollouts at their design levels.
+
+    Each replicate samples underlying cells, matched renderings within each
+    sampled cell, and then rollouts within each sampled rendering. With one
+    rollout per rendering the last level is degenerate; the interval therefore
+    does not estimate provider-time or repeated-sampling variation.
+    """
+    hierarchy: dict[str, dict[str, list[float]]] = {}
+    for row in rows:
+        info = _info(row)
+        pair_id = info.get("pair_id")
+        if pair_id is None:
+            return None
+        rendering = "|".join(
+            str(info.get(field, "missing"))
+            for field in ("label_variant", "frame_variant")
+        )
+        hierarchy.setdefault(str(pair_id), {}).setdefault(rendering, []).append(
+            _metric(row, metric)
+        )
+    if not hierarchy:
+        return None
+
+    cells = sorted(hierarchy)
+    rollout_counts = [
+        len(values)
+        for renderings in hierarchy.values()
+        for values in renderings.values()
+    ]
+    rendering_counts = [len(renderings) for renderings in hierarchy.values()]
+    direct_cell_means = [
+        _mean(_mean(values) for values in hierarchy[cell].values())
+        for cell in cells
+    ]
+    rng = random.Random(seed)
+    draws: list[float] = []
+    for _ in range(samples):
+        sampled_cells = [rng.choice(cells) for _ in cells]
+        cell_values: list[float] = []
+        for cell in sampled_cells:
+            renderings = hierarchy[cell]
+            rendering_keys = list(renderings)
+            sampled_renderings = [
+                rng.choice(rendering_keys) for _ in rendering_keys
+            ]
+            cell_values.append(
+                _mean(
+                    rng.choice(renderings[rendering])
+                    for rendering in sampled_renderings
+                )
+            )
+        draws.append(_mean(cell_values))
+    ordered = sorted(draws)
+    return {
+        "status": (
+            "three-level bootstrap"
+            if max(rollout_counts) > 1
+            else "cell-and-rendering bootstrap; rollout level degenerate"
+        ),
+        "n_cells": len(cells),
+        "renderings_per_cell": {
+            "min": min(rendering_counts),
+            "max": max(rendering_counts),
+        },
+        "rollouts_per_rendering": {
+            "min": min(rollout_counts),
+            "max": max(rollout_counts),
+        },
+        "bootstrap_samples": samples,
+        "mean": _mean(direct_cell_means),
+        "ci95": [
+            ordered[int(0.025 * samples)],
+            ordered[min(samples - 1, int(0.975 * samples))],
+        ],
+        "provider_time_variation_estimated": max(rollout_counts) > 1,
+    }
+
+
+def core_weight_simplex_sensitivity(
+    core_runs: list[dict[str, Any]], step: float = 0.05
+) -> dict[str, Any] | None:
+    """Enumerate the full nonnegative core-weight simplex.
+
+    This is a descriptive robustness diagnostic over aggregate component
+    means. It does not replace the preregistered composite or propagate
+    sample-level uncertainty.
+    """
+    if len(core_runs) < 2:
+        return None
+    units = round(1.0 / step)
+    if step <= 0 or not abs(units * step - 1.0) < 1e-9:
+        raise ValueError("step must divide 1.0 exactly")
+
+    winner_credit = [0.0] * len(core_runs)
+    strict_wins = [0] * len(core_runs)
+    pairwise_nonlosses = [
+        [0.0] * len(core_runs) for _ in core_runs
+    ]
+    n_weight_vectors = 0
+    published_scores = []
+    for run in core_runs:
+        published_scores.append(
+            sum(
+                PUBLISHED_CORE_WEIGHTS[metric] * run["means"][metric]
+                for metric in CORE_COMPOSITE_COMPONENTS
+            )
+        )
+
+    for first in range(units + 1):
+        for second in range(units - first + 1):
+            for third in range(units - first - second + 1):
+                for fourth in range(units - first - second - third + 1):
+                    fifth = units - first - second - third - fourth
+                    weights = (first, second, third, fourth, fifth)
+                    scores = [
+                        sum(
+                            weight * run["means"][metric] / units
+                            for weight, metric in zip(
+                                weights, CORE_COMPOSITE_COMPONENTS, strict=True
+                            )
+                        )
+                        for run in core_runs
+                    ]
+                    best = max(scores)
+                    winners = [
+                        index for index, score in enumerate(scores) if score == best
+                    ]
+                    for index in winners:
+                        winner_credit[index] += 1.0 / len(winners)
+                    if len(winners) == 1:
+                        strict_wins[winners[0]] += 1
+                    for left in range(len(core_runs)):
+                        for right in range(len(core_runs)):
+                            if scores[left] > scores[right]:
+                                pairwise_nonlosses[left][right] += 1.0
+                            elif scores[left] == scores[right]:
+                                pairwise_nonlosses[left][right] += 0.5
+                    n_weight_vectors += 1
+
+    published_best = max(published_scores)
+    return {
+        "status": "post-hoc descriptive aggregate-means diagnostic",
+        "component_order": list(CORE_COMPOSITE_COMPONENTS),
+        "published_weights": [
+            PUBLISHED_CORE_WEIGHTS[metric]
+            for metric in CORE_COMPOSITE_COMPONENTS
+        ],
+        "grid_step": step,
+        "n_weight_vectors": n_weight_vectors,
+        "published_winner": [
+            core_runs[index]["model"]
+            for index, score in enumerate(published_scores)
+            if score == published_best
+        ],
+        "models": [
+            {
+                "model": run["model"],
+                "published_score_from_components": published_scores[index],
+                "winner_share": winner_credit[index] / n_weight_vectors,
+                "strict_win_share": strict_wins[index] / n_weight_vectors,
+            }
+            for index, run in enumerate(core_runs)
+        ],
+        "pairwise_probability_greater": [
+            [value / n_weight_vectors for value in row]
+            for row in pairwise_nonlosses
+        ],
+        "limitations": [
+            "Weights include simplex corners and encode normative priorities, not sampling uncertainty.",
+            "Calculations use aggregate component means and do not replace component-level intervals.",
+        ],
+    }
+
+
 def rank_stability(
     row_sets: list[list[dict[str, Any]]],
     samples: int = 10_000,
@@ -698,6 +894,10 @@ def summarize_run(model: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
             metric: cell_clustered_interval(rows, metric)
             for metric in metric_names
         },
+        "hierarchical_intervals": {
+            metric: hierarchical_interval(rows, metric)
+            for metric in metric_names
+        },
         "invalid_rate": _mean(
             1.0 - _metric(row, "campaign_format" if is_campaign else "format_score")
             for row in rows
@@ -734,11 +934,15 @@ def summarize_paths(paths: list[str | Path]) -> dict[str, Any]:
         runs.append(summarize_run(model, rows))
         row_sets.append(rows)
     campaign_runs = [run for run in runs if run["suite"] == "campaign"]
+    core_runs = [run for run in runs if run["suite"] == "core"]
     return {
-        "schema_version": 5,
+        "schema_version": 6,
         "runs": runs,
         "rank_stability": rank_stability(row_sets),
         "cross_run_failure_concordance": cross_run_failure_concordance(row_sets),
+        "core_weight_simplex_sensitivity": core_weight_simplex_sensitivity(
+            core_runs
+        ),
         "campaign_weight_sensitivity": campaign_weight_sensitivity(campaign_runs),
     }
 
@@ -761,6 +965,14 @@ def relabel_summary_runs(
         for item in sensitivity["pairwise_crossovers"]:
             for field in ("other_model", "winner_at_zero_legality"):
                 item[field] = name_map.get(item[field], item[field])
+    core_sensitivity = summary.get("core_weight_simplex_sensitivity")
+    if core_sensitivity is not None:
+        core_sensitivity["published_winner"] = [
+            name_map.get(name, name)
+            for name in core_sensitivity["published_winner"]
+        ]
+        for item in core_sensitivity["models"]:
+            item["model"] = name_map.get(item["model"], item["model"])
     return summary
 
 
@@ -894,6 +1106,64 @@ def render_markdown(summary: dict[str, Any]) -> str:
             lines.append(
                 f"| {run['model']} | {formatted[0]} | {formatted[1]} | "
                 f"{formatted[2]} | {formatted[3]} |"
+            )
+        lines.extend(
+            [
+                "",
+                "### Hierarchical uncertainty audit",
+                "",
+                "This diagnostic resamples cells, renderings within cells, and rollouts "
+                "within renderings. A one-rollout design cannot estimate provider-time variation.",
+                "",
+                "| Model | Reward 95% CI | Rollouts / rendering | Provider-time variation estimated? |",
+                "| --- | ---: | ---: | --- |",
+            ]
+        )
+        for run in sorted(
+            core_runs, key=lambda item: item["means"]["reward"], reverse=True
+        ):
+            interval = run["hierarchical_intervals"]["reward"]
+            assert interval is not None
+            low, high = interval["ci95"]
+            repeats = interval["rollouts_per_rendering"]
+            lines.append(
+                f"| {run['model']} | {low:.3f}–{high:.3f} | "
+                f"{repeats['min']}–{repeats['max']} | "
+                f"{'yes' if interval['provider_time_variation_estimated'] else 'no'} |"
+            )
+        sensitivity = summary.get("core_weight_simplex_sensitivity")
+        if sensitivity is not None:
+            lines.extend(
+                [
+                    "",
+                    "### Full core weight-simplex sensitivity",
+                    "",
+                    f"Post-hoc descriptive grid over {sensitivity['n_weight_vectors']:,} "
+                    "nonnegative weight vectors at "
+                    f"{sensitivity['grid_step']:.0%} increments. This uses aggregate "
+                    "component means and does not propagate sampling uncertainty.",
+                    "",
+                    "| Model | Published component score | Winner share | Strict-win share |",
+                    "| --- | ---: | ---: | ---: |",
+                ]
+            )
+            for item in sorted(
+                sensitivity["models"],
+                key=lambda value: value["winner_share"],
+                reverse=True,
+            ):
+                lines.append(
+                    f"| {item['model']} | "
+                    f"{item['published_score_from_components']:.3f} | "
+                    f"{item['winner_share']:.1%} | {item['strict_win_share']:.1%} |"
+                )
+            lines.extend(
+                [
+                    "",
+                    "Published-weight winner(s): "
+                    + ", ".join(sensitivity["published_winner"])
+                    + ". Component estimates remain primary.",
+                ]
             )
     error_runs = [run for run in summary["runs"] if run["error_counts"]]
     if error_runs:

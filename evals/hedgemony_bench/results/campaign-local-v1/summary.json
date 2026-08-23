@@ -1,5 +1,5 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "runs": [
     {
       "model": "Llama 3.2 3B \u2014 five-turn campaign, native chat",
@@ -73,6 +73,141 @@
             65.45,
             80.2
           ]
+        }
+      },
+      "hierarchical_intervals": {
+        "reward": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.49397320212618967,
+          "ci95": [
+            0.434958440161117,
+            0.5498347822066353
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_outcome": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.277125,
+          "ci95": [
+            0.209,
+            0.3465
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_calibration": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.8302178085047585,
+          "ci95": [
+            0.7599765508633305,
+            0.8752353798480353
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_legality": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.5599999999999999,
+          "ci95": [
+            0.365,
+            0.745
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_format": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_stewardship": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.34375,
+          "ci95": [
+            0.3333333333333333,
+            0.36041666666666666
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_total_loss": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 72.7375,
+          "ci95": [
+            65.525,
+            80.0875
+          ],
+          "provider_time_variation_estimated": false
         }
       },
       "invalid_rate": 0.0,
@@ -557,6 +692,141 @@
           ]
         }
       },
+      "hierarchical_intervals": {
+        "reward": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.456288406764693,
+          "ci95": [
+            0.41160682222146,
+            0.5019040461783089
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_outcome": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.29957500000000004,
+          "ci95": [
+            0.229875,
+            0.36935
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_calibration": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.9060886270587722,
+          "ci95": [
+            0.8881704896347736,
+            0.9221688188814474
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_legality": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.1,
+          "ci95": [
+            0.034999999999999996,
+            0.18
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_format": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_stewardship": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.3333333333333333,
+          "ci95": [
+            0.3208333333333333,
+            0.34479166666666666
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_total_loss": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 70.6425,
+          "ci95": [
+            63.2525,
+            78.3625
+          ],
+          "provider_time_variation_estimated": false
+        }
+      },
       "invalid_rate": 0.0,
       "error_rate": 0.0,
       "error_counts": {},
@@ -1037,6 +1307,141 @@
             65.14500000000001,
             80.58500000000001
           ]
+        }
+      },
+      "hierarchical_intervals": {
+        "reward": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.4236304804870036,
+          "ci95": [
+            0.38211441998042994,
+            0.46688476734061696
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_outcome": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.278475,
+          "ci95": [
+            0.208325,
+            0.350475
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_calibration": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.8638769219480145,
+          "ci95": [
+            0.8441311007375205,
+            0.883360108668817
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_legality": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.030000000000000006,
+          "ci95": [
+            0.0,
+            0.08
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_format": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_stewardship": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.3208333333333333,
+          "ci95": [
+            0.3,
+            0.3333333333333333
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_total_loss": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 72.7525,
+          "ci95": [
+            65.17,
+            80.4
+          ],
+          "provider_time_variation_estimated": false
         }
       },
       "invalid_rate": 0.0,
@@ -1561,6 +1966,7 @@
     ]
   },
   "cross_run_failure_concordance": null,
+  "core_weight_simplex_sensitivity": null,
   "campaign_weight_sensitivity": {
     "status": "post-hoc descriptive diagnostic",
     "current_winner": "Llama 3.2 3B \u2014 five-turn campaign, native chat",

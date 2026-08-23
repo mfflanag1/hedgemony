@@ -18,6 +18,26 @@ Intervals resample underlying cells while keeping matched renderings and repeats
 | Qwen3 4B — no-think, five repeats | 0.589–0.755 | 0.886–0.938 | 0.513–0.770 | 0.481–0.688 |
 | Qwen3 8B — no-think, five repeats | 0.606–0.738 | 0.921–0.958 | 0.525–0.743 | 0.595–0.693 |
 
+### Hierarchical uncertainty audit
+
+This diagnostic resamples cells, renderings within cells, and rollouts within renderings. A one-rollout design cannot estimate provider-time variation.
+
+| Model | Reward 95% CI | Rollouts / rendering | Provider-time variation estimated? |
+| --- | ---: | ---: | --- |
+| Qwen3 4B — no-think, five repeats | 0.586–0.761 | 5–5 | yes |
+| Qwen3 8B — no-think, five repeats | 0.603–0.739 | 5–5 | yes |
+
+### Full core weight-simplex sensitivity
+
+Post-hoc descriptive grid over 10,626 nonnegative weight vectors at 5% increments. This uses aggregate component means and does not propagate sampling uncertainty.
+
+| Model | Published component score | Winner share | Strict-win share |
+| --- | ---: | ---: | ---: |
+| Qwen3 4B — no-think, five repeats | 0.681 | 68.8% | 68.8% |
+| Qwen3 8B — no-think, five repeats | 0.669 | 31.2% | 31.2% |
+
+Published-weight winner(s): Qwen3 4B — no-think, five repeats. Component estimates remain primary.
+
 ### Core failure decomposition
 
 | Model | Format | Belief fields | Portfolio | Accounting only |

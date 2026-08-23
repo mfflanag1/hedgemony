@@ -1,5 +1,5 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "runs": [
     {
       "model": "Qwen3 4B \u2014 five-turn campaign, bounded no-think",
@@ -73,6 +73,141 @@
             60.7525,
             76.8575
           ]
+        }
+      },
+      "hierarchical_intervals": {
+        "reward": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.48372380798055736,
+          "ci95": [
+            0.43776070055178257,
+            0.5334570593676411
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_outcome": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.31905,
+          "ci95": [
+            0.24507500000000002,
+            0.39575
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_calibration": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.8799852319222294,
+          "ci95": [
+            0.8506731316852865,
+            0.905967251374781
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_legality": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.255,
+          "ci95": [
+            0.155,
+            0.37
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_format": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_stewardship": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.33229166666666665,
+          "ci95": [
+            0.31979166666666664,
+            0.3427083333333333
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "campaign_total_loss": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 20,
+          "renderings_per_cell": {
+            "min": 2,
+            "max": 2
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 68.69500000000001,
+          "ci95": [
+            60.635000000000005,
+            76.8
+          ],
+          "provider_time_variation_estimated": false
         }
       },
       "invalid_rate": 0.0,
@@ -486,5 +621,6 @@
   ],
   "rank_stability": null,
   "cross_run_failure_concordance": null,
+  "core_weight_simplex_sensitivity": null,
   "campaign_weight_sensitivity": null
 }

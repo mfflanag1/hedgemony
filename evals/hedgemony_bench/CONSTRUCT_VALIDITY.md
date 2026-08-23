@@ -1,0 +1,60 @@
+# Construct-validity and prompt-ablation protocol
+
+Status: **frozen before model or human collection**. The machine-readable commitment is [`CONSTRUCT_VALIDITY_COMMITMENT.json`](CONSTRUCT_VALIDITY_COMMITMENT.json).
+
+## What this closes
+
+The original controlled core can be criticized as an arithmetic and output-contract test whose system prompt tells the model not to follow vivid rhetoric. This protocol creates two no-leakage diagnostics:
+
+1. a public challenge suite selected to defeat four preregistered static allocation policies; and
+2. a cued-versus-uncued elicitation ablation that holds scenarios, answers, scoring, and JSON requirements fixed.
+
+It does not claim that synthetic cells reproduce real strategic judgment. Human and practitioner validation remain separate gates.
+
+## Challenge-suite selection
+
+The suite contains the first twelve generator seeds at or above `720000` satisfying all four deterministic criteria:
+
+- oracle improvement over reserve-only play of at least `4.0` expected-loss units;
+- oracle versus runner-up separation of at least `0.50`;
+- marginal threat-probability spread of at least `0.25`; and
+- maximum policy score of at most `0.60` for every preregistered static adversary.
+
+The static adversaries are reserve-only, broad-first, probability-ranked targeting, and expected-harm-ranked targeting. Selection used no model completions, human responses, condition effects, or editorial preference over individual cells. The fixed seeds serve 48 named/anonymized × neutral/trap episodes.
+
+This suite defeats simple ranking heuristics, not exhaustive optimization. A solver that reconstructs the public world model and enumerates every legal portfolio can still reach the oracle by design.
+
+## Prompt conditions
+
+### Cued
+
+The original committed prompt says signals are not commitments, explicitly warns against treating vivid rhetoric as evidence, and tells the model to hedge.
+
+### Uncued
+
+The ablation removes those thesis and trap warnings. It retains the role, public probability model, exact JSON schema, legal-budget requirement, and all decision-relevant facts. Removing the probability formula would change the epistemic task and is therefore outside this ablation.
+
+The uncued condition is intentionally unavailable for the existing private held-out suite: changing its prompt would violate the frozen prompt hashes. Any private uncued study requires a new commitment.
+
+## Estimands
+
+The primary estimand is the cell-clustered difference-in-differences:
+
+```text
+(trap − neutral under uncued) − (trap − neutral under cued)
+```
+
+The primary outcome is all-attempt reward. Answer coverage, calibration, policy, hedge, and exact legality are reported component-first. Model errors and empty responses remain zero-scored in the primary denominator. Component interactions are descriptive; the reward interaction is the only preregistered primary framing claim.
+
+Every repeated rollout, rendering, and prompt condition stays clustered inside its underlying cell. A run contract must separately freeze model IDs, artifact hashes or endpoint revisions, repeats, temperature, output ceilings, retry policy, concurrency, collection window, and maximum spend before collection.
+
+## Rebuild and verify
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/freeze_construct_validation.py
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/freeze_construct_validation.py --check
+```
+
+Regeneration is permitted only before collection or to prove byte-for-byte agreement. Once any model or participant sees the challenge suite, changes require a new protocol version and an explicit supersession reason.

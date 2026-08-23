@@ -1,5 +1,5 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "runs": [
     {
       "model": "Qwen3 4B \u2014 no-think",
@@ -73,6 +73,141 @@
             0.1875,
             0.5833333333333334
           ]
+        }
+      },
+      "hierarchical_intervals": {
+        "reward": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.7027515812220798,
+          "ci95": [
+            0.6159890463129811,
+            0.7780297656001253
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "calibration_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.9195324017642957,
+          "ci95": [
+            0.8901233981645683,
+            0.9458499041089311
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "policy_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.6825511028277879,
+          "ci95": [
+            0.5477318113916531,
+            0.7950848920140127
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "hedge_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.6386279739564005,
+          "ci95": [
+            0.5341112274049455,
+            0.709695216928174
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "consistency_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.7447859270386775,
+          "ci95": [
+            0.6196963644410926,
+            0.8414924110619451
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "format_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "legality_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.375,
+          "ci95": [
+            0.16666666666666666,
+            0.6041666666666666
+          ],
+          "provider_time_variation_estimated": false
         }
       },
       "invalid_rate": 0.0,
@@ -381,6 +516,141 @@
           ]
         }
       },
+      "hierarchical_intervals": {
+        "reward": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.671529731011068,
+          "ci95": [
+            0.6023727078698621,
+            0.7443722937537237
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "calibration_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.9423980773446675,
+          "ci95": [
+            0.9217363392784866,
+            0.960674739395928
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "policy_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.6377880545663236,
+          "ci95": [
+            0.5170104687781796,
+            0.7544243787314976
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "hedge_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.6416469628834395,
+          "ci95": [
+            0.5791638277586447,
+            0.6920043489868343
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "consistency_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.7168543511671958,
+          "ci95": [
+            0.6465843472714624,
+            0.7865192793527217
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "format_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "legality_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.22916666666666666,
+          "ci95": [
+            0.0,
+            0.4791666666666667
+          ],
+          "provider_time_variation_estimated": false
+        }
+      },
       "invalid_rate": 0.0,
       "error_rate": 0.0,
       "error_counts": {},
@@ -685,6 +955,141 @@
             0.4791666666666667,
             0.8125
           ]
+        }
+      },
+      "hierarchical_intervals": {
+        "reward": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.5684268144962341,
+          "ci95": [
+            0.38869031107736535,
+            0.7417651840226104
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "calibration_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.6458332324003386,
+          "ci95": [
+            0.43749994588795205,
+            0.8333332221637163
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "policy_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.5308967465749158,
+          "ci95": [
+            0.3523460924190241,
+            0.7068144595928069
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "hedge_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.45993989214131153,
+          "ci95": [
+            0.3198807053534324,
+            0.5939158450075508
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "consistency_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.5308201487752077,
+          "ci95": [
+            0.35230844980062664,
+            0.706784064281067
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "format_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.6458333333333334,
+          "ci95": [
+            0.4375,
+            0.8333333333333334
+          ],
+          "provider_time_variation_estimated": false
+        },
+        "legality_score": {
+          "status": "cell-and-rendering bootstrap; rollout level degenerate",
+          "n_cells": 12,
+          "renderings_per_cell": {
+            "min": 4,
+            "max": 4
+          },
+          "rollouts_per_rendering": {
+            "min": 1,
+            "max": 1
+          },
+          "bootstrap_samples": 10000,
+          "mean": 0.6458333333333334,
+          "ci95": [
+            0.4375,
+            0.8333333333333334
+          ],
+          "provider_time_variation_estimated": false
         }
       },
       "invalid_rate": 0.3541666666666667,
@@ -1053,6 +1458,69 @@
       "all_illegal": 0.2708333333333333,
       "all_accounting_only_error": 0.0
     }
+  },
+  "core_weight_simplex_sensitivity": {
+    "status": "post-hoc descriptive aggregate-means diagnostic",
+    "component_order": [
+      "format_score",
+      "legality_score",
+      "calibration_score",
+      "policy_score",
+      "hedge_score"
+    ],
+    "published_weights": [
+      0.05,
+      0.15,
+      0.25,
+      0.35,
+      0.2
+    ],
+    "grid_step": 0.05,
+    "n_weight_vectors": 10626,
+    "published_winner": [
+      "Qwen3 4B \u2014 no-think"
+    ],
+    "models": [
+      {
+        "model": "Qwen3 4B \u2014 no-think",
+        "published_score_from_components": 0.7027515812220797,
+        "winner_share": 0.8075004705439488,
+        "strict_win_share": 0.8074534161490683
+      },
+      {
+        "model": "Qwen3 8B \u2014 no-think",
+        "published_score_from_components": 0.6715297310110679,
+        "winner_share": 0.08973273103707886,
+        "strict_win_share": 0.08968567664219838
+      },
+      {
+        "model": "gpt-oss-20B MXFP4 \u2014 low reasoning",
+        "published_score_from_components": 0.5684268144962341,
+        "winner_share": 0.10276679841897234,
+        "strict_win_share": 0.10276679841897234
+      }
+    ],
+    "pairwise_probability_greater": [
+      [
+        0.5,
+        0.9102672689629211,
+        0.8972332015810277
+      ],
+      [
+        0.08973273103707886,
+        0.5,
+        0.8055712403538491
+      ],
+      [
+        0.10276679841897234,
+        0.19442875964615094,
+        0.5
+      ]
+    ],
+    "limitations": [
+      "Weights include simplex corners and encode normative priorities, not sampling uncertainty.",
+      "Calculations use aggregate component means and do not replace component-level intervals."
+    ]
   },
   "campaign_weight_sensitivity": null
 }

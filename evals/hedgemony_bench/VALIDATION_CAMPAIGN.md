@@ -1,0 +1,112 @@
+# Winning-state validation campaign
+
+This is the single execution plan for closing the benchmark's remaining
+external-validity gaps. It separates changes that are already frozen from
+actions that require money, publication, or contact with other people.
+
+## Frozen hypotheses
+
+### H1 — instruction cue dependence
+
+The public `challenge` suite is evaluated under two prompt conditions:
+
+- `cued`: the production prompt explicitly names the possibility that rhetoric
+  and the most likely world may be strategically misleading;
+- `uncued`: all facts, equations, schema, and budget constraints remain, but
+  those thesis-like warnings are removed.
+
+The primary estimand is the within-model, within-cell difference in the
+static-policy gap between uncued and cued prompts. Component outcomes are
+calibration, policy quality, hedge quality, exact legality, and format. The
+commitment, task hashes, prompt hashes, exclusions, and stopping rules are in
+[`CONSTRUCT_VALIDITY_COMMITMENT.json`](CONSTRUCT_VALIDITY_COMMITMENT.json).
+
+### H2 — reasoning × output-budget interaction
+
+The existing Luna result does not identify a general reasoning effect because
+reasoning effort and the 4,000-token output ceiling interacted. The confirmatory
+experiment crosses:
+
+| Factor | Levels |
+| --- | --- |
+| Reasoning effort | low, high |
+| Maximum output tokens | 1,000; 2,000; 4,000; 8,000 |
+| Replicates | 5 per served rendering |
+| Tasks | the 48 public challenge renderings |
+
+Primary outcomes are all-attempt reward and final-answer coverage. Secondary
+outcomes are component scores, output tokens, exact legality, and answered-only
+reward (explicitly selection-conditioned). The primary interaction is the
+difference in high-minus-low effort between 8,000 and 1,000 output tokens,
+clustered by the 12 underlying cells. No retry, JSON repair, or substitution is
+allowed. A provider-side failure remains a scored attempt.
+
+### H3 — matched developer-origin breadth
+
+Evaluate two independently developed Chinese model families and two Western
+model families under the same endpoint contract, prompt condition, token
+ceiling, temperature, repeat count, and challenge tasks. Model IDs and immutable
+provider snapshots must be locked in a dated amendment before the first call.
+The confirmatory comparison is family-by-family; no pooled “China versus West”
+claim is permitted. Developer origin is descriptive metadata, not a causal
+treatment.
+
+## Analysis contract
+
+Report components before the composite. For each model-condition publish:
+
+1. calibration, policy, hedge, legality, and format means with hierarchical
+   intervals;
+2. completion and exact-legality rates;
+3. the preregistered composite;
+4. the full nonnegative five-component weight-simplex diagnostic at 0.05
+   increments; and
+5. cell-level paired effects and the prompt/effort interactions.
+
+The hierarchical bootstrap resamples cells, renderings within cells, and
+rollouts within renderings. If only one rollout exists, the report must say that
+provider-time variation is not estimated. Weight sensitivity is descriptive
+and never replaces component estimates.
+
+## Budget and stopping gates
+
+No paid call may start until a preflight writes:
+
+- exact model IDs and dated pricing sources;
+- estimated input, reasoning, and output tokens by arm;
+- a hard project budget and per-experiment maximum;
+- the task and prompt hashes;
+- a zero-cost smoke-test receipt; and
+- the user's explicit authorization sentence.
+
+Run the smallest discriminating stage first. Stop an arm if its projected total
+would cross the approved cap, its failure rate exceeds 50% after 20 attempts, or
+the provider changes the model snapshot or serving contract. Stopping is an
+operational safety rule, not a significance-based stopping rule.
+
+## External validation gates
+
+The human packet and practitioner packet already have blinded, deterministic
+generation and validation scripts. Close the gates only after:
+
+- at least five humans, including two domain experts, complete the packet;
+- the crossed participant × cell bootstrap is published with participant-level
+  means;
+- a practitioner locks pre-result ratings, every fatal issue is resolved, and
+  every major issue has a public disposition; and
+- only deidentified summaries are committed.
+
+Contacting participants or reviewers requires separate user approval.
+
+## Execution order
+
+1. Finish all tests, release/privacy audit, and local site QA.
+2. Obtain the naming decision and either permission or execute the rename.
+3. Publish the repository and deploy the microsite (separate approval).
+4. Recruit and run the blinded human/practitioner protocols (separate approval).
+5. Lock current model IDs and prices; issue a costed preflight.
+6. Run the cheapest prompt-ablation pilot, then the factorial and matched-family
+   studies only if their gates pass (separate paid authorization).
+7. Regenerate figures, evidence maps, essay, and release audit from the locked
+   registries; tag the final release.
+

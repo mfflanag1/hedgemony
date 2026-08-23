@@ -25,7 +25,8 @@ const gates = [
   { label: "Human and expert baselines", done: false },
   { label: "Six current model families", done: false },
   { label: "Two Chinese-developed model families", done: false },
-  { label: "Repeated-rollout confidence intervals", done: true },
+  { label: "Cued/uncued anti-heuristic challenge frozen", done: true },
+  { label: "Repeated + hierarchical uncertainty", done: true },
   { label: "External domain review", done: false },
   { label: "Raw held-out disclosure after contest freeze", done: false },
   { label: "RAND naming and IP review", done: false },
@@ -92,8 +93,8 @@ export default function BenchmarkPage() {
           <a href="#play">Play</a>
           <a href="#protocol">Protocol</a>
           <a href="#results">Results</a>
+          <a href="#evidence">Evidence archive</a>
           <a href="#trust">Trust policy</a>
-          <a href="#release">Release gates</a>
           <a href="https://github.com/mfflanag1/hedgemony/tree/main/evals/hedgemony_bench">Repository</a>
         </nav>
       </header>
@@ -292,6 +293,13 @@ export default function BenchmarkPage() {
           Inspect the audited held-out report and limitations →
         </a>
 
+        <details className={styles.evidenceArchive} id="evidence">
+          <summary>
+            <span>Evidence archive · five supporting studies</span>
+            <strong>Open local-family, repeatability, and campaign evidence</strong>
+            <small>928 additional model traces across five studies, kept separate from the held-out headline.</small>
+          </summary>
+          <div className={styles.evidenceArchiveBody}>
         <div className={styles.resultsHead}>
           <div>
             <p className={styles.kicker}>Operational-v1 engineering screen · 48 episodes each</p>
@@ -531,6 +539,8 @@ export default function BenchmarkPage() {
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/campaign-china-v1/summary.md">
           Inspect the separate Chinese-family extension →
         </a>
+          </div>
+        </details>
       </section>
 
       <section className={styles.trust} id="trust">
