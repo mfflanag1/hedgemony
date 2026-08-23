@@ -101,6 +101,13 @@ and comment. A passing numeric summary does not close the gate until major
 dispositions and the change log are published. A fatal issue cannot be closed
 by author rationale; it requires a corrected packet and a new blinded review.
 
+Before outreach, the same
+[`EXTERNAL_VALIDATION_REHEARSAL.json`](EXTERNAL_VALIDATION_REHEARSAL.json)
+receipt exercises a synthetic major-issue disposition and a separate fatal
+branch. The major branch verifies summary binding; the fatal branch verifies
+that author disposition cannot close the gate. It contains no practitioner
+judgment and leaves the real external-review gate open.
+
 Create the summary-bound disposition template after validation:
 
 ```bash

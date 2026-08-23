@@ -41,6 +41,18 @@ PYTHONPATH=evals/hedgemony_bench python \
 This check intentionally passes its technical rules while reporting
 `release_name_gate_closed: false`; it is not legal clearance or an owner choice.
 
+Exercise both external-validation pipelines with synthetic-only packets:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/external_validation_rehearsal.py --check
+```
+
+The receipt tests the exact 3+2 human gate, ineligible-participant rejection,
+blinding, major-issue disposition, and fatal-issue stop. It deliberately reports
+that no external person was contacted and no human or practitioner evidence was
+collected.
+
 Verify the prospective complementarity suite and replay its deterministic
 first-twelve-seed search without any model call:
 

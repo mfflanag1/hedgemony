@@ -11,6 +11,7 @@ from typing import Any
 from .analysis import relabel_summary_runs, summarize_paths
 from .construct_challenges_v2 import build_construct_v2_commitment
 from .campaign import campaign_metrics
+from .external_validation_rehearsal import build_external_validation_rehearsal
 from .frontier_results import public_receipt, render_frontier_markdown
 from .local_challenge import (
     build_registry as build_local_challenge_registry,
@@ -72,6 +73,7 @@ IMPLEMENTATION_GLOBS = (
     "OPENAI_CONSTRUCT_V2_CONTRACT.json",
     "OPENAI_REASONING_BUDGET_CONTRACT.json",
     "CLEAN_CHECKOUT_RECEIPT.json",
+    "EXTERNAL_VALIDATION_REHEARSAL.json",
     "CONSTRUCT_VALIDITY_COMMITMENT.json",
     "CONSTRUCT_VALIDITY_V2_COMMITMENT.json",
     "LOCAL_CHALLENGE_V1_CONTRACT.json",
@@ -405,6 +407,14 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
     ):
         raise AssertionError("stale or failing naming audit")
 
+    rehearsal_path = root / "EXTERNAL_VALIDATION_REHEARSAL.json"
+    rehearsal_report = json.loads(rehearsal_path.read_text())
+    regenerated_rehearsal = build_external_validation_rehearsal()
+    if rehearsal_report != regenerated_rehearsal or not rehearsal_report[
+        "rehearsal_passed"
+    ]:
+        raise AssertionError("stale or failing external-validation rehearsal")
+
     return {
         "schema_version": "hedgemony-release-audit-v2",
         "protocol": {
@@ -469,6 +479,20 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
                 "files"
             ],
             "report_sha256": _sha256(naming_path),
+        },
+        "external_validation_rehearsal_integrity": {
+            "verified": True,
+            "status": rehearsal_report["status"],
+            "synthetic_participants": rehearsal_report["human_pipeline"][
+                "synthetic_participants_created"
+            ],
+            "external_validation_gate_closed": rehearsal_report[
+                "evidence_guardrails"
+            ]["external_validation_gate_closed"],
+            "external_people_contacted": rehearsal_report["evidence_guardrails"][
+                "external_people_contacted"
+            ],
+            "report_sha256": _sha256(rehearsal_path),
         },
         "zero_row_serving_failures": {
             "verified": True,

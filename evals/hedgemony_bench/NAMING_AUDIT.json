@@ -268,13 +268,13 @@
       ]
     },
     "technical_identifiers": {
-      "files": 118,
-      "occurrences": 451,
-      "path_manifest_sha256": "914804d9a9d9b5769646c5a8f735aefdda657d18ace485ed49a0d8b5e4184f9a",
+      "files": 121,
+      "occurrences": 460,
+      "path_manifest_sha256": "69c2a9bb450d9add215ffb79928b8166d53dd84e50d51463ef156384a486afef",
       "manifest": [
         {
           "path": ".github/workflows/hedgemony-bench.yml",
-          "occurrences": 23
+          "occurrences": 24
         },
         {
           "path": "evals/hedgemony_bench/CAMPAIGN_MATRIX.md",
@@ -306,7 +306,7 @@
         },
         {
           "path": "evals/hedgemony_bench/HUMAN_BASELINE.md",
-          "occurrences": 8
+          "occurrences": 10
         },
         {
           "path": "evals/hedgemony_bench/OPENAI_CONSTRUCT_V2_CONTRACT.json",
@@ -334,7 +334,7 @@
         },
         {
           "path": "evals/hedgemony_bench/REPRODUCIBILITY.md",
-          "occurrences": 36
+          "occurrences": 38
         },
         {
           "path": "evals/hedgemony_bench/REVIEWER_GUIDE.md",
@@ -374,6 +374,10 @@
         },
         {
           "path": "evals/hedgemony_bench/hedgemony_bench/expert_review.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/external_validation_rehearsal.py",
           "occurrences": 1
         },
         {
@@ -585,6 +589,10 @@
           "occurrences": 1
         },
         {
+          "path": "evals/hedgemony_bench/scripts/external_validation_rehearsal.py",
+          "occurrences": 2
+        },
+        {
           "path": "evals/hedgemony_bench/scripts/finalize_local_challenge.py",
           "occurrences": 1
         },
@@ -686,6 +694,10 @@
         },
         {
           "path": "evals/hedgemony_bench/tests/test_expert_review.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_external_validation_rehearsal.py",
           "occurrences": 1
         },
         {

@@ -23,6 +23,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Synchronize `/bench` with the prospective contracts using explicit “locked, not a result” labels and retain every displayed count and cost envelope in the claims ledger.
 - [x] Supersede both uncollected external-validation packet schemas before recruitment: restrict human privacy fields and eligibility, expose the 3+2 gate, require substantive blinded practitioner review, and bind every major disposition to the locked summary.
 - [x] Freeze a source-backed naming and rename-impact audit: 24 reader-facing brand files, immutable legacy-ID policy, required attribution/non-endorsement notices, and an explicit owner gate that cannot be mistaken for legal clearance.
+- [x] Rehearse the real human and practitioner pipelines end to end with synthetic-only packets: exact 3+2 cohort gate, ineligible exclusion, blinding, summary-bound major disposition, fatal stop, and machine-readable non-evidence guardrails.
 
 ## Full-objective completion audit
 
@@ -33,7 +34,7 @@ not mean an approval-gated action has occurred.
 | Objective requirement | Current evidence | Status |
 | --- | --- | --- |
 | Public repository and five-minute microsite | CI, Vercel manifest, deployment runbook, local production build, desktop/mobile QA | **Open:** publication and deployment require approval; no live URLs exist |
-| Blinded human baseline and independent practitioner review | Frozen v2 packets, restricted privacy fields, eligibility/target gates, summary-bound issue dispositions, tests | **Open:** no participant or reviewer data have been collected |
+| Blinded human baseline and independent practitioner review | Frozen v2 packets, restricted privacy fields, eligibility/target gates, summary-bound issue dispositions, passing synthetic field rehearsal | **Open:** no participant or reviewer data have been collected |
 | Preregistered cued-versus-uncued ablation | Frozen v1 contract, 1,152 retained attempts, paired hierarchical report | **Complete locally** |
 | Repeated reasoning × output-budget experiment | Hash-locked 1,920-attempt contract and dry-run preflight | **Open:** collection requires separate exact $15 authorization |
 | At least two Chinese- and two Western-developed families | Matched four-family local challenge with three repeats per rendering | **Complete as a local mechanism probe;** broader hosted-family claims remain open |

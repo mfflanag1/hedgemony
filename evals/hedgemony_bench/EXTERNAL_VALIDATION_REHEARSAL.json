@@ -1,0 +1,46 @@
+{
+  "schema_version": "hedgemony-external-validation-rehearsal-v1",
+  "rehearsal_date": "2026-08-23",
+  "status": "synthetic-rehearsal-only",
+  "human_pipeline": {
+    "packet_schema": "hedgemony-human-v2",
+    "synthetic_participants_created": 6,
+    "eligible_synthetic_participants": 5,
+    "eligible_cohort_counts": {
+      "generalist": 3,
+      "domain-expert": 2
+    },
+    "twelve_items_per_participant": true,
+    "blinding_checks_passed": true,
+    "synthetic_target_gate_rehearsed": true,
+    "ineligible_bundle_rejected_from_summary": true
+  },
+  "practitioner_pipeline": {
+    "packet_schema": "hedgemony-expert-review-v2",
+    "items": 10,
+    "blinding": {
+      "reviewer_code_absent": true,
+      "episode_ids_absent": true,
+      "model_result_terms_absent": true
+    },
+    "major_issue_branch": {
+      "numeric_gate_passes": true,
+      "major_items": 1,
+      "summary_bound_disposition_accepted": true
+    },
+    "fatal_issue_branch": {
+      "fatal_items": 1,
+      "author_disposition_cannot_close_gate": true
+    }
+  },
+  "synthetic_artifact_root_sha256": "b0b8b661fff3004194808913c0af1e27a37e35386da212dc1caaca042edab971",
+  "evidence_guardrails": {
+    "human_baseline_evidence_collected": false,
+    "practitioner_evidence_collected": false,
+    "external_people_contacted": false,
+    "participant_or_reviewer_identity_data_present": false,
+    "synthetic_scores_publishable_as_baseline": false,
+    "external_validation_gate_closed": false
+  },
+  "rehearsal_passed": true
+}

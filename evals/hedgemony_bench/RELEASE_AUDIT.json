@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "911455de6b6d3da20bd65bd3dcbf287bf427cd7b4b932a7cbbf50805ee75f58e",
+    "root_sha256": "9b4805278e39f182fd639666f05d9084411a9367fba3a3de40b5168f667c01fc",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -83,6 +83,10 @@
       {
         "path": "CONSTRUCT_VALIDITY_V2_COMMITMENT.json",
         "sha256": "7a235222abbfb2ec1a4a40fb77dff05ed73598d12034a9feb704219f5d79338c"
+      },
+      {
+        "path": "EXTERNAL_VALIDATION_REHEARSAL.json",
+        "sha256": "3537de867f14ec55020e2c2809c6ba86c7243c5043c296f0dbd4eb4df7734a64"
       },
       {
         "path": "FINAL_SUBMISSION.md",
@@ -114,7 +118,7 @@
       },
       {
         "path": "NAMING_AUDIT.json",
-        "sha256": "06603ef68086ea6f4e18cc4c3234be6889d607275b1fe8a306e1a33c8563988e"
+        "sha256": "65763a0cd67e26e7d8b9e91e6544d3e5cb4108ee40ab25c5cbc4e4cc8aed3b05"
       },
       {
         "path": "NAMING_DECISION.md",
@@ -134,7 +138,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "1ff4e82b9aa3b28710c7b513f33e949b32a9ce1ac52ce7b0c5a570ac2f4e5e1a"
+        "sha256": "18062ea409234131fc353567407dd66fc21044bbe690b83263c83230ba53c338"
       },
       {
         "path": "PUBLICATION_PREFLIGHT.json",
@@ -142,7 +146,7 @@
       },
       {
         "path": "PUBLICATION_RUNBOOK.md",
-        "sha256": "7dd34d26c78a1e9f6ea12578d4f89104ecc28b6397108ce97acb5595a8ed8246"
+        "sha256": "cc3ba8c6a41183f13f273779edf2d1909d13299dabf48019034f53a99903694c"
       },
       {
         "path": "README.md",
@@ -150,11 +154,11 @@
       },
       {
         "path": "REPRODUCIBILITY.md",
-        "sha256": "a4c7ef2301160bbd4ce50e49539bd33c8429d5ed1743fc450d3b907f52a09650"
+        "sha256": "4d39124325a0e690692622ef5822af98984659717605ac6481b9cf9975b1c376"
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "8d0ccc483be2f52571d9d3b0a645277528c5a827583f068c36d790170378eb3e"
+        "sha256": "b0ab6fb2e2c1a861c1bda5b88932ec9023a7fdf8302f20df0ffc1136a670a38c"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
@@ -221,6 +225,10 @@
         "sha256": "621e27dbacb89131a78975a569cd998771a81883f70684144e78cc36d3921407"
       },
       {
+        "path": "hedgemony_bench/external_validation_rehearsal.py",
+        "sha256": "da5d1f0c4ed76330a3ebbef5e8165b6c1c2ed71fef14121e8ab7e49b91f7f494"
+      },
+      {
         "path": "hedgemony_bench/frontier_results.py",
         "sha256": "583bbc5d83b04fde2a003ff4ab9653c864ea991fade2701bc50690904e0fceb7"
       },
@@ -262,7 +270,7 @@
       },
       {
         "path": "hedgemony_bench/release_audit.py",
-        "sha256": "491fc85b95291ddc2acb1c277c031a4b4ee37a0daf1caf160b0a3489644d7326"
+        "sha256": "dab245ad9152ac7c3ee5ed8e12839443881766d2c04bcf70e437130c94b7e252"
       },
       {
         "path": "hedgemony_bench/scenarios.py",
@@ -363,6 +371,10 @@
       {
         "path": "scripts/expert_review.py",
         "sha256": "4fa29c3b19992cb208de34f8af58e4ed8788e8e3047e9190503f22ce35321a3a"
+      },
+      {
+        "path": "scripts/external_validation_rehearsal.py",
+        "sha256": "8a192f1632e45d828eb8ed7043b10d968bd70473220fea7661240d4794c83674"
       },
       {
         "path": "scripts/finalize_local_challenge.py",
@@ -517,6 +529,10 @@
         "sha256": "2bffbff64508c5c793356828a7041350d4cdde1650cbe6ee956ed9a3114048b3"
       },
       {
+        "path": "tests/test_external_validation_rehearsal.py",
+        "sha256": "2d40ddb1a9e661b7d83bb0abc20a26fd0e11438a7e78f33ccb47fed5e344d6b4"
+      },
+      {
         "path": "tests/test_frontier_contract.py",
         "sha256": "6a7980e700437dcf442f5cf2de1d9c8c76386ff8fe422ea79322abd99de2a616"
       },
@@ -609,16 +625,24 @@
   },
   "privacy_integrity": {
     "verified": true,
-    "files_scanned": 260,
+    "files_scanned": 264,
     "findings": 0,
-    "report_sha256": "1ff4e82b9aa3b28710c7b513f33e949b32a9ce1ac52ce7b0c5a570ac2f4e5e1a"
+    "report_sha256": "18062ea409234131fc353567407dd66fc21044bbe690b83263c83230ba53c338"
   },
   "naming_integrity": {
     "verified": true,
     "technical_audit_passed": true,
     "release_name_gate_closed": false,
     "public_brand_files": 24,
-    "report_sha256": "06603ef68086ea6f4e18cc4c3234be6889d607275b1fe8a306e1a33c8563988e"
+    "report_sha256": "65763a0cd67e26e7d8b9e91e6544d3e5cb4108ee40ab25c5cbc4e4cc8aed3b05"
+  },
+  "external_validation_rehearsal_integrity": {
+    "verified": true,
+    "status": "synthetic-rehearsal-only",
+    "synthetic_participants": 6,
+    "external_validation_gate_closed": false,
+    "external_people_contacted": false,
+    "report_sha256": "3537de867f14ec55020e2c2809c6ba86c7243c5043c296f0dbd4eb4df7734a64"
   },
   "zero_row_serving_failures": {
     "verified": true,
