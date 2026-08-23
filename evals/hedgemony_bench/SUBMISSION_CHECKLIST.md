@@ -51,6 +51,7 @@ not mean an approval-gated action has occurred.
 - [ ] Supply name, prior-work link, work-interest preference, and any optional employment/language context.
 - [ ] Paste the title and sub-300-word pitch exactly; do not replace the local-screen language with frontier claims.
 - [x] Recheck the live Fillout and evaluation forms read-only on August 23; confirm both remained open and reconcile exact required fields/options without entering data.
+- [x] Freeze an offline-verifiable publication-delta preflight against the observed public `main`; allow only the benchmark, `/bench`, release infrastructure, and held-out ignore rules, with zero deletions and no external actions.
 
 ## Before September 1 — evaluation contest
 

@@ -52,6 +52,9 @@ jobs:
             --package-root evals/hedgemony_bench \
             --output evals/hedgemony_bench/RELEASE_AUDIT.json \
             --check
+          python evals/hedgemony_bench/scripts/publication_preflight.py \
+            --output evals/hedgemony_bench/PUBLICATION_PREFLIGHT.json \
+            --check
           python evals/hedgemony_bench/scripts/submission_figures.py --check
 
       - name: Run benchmark tests

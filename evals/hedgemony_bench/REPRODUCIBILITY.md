@@ -19,6 +19,17 @@ PYTHONPATH=evals/hedgemony_bench python \
 
 This reconstructs the public task manifest, verifies all bundled raw-file hashes and registry decisions, independently recalculates 2,128 bundled score rows, reconstructs every generated report—including the 1,152-attempt local challenge—checks the implementation receipt, and verifies internal consistency of the disclosure-safe frontier summary and artifact receipt.
 
+Verify that the exact publication delta remains confined to the benchmark,
+`/bench`, read-only CI/deployment metadata, and held-out ignore rules:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/publication_preflight.py \
+  --output evals/hedgemony_bench/PUBLICATION_PREFLIGHT.json --check
+```
+
+The recorded result is a technical preflight, not permission to push or deploy.
+
 Verify the prospective complementarity suite and replay its deterministic
 first-twelve-seed search without any model call:
 

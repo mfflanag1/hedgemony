@@ -3,6 +3,21 @@
 Status: **prepared, not executed**. Pushing, changing repository visibility,
 deploying, and writing contest-form URLs remain explicit approval gates.
 
+The exact committed delta must first rebuild the read-only
+`PUBLICATION_PREFLIGHT.json` receipt. This receipt proves the observed public
+`main` base, allowed path classes, zero deletions, privacy/release integrity, and
+that no push, PR, publication, or deployment occurred during preflight:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/publication_preflight.py \
+  --output evals/hedgemony_bench/PUBLICATION_PREFLIGHT.json --check
+```
+
+The receipt verifies a committed revision rather than the mutable working tree.
+Uncommitted homepage or local artifact changes cannot enter publication without
+a new commit and a different manifest root.
+
 ## Publication unit
 
 Publish the benchmark package, the `/bench` route, `web/vercel.json`, and the

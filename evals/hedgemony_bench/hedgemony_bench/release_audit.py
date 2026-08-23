@@ -86,6 +86,7 @@ IMPLEMENTATION_GLOBS = (
     "AUDIT_FINDINGS.md",
     "REPRODUCIBILITY.md",
     "PUBLICATION_RUNBOOK.md",
+    "PUBLICATION_PREFLIGHT.json",
     "README.md",
     "submission/*.md",
     "submission/figures/*.svg",
