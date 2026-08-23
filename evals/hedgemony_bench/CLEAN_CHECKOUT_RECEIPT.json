@@ -1,7 +1,7 @@
 {
   "schema_version": "hedgemony-clean-checkout-receipt-v1",
   "verification_date": "2026-08-23",
-  "verified_commit": "323f3f30e06a92ca82631220f6e02b7715d1e626",
+  "verified_commit": "3ad46002de06000a2ed8c2a018609f8100757ba7",
   "checkout_type": "detached Git worktree at the exact committed revision",
   "toolchain": {
     "python": "3.10.14",
@@ -47,7 +47,7 @@
     {
       "name": "python_tests",
       "result": "passed",
-      "tests": 121
+      "tests": 126
     },
     {
       "name": "deterministic_core_and_campaign_baselines",
@@ -69,6 +69,6 @@
     "This receipt verifies the committed local release, not a public deployment.",
     "The private held-out audit remains separately reproducible only by maintainers with the sealed directory.",
     "The subsequent receipt-refresh commit must be rechecked after publication by public CI or a fresh clone.",
-    "The first sandboxed prime install attempt hit a macOS uv system-configuration panic; the identical detached-checkout install passed with normal local system access."
+    "The detached prime install used normal local macOS system-configuration access because uv cannot read the dynamic store inside the restricted sandbox."
   ]
 }

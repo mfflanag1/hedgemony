@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "c892accfdc28f7e410613b9628c7dd6c31a37130c9ff2addbf04e36a7a42c4b9",
+    "root_sha256": "405df1a97a1cdf7908ea426ad73e566f63d8a4f0307844d6811b522b7984e906",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -70,7 +70,7 @@
       },
       {
         "path": "CLEAN_CHECKOUT_RECEIPT.json",
-        "sha256": "fa1125fd5e2db3c2c7a0143a74b94854994b42be59d31963c950f7bf2e9b0653"
+        "sha256": "fd4f605dce2a018c386fd0de9a08e4deffaba73af4b7a2f99f004c27d5ae0821"
       },
       {
         "path": "CONSTRUCT_VALIDITY.md",
@@ -102,7 +102,7 @@
       },
       {
         "path": "HOSTILE_JUDGE_REVIEW.md",
-        "sha256": "0a174e5a1188a2093759da2ee1aec22c9e4f71653fb8baed83fd07c3827a48ae"
+        "sha256": "37539047418a36bb2c33e9383e690cf33e0d07c893f09a01b2f15496cbc4fac9"
       },
       {
         "path": "LOCAL_CHALLENGE_V1_CONTRACT.json",
@@ -130,7 +130,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "d9f6b129dd2bc930d4a5dd9103e41bd6b57f820cda617bb56429511d735750b5"
+        "sha256": "f5a330b4ccb4652cd16ae520a227ecc9328d1824f046cc3c1fe7b2b46ac56d38"
       },
       {
         "path": "PUBLICATION_RUNBOOK.md",
@@ -142,11 +142,11 @@
       },
       {
         "path": "REPRODUCIBILITY.md",
-        "sha256": "c1d793a37f9873f17543734cac9d9b4065dade33c2d70badf7a5ad6dd7fbada7"
+        "sha256": "d39b37f043e4e7e4b37518808319728b967240ebfbc56050f4b5e112292c8d5a"
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "6e67717baac68af773c7860641b93835b51d3af52e4c3bc4c7b97cbe132a6e88"
+        "sha256": "ae05cabcb7b16b9b217fd660691d8caf08751700f2ad0caa01b0233fff25ad72"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
@@ -579,7 +579,7 @@
     "verified": true,
     "files_scanned": 252,
     "findings": 0,
-    "report_sha256": "d9f6b129dd2bc930d4a5dd9103e41bd6b57f820cda617bb56429511d735750b5"
+    "report_sha256": "f5a330b4ccb4652cd16ae520a227ecc9328d1824f046cc3c1fe7b2b46ac56d38"
   },
   "zero_row_serving_failures": {
     "verified": true,

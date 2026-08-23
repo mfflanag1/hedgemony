@@ -15,12 +15,13 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Complete the 1,152-attempt challenge across two Chinese-developed and two U.S.-developed local families; publish the paired hierarchical analysis and exclusions.
 - [x] Publish hierarchical intervals and the full 10,626-point core weight simplex in generated summaries.
 - [x] Pass a reproducible privacy/secret scan over the benchmark package and `/bench` public surface.
-- [x] Reproduce installation, 121 tests, release/privacy audits, both prospective dry runs, deterministic baselines, seven figures, and the production frontend build from detached commit `323f3f3`; retain `CLEAN_CHECKOUT_RECEIPT.json`.
+- [x] Reproduce installation, 126 tests, release/privacy audits, both prospective dry runs, deterministic baselines, seven figures, and the production frontend build from detached commit `3ad4600`; retain `CLEAN_CHECKOUT_RECEIPT.json`.
 - [x] Freeze a repeated 384-attempt Terra/Luna v2 validation with a conservative $4.6464 worst-case envelope and a 20-attempt failure gate before any accepted API call.
 - [x] Commit a read-only, secret-free CI workflow plus locked Vercel build configuration and production acceptance runbook; do not execute publication or deployment without approval.
 - [x] Freeze the full 1,920-attempt Luna low/high reasoning × 1K/2K/4K/8K output-budget factorial, five repeats, co-primary reliability/quality interactions, and a separately gated $13.20 buffered preflight before collection.
 - [x] Hash-lock the prospective registry/finalizer before either new hosted run; enforce raw-artifact hashes, independent rescoring, exact grids, paired hierarchical inference, and no confirmatory estimate after an operational stop.
 - [x] Synchronize `/bench` with the prospective contracts using explicit “locked, not a result” labels and retain every displayed count and cost envelope in the claims ledger.
+- [x] Supersede both uncollected external-validation packet schemas before recruitment: restrict human privacy fields and eligibility, expose the 3+2 gate, require substantive blinded practitioner review, and bind every major disposition to the locked summary.
 
 ## Full-objective completion audit
 
@@ -31,7 +32,7 @@ not mean an approval-gated action has occurred.
 | Objective requirement | Current evidence | Status |
 | --- | --- | --- |
 | Public repository and five-minute microsite | CI, Vercel manifest, deployment runbook, local production build, desktop/mobile QA | **Open:** publication and deployment require approval; no live URLs exist |
-| Blinded human baseline and independent practitioner review | Frozen packets, scoring tools, acceptance rubrics, tests | **Open:** no participant or reviewer data have been collected |
+| Blinded human baseline and independent practitioner review | Frozen v2 packets, restricted privacy fields, eligibility/target gates, summary-bound issue dispositions, tests | **Open:** no participant or reviewer data have been collected |
 | Preregistered cued-versus-uncued ablation | Frozen v1 contract, 1,152 retained attempts, paired hierarchical report | **Complete locally** |
 | Repeated reasoning × output-budget experiment | Hash-locked 1,920-attempt contract and dry-run preflight | **Open:** collection requires separate exact $15 authorization |
 | At least two Chinese- and two Western-developed families | Matched four-family local challenge with three repeats per rendering | **Complete as a local mechanism probe;** broader hosted-family claims remain open |
@@ -39,7 +40,7 @@ not mean an approval-gated action has occurred.
 | Component-first reporting, weight sensitivity, hierarchical uncertainty, figures | Generated reports, 10,626-point simplex, paired hierarchical intervals, seven checked SVGs | **Complete locally** |
 | Naming/IP resolution | `NAMING_DECISION.md` recommends Strategic Hedge Bench absent clearance | **Open:** owner must choose clearance or authorize the full rename before publication |
 | Essay, methodology, ledger, microsite, and form copy remain traceable | `C1`–`C16` ledger, checked submission bundle, explicit URL placeholders | **Complete locally;** public-link substitution and live-form recheck remain open |
-| Clean-checkout reproduction and release/privacy integrity | Detached `323f3f3` receipt: install, 121 tests, 2,128-row audit, dry runs, figures, baselines, production build | **Complete locally;** post-publication clone/CI receipt remains open |
+| Clean-checkout reproduction and release/privacy integrity | Detached `3ad4600` receipt: install, 126 tests, 2,128-row audit, dry runs, figures, baselines, production build | **Complete locally;** post-publication clone/CI receipt remains open |
 | External-validation artifacts and repeated hosted results | Collection-ready protocols only | **Open** |
 | No unresolved high-severity adversarial findings | `HOSTILE_JUDGE_REVIEW.md` records four approval- or owner-gated findings | **Not met** |
 | Final simulated hostile-judge score at least 90/100 | Integrated score 92.3/100 | **Numeric gate met; final-release gate not met** |

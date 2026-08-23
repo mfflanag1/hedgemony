@@ -33,12 +33,12 @@
   "files_scanned": 252,
   "text_files_scanned": 220,
   "binary_files_hashed": 30,
-  "total_bytes_scanned": 28800043,
+  "total_bytes_scanned": 28800442,
   "largest_file": {
     "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/32b37ca3/results.jsonl",
     "bytes": 2343363
   },
-  "public_tree_content_root_sha256": "db53adbde6de45140f31e9e48f45e1000eed469fff54813c3033699c4caa45fc",
+  "public_tree_content_root_sha256": "5eed053ca5b2adde4a0322af577291a6169b35ca230de11c32ec91e8380ce238",
   "findings": [],
   "passed": true
 }

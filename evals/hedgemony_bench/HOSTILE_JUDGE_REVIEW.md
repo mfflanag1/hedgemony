@@ -16,7 +16,7 @@ severity findings still require external action or explicit user authority.
 
 | High-severity finding | Status | Closure evidence |
 | --- | --- | --- |
-| No blinded human or practitioner result | Open — external contact approval required | Deidentified baseline summary, locked review, issue dispositions |
+| No blinded human or practitioner result | Open — privacy-restricted v2 packets and machine-closed gates are ready; external contact approval required | Deidentified 3+2 baseline summary, locked review, bound issue dispositions, final gate artifact |
 | No live public repository or microsite | Open — publication/deployment approval required | Live URLs plus clean-checkout and production QA receipts |
 | No repeated hosted reasoning × output-budget result | Open — the 1,920-attempt contract is frozen; separate $15 approval and collection are required | Raw registry, repeated hierarchical analysis, reliability/quality interaction figure |
 | Public name remains close to RAND *Hedgemony* | Open — owner decision required | Written clearance or complete Strategic Hedge Bench rename |
@@ -34,7 +34,7 @@ findings have been closed locally.
 | Construct validity | 16/20 | 20/20 | The post-hoc v1 greedy failure and rejected early-v2 pair-aware failure are disclosed rather than rationalized; twelve final v2 cells defeat fourteen defined shortcuts without model-based selection, while exhaustive optimization remains an explicit limit. |
 | Reward validity | 14/20 | 19/20 | Components lead every report; both campaign crossover and the full 10,626-point core simplex expose normative rank dependence. |
 | Controls and inference | 17/20 | 20/20 | The frozen 2×2 family-origin floor, matched cue arms, three repeats per rendering, cell hierarchy, and exclusions decided before analysis close the local design gap. Pure origin causality remains prohibited. |
-| Reproducibility | 20/20 | 20/20 | Deterministic scorer, frozen manifests, five raw registries, 2,128-row score recomputation, exact figure regeneration, and a detached `323f3f3` receipt covering installation, 121 tests, both prospective dry runs, and the production build are unusually strong. |
+| Reproducibility | 20/20 | 20/20 | Deterministic scorer, frozen manifests, five raw registries, 2,128-row score recomputation, exact figure regeneration, and a detached `3ad4600` receipt covering installation, 126 tests, both prospective dry runs, and the production build are unusually strong. |
 | External validity | 9/20 | 15/20 | Matched local developer-origin breadth now exists, while human, practitioner, hosted-family, and public-disclosure gates remain open. |
 
 **Hostile objection:** “Your headline result is mostly a bookkeeping test.”
