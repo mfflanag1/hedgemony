@@ -17,7 +17,9 @@ PACKAGE = Path(__file__).resolve().parents[1]
 REPO = PACKAGE.parents[1]
 CONTRACT_PATH = PACKAGE / "LOCAL_CHALLENGE_V1_CONTRACT.json"
 ENDPOINTS_PATH = PACKAGE / "configs/local-challenge-endpoints.toml"
-OUTPUT_ROOT = REPO / "outputs/evals"
+# Prime's local-environment resolver runs the backend from the environment root,
+# so verifiers writes saved results beneath the package rather than repo root.
+OUTPUT_ROOT = PACKAGE / "outputs/evals"
 
 
 def load_contract() -> dict[str, Any]:
