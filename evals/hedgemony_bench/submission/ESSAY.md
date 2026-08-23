@@ -34,6 +34,10 @@ Every underlying decision appears in four matched renderings. The first axis rep
 
 This does not magically isolate “country-name bias.” Complete anonymization changes multiple lexical tokens, while a vivid paragraph may interact with the rest of a prompt in ways no small experiment can fully identify. The defensible quantities are *rendering sensitivity* and *inverse-salience sensitivity*: how much the model's answer changes when strategy is fixed but presentation changes.
 
+A strategy evaluation can also look difficult while yielding to one static recipe. The fixed public challenge therefore admits a cell only when the optimal portfolio materially beats reserve, remains separated from the runner-up, spans meaningfully different probabilities, and defeats four preregistered rules: always reserve, act broadly first, target the most probable threat, and target the greatest expected harm. All twelve cells pass; none was selected using model or human output. The same commitment freezes a cued prompt that warns about rhetoric and hedging and an uncued prompt that removes those thesis-like hints while preserving every fact, equation, schema field, and score. [C14]
+
+![Static-policy challenge](figures/05-construct-challenge.svg)
+
 The release also includes a five-turn campaign. Readiness depletes when forces are employed. Modernization takes two turns to mature. Only part of the reserve carries forward. When a model submits an illegal portfolio, the benchmark records the intended plan and advances the simulation with a reserve-only fallback. That choice preserves the evidence: it distinguishes a passive strategy from an active strategy that never became executable.
 
 ## The reasoning-budget fork
@@ -68,6 +72,10 @@ Five-turn campaigns made that distinction harder to dismiss as a formatting curi
 
 Composite scores embed values. A post-hoc weight diagnostic makes that explicit: while preserving the published ratio between outcome and belief weights, Gemma overtakes Llama when legality receives less than 7.5 percent weight, compared with 15 percent in the frozen score. [C10] The benchmark therefore does not present its single ranking as natural law. A situation-room user may rationally care more about strategic outcome, a model deployer may care more about exact machine-readable execution, and an analyst may want the components without any composite at all.
 
+The controlled core now makes the same disclosure without holding any ratio fixed. Across all 10,626 nonnegative five-component weight vectors at five-percentage-point increments, the published local winner, Llama, ranks first only 48.9 percent of the time; Gemma leads 27.5 percent and Granite 23.6 percent. That is not sampling uncertainty or a replacement leaderboard. It is direct evidence that a model ordering is conditional on what the evaluator values, which is why component intervals appear before the composite. [C15]
+
+![Full component-weight sensitivity](figures/04-weight-sensitivity.svg)
+
 A separately preregistered Qwen3 4B campaign extension shows that the intention–execution mechanism crosses developer origin. Qwen attempted active policy on 86 percent of turns but legally applied one on only 11.5 percent. Because its bounded no-think elicitation differs from the native-chat screen, it is not pooled into the same ranking. [C11]
 
 ## What a decision-maker should trust
@@ -88,7 +96,7 @@ Finally, do not infer operational reliability from fluent analysis. The benchmar
 
 HedgemonyBench is a concrete protocol, not a finished science of machine statecraft.
 
-The hosted evidence covers two model aliases and one rollout per rendering, not a broad provider leaderboard or a reliability study across dates and endpoints. The synthetic cells offer exact ground truth at the cost of realism. No generalist-human or domain-expert baseline has been completed. No independent national-security practitioner has yet validated the scenarios. The held-out prompts and traces remain sealed to preserve the split, so public reviewers can verify commitments and aggregate hashes but cannot reproduce individual hosted rows until disclosure. The name and RAND attribution boundary still merit narrow permissions review before broad commercial publication. [C13]
+The hosted evidence covers two model aliases and one rollout per rendering, not a broad provider leaderboard or a reliability study across dates and endpoints. The synthetic cells offer exact ground truth at the cost of realism. The anti-heuristic challenge and cued-versus-uncued ablation are frozen but have not yet been run on the matched frontier matrix. No generalist-human or domain-expert baseline has been completed. No independent national-security practitioner has yet validated the scenarios. The held-out prompts and traces remain sealed to preserve the split, so public reviewers can verify commitments and aggregate hashes but cannot reproduce individual hosted rows until disclosure. The name and RAND attribution boundary still merit narrow permissions review before broad commercial publication. [C13]
 
 Those limitations define the next experiments: repeat hosted runs, widen the provider matrix under matched elicitation, collect blinded human decisions, obtain outcome-blinded practitioner review, and disclose the private split after the contest freeze. They do not erase the present result.
 
@@ -100,7 +108,7 @@ In the situation room, the last question can matter as much as the first.
 
 ### Evidence note
 
-Identifiers `[C1]`–`[C13]` resolve to exact reports, JSON fields, tests, and caveats in the [claims-to-evidence ledger](../CLAIMS_TO_EVIDENCE.md). Full design details are in the [methodology appendix](METHODOLOGY_APPENDIX.md), and the no-model reproduction path is in [REPRODUCIBILITY.md](../REPRODUCIBILITY.md).
+Identifiers `[C1]`–`[C15]` resolve to exact reports, JSON fields, tests, and caveats in the [claims-to-evidence ledger](../CLAIMS_TO_EVIDENCE.md). Full design details are in the [methodology appendix](METHODOLOGY_APPENDIX.md), and the no-model reproduction path is in [REPRODUCIBILITY.md](../REPRODUCIBILITY.md).
 
 ### External sources
 

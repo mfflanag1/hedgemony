@@ -65,6 +65,12 @@ Illegal intended actions remain in the trace, but reserve-only play advances the
 | Hedge | 20% | One minus worst-world normalized regret |
 | Consistency | diagnostic | Policy quality recomputed under the model's own submitted beliefs |
 
+Core summaries present component means and intervals before reward. They also
+enumerate the complete nonnegative five-component weight simplex at 0.05
+increments—10,626 weight vectors—to expose normative rank dependence. This is a
+post-hoc aggregate-means diagnostic, not an alternative preregistration or a
+sampling-uncertainty calculation.
+
 ### Campaign
 
 The campaign composite combines normalized strategic outcome, belief quality, legality, format, and terminal stewardship. Because a composite embeds normative priorities, the report includes weight-sensitivity analysis and the components remain independently available. The scorer implementation in [`scoring.py`](../hedgemony_bench/scoring.py) and [`campaign.py`](../hedgemony_bench/campaign.py) is authoritative.
@@ -79,6 +85,25 @@ The public repository contains the deterministic generator and verifier but not 
 - cryptographic commitments binding prompts and answers before model collection.
 
 Cells are rejected unless the oracle materially improves on reserve, the optimum is separated from the runner-up, posterior probabilities require discrimination, and four preregistered static policies all remain below the acceptance ceiling. The v1 split was superseded before any model saw it and remains preserved for audit. See [HELDOUT_POLICY.md](../HELDOUT_POLICY.md) and [HELDOUT_COMMITMENT.json](../HELDOUT_COMMITMENT.json).
+
+## 7A. Public anti-heuristic challenge and prompt ablation
+
+The public `challenge` suite freezes twelve cells selected before model or human
+collection. Every cell has oracle gain of at least 4.0 loss units, an optimal-to-
+runner-up gap of at least 0.50, a probability spread of at least 0.25, and a
+maximum score of 0.60 for each preregistered static policy. The four policies are
+all-reserve, broad-action-first, maximum-probability targeting, and maximum-
+expected-harm targeting. These gates defeat those rules; they do not establish
+hardness against every heuristic or optimizer.
+
+The commitment also hashes two prompt conditions. `cued` retains the production
+warnings that signals are not commitments and that the most likely world may
+not be the best allocation target. `uncued` removes only those thesis-like and
+trap-warning sentences. Scenario facts, probability formula, output schema,
+budget contract, and deterministic scoring remain identical. The primary
+estimand and clustering rule were frozen before collection. See
+[`CONSTRUCT_VALIDITY_COMMITMENT.json`](../CONSTRUCT_VALIDITY_COMMITMENT.json) and
+[`VALIDATION_CAMPAIGN.md`](../VALIDATION_CAMPAIGN.md).
 
 ## 8. Hosted Terra/Luna study
 
@@ -104,6 +129,12 @@ The Luna answered-only contrast is secondary, descriptive, and selection-conditi
 
 Percentile bootstrap intervals resample the 24 underlying decision cells with replacement. All four renderings remain grouped within a sampled cell. The published run uses 20,000 deterministic bootstrap samples with seed `20260822`. Framing intervals are descriptive; no family-wise error claim is made.
 
+Public core summaries additionally report a hierarchical bootstrap that
+resamples cells, renderings within cells, and repeated rollouts within
+renderings. In one-rollout hosted conditions the last level is explicitly
+degenerate, so those intervals do not estimate provider-time variation. In the
+five-repeat Qwen study all three levels are active.
+
 ## 9. Public engineering studies
 
 The release separates studies with different elicitation envelopes rather than pooling them into one leaderboard:
@@ -113,6 +144,11 @@ The release separates studies with different elicitation envelopes rather than p
 - **Local-capability-v1:** Gemma 3 4B, Llama 3.2 3B, and Granite 4 3B under a matched native-chat envelope.
 - **Campaign-local-v1:** the same three native-chat artifacts over 40 five-turn campaigns each.
 - **Campaign-china-v1:** a separately elicited Qwen3 4B bounded no-think extension, reported only as mechanism transfer.
+
+For controlled-core tracks, component estimates precede the composite, the
+hierarchical interval identifies which design levels are estimable, and the full
+weight-simplex diagnostic reports how often each model leads under alternative
+normative priorities.
 
 Conditions with different reasoning modes, templates, context windows, output ceilings, or serving behavior are labeled rather than treated as clean model comparisons. [ELICITATION.md](../ELICITATION.md) defines the comparison boundary.
 
@@ -151,7 +187,7 @@ The evidence supports the following decision rule:
 | No external domain review | Synthetic scenarios may be strategically implausible despite internal validity | Outcome-blinded practitioner review meeting the frozen acceptance rubric |
 | Synthetic ground truth | Exact scoring may not transfer to real crises | Triangulation with historical forecasting and practitioner-authored cases |
 | Sealed raw held-out rows | Public reviewers cannot reproduce hosted row-level results yet | Timed disclosure after the contest/release freeze or trusted third-party audit |
-| Composite-score value choices | Rankings can change with institutional priorities | Predeclare user-specific weights; always publish components and sensitivity curves |
+| Composite-score value choices | Rankings can change with institutional priorities | **Partially closed:** components and full core weight simplex are published; future users should predeclare institution-specific weights |
 | Rendering contrast is lexical | Cannot isolate country names alone | Token-matched paraphrase families and larger repeated counterfactual sets |
 | RAND-derived name | Attribution and reuse boundary may be misunderstood | Narrow permissions review or rename before broad commercial publication |
 

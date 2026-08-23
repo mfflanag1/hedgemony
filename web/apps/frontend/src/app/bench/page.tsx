@@ -210,6 +210,26 @@ export default function BenchmarkPage() {
           <div className={styles.trackLine}><i /></div>
           <div className={styles.trackLabels}><span>0 · fails</span><span>1 · reference ceiling</span></div>
         </div>
+        <div className={styles.validityStrip} aria-label="Construct and score validity controls">
+          <article>
+            <span>HARDNESS GATE</span>
+            <b>12 / 12</b>
+            <p>fixed challenge cells defeat four preregistered static policies without model-based selection.</p>
+          </article>
+          <article>
+            <span>PROMPT ABLATION</span>
+            <b>2 × SAME FACTS</b>
+            <p>cued and uncued prompts alter only thesis-like warnings; tasks, schema, and scoring are hash-bound.</p>
+          </article>
+          <article>
+            <span>WEIGHT ROBUSTNESS</span>
+            <b>48.9%</b>
+            <p>largest winner share over 10,626 core weight vectors. Components stay visible because rank is normative.</p>
+          </article>
+          <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/CONSTRUCT_VALIDITY.md">
+            Inspect the frozen validity protocol →
+          </a>
+        </div>
       </section>
 
       <section className={styles.results} id="results">

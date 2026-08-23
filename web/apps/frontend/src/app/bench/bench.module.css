@@ -243,6 +243,12 @@
 .reserveMark::after, .oracleMark::after { content: ""; position: absolute; left: 50%; top: calc(100% + 8px); height: 42px; border-left: 1px solid var(--ink); }
 .oracleMark { text-align: right; transform: translateX(-100%); color: var(--signal); }
 .oracleMark::after { left: 100%; }
+.validityStrip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: -20px; border: 1px solid var(--ink); background: var(--ink); }
+.validityStrip article { min-height: 190px; padding: 24px; background: var(--mist); }
+.validityStrip article > span { color: var(--cobalt); font: 800 10px/1 "Arial Narrow", sans-serif; letter-spacing: .14em; }
+.validityStrip article > b { display: block; margin-top: 26px; color: var(--signal); font: 800 40px/.9 "Arial Narrow", sans-serif; }
+.validityStrip article > p { margin: 24px 0 0; color: #385263; font-size: 13px; line-height: 1.5; }
+.validityStrip > a { grid-column: 1 / -1; padding: 16px 22px; color: var(--blueprint); background: var(--ink); font: 800 10px/1.3 "Arial Narrow", sans-serif; letter-spacing: .12em; text-transform: uppercase; text-underline-offset: 4px; }
 .trackLabels { display: flex; justify-content: space-between; margin-top: 10px; font: 800 10px/1 "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.1em; }
 
 .results {
@@ -353,6 +359,8 @@
   .operator { display: none; }
   .posterior { margin: 0; }
   .measure, .bounds, .release, .trust { grid-template-columns: 1fr; gap: 55px; }
+  .validityStrip { grid-template-columns: 1fr; margin-top: 0; }
+  .validityStrip > a { grid-column: 1; }
   .results { padding: 76px 44px 70px; }
   .resultsHead { grid-template-columns: 1fr; gap: 34px; }
   .reasoningFork { grid-template-columns: 1fr 1fr; }

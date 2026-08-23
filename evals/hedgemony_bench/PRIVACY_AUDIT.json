@@ -1,0 +1,42 @@
+{
+  "schema_version": "hedgemony-privacy-audit-v1",
+  "scope": [
+    "evals/hedgemony_bench",
+    "web/apps/frontend/src/app/bench"
+  ],
+  "exclusions": [
+    "PRIVACY_AUDIT.json",
+    "RELEASE_AUDIT.json"
+  ],
+  "content_scan_exclusions": [
+    "evals/hedgemony_bench/hedgemony_bench/privacy_audit.py",
+    "evals/hedgemony_bench/scripts/privacy_audit.py"
+  ],
+  "checks": {
+    "secret_patterns": [
+      "assigned_api_key",
+      "aws_access_key",
+      "openai_or_provider_secret",
+      "private_key_block"
+    ],
+    "personal_data_patterns": [
+      "email_address",
+      "local_user_path",
+      "temporary_private_path"
+    ],
+    "maximum_public_file_bytes": 10000000,
+    "human_and_expert_packet_blinding": "covered by test_human_baseline.py and test_expert_review.py",
+    "private_heldout_material": "outside scanned public roots by design"
+  },
+  "files_scanned": 202,
+  "text_files_scanned": 170,
+  "binary_files_hashed": 30,
+  "total_bytes_scanned": 17135081,
+  "largest_file": {
+    "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/32b37ca3/results.jsonl",
+    "bytes": 2343363
+  },
+  "public_tree_content_root_sha256": "805763dc3babcbf6d7cc1ecd3e6476dc90de5a131768d1ed0539989214944e32",
+  "findings": [],
+  "passed": true
+}

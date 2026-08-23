@@ -7,6 +7,7 @@ private held-out prompts, answer keys, or model traces.
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 from pathlib import Path
@@ -31,7 +32,13 @@ def esc(value: object) -> str:
     return html.escape(str(value))
 
 
-def svg(title: str, subtitle: str, body: str, height: int = 720) -> str:
+def svg(
+    title: str,
+    subtitle: str,
+    body: str,
+    height: int = 720,
+    source: str = "committed aggregate summaries · cell-clustered inference where shown · no LLM judge",
+) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="title desc">
   <title id="title">{esc(title)}</title>
   <desc id="desc">{esc(subtitle)}</desc>
@@ -42,7 +49,7 @@ def svg(title: str, subtitle: str, body: str, height: int = 720) -> str:
   <text x="72" y="174" fill="{MUTED}" font-family="Georgia, serif" font-size="18">{esc(subtitle)}</text>
   {body.lstrip()}
   <line x1="72" y1="{height - 54}" x2="1128" y2="{height - 54}" stroke="{MUTED}" stroke-width="1"/>
-  <text x="72" y="{height - 24}" fill="{MUTED}" font-family="Arial, sans-serif" font-size="12">Source: committed aggregate summaries · cell-clustered inference where shown · no LLM judge</text>
+  <text x="72" y="{height - 24}" fill="{MUTED}" font-family="Arial, sans-serif" font-size="12">Source: {esc(source)}</text>
 </svg>
 '''
 
@@ -143,19 +150,95 @@ def intent_execution(campaign: dict) -> str:
     )
 
 
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+def weight_sensitivity(local: dict) -> str:
+    sensitivity = local["core_weight_simplex_sensitivity"]
+    rows = []
+    y = 258
+    for item in sorted(
+        sensitivity["models"], key=lambda row: row["winner_share"], reverse=True
+    ):
+        name = item["model"].split(" — ")[0]
+        share = item["winner_share"]
+        rows.append(f'''
+  <text x="72" y="{y + 25}" fill="{INK}" font-family="Arial Narrow, Arial, sans-serif" font-size="23" font-weight="800">{esc(name)}</text>
+  <rect x="330" y="{y}" width="650" height="34" fill="{MIST}"/>
+  <rect x="330" y="{y}" width="{650 * share:.1f}" height="34" fill="{BLUE if y == 258 else RED}"/>
+  <text x="1000" y="{y + 26}" fill="{INK}" font-family="monospace" font-size="22" font-weight="700">{share:.1%}</text>''')
+        y += 92
+    body = "".join(rows) + f'''
+  <rect x="72" y="560" width="1056" height="72" fill="{INK}"/>
+  <text x="96" y="604" fill="{AMBER}" font-family="monospace" font-size="29" font-weight="700">{sensitivity['n_weight_vectors']:,}</text>
+  <text x="306" y="602" fill="white" font-family="Arial, sans-serif" font-size="16">nonnegative five-component weight vectors · 5% grid</text>'''
+    return svg(
+        "The leaderboard changes when the values change",
+        "Share of the full weight simplex in which each matched local family ranks first.",
+        body,
+        710,
+    )
+
+
+def construct_challenge(commitment: dict) -> str:
+    challenge = commitment["challenge_suite"]
+    scores = challenge["observed"]["mean_static_policy_scores"]
+    labels = {
+        "all_reserve": "ALL RESERVE",
+        "broad_first": "BROAD ACTION FIRST",
+        "expected_harm_targeted": "EXPECTED-HARM TARGET",
+        "probability_targeted": "TOP-PROBABILITY TARGET",
+    }
+    rows = []
+    y = 246
+    for key, score in scores.items():
+        rows.append(f'''
+  <text x="72" y="{y + 24}" fill="{INK}" font-family="Arial Narrow, Arial, sans-serif" font-size="20" font-weight="800">{labels[key]}</text>
+  <rect x="390" y="{y}" width="590" height="30" fill="{MIST}"/>
+  <rect x="390" y="{y}" width="{590 * score:.1f}" height="30" fill="{RED}"/>
+  <text x="1000" y="{y + 23}" fill="{RED}" font-family="monospace" font-size="20" font-weight="700">{score:.3f}</text>''')
+        y += 70
+    observed = challenge["observed"]
+    body = "".join(rows) + f'''
+  <rect x="72" y="552" width="1056" height="92" fill="{INK}"/>
+  <text x="96" y="590" fill="{AMBER}" font-family="monospace" font-size="25" font-weight="700">12 / 12 PASS</text>
+  <text x="310" y="587" fill="white" font-family="Arial, sans-serif" font-size="15">minimum oracle gain {observed['minimum_oracle_gain']:.2f} · runner-up gap {observed['minimum_runner_up_gap']:.2f}</text>
+  <text x="310" y="616" fill="{MIST}" font-family="Arial, sans-serif" font-size="14">Selected before model or human collection; four matched renderings per cell.</text>'''
+    return svg(
+        "A strategy test should defeat a static recipe",
+        "Mean score for four preregistered heuristics; every cell remains below the 0.60 ceiling.",
+        body,
+        720,
+        "frozen construct-validity commitment · selected before model or human collection",
+    )
+
+
+def build_figures() -> dict[str, str]:
     frontier = load("results/frontier-openai-heldout-v2/summary.json")
     local = load("results/local-capability-v1/summary.json")
     campaign = load("results/campaign-local-v1/summary.json")
-    figures = {
+    construct = load("CONSTRUCT_VALIDITY_COMMITMENT.json")
+    return {
         "01-reasoning-budget-fork.svg": reasoning_fork(frontier),
         "02-belief-execution-gap.svg": belief_execution(local),
         "03-intent-execution-gap.svg": intent_execution(campaign),
+        "04-weight-sensitivity.svg": weight_sensitivity(local),
+        "05-construct-challenge.svg": construct_challenge(construct),
     }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    figures = build_figures()
+    OUT.mkdir(parents=True, exist_ok=True)
     for name, content in figures.items():
-        (OUT / name).write_text(content)
-        print(OUT / name)
+        path = OUT / name
+        if args.check:
+            if not path.exists() or path.read_text() != content:
+                raise SystemExit(f"stale submission figure: {path}")
+            print(f"verified {path}")
+        else:
+            path.write_text(content)
+            print(path)
 
 
 if __name__ == "__main__":

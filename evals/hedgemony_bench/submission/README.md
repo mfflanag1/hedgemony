@@ -6,7 +6,7 @@ This directory is the judge-facing publication bundle for **HedgemonyBench: Can 
 
 1. [Final essay](ESSAY.md) — the publication narrative and decision-maker takeaway.
 2. [Methodology appendix](METHODOLOGY_APPENDIX.md) — task, design, estimands, scoring, integrity controls, and limitations.
-3. [Results figures](figures/README.md) — three disclosure-safe SVGs regenerated from committed aggregate summaries.
+3. [Results figures](figures/README.md) — five disclosure-safe SVGs regenerated from committed aggregate summaries and commitments.
 4. [Reproducibility instructions](../REPRODUCIBILITY.md) — clean-checkout commands, expected outputs, and paid-run boundary.
 5. [Claims-to-evidence ledger](../CLAIMS_TO_EVIDENCE.md) — every quantitative public claim and its authoritative artifact.
 6. [Paste-ready form fields](../FINAL_SUBMISSION.md) — exact fields requested by the live contest form.
@@ -15,7 +15,9 @@ This directory is the judge-facing publication bundle for **HedgemonyBench: Can 
 
 - The 150-word contest abstract and evaluation title are final-form.
 - The essay and methodology appendix contain no private held-out prompts, answer keys, or traces.
-- All three figures are generated from committed aggregate JSON, not hand-entered values.
+- All five figures are generated from committed aggregate JSON, not hand-entered values.
+- A fixed 12-cell challenge defeats four preregistered static policies and binds the cued/uncued prompt ablation before collection.
+- Core result packages publish hierarchical intervals and the complete 10,626-point component-weight simplex.
 - The Terra/Luna study contains 384 audited rows, 96 per condition, over 24 underlying held-out cells.
 - Public claims distinguish all-attempt results from selection-conditioned answered-only analysis.
 

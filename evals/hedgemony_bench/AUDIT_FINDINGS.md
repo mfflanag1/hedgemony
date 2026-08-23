@@ -35,6 +35,29 @@ The published composite assigns 15% to exact legality. Holding the published out
 
 The rendering pair substitutes a complete bundle of names and theater labels. It identifies sensitivity to the named-versus-aliased rendering, not a pure country-name effect. Research and submission language now uses that bounded interpretation. A minimal-pair or factorial lexical design is required for a pure label claim.
 
+### Resolved: the controlled core could reward a static recipe
+
+The fixed 12-cell public challenge was selected before model or human
+collection. Every cell retains material oracle advantage, optimum separation,
+and probability spread while defeating four preregistered static policies below
+the 0.60 ceiling. Cued and uncued prompts are separately hash-bound so the
+future ablation can measure how much the production prompt teaches the thesis.
+
+### Resolved: core rank robustness was underreported
+
+Every generated core summary now reports component-first hierarchical intervals
+and enumerates all 10,626 nonnegative component-weight vectors on a 5% grid. In
+the matched local screen, the published winner leads only 48.9% of the simplex.
+This is explicitly labeled normative aggregate-means sensitivity, not sampling
+probability.
+
+### Resolved: privacy verification existed only as an informal scan
+
+`PRIVACY_AUDIT.json` now deterministically scans publication-candidate benchmark
+and `/bench` files for credentials, personal paths, email addresses, private-key
+blocks, and oversized artifacts. Human/expert packet blinding remains covered by
+dedicated tests. The release audit refuses a stale or failing privacy report.
+
 ### Protocol-bound: campaign uncertainty is incomplete
 
 Each of 20 underlying campaigns has two renderings and one seeded outcome trajectory, with one rollout per model/rendering. The clustered bootstrap estimates variation across campaign seeds; it does not estimate behavioral repeatability or outcome-seed sensitivity. The final contest study should repeat model rollouts and outcome seeds within campaign.

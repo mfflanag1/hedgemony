@@ -19,6 +19,16 @@ PYTHONPATH=evals/hedgemony_bench python \
 
 This reconstructs the public task manifest, verifies all bundled raw-file hashes and registry decisions, independently recalculates 976 bundled score rows, reconstructs every generated report, checks the implementation receipt, and verifies internal consistency of the disclosure-safe frontier summary and artifact receipt.
 
+The release audit also requires the recorded privacy scan to rebuild exactly.
+It covers every tracked or publication-candidate file in the benchmark package
+and `/bench`, rejects credential and personal-path patterns, and hashes binary
+artifacts:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/privacy_audit.py --check
+```
+
 Maintainers with the sealed private directory can additionally reproduce the
 384-row frontier audit without making model calls:
 
@@ -53,9 +63,9 @@ PYTHONPATH=evals/hedgemony_bench python \
 ## Build the interactive
 
 ```bash
-cd web/apps/frontend
-npm run typecheck
-npm run build
+cd web
+pnpm --filter @hedgemony/frontend typecheck
+pnpm --filter @hedgemony/frontend build
 ```
 
 The production build also executes fixed-cell scoring-parity fixtures for the Bayes reference and the three recorded model traces. Desktop and 390-pixel mobile layouts have been visually inspected; the mobile page has no horizontal overflow.
@@ -63,15 +73,17 @@ The production build also executes fixed-cell scoring-parity fixtures for the Ba
 ## Regenerate the submission figures
 
 ```bash
-python evals/hedgemony_bench/scripts/submission_figures.py
-git diff --exit-code -- evals/hedgemony_bench/submission/figures
+python evals/hedgemony_bench/scripts/submission_figures.py --check
 ```
 
-The three SVGs are rebuilt only from committed disclosure-safe aggregate JSON. The generator does not open the private held-out directory or raw hosted traces. A zero exit from `git diff` confirms that the published artwork agrees with the current summaries.
+The five SVGs are rebuilt only from committed disclosure-safe aggregate JSON
+and the public construct commitment. The generator does not open the private
+held-out directory or raw hosted traces. A zero exit confirms byte-for-byte
+agreement with the source artifacts.
 
 The complete judge-facing bundle is indexed at
 `evals/hedgemony_bench/submission/README.md`. Quantitative essay identifiers
-`C1`–`C13` resolve through `CLAIMS_TO_EVIDENCE.md`.
+`C1`–`C15` resolve through `CLAIMS_TO_EVIDENCE.md`.
 
 ## Evidence selection
 

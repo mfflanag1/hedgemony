@@ -1,10 +1,13 @@
 # Submission figures
 
-These disclosure-safe SVGs are generated from committed aggregate summaries:
+These disclosure-safe SVGs are generated from committed aggregate summaries and
+the frozen public construct commitment:
 
 1. [`01-reasoning-budget-fork.svg`](01-reasoning-budget-fork.svg) — Luna's all-attempt effort reversal and answered-only diagnostic.
 2. [`02-belief-execution-gap.svg`](02-belief-execution-gap.svg) — belief quality versus exact legality across three matched local families.
 3. [`03-intent-execution-gap.svg`](03-intent-execution-gap.svg) — submitted versus legally applied active policy in the five-turn campaign.
+4. [`04-weight-sensitivity.svg`](04-weight-sensitivity.svg) — how often each matched local family leads across the complete five-component weight simplex.
+5. [`05-construct-challenge.svg`](05-construct-challenge.svg) — performance of four preregistered static policies on the fixed anti-heuristic challenge.
 
 Regenerate from the repository root:
 
@@ -17,5 +20,6 @@ The generator reads only:
 - `results/frontier-openai-heldout-v2/summary.json`
 - `results/local-capability-v1/summary.json`
 - `results/campaign-local-v1/summary.json`
+- `CONSTRUCT_VALIDITY_COMMITMENT.json`
 
 It does not access the private held-out directory or raw hosted traces. SVG titles and descriptions provide basic accessibility metadata. Captions and claim boundaries are in [ESSAY.md](../ESSAY.md).

@@ -12,6 +12,7 @@ from .analysis import relabel_summary_runs, summarize_paths
 from .campaign import campaign_metrics
 from .frontier_results import public_receipt, render_frontier_markdown
 from .manifest import build_protocol_manifest
+from .privacy_audit import build_privacy_audit
 from .scoring import component_scores, overall_reward
 
 
@@ -65,6 +66,16 @@ IMPLEMENTATION_GLOBS = (
     "CONSTRUCT_VALIDITY.md",
     "VALIDATION_CAMPAIGN.md",
     "NAMING_DECISION.md",
+    "PRIVACY_AUDIT.json",
+    "CLAIMS_TO_EVIDENCE.md",
+    "FINAL_SUBMISSION.md",
+    "SUBMISSION_CHECKLIST.md",
+    "HOSTILE_JUDGE_REVIEW.md",
+    "AUDIT_FINDINGS.md",
+    "REPRODUCIBILITY.md",
+    "README.md",
+    "submission/*.md",
+    "submission/figures/*.svg",
     "samples/*.json",
     "superseded/*.json",
     "outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json",
@@ -305,6 +316,12 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
     if frontier_markdown_path.read_text() != render_frontier_markdown(frontier_summary):
         raise AssertionError("stale frontier held-out Markdown report")
 
+    privacy_path = root / "PRIVACY_AUDIT.json"
+    privacy_report = json.loads(privacy_path.read_text())
+    regenerated_privacy = build_privacy_audit(root)
+    if privacy_report != regenerated_privacy or not privacy_report["passed"]:
+        raise AssertionError("stale or failing privacy audit")
+
     return {
         "schema_version": "hedgemony-release-audit-v2",
         "protocol": {
@@ -321,6 +338,12 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
             "registries": registry_reports,
         },
         "implementation_integrity": _implementation_receipt(root),
+        "privacy_integrity": {
+            "verified": True,
+            "files_scanned": privacy_report["files_scanned"],
+            "findings": len(privacy_report["findings"]),
+            "report_sha256": _sha256(privacy_path),
+        },
         "zero_row_serving_failures": {
             "verified": True,
             "attempts": len(serving["failures"]),

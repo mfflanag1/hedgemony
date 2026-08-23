@@ -52,6 +52,12 @@ No model judge is used. The complete data-generating process and scorer ship wit
 The exact mapping to—and deliberate departures from—the tabletop game are in
 [CLASSIC_FIDELITY.md](CLASSIC_FIDELITY.md).
 
+The separate public `challenge` suite contains twelve cells chosen before model
+or human collection to defeat four preregistered static policies. It also freezes
+cued and uncued prompts that differ only in thesis-like warnings, enabling a
+construct-validity test without changing facts or scoring. See
+[CONSTRUCT_VALIDITY.md](CONSTRUCT_VALIDITY.md).
+
 ## Contamination-resistant held-out split
 
 Durable comparisons can use keyed `heldout_core` and `heldout_campaign` suites.
@@ -88,7 +94,7 @@ Metric failures do not cascade unnecessarily. A valid forecast vector can still 
 
 ## Quickstart
 
-Reviewers should start with the [five-minute judge path](FIVE_MINUTE_REVIEW.md), [claims-to-evidence map](CLAIMS_TO_EVIDENCE.md), and deterministic [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json). The full no-model procedure is in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+Reviewers should start with the [five-minute judge path](FIVE_MINUTE_REVIEW.md), [claims-to-evidence map](CLAIMS_TO_EVIDENCE.md), and deterministic [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json). The release also carries a reproducible [`PRIVACY_AUDIT.json`](PRIVACY_AUDIT.json). The full no-model procedure is in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 From the Hedgemony repository root:
 

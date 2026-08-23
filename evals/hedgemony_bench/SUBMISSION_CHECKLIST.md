@@ -6,10 +6,13 @@ The research and local package are complete enough to submit as a concrete eval 
 
 - [x] Final 1,800-word publication essay with `C1`–`C13` evidence identifiers.
 - [x] Technical methodology appendix with estimands, inference, deviations, and closure tests.
-- [x] Three deterministic disclosure-safe SVG figures generated from aggregate JSON.
+- [x] Five deterministic disclosure-safe SVG figures generated from aggregate JSON and commitments.
 - [x] Exact 150-word evaluation-form abstract and under-300-word broader-contest pitch.
 - [x] No-cost reproducibility path, release audit, and private held-out verification.
 - [x] Desktop and 390-pixel mobile microsite QA with no console errors or horizontal overflow.
+- [x] Freeze the 12-cell anti-heuristic challenge and cued/uncued prompt ablation before collection.
+- [x] Publish hierarchical intervals and the full 10,626-point core weight simplex in generated summaries.
+- [x] Pass a reproducible privacy/secret scan over the benchmark package and `/bench` public surface.
 
 ## Before August 23 — broader submission contest
 
@@ -35,6 +38,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Freeze the exact Terra/Luna heldout-v2 contract below a $25 ceiling.
 - [x] Run the Terra/Luna contract after explicit authorization, audit all 384 rows, and publish disclosure-safe aggregates plus raw-artifact hashes.
 - [ ] Run the broader preregistered provider-hosted frontier matrix under separate approval.
+- [ ] Run the frozen cued/uncued challenge and reasoning × output-budget factorial under separate paid approval.
 - [ ] Collect blinded generalist-human baselines.
 - [ ] Complete outcome-blinded practitioner review.
 - [x] Freeze a keyed held-out split outside Git and publish only its generator, samples, and commitment hashes.
