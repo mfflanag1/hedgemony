@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "4ad4645db2e36d8796b0a198f1fa76da953f9a6373baa2d2e740beaaa7f2d930",
+    "root_sha256": "fbf2c8d03f81a42d61e2143b3959ffc4e529fa63a0c2c5ebb22a210562ed387d",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -70,7 +70,7 @@
       },
       {
         "path": "CLEAN_CHECKOUT_RECEIPT.json",
-        "sha256": "13fa1a160679bbfcba45c843fc7bfd65dcbe18890cdd7d72d3dd2638153521e8"
+        "sha256": "c6eeb61e8c2cc135340676450658d107ef9136e5d0646b405d789da38f826611"
       },
       {
         "path": "CONSTRUCT_VALIDITY.md",
@@ -106,7 +106,7 @@
       },
       {
         "path": "HOSTILE_JUDGE_REVIEW.md",
-        "sha256": "4542d1b64359fbd45139972d1631d5581ee2c453754abb0f31e47e2f0c618f1d"
+        "sha256": "89ef3c5c44128231ab8cb4b36c962f72896b34dcd34d704441168c69f1eae7d2"
       },
       {
         "path": "HUMAN_GOVERNANCE_AUDIT.json",
@@ -130,7 +130,7 @@
       },
       {
         "path": "NAMING_AUDIT.json",
-        "sha256": "fabca288f76e2ace08ae466808f5d691c7f27a5385202905405217e1039dfd88"
+        "sha256": "163ab78740aac0f50f117c366306809ca91d485d455071c98235e138bf1544af"
       },
       {
         "path": "NAMING_DECISION.md",
@@ -150,7 +150,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "029819f618afab4c90d9c00d09a0ea7350450a9a331003c57e1f84dac9bebfe9"
+        "sha256": "3af55ec392b66995fd01790701af7455faae7831671862e56183441fa987c59c"
       },
       {
         "path": "PUBLICATION_PREFLIGHT.json",
@@ -166,11 +166,11 @@
       },
       {
         "path": "REPRODUCIBILITY.md",
-        "sha256": "bbcc4925f83d8771fd9b52fec94e32210d8357f6c794d6dee15600ed5b4377d6"
+        "sha256": "53ccfb56f2c6a36fea0f738da8cd6e29cbca376d6db678a3be6ea3428ac9583e"
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "f00f26d0c8749ec9e52e910aadaf2d86ef87d4d2825c2ec36c6340320001e765"
+        "sha256": "e57c32f1163af9c8c2a9a364b160deee055a09e5f695d926d26422be22322122"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
@@ -651,14 +651,14 @@
     "verified": true,
     "files_scanned": 270,
     "findings": 0,
-    "report_sha256": "029819f618afab4c90d9c00d09a0ea7350450a9a331003c57e1f84dac9bebfe9"
+    "report_sha256": "3af55ec392b66995fd01790701af7455faae7831671862e56183441fa987c59c"
   },
   "naming_integrity": {
     "verified": true,
     "technical_audit_passed": true,
     "release_name_gate_closed": true,
     "public_brand_files": 35,
-    "report_sha256": "fabca288f76e2ace08ae466808f5d691c7f27a5385202905405217e1039dfd88"
+    "report_sha256": "163ab78740aac0f50f117c366306809ca91d485d455071c98235e138bf1544af"
   },
   "external_validation_rehearsal_integrity": {
     "verified": true,

@@ -1,7 +1,7 @@
 {
   "schema_version": "hedgemony-clean-checkout-receipt-v1",
   "verification_date": "2026-08-23",
-  "verified_commit": "0ba902f37f18ef35395dd3414a6cd13bd12d3b6f",
+  "verified_commit": "028d50be3dc1c35f924b8b7e7976ce79b60806e3",
   "checkout_type": "detached Git worktree at the exact committed revision",
   "toolchain": {
     "python": "3.10.14",
@@ -51,9 +51,26 @@
       "findings": 0
     },
     {
+      "name": "naming_audit",
+      "result": "passed",
+      "public_name": "Strategic Hedge Bench",
+      "legacy_reader_facing_occurrences": 0,
+      "release_name_gate_closed": true
+    },
+    {
+      "name": "human_governance_audit",
+      "result": "passed",
+      "recruitment_authorized": false
+    },
+    {
+      "name": "external_validation_synthetic_rehearsal",
+      "result": "passed",
+      "real_people_contacted": 0
+    },
+    {
       "name": "python_tests",
       "result": "passed",
-      "tests": 129
+      "tests": 136
     },
     {
       "name": "deterministic_core_and_campaign_baselines",

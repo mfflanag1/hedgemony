@@ -221,10 +221,14 @@
       ]
     },
     "technical_identifier_surface": {
-      "files": 14,
-      "occurrences": 18,
-      "path_manifest_sha256": "f29c523457cabebf58081b6389c30ec9720ad6364ee7d68c8eb7b14580ec9e66",
+      "files": 15,
+      "occurrences": 19,
+      "path_manifest_sha256": "6ebb5915ac9ce591295f78b867167d2809089a1e18b705cc12c82fdfcc12f8f7",
       "manifest": [
+        {
+          "path": "evals/hedgemony_bench/CLEAN_CHECKOUT_RECEIPT.json",
+          "occurrences": 1
+        },
         {
           "path": "evals/hedgemony_bench/hedgemony_bench/analysis.py",
           "occurrences": 1
