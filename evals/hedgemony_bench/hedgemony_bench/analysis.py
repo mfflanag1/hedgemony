@@ -1054,7 +1054,7 @@ def campaign_weight_sensitivity(
 
 def render_markdown(summary: dict[str, Any]) -> str:
     lines = [
-        "# HedgemonyBench results",
+        "# Strategic Hedge Bench results",
         "",
         "Protocol versions are reported per run. Runs from different protocol versions must not be pooled.",
         "",

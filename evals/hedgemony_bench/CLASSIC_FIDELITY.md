@@ -1,6 +1,6 @@
 # Classic Hedgemony fidelity audit
 
-Audit date: 2026-08-22. Conclusion: HedgemonyBench is a faithful **evaluation
+Audit date: 2026-08-22. Conclusion: Strategic Hedge Bench is a faithful **evaluation
 abstraction of classic Hedgemony's central Blue-team decision problem**, not a
 software implementation of the complete RAND game. The benchmark and microsite
 must keep using “inspired by the public structure of classic Hedgemony”; they

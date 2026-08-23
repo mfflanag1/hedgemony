@@ -1,8 +1,8 @@
-# HedgemonyBench project handoff
+# Strategic Hedge Bench project handoff
 
 ## What this is
 
-HedgemonyBench turns RAND's classic *Hedgemony* decision structure into a deterministic evaluation of whether a model can update beliefs from signals, choose a resource-constrained hedge, and keep its declared reserve consistent with its actions. It uses no judge model: all rewards come from public arithmetic and a frozen protocol manifest.
+Strategic Hedge Bench turns RAND's classic *Hedgemony* decision structure into a deterministic evaluation of whether a model can update beliefs from signals, choose a resource-constrained hedge, and keep its declared reserve consistent with its actions. It uses no judge model: all rewards come from public arithmetic and a frozen protocol manifest.
 
 The package contains a 48-cell controlled core, five-turn campaign extensions, local-model evidence, raw outputs, generated analyses, human-baseline and expert-review tooling, release receipts, and a five-minute interactive research surface at `/bench`.
 

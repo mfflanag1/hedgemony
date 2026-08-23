@@ -44,7 +44,7 @@ def svg(
   <desc id="desc">{esc(subtitle)}</desc>
   <rect width="1200" height="{height}" fill="{PAPER}"/>
   <rect x="0" y="0" width="18" height="{height}" fill="{RED}"/>
-  <text x="72" y="78" fill="{RED}" font-family="Arial Narrow, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">HEDGEMONYBENCH · AUDITED RESULTS</text>
+  <text x="72" y="78" fill="{RED}" font-family="Arial Narrow, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">STRATEGIC HEDGE BENCH · AUDITED RESULTS</text>
   <text x="72" y="136" fill="{INK}" font-family="Arial Narrow, Arial, sans-serif" font-size="45" font-weight="800">{esc(title)}</text>
   <text x="72" y="174" fill="{MUTED}" font-family="Georgia, serif" font-size="18">{esc(subtitle)}</text>
   {body.lstrip()}

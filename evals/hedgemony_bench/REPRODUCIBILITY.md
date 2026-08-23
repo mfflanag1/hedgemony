@@ -30,16 +30,17 @@ PYTHONPATH=evals/hedgemony_bench python \
 
 The recorded result is a technical preflight, not permission to push or deploy.
 
-Verify the source-backed naming boundary, exact rename-impact manifest, required
-RAND attribution/non-endorsement notices, and still-open owner decision gate:
+Verify the source-backed naming boundary, exact rename-completion manifest, and
+required RAND attribution/non-endorsement notices:
 
 ```bash
 PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/naming_audit.py --check
 ```
 
-This check intentionally passes its technical rules while reporting
-`release_name_gate_closed: false`; it is not legal clearance or an owner choice.
+This check rejects the former brand in reader-facing copy and reports
+`release_name_gate_closed: true`. That proves the public-brand rename, not legal
+clearance, trademark registration, or non-infringement.
 
 Exercise both external-validation pipelines with synthetic-only packets:
 

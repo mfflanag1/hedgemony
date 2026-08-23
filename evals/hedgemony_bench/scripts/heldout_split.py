@@ -1,4 +1,4 @@
-"""Initialize and verify HedgemonyBench held-out material without printing secrets."""
+"""Initialize and verify Strategic Hedge Bench held-out material without printing secrets."""
 
 from __future__ import annotations
 

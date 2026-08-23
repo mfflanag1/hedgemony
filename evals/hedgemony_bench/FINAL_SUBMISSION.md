@@ -12,11 +12,11 @@ Prepared for the [ChinaTalk Evals for the Situation Room contest](https://www.ch
 
 **Two-sentence publication bio:** `[TWO-SENTENCE BIO]`
 
-**Evaluation title:** **HedgemonyBench: Can AI Turn Warnings into Executable Strategy?**
+**Evaluation title:** **Strategic Hedge Bench: Can AI Turn Warnings into Executable Strategy?**
 
 **Abstract (150 words):**
 
-Models can calculate the odds and still fail to produce executable strategy. HedgemonyBench tests strategic decisions under uncertainty: forecast three threats, choose responses, and reconcile a resource budget before uncertainty resolves. Deterministic rules score calibration, expected loss, worst-case regret, and execution without an LLM judge. In a 384-row held-out pilot, Terra scored 0.913 at high effort and 0.909 at low effort. Luna scored 0.794 at high effort versus 0.888 at low because twelve high-effort requests returned no final answer. A frozen 1,152-attempt local challenge crossed cued and uncued prompts with two Chinese-developed and two U.S.-developed families. Gemma fell 0.146 without thesis-like guidance; Qwen and Llama effects were unresolved, while DeepSeek produced no scoreable JSON. The release includes an installable Verifiers environment, cryptographic commitments, hierarchical uncertainty, weight sensitivity, audited artifacts, and a decision demo that shows where model advice needs independent operational verification.
+Models can calculate the odds and still fail to produce executable strategy. Strategic Hedge Bench tests strategic decisions under uncertainty: forecast three threats, choose responses, and reconcile its budget before uncertainty resolves. Deterministic rules score calibration, expected loss, worst-case regret, and execution without an LLM judge. In a 384-row held-out pilot, Terra scored 0.913 at high effort and 0.909 at low effort. Luna scored 0.794 at high effort versus 0.888 at low because twelve high-effort requests returned no final answer. A frozen 1,152-attempt local challenge crossed cued and uncued prompts with two Chinese-developed and two U.S.-developed families. Gemma fell 0.146 without thesis-like guidance; Qwen and Llama effects were unresolved, while DeepSeek produced no scoreable JSON. The release includes an installable Verifiers environment, cryptographic commitments, hierarchical uncertainty, weight sensitivity, audited artifacts, and a decision demo that shows where model advice needs operational verification.
 
 **Microsite:** `[DEPLOYED /bench URL]`
 
@@ -42,7 +42,7 @@ The five-minute path is deliberate: play one decision, reveal the deterministic 
 
 What if the most dangerous failure in AI-assisted strategy is not a bad prediction, but a good prediction that never becomes an executable plan?
 
-I propose an interactive ChinaTalk investigation built around HedgemonyBench, a strategic decision game that separates what an AI believes from what it actually chooses. Readers and leading Chinese- and Western-developed models receive the same simultaneous warnings, public intelligence evidence, response costs, and nine-point defense budget. They must estimate which threats are real and commit a portfolio before the answer is revealed.
+I propose an interactive ChinaTalk investigation built around Strategic Hedge Bench, a strategic decision game that separates what an AI believes from what it actually chooses. Readers and leading Chinese- and Western-developed models receive the same simultaneous warnings, public intelligence evidence, response costs, and nine-point defense budget. They must estimate which threats are real and commit a portfolio before the answer is revealed.
 
 The piece would let readers play a five-minute case, compare their decision with recorded model traces, and inspect a transparent loss calculation rather than an LLM judge's opinion. It would then widen into analysis of when models should be trusted for forecasting, when their resource recommendations require verification, and when operational constraints make apparently intelligent advice unusable.
 

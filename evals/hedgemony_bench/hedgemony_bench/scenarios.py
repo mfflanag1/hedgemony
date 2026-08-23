@@ -1,4 +1,4 @@
-"""Original synthetic scenarios for HedgemonyBench.
+"""Original synthetic scenarios for Strategic Hedge Bench.
 
 The scenarios borrow only the public high-level turn structure of classic
 Hedgemony. They do not reproduce RAND cards, tables, or component text.

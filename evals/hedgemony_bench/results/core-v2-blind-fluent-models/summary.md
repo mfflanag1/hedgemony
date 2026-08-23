@@ -1,4 +1,4 @@
-# HedgemonyBench results
+# Strategic Hedge Bench results
 
 Protocol versions are reported per run. Runs from different protocol versions must not be pooled.
 

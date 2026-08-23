@@ -1,4 +1,4 @@
-# HedgemonyBench results
+# Strategic Hedge Bench results
 
 > **Quarantined protocol artifact.** `core-v1-blind` anonymized prompts contained article collisions that confounded label effects with prose quality. These figures are retained for audit only and are not current benchmark evidence.
 

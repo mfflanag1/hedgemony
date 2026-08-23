@@ -1,4 +1,4 @@
-"""Seeded multi-turn campaign engine for HedgemonyBench."""
+"""Seeded multi-turn campaign engine for Strategic Hedge Bench."""
 
 from __future__ import annotations
 

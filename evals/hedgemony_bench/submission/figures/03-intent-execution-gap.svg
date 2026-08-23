@@ -3,7 +3,7 @@
   <desc id="desc">Forty five-turn campaigns per model; 600 matched decisions in total.</desc>
   <rect width="1200" height="730" fill="#edf5f8"/>
   <rect x="0" y="0" width="18" height="730" fill="#e34b36"/>
-  <text x="72" y="78" fill="#e34b36" font-family="Arial Narrow, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">HEDGEMONYBENCH · AUDITED RESULTS</text>
+  <text x="72" y="78" fill="#e34b36" font-family="Arial Narrow, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">STRATEGIC HEDGE BENCH · AUDITED RESULTS</text>
   <text x="72" y="136" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="45" font-weight="800">The campaign recorded intent—and whether intent reached the state</text>
   <text x="72" y="174" fill="#6f8795" font-family="Georgia, serif" font-size="18">Forty five-turn campaigns per model; 600 matched decisions in total.</text>
   <text x="72" y="278" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="23" font-weight="800">Llama 3.2 3B</text>

@@ -2,7 +2,7 @@
 
 ## Claim boundary
 
-HedgemonyBench keeps three questions separate:
+Strategic Hedge Bench keeps three questions separate:
 
 1. **Does the benchmark and scorer work?** `operational-v1` answers this with the already registered bounded local runs.
 2. **Does the result generalize across architectures?** `local-capability-v1` screens six reproducible open-weight families under one frozen local serving envelope.

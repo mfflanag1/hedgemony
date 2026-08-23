@@ -17,11 +17,18 @@ class NamingAuditTests(unittest.TestCase):
         recorded = json.loads((PACKAGE_ROOT / "NAMING_AUDIT.json").read_text())
         self.assertEqual(recorded, report)
 
-    def test_owner_gate_cannot_be_mistaken_for_clearance(self):
+    def test_public_brand_rename_closes_gate_without_claiming_clearance(self):
         report = build_naming_audit(PACKAGE_ROOT)
-        self.assertEqual(report["decision"]["status"], "owner-decision-pending")
-        self.assertFalse(report["decision"]["release_name_cleared"])
-        self.assertFalse(report["release_name_gate_closed"])
+        self.assertEqual(report["decision"]["status"], "public-brand-renamed")
+        self.assertEqual(report["decision"]["public_name"], "Strategic Hedge Bench")
+        self.assertTrue(report["decision"]["public_brand_rename_complete"])
+        self.assertFalse(report["decision"]["legal_clearance_asserted"])
+        self.assertEqual(
+            report["impact"]["legacy_brand"]["public_brand_copy"]["occurrences"],
+            0,
+        )
+        self.assertGreater(report["impact"]["public_brand_copy"]["files"], 0)
+        self.assertTrue(report["release_name_gate_closed"])
         self.assertEqual(
             report["decision"]["federal_registration_conclusion"], "not asserted"
         )

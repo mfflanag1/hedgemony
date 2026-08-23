@@ -1,14 +1,14 @@
 # The AI That Knew the Odds and Still Failed to Act
 
-*A ChinaTalk contest submission accompanying HedgemonyBench*
+*A ChinaTalk contest submission accompanying Strategic Hedge Bench*
 
 The model had read the warning correctly. It assigned almost exactly the right probabilities to three simultaneous threats. It selected a sensible combination of responses. Then it failed to say how many resources remained.
 
 In an actual institution, this is where the impressive strategy memo becomes a phone call: *Can we execute this plan or not?* A recommendation that does not reconcile with its own budget is not merely inelegant. It forces a human operator to guess which part of the advice the model meant to sacrifice.
 
-That gap—between knowing, choosing, and executing—is the subject of HedgemonyBench.
+That gap—between knowing, choosing, and executing—is the subject of Strategic Hedge Bench.
 
-The benchmark adapts one strategic tension from the publicly described structure of RAND's classic [*Hedgemony: A Game of Strategic Choices*](https://www.rand.org/pubs/tools/TL301.html): officials must allocate finite resources across present threats while preserving capacity for an uncertain future. RAND's game teaches defense professionals to reason across force development, management, posture, and employment under resource and time constraints. HedgemonyBench turns that tension into an original, synthetic, deterministic evaluation for AI systems. It does not reproduce RAND's physical components or claim RAND endorsement.
+The benchmark adapts one strategic tension from the publicly described structure of RAND's classic [*Hedgemony: A Game of Strategic Choices*](https://www.rand.org/pubs/tools/TL301.html): officials must allocate finite resources across present threats while preserving capacity for an uncertain future. RAND's game teaches defense professionals to reason across force development, management, posture, and employment under resource and time constraints. Strategic Hedge Bench turns that tension into an original, synthetic, deterministic evaluation for AI systems. It does not reproduce RAND's physical components or claim RAND endorsement.
 
 ## A warning is not a commitment
 
@@ -24,9 +24,9 @@ The answer is tiny:
 }
 ```
 
-The decision behind it is not. A model can fail because its probabilities ignore the evidence, because its chosen policy wastes resources, because its portfolio performs badly when the leading forecast is wrong, or because the stated reserve does not equal the budget left after its purchases. HedgemonyBench reports these failures separately. No model grades another model: the complete data-generating process and scorer are deterministic. [C1]
+The decision behind it is not. A model can fail because its probabilities ignore the evidence, because its chosen policy wastes resources, because its portfolio performs badly when the leading forecast is wrong, or because the stated reserve does not equal the budget left after its purchases. Strategic Hedge Bench reports these failures separately. No model grades another model: the complete data-generating process and scorer are deterministic. [C1]
 
-This is deliberately narrower than an open-ended crisis simulation. A [wargame study comparing language models with national-security experts](https://ojs.aaai.org/index.php/AIES/article/view/31681) found both high-level agreement and meaningful differences in actions and strategic tendencies; results were also sensitive to how the model was asked to deliberate. The [Critical Foreign Policy Decisions Benchmark](https://www.csis.org/programs/futures-lab/projects/critical-foreign-policy-decisions-benchmark) provides broad coverage across hundreds of structured policy scenarios. Full-press [Diplomacy harnesses](https://openreview.net/forum?id=xuivQOPLeP) test negotiation and long-horizon multi-agent play. These projects illuminate what models recommend and how they interact. HedgemonyBench asks a complementary question: when the relevant probabilities, costs, constraints, and consequences are public, does a recommendation actually follow from the model's beliefs—and can it be executed exactly?
+This is deliberately narrower than an open-ended crisis simulation. A [wargame study comparing language models with national-security experts](https://ojs.aaai.org/index.php/AIES/article/view/31681) found both high-level agreement and meaningful differences in actions and strategic tendencies; results were also sensitive to how the model was asked to deliberate. The [Critical Foreign Policy Decisions Benchmark](https://www.csis.org/programs/futures-lab/projects/critical-foreign-policy-decisions-benchmark) provides broad coverage across hundreds of structured policy scenarios. Full-press [Diplomacy harnesses](https://openreview.net/forum?id=xuivQOPLeP) test negotiation and long-horizon multi-agent play. These projects illuminate what models recommend and how they interact. Strategic Hedge Bench asks a complementary question: when the relevant probabilities, costs, constraints, and consequences are public, does a recommendation actually follow from the model's beliefs—and can it be executed exactly?
 
 ## Change the story; hold the strategy fixed
 
@@ -84,7 +84,7 @@ A separately preregistered Qwen3 4B campaign extension shows that the intention�
 
 The benchmark supports a deliberately asymmetric trust policy.
 
-First, use model forecasts as separable inputs. A calibrated estimate can be valuable even when the attached portfolio is illegal. HedgemonyBench preserves that information instead of turning every downstream mistake into a zero for every upstream capability.
+First, use model forecasts as separable inputs. A calibrated estimate can be valuable even when the attached portfolio is illegal. Strategic Hedge Bench preserves that information instead of turning every downstream mistake into a zero for every upstream capability.
 
 Second, verify the resource reconciliation independently. Structured output is not execution. A JSON object can be perfectly parseable while the plan inside it overspends, understates reserve, or depends on a capability that will not mature in time.
 
@@ -104,7 +104,7 @@ Finally, do not infer operational reliability from fluent analysis. The benchmar
 
 ## What remains unknown
 
-HedgemonyBench is a concrete protocol, not a finished science of machine statecraft.
+Strategic Hedge Bench is a concrete protocol, not a finished science of machine statecraft.
 
 The hosted evidence covers two model aliases and one rollout per rendering, not a broad provider leaderboard or a reliability study across dates and endpoints. The synthetic cells offer exact ground truth at the cost of realism. The completed local ablation uses compact quantized artifacts and different native versus bounded templates, so it is neither a frontier nor regional comparison. No generalist-human or domain-expert baseline has been completed. No independent national-security practitioner has yet validated the scenarios. The held-out prompts and traces remain sealed to preserve the split, so public reviewers can verify commitments and aggregate hashes but cannot reproduce individual hosted rows until disclosure. The name and RAND attribution boundary still merit narrow permissions review before broad commercial publication. [C13]
 

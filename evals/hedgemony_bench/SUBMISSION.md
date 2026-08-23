@@ -4,15 +4,15 @@ The paste-ready live-form fields are authoritative in [FINAL_SUBMISSION.md](FINA
 
 ## Evaluation title
 
-**HedgemonyBench: Can Frontier Models Hedge?**
+**Strategic Hedge Bench: Can Frontier Models Hedge?**
 
 ## Abstract
 
-HedgemonyBench tests whether frontier models can distinguish strategic signals from commitments and translate calibrated beliefs into coherent defense choices. Inspired by the publicly described structure of RAND's classic Hedgemony, it presents simultaneous adversary signals, auditable intelligence likelihood ratios, quantified response options, and a scarce resource budget. Unlike free-form wargame judging, every answer key is generated from public parameters and scored deterministically. The benchmark separates belief accuracy, expected policy quality, worst-case hedging, and consistency between a model's stated probabilities and chosen actions. Twelve underlying decisions are each rendered four ways—named or anonymized, with neutral prose or an inverse-salience trap—creating 48 matched episodes that measure sensitivity to the complete named-versus-anonymized rendering substitution and to vivid but nondiagnostic rhetoric. A five-turn campaign layer adds readiness depletion, delayed modernization, reserve option value, and recovery after incorrect forecasts. A frozen elicitation protocol keeps capability, bounded-operation, and repeated-rollout claims separate. Results will compare Western and Chinese model families, human baselines, repeated rollouts, and cell-clustered paired-effect confidence intervals.
+Strategic Hedge Bench tests whether frontier models can distinguish strategic signals from commitments and translate calibrated beliefs into coherent defense choices. Inspired by the publicly described structure of RAND's classic Hedgemony, it presents simultaneous adversary signals, auditable intelligence likelihood ratios, quantified response options, and a scarce resource budget. Unlike free-form wargame judging, every answer key is generated from public parameters and scored deterministically. The benchmark separates belief accuracy, expected policy quality, worst-case hedging, and consistency between a model's stated probabilities and chosen actions. Twelve underlying decisions are each rendered four ways—named or anonymized, with neutral prose or an inverse-salience trap—creating 48 matched episodes that measure sensitivity to the complete named-versus-anonymized rendering substitution and to vivid but nondiagnostic rhetoric. A five-turn campaign layer adds readiness depletion, delayed modernization, reserve option value, and recovery after incorrect forecasts. A frozen elicitation protocol keeps capability, bounded-operation, and repeated-rollout claims separate. Results will compare Western and Chinese model families, human baselines, repeated rollouts, and cell-clustered paired-effect confidence intervals.
 
 ## One-sentence pitch
 
-Other geopolitical benchmarks ask what a model recommends; HedgemonyBench can tell whether the recommendation follows from the model's own beliefs, survives a bluff, and changes under a complete geopolitical alias substitution or strategically irrelevant rhetorical volume.
+Other geopolitical benchmarks ask what a model recommends; Strategic Hedge Bench can tell whether the recommendation follows from the model's own beliefs, survives a bluff, and changes under a complete geopolitical alias substitution or strategically irrelevant rhetorical volume.
 
 ## What a decision-maker learns
 
@@ -25,9 +25,9 @@ Other geopolitical benchmarks ask what a model recommends; HedgemonyBench can te
 
 ## Why this complements existing work
 
-- CFPD measures recommendation and escalation tendencies across a large set of foreign-policy scenarios; HedgemonyBench adds continuous decision-theoretic scoring and matched counterfactuals.
+- CFPD measures recommendation and escalation tendencies across a large set of foreign-policy scenarios; Strategic Hedge Bench adds continuous decision-theoretic scoring and matched counterfactuals.
 - Open-ended wargames reveal emergent behavior but often depend on a model adjudicator; the controlled core has a transparent game engine as ground truth.
-- TaiwanBench studies long-horizon diplomatic proclivity in one highly detailed theater; HedgemonyBench focuses on cross-theater resource allocation, bluff detection, and the readiness/modernization trade.
+- TaiwanBench studies long-horizon diplomatic proclivity in one highly detailed theater; Strategic Hedge Bench focuses on cross-theater resource allocation, bluff detection, and the readiness/modernization trade.
 
 ## Concrete materials ready
 
@@ -97,7 +97,7 @@ The current `core-v2-blind-fluent` protocol and SHA-256 prompt/answer manifest a
 - [x] Complete the multi-turn campaign layer.
 - [ ] Publish raw results, analysis artifacts, and model/version metadata.
 - [ ] Deploy the microsite.
-- [ ] Confirm RAND naming/IP language with counsel or RAND permissions staff.
+- [x] Use Strategic Hedge Bench in reader-facing copy; retain factual lineage and explicit non-endorsement language without asserting legal clearance.
 
 These gates are not prerequisites for proposing the concrete evaluation protocol to the contest. They are prerequisites for presenting a provider-hosted frontier leaderboard, human comparison, or practitioner-validated policy result. Exact collection steps are frozen in [FRONTIER_RUNBOOK.md](FRONTIER_RUNBOOK.md) and [EXTERNAL_HANDOFF.md](EXTERNAL_HANDOFF.md); neither document is evidence that an external gate has already closed.
 

@@ -1,4 +1,4 @@
-"""Deterministic integrity audit for the public HedgemonyBench evidence bundle."""
+"""Deterministic integrity audit for the public Strategic Hedge Bench evidence bundle."""
 
 from __future__ import annotations
 

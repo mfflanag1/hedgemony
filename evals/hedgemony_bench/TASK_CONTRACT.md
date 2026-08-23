@@ -1,4 +1,4 @@
-# HedgemonyBench task contract
+# Strategic Hedge Bench task contract
 
 ## Research question
 

@@ -1,4 +1,4 @@
-"""Verifiers multi-turn environment for seeded HedgemonyBench campaigns."""
+"""Verifiers multi-turn environment for seeded Strategic Hedge Bench campaigns."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Verifiers environment for HedgemonyBench."""
+"""Verifiers environment for Strategic Hedge Bench."""
 
 from __future__ import annotations
 
@@ -194,7 +194,7 @@ def load_environment(
     commitment_path: str | None = None,
     **_: Any,
 ) -> vf.Environment:
-    """Load the deterministic, single-turn HedgemonyBench environment."""
+    """Load the deterministic, single-turn Strategic Hedge Bench environment."""
     if suite == "campaign":
         if prompt_condition != "cued":
             raise ValueError("prompt_condition='uncued' is currently core-only")

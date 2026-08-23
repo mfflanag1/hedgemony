@@ -11,7 +11,8 @@ from .privacy_audit import TEXT_SUFFIXES, _public_files
 
 
 EXCLUDED_FILES = {"NAMING_AUDIT.json"}
-PROJECT_BRAND = re.compile(r"HedgemonyBench|HEDGEMONYBENCH")
+PUBLIC_BRAND = re.compile(r"Strategic Hedge Bench|STRATEGIC HEDGE BENCH")
+LEGACY_PROJECT_BRAND = re.compile(r"HedgemonyBench|HEDGEMONYBENCH")
 TECHNICAL_IDENTIFIER = re.compile(
     r"hedgemony[-_]bench|@hedgemony/|github\.com/mfflanag1/hedgemony",
     re.IGNORECASE,
@@ -20,12 +21,16 @@ LINEAGE_REFERENCE = re.compile(
     r"(?:RAND(?:'s)?(?: classic)? Hedgemony|classic Hedgemony)", re.IGNORECASE
 )
 FORBIDDEN_PUBLIC_CLAIMS = {
-    "official_rand_evaluation": re.compile(r"official RAND (?:evaluation|benchmark)", re.I),
+    "official_rand_evaluation": re.compile(
+        r"official RAND (?:evaluation|benchmark)", re.I
+    ),
     "rand_approved": re.compile(r"RAND[- ]approved", re.I),
     "rand_endorsed": re.compile(r"RAND[- ]endorsed", re.I),
-    "rand_partnership": re.compile(r"(?:developed|built) (?:with|in partnership with) RAND", re.I),
+    "rand_partnership": re.compile(
+        r"(?:developed|built) (?:with|in partnership with) RAND", re.I
+    ),
 }
-IMMUTABLE_PARTS = {"outputs", "results", "superseded", "figures"}
+IMMUTABLE_PARTS = {"outputs", "results", "superseded"}
 IMMUTABLE_NAME_FRAGMENTS = ("_COMMITMENT.json", "_CONTRACT.json", "_AUDIT.json")
 
 OFFICIAL_SOURCES = [
@@ -71,6 +76,8 @@ def _category(relative: str) -> str:
         return "immutable_evidence_or_protocol"
     if relative.startswith("web/apps/frontend/src/app/bench/"):
         return "public_brand_copy"
+    if relative == ".github/workflows/hedgemony-bench.yml":
+        return "public_brand_copy"
     if relative.startswith("evals/hedgemony_bench/submission/"):
         return "public_brand_copy"
     if path.parent.as_posix() == "evals/hedgemony_bench" and path.suffix == ".md":
@@ -91,6 +98,11 @@ def build_naming_audit(package_root: str | Path) -> dict[str, Any]:
         "immutable_evidence_or_protocol": [],
         "technical_identifier_surface": [],
     }
+    legacy_brand_rows: dict[str, list[dict[str, Any]]] = {
+        "public_brand_copy": [],
+        "immutable_evidence_or_protocol": [],
+        "technical_identifier_surface": [],
+    }
     technical_rows: list[dict[str, Any]] = []
     lineage_rows: list[dict[str, Any]] = []
     findings: list[dict[str, Any]] = []
@@ -101,18 +113,30 @@ def build_naming_audit(package_root: str | Path) -> dict[str, Any]:
             continue
         text = path.read_text(errors="replace")
         relative = path.relative_to(repo_root).as_posix()
-        brand_count = len(PROJECT_BRAND.findall(text))
+        category = _category(relative)
+        brand_count = len(PUBLIC_BRAND.findall(text))
         if brand_count:
-            brand_rows[_category(relative)].append(
-                {"path": relative, "occurrences": brand_count}
+            brand_rows[category].append({"path": relative, "occurrences": brand_count})
+        legacy_brand_count = len(LEGACY_PROJECT_BRAND.findall(text))
+        if legacy_brand_count:
+            legacy_brand_rows[category].append(
+                {"path": relative, "occurrences": legacy_brand_count}
             )
+            if category == "public_brand_copy":
+                findings.append(
+                    {
+                        "rule": "legacy_brand_in_reader_facing_copy",
+                        "path": relative,
+                        "occurrences": legacy_brand_count,
+                    }
+                )
         technical_count = len(TECHNICAL_IDENTIFIER.findall(text))
         if technical_count:
             technical_rows.append({"path": relative, "occurrences": technical_count})
         lineage_count = len(LINEAGE_REFERENCE.findall(text))
         if lineage_count:
             lineage_rows.append({"path": relative, "occurrences": lineage_count})
-        if _category(relative) != "public_brand_copy":
+        if category != "public_brand_copy":
             continue
         for rule, pattern in FORBIDDEN_PUBLIC_CLAIMS.items():
             for match in pattern.finditer(text):
@@ -124,7 +148,12 @@ def build_naming_audit(package_root: str | Path) -> dict[str, Any]:
                     }
                 )
 
-    for rows in [*brand_rows.values(), technical_rows, lineage_rows]:
+    for rows in [
+        *brand_rows.values(),
+        *legacy_brand_rows.values(),
+        technical_rows,
+        lineage_rows,
+    ]:
         rows.sort(key=lambda item: item["path"])
 
     required_notices = {
@@ -135,8 +164,7 @@ def build_naming_audit(package_root: str | Path) -> dict[str, Any]:
         ),
         "readme_original_materials_boundary": (
             "The scenarios, action menus, latent worlds, and scoring rules here are "
-            "newly authored for this benchmark."
-            in (root / "README.md").read_text()
+            "newly authored for this benchmark." in (root / "README.md").read_text()
         ),
         "essay_no_endorsement_boundary": (
             "It does not reproduce RAND's physical components or claim RAND endorsement."
@@ -156,22 +184,19 @@ def build_naming_audit(package_root: str | Path) -> dict[str, Any]:
         }
 
     return {
-        "schema_version": "hedgemony-naming-audit-v1",
+        "schema_version": "hedgemony-naming-audit-v2",
         "observed_date": "2026-08-23",
         "decision": {
-            "status": "owner-decision-pending",
-            "recommended_public_name": "Strategic Hedge Bench",
-            "default_release_rule": (
-                "rename the public brand unless written permission or qualified naming "
-                "review clears HedgemonyBench"
-            ),
-            "release_name_cleared": False,
+            "status": "public-brand-renamed",
+            "public_name": "Strategic Hedge Bench",
+            "public_brand_rename_complete": True,
+            "legal_clearance_asserted": False,
             "legal_opinion_provided": False,
             "federal_registration_conclusion": "not asserted",
         },
         "official_source_evidence": OFFICIAL_SOURCES,
         "rename_policy": {
-            "public_brand_copy": "rename before publication if owner selects the default",
+            "public_brand_copy": "use Strategic Hedge Bench and reject the former brand",
             "immutable_evidence_or_protocol": (
                 "retain as disclosed legacy identifiers; never rewrite frozen evidence"
             ),
@@ -186,11 +211,16 @@ def build_naming_audit(package_root: str | Path) -> dict[str, Any]:
         },
         "impact": {
             **{name: summary(rows) for name, rows in brand_rows.items()},
+            "legacy_brand": {
+                name: summary(rows) for name, rows in legacy_brand_rows.items()
+            },
             "technical_identifiers": summary(technical_rows),
             "lineage_references": summary(lineage_rows),
         },
         "required_notices": required_notices,
         "findings": findings,
         "technical_audit_passed": not findings,
-        "release_name_gate_closed": False,
+        "release_name_gate_closed": not findings
+        and not legacy_brand_rows["public_brand_copy"]
+        and bool(brand_rows["public_brand_copy"]),
     }

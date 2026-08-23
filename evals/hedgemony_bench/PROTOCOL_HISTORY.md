@@ -1,6 +1,6 @@
 # Protocol history and exclusion log
 
-HedgemonyBench treats prompt defects as protocol changes, not as harmless implementation details. Raw outputs remain available for audit, but only runs whose exact protocol is marked current in the run registry may enter current analysis.
+Strategic Hedge Bench treats prompt defects as protocol changes, not as harmless implementation details. Raw outputs remain available for audit, but only runs whose exact protocol is marked current in the run registry may enter current analysis.
 
 | Version | Status | Change or defect | Treatment |
 | --- | --- | --- | --- |

@@ -21,7 +21,7 @@ a new commit and a different manifest root.
 ## Publication unit
 
 Publish the benchmark package, the `/bench` route, `web/vercel.json`, and the
-HedgemonyBench verification workflow together. Do not publish the sealed
+Strategic Hedge Bench verification workflow together. Do not publish the sealed
 held-out directory, API keys, participant identities, reviewer contact details,
 or ignored local output folders.
 
@@ -100,4 +100,5 @@ release receipt. Only then replace the bracketed destinations in
 Do not publish a success claim when either URL is private, a required CI job is
 red, the deployed commit differs from the audited commit, or the privacy/release
 receipts are stale. Publication and deployment do not close the separate human,
-practitioner, naming, or paid-factorial gates.
+practitioner or paid-factorial gates. The naming gate is closed only by the
+completed public-brand rename, not by a legal-clearance conclusion.

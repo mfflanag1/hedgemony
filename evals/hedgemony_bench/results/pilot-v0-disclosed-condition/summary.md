@@ -1,4 +1,4 @@
-# HedgemonyBench pilot-v0 results — do not pool
+# Strategic Hedge Bench pilot-v0 results — do not pool
 
 > Audit-only artifact. These runs disclosed the experimental condition name in the served prompt. They predate `core-v1-blind` and are not current benchmark evidence.
 

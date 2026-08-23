@@ -14,7 +14,7 @@ def main() -> None:
     parser.add_argument(
         "--package-root",
         default="evals/hedgemony_bench",
-        help="Path to the HedgemonyBench package from the current directory",
+        help="Path to the Strategic Hedge Bench package from the current directory",
     )
     parser.add_argument(
         "--output",

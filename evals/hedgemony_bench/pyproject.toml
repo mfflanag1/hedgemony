@@ -1,6 +1,6 @@
 [project]
 name = "hedgemony-bench"
-description = "A synthetic classic-Hedgemony evaluation of signaling, calibration, and resource allocation under uncertainty"
+description = "Strategic Hedge Bench: a synthetic evaluation of signaling, calibration, and resource allocation under uncertainty"
 tags = ["geopolitics", "wargame", "forecasting", "decision-making", "eval"]
 version = "0.1.0"
 requires-python = ">=3.10"

@@ -1,6 +1,6 @@
 # ChinaTalk submission package
 
-This directory is the judge-facing publication bundle for **HedgemonyBench: Can AI Turn Warnings into Executable Strategy?** It complements, rather than replaces, the benchmark's machine-readable audit trail.
+This directory is the judge-facing publication bundle for **Strategic Hedge Bench: Can AI Turn Warnings into Executable Strategy?** It complements, rather than replaces, the benchmark's machine-readable audit trail.
 
 ## Recommended reading order
 

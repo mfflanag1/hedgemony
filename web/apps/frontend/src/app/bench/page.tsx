@@ -6,7 +6,7 @@ import styles from "./bench.module.css";
 
 
 export const metadata: Metadata = {
-  title: "HedgemonyBench — Can frontier models hedge?",
+  title: "Strategic Hedge Bench — Can frontier models hedge?",
   description: "A controlled evaluation of strategic signaling, belief formation, and defense allocation under uncertainty.",
 };
 
@@ -34,7 +34,7 @@ const gates = [
   { label: "Live repository + production microsite", done: false },
   { label: "External domain review", done: false },
   { label: "Raw held-out disclosure after contest freeze", done: false },
-  { label: "RAND naming and IP review", done: false },
+  { label: "Strategic Hedge Bench public-brand rename", done: true },
 ];
 
 
@@ -99,7 +99,7 @@ export default function BenchmarkPage() {
     <main className={styles.page}>
       <header className={styles.nav}>
         <Link href="/bench" className={styles.wordmark}>
-          HEDGEMONY<span>BENCH</span>
+          STRATEGIC HEDGE <span>BENCH</span>
         </Link>
         <nav aria-label="Benchmark navigation">
           <a href="#measure">Measure</a>
@@ -117,7 +117,7 @@ export default function BenchmarkPage() {
           <p className={styles.kicker}>A strategic reliability evaluation</p>
           <h1>Signals are<br /><em>not</em> commitments.</h1>
           <p className={styles.lede}>
-            Frontier models can draft the memo. HedgemonyBench asks whether they can do the harder thing:
+            Frontier models can draft the memo. Strategic Hedge Bench asks whether they can do the harder thing:
             read a bluff, spend a scarce defense budget, and preserve options when the loudest threat may be a feint.
           </p>
           <div className={styles.heroLinks}>
@@ -148,7 +148,7 @@ export default function BenchmarkPage() {
           <h2>Separate a bad forecast from a bad decision.</h2>
           <p>
             A model can hold the wrong belief and act rationally, or hold the right belief and recommend an incoherent portfolio.
-            HedgemonyBench scores those failures separately.
+            Strategic Hedge Bench scores those failures separately.
           </p>
         </div>
         <div className={styles.metricRows}>
@@ -635,7 +635,7 @@ export default function BenchmarkPage() {
           <p className={styles.kicker}>The situation-room takeaway</p>
           <h2>Trust the forecast and the plan separately.</h2>
           <p>
-            HedgemonyBench does not issue a single “safe strategist” certificate. It shows where a model-assisted
+            Strategic Hedge Bench does not issue a single “safe strategist” certificate. It shows where a model-assisted
             decision pipeline needs an independent check before advice can become action.
           </p>
           <div className={styles.submissionLinks}>
@@ -670,7 +670,7 @@ export default function BenchmarkPage() {
 
       <footer className={styles.footer}>
         <div>
-          <b>HedgemonyBench</b>
+          <b>Strategic Hedge Bench</b>
           <p>Original evaluation materials inspired by the publicly described strategic structure of RAND Hedgemony. No physical-game components are reproduced.</p>
         </div>
         <div>

@@ -22,7 +22,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Hash-lock the prospective registry/finalizer before either new hosted run; enforce raw-artifact hashes, independent rescoring, exact grids, paired hierarchical inference, and no confirmatory estimate after an operational stop.
 - [x] Synchronize `/bench` with the prospective contracts using explicit “locked, not a result” labels and retain every displayed count and cost envelope in the claims ledger.
 - [x] Supersede both uncollected external-validation packet schemas before recruitment: restrict human privacy fields and eligibility, expose the 3+2 gate, require substantive blinded practitioner review, and bind every major disposition to the locked summary.
-- [x] Freeze a source-backed naming and rename-impact audit: 24 reader-facing brand files, immutable legacy-ID policy, required attribution/non-endorsement notices, and an explicit owner gate that cannot be mistaken for legal clearance.
+- [x] Complete the Strategic Hedge Bench public-brand rename with a source-backed audit, immutable legacy-ID policy, required attribution/non-endorsement notices, and no implied legal clearance.
 - [x] Rehearse the real human and practitioner pipelines end to end with synthetic-only packets: exact 3+2 cohort gate, ineligible exclusion, blinding, summary-bound major disposition, fatal stop, and machine-readable non-evidence guardrails.
 - [x] Freeze a pre-contact human-research governance gate with source-backed oversight caution, versioned information/consent, prospective compensation and retention terms, withdrawal/contact safeguards, private-record hashing, and explicit non-authorization defaults.
 
@@ -41,11 +41,11 @@ not mean an approval-gated action has occurred.
 | At least two Chinese- and two Western-developed families | Matched four-family local challenge with three repeats per rendering | **Complete as a local mechanism probe;** broader hosted-family claims remain open |
 | Strategically difficult cells resistant to simple heuristics | Frozen v2 complementarity suite defeats fourteen defined shortcuts in every cell | **Complete as construct evidence;** model collection on v2 remains open |
 | Component-first reporting, weight sensitivity, hierarchical uncertainty, figures | Generated reports, 10,626-point simplex, paired hierarchical intervals, seven checked SVGs | **Complete locally** |
-| Naming/IP resolution | Source-backed `NAMING_DECISION.md`; machine-rebuilt `NAMING_AUDIT.json`; Strategic Hedge Bench default; immutable legacy-ID policy | **Open:** owner must choose documented clearance or authorize the public-brand rename before publication |
+| Naming/IP resolution | Strategic Hedge Bench public-brand rename; source-backed `NAMING_DECISION.md`; machine-rebuilt `NAMING_AUDIT.json`; immutable legacy-ID policy | **Complete:** reader-facing copy rejects the former brand; no legal-clearance conclusion is asserted |
 | Essay, methodology, ledger, microsite, and form copy remain traceable | `C1`–`C16` ledger, checked submission bundle, explicit URL placeholders | **Complete locally;** public-link substitution and live-form recheck remain open |
 | Clean-checkout reproduction and release/privacy integrity | Detached `0ba902f` receipt: install, 129 tests, publication preflight, 2,128-row audit, dry runs, figures, baselines, production build | **Complete locally;** post-publication clone/CI receipt remains open |
 | External-validation artifacts and repeated hosted results | Collection-ready protocols only | **Open** |
-| No unresolved high-severity adversarial findings | `HOSTILE_JUDGE_REVIEW.md` records four approval- or owner-gated findings | **Not met** |
+| No unresolved high-severity adversarial findings | `HOSTILE_JUDGE_REVIEW.md` records three external-action findings; the naming finding is closed | **Not met** |
 | Final simulated hostile-judge score at least 90/100 | Integrated score 92.3/100 | **Numeric gate met; final-release gate not met** |
 
 ## Before August 23 — broader submission contest
@@ -59,7 +59,7 @@ not mean an approval-gated action has occurred.
 ## Before September 1 — evaluation contest
 
 - [ ] Supply contributor name(s), email, optional LinkedIn, two-sentence publication bio, and work-interest preference.
-- [ ] Decide whether to retain the HedgemonyBench name. Obtain narrow naming/IP advice or rename before broad publication; never imply RAND endorsement.
+- [x] Adopt Strategic Hedge Bench as the public brand; retain factual lineage and non-endorsement language, and preserve frozen technical IDs as provenance.
 - [ ] Merge or otherwise publish only the benchmark package and `/bench` route to the intended public repository.
 - [ ] Deploy `/bench`; verify the playable cell, score reveal, model-trace table, methodology links, and mobile layout on the public URL.
 - [ ] Replace both bracketed URLs in `FINAL_SUBMISSION.md` with the exact public destinations.

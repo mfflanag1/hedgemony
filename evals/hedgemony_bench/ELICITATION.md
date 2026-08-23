@@ -1,6 +1,6 @@
 # Elicitation and repeated-rollout protocol
 
-HedgemonyBench reports a model result only with its reasoning condition, output constraint, token ceiling, temperature, model artifact, and rollout count. Results collected under different elicitation conditions are never silently pooled.
+Strategic Hedge Bench reports a model result only with its reasoning condition, output constraint, token ceiling, temperature, model artifact, and rollout count. Results collected under different elicitation conditions are never silently pooled.
 
 ## Current engineering evidence: `operational-v1`
 

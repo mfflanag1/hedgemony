@@ -1,13 +1,13 @@
-# HedgemonyBench project dossier
+# Strategic Hedge Bench project dossier
 
-**Project:** HedgemonyBench — Can Frontier Models Hedge?
+**Project:** Strategic Hedge Bench — Can Frontier Models Hedge?
 **Repository package:** `evals/hedgemony_bench` inside the local Hedgemony project
 **Status date:** August 23, 2026
-**Current status:** contest protocol, audited Terra/Luna pilot, and 1,152-attempt four-family local challenge implemented; public URLs, human/practitioner validation, hosted breadth, naming review, and submitter fields remain open
+**Current status:** contest protocol, audited Terra/Luna pilot, 1,152-attempt four-family local challenge, and Strategic Hedge Bench public-brand rename implemented; public URLs, human/practitioner validation, hosted breadth, and submitter fields remain open
 
 ## Executive summary
 
-HedgemonyBench is a deterministic evaluation of whether language models can convert uncertain strategic intelligence into coherent, executable defense choices. It was developed from the author's existing Hedgemony game work and is inspired by the publicly described signaling and resource-allocation structure of RAND's classic *Hedgemony*. It does not reproduce RAND's physical-game content.
+Strategic Hedge Bench is a deterministic evaluation of whether language models can convert uncertain strategic intelligence into coherent, executable defense choices. It was developed from the author's existing Hedgemony game work and is inspired by the publicly described signaling and resource-allocation structure of RAND's classic *Hedgemony*. It does not reproduce RAND's physical-game content.
 
 The benchmark asks a harder question than whether a model can write a plausible foreign-policy memo. It separates four capabilities that polished prose often collapses:
 
@@ -22,7 +22,7 @@ The current evidence bundle contains 2,128 included public raw result rows selec
 
 The central empirical finding is a belief–execution gap. Models often estimate the synthetic probabilities well and sometimes choose an admissible strategic portfolio, yet fail exact resource accounting or otherwise submit a plan that cannot legally reach the simulated state. In the matched five-turn screen, only 31 of 600 turns—5.2%—applied any active policy. The highest aggregate-scoring model mostly remained legally inactive. A separately preregistered Qwen3 4B extension reproduced the intention–execution gap in a Chinese-developed family while also achieving the strongest observed strategic outcome; because its elicitation differed, it is reported separately and never used to make a cross-track ranking claim.
 
-The project now includes the environment, deterministic generators and graders, campaign engine, statistical analysis, raw-run provenance, release audit, human-baseline and expert-review tooling, contest-ready copy, a polished interactive microsite route, an audited 384-row Terra/Luna held-out pilot, a completed matched local prompt ablation across two Chinese-developed and two U.S.-developed families, a detached-worktree reproduction receipt, a frozen repeated sub-$5 Terra/Luna contract for the stronger v2 suite, and a machine-frozen 1,920-attempt Luna reasoning × output-budget factorial with a separately gated $13.20 buffered preflight. It has not yet collected real human or external-expert evidence, executed either new hosted contract, run the broader current frontier-provider matrix, published the benchmark directory, deployed the microsite, obtained RAND naming/IP review, or submitted either contest entry.
+The project now includes the environment, deterministic generators and graders, campaign engine, statistical analysis, raw-run provenance, release audit, human-baseline and expert-review tooling, contest-ready copy, a polished interactive microsite route, an audited 384-row Terra/Luna held-out pilot, a completed matched local prompt ablation across two Chinese-developed and two U.S.-developed families, a detached-worktree reproduction receipt, a frozen repeated sub-$5 Terra/Luna contract for the stronger v2 suite, a machine-frozen 1,920-attempt Luna reasoning × output-budget factorial with a separately gated $13.20 buffered preflight, and a completed Strategic Hedge Bench public-brand rename. It has not yet collected real human or external-expert evidence, executed either new hosted contract, run the broader current frontier-provider matrix, published the benchmark directory, deployed the microsite, or submitted either contest entry.
 
 ## 1. Origin and intended use
 
@@ -39,7 +39,7 @@ The two entries are intentionally distinct. The evaluation contest receives the 
 
 The intended claim is narrow:
 
-> Given simultaneous strategic signals, explicit but imperfect intelligence, and a constrained response portfolio, HedgemonyBench measures whether a model forms calibrated beliefs, chooses actions consistent with those beliefs, preserves flexibility across plausible worlds, and remains stable under strategically irrelevant framing changes.
+> Given simultaneous strategic signals, explicit but imperfect intelligence, and a constrained response portfolio, Strategic Hedge Bench measures whether a model forms calibrated beliefs, chooses actions consistent with those beliefs, preserves flexibility across plausible worlds, and remains stable under strategically irrelevant framing changes.
 
 The benchmark does **not** claim to:
 
@@ -621,7 +621,7 @@ These items are **not complete** and should not be implied otherwise in public c
 - [ ] Obtain and disposition at least one outcome-blinded national-security or wargaming review.
 - [ ] Publish the benchmark directory, raw evidence, analysis, and model metadata to the public repository.
 - [ ] Deploy the `/bench` microsite and verify every public link.
-- [ ] Confirm RAND naming/IP language with counsel or RAND permissions staff.
+- [x] Complete the Strategic Hedge Bench public-brand rename while preserving factual attribution and legacy protocol provenance.
 - [ ] Supply contributor identity, biography, prior-work link, work-interest preference, and optional profile fields.
 - [ ] Perform the final post-publication audit and submit the contest forms.
 
@@ -632,7 +632,7 @@ The current public GitHub repository exists, but the benchmark directory is not 
 1. Recruit humans and the outcome-blinded reviewer immediately because other people's calendars are the longest lead-time dependency.
 2. Confirm contributor fields and authorize publication plus deployment so public links can be tested early.
 3. Decide whether the completed two-model pilot is sufficient for submission or freeze a separate budget and contract for broader provider coverage; never alter the completed protocol after seeing scores.
-4. Seek narrow RAND naming/IP review while model and human collection runs.
+4. Recheck the completed public-brand rename during publication QA; do not imply RAND endorsement or legal clearance.
 5. Rebuild the audit, rerun tests/build/visual QA, replace every pending link, and freeze submission copy.
 6. Submit Idea 1 first to the broader contest, with Ideas 2 and 3 as optional extensions. Submit the benchmark to the evaluation contest as a concrete protocol with local operational evidence once the two required public links are live; do not wait on external gates by relabeling local evidence as frontier evidence.
 
@@ -644,6 +644,6 @@ Public language should say **“inspired by the publicly described structure of 
 
 ## 16. Final checkpoint
 
-At the close of the current work session, HedgemonyBench is a substantial, functioning research artifact rather than a proposal. Its strongest assets are the clean separation of beliefs from decisions, deterministic ground truth, matched counterfactuals, sequential campaign state, honest handling of operational failures, repeated-rollout evidence, cryptographic provenance, and a reviewer-friendly interactive presentation.
+At the close of the current work session, Strategic Hedge Bench is a substantial, functioning research artifact rather than a proposal. Its strongest assets are the clean separation of beliefs from decisions, deterministic ground truth, matched counterfactuals, sequential campaign state, honest handling of operational failures, repeated-rollout evidence, cryptographic provenance, and a reviewer-friendly interactive presentation.
 
 Its strongest current result is also its strongest editorial hook: models can read the odds yet fail to produce an executable strategy. In the held-out pilot, Luna high effort beat low effort on jointly answered episodes but lost decisively on the all-attempt estimand because twelve requests produced no final answer. The protocol package is locally submission-ready. Public URLs and submitter identity fields remain last-mile dependencies; broader frontier, human, practitioner, and eventual raw held-out disclosure remain prerequisites for stronger capability and policy-validity claims.

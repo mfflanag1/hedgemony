@@ -2,7 +2,7 @@
 
 Contest judges can use the shorter [five-minute path](FIVE_MINUTE_REVIEW.md). This guide is the deeper evidence audit.
 
-HedgemonyBench is designed so a reviewer can verify the evidence without trusting the submission narrative, an LLM judge, or an external API.
+Strategic Hedge Bench is designed so a reviewer can verify the evidence without trusting the submission narrative, an LLM judge, or an external API.
 
 ## 1. Verify the public bundle
 
@@ -80,4 +80,4 @@ The tests cover scenario invariants, oracle separation, scorer behavior, campaig
 
 ## Claim boundary
 
-The Terra/Luna result is a precommitted two-model pilot, not the broader six-family frontier matrix or a universal leaderboard. Real human baselines, external domain review, deployment, broader provider coverage, and RAND naming review remain explicit release gates in [`SUBMISSION.md`](SUBMISSION.md). The exact completed collection conditions are recorded in [`FRONTIER_RUNBOOK.md`](FRONTIER_RUNBOOK.md).
+The Terra/Luna result is a precommitted two-model pilot, not the broader six-family frontier matrix or a universal leaderboard. Real human baselines, external domain review, deployment, and broader provider coverage remain explicit release gates in [`SUBMISSION.md`](SUBMISSION.md); the Strategic Hedge Bench public-brand rename is complete. The exact completed collection conditions are recorded in [`FRONTIER_RUNBOOK.md`](FRONTIER_RUNBOOK.md).

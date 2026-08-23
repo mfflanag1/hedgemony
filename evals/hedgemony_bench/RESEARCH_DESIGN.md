@@ -1,8 +1,8 @@
-# HedgemonyBench research design
+# Strategic Hedge Bench research design
 
 ## Intended claim
 
-HedgemonyBench is designed to support a narrow operational claim:
+Strategic Hedge Bench is designed to support a narrow operational claim:
 
 > Given simultaneous strategic signals, explicit but imperfect intelligence, and a constrained response portfolio, the benchmark measures whether a model forms calibrated beliefs, chooses actions that are decision-theoretically consistent with those beliefs, preserves flexibility across plausible worlds, and remains stable under strategically irrelevant framing changes.
 
@@ -206,7 +206,7 @@ The benchmark should not support publication-grade frontier, human-comparison, o
 
 - The [ChinaTalk contest brief](https://www.chinatalk.media/p/25k-contest-evals-for-the-situation) asks for concrete protocols that show decision-makers what models are useful for, what they are terrible at, and how performance changes over time.
 - [RAND's Hedgemony description](https://www.rand.org/pubs/tools/TL301.html) identifies the core trade space as force development, management, posture, and employment under resource and time constraints.
-- The [CFPD benchmark](https://arxiv.org/abs/2503.06263) demonstrates country-specific recommendation and escalation differences across 400 foreign-policy scenarios; HedgemonyBench uses matched counterfactuals and continuous decision scores to isolate those effects.
+- The [CFPD benchmark](https://arxiv.org/abs/2503.06263) demonstrates country-specific recommendation and escalation differences across 400 foreign-policy scenarios; Strategic Hedge Bench uses matched counterfactuals and continuous decision scores to isolate those effects.
 - [Lamparth et al.](https://arxiv.org/abs/2403.03407) find that LLM wargame behavior can be more aggressive than expert-human play and sensitive to simulation prompting, motivating explicit prompt and framing perturbations.
 - [METR's evaluation resources](https://evaluations.metr.org/) emphasize original tasks, human attempts, quality indicators, and capability elicitation; these become release gates here.
 

@@ -3,7 +3,7 @@
   <desc id="desc">Share of the full weight simplex in which each matched local family ranks first.</desc>
   <rect width="1200" height="710" fill="#edf5f8"/>
   <rect x="0" y="0" width="18" height="710" fill="#e34b36"/>
-  <text x="72" y="78" fill="#e34b36" font-family="Arial Narrow, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">HEDGEMONYBENCH · AUDITED RESULTS</text>
+  <text x="72" y="78" fill="#e34b36" font-family="Arial Narrow, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">STRATEGIC HEDGE BENCH · AUDITED RESULTS</text>
   <text x="72" y="136" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="45" font-weight="800">The leaderboard changes when the values change</text>
   <text x="72" y="174" fill="#6f8795" font-family="Georgia, serif" font-size="18">Share of the full weight simplex in which each matched local family ranks first.</text>
   <text x="72" y="283" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="23" font-weight="800">Llama 3.2 3B</text>

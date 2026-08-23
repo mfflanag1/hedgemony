@@ -80,7 +80,9 @@ def build_publication_preflight(
     merge_base = _git(root, "merge-base", base_sha, head_sha).strip()
 
     statuses: dict[str, str] = {}
-    for line in _git(root, "diff", "--name-status", f"{base_sha}..{head_sha}").splitlines():
+    for line in _git(
+        root, "diff", "--name-status", f"{base_sha}..{head_sha}"
+    ).splitlines():
         parts = line.split("\t")
         statuses[parts[-1]] = parts[0]
 
@@ -204,7 +206,6 @@ def build_publication_preflight(
         },
         "blocking_gates": [
             "explicit publication and deployment approval",
-            "owner naming decision or documented clearance",
         ],
         "technical_preflight_passed": technical_preflight_passed,
         "publication_gate_closed": False,

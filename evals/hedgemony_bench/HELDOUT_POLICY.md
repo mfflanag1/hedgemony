@@ -1,6 +1,6 @@
 # Held-out split and disclosure policy
 
-HedgemonyBench uses a keyed, precommitted split for durable comparisons. The
+Strategic Hedge Bench uses a keyed, precommitted split for durable comparisons. The
 active split is `heldout-v2-qualified-hmac-sha256`, committed on 2026-08-22
 before any model evaluation. The public repository contains the generator,
 verifier, deterministic quality rules, public samples, and hashes committing to

@@ -1,4 +1,4 @@
-name: HedgemonyBench release verification
+name: Strategic Hedge Bench release verification
 
 on:
   pull_request:

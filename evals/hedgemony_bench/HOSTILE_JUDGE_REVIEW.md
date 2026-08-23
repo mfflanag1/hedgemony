@@ -11,7 +11,7 @@ static policies but is easy for marginal-gain arithmetic. A separately frozen,
 uncollected v2 suite defeats fourteen stronger shortcuts. V1 still includes a completed 1,152-attempt matched prompt ablation across
 two Chinese-developed and two U.S.-developed local families. Every accepted row
 is hashed and independently rescored; hierarchical intervals and the complete
-weight simplex are published. This is not the final completion score: four high-
+weight simplex are published. This is not the final completion score: three high-
 severity findings still require external action or explicit user authority.
 
 | High-severity finding | Status | Closure evidence |
@@ -19,7 +19,7 @@ severity findings still require external action or explicit user authority.
 | No blinded human or practitioner result | Open — privacy-restricted v2 packets and machine-closed gates are ready; external contact approval required | Deidentified 3+2 baseline summary, locked review, bound issue dispositions, final gate artifact |
 | No live public repository or microsite | Open — publication/deployment approval required | Live URLs plus clean-checkout and production QA receipts |
 | No repeated hosted reasoning × output-budget result | Open — the 1,920-attempt contract is frozen; separate $15 approval and collection are required | Raw registry, repeated hierarchical analysis, reliability/quality interaction figure |
-| Public name remains close to RAND *Hedgemony* | Open — owner decision required | Written clearance or complete Strategic Hedge Bench rename |
+| Former public name remained close to RAND *Hedgemony* | **Closed** — reader-facing copy, submission materials, workflow label, generated figures, and microsite now use Strategic Hedge Bench; frozen technical IDs retain disclosed provenance | `NAMING_DECISION.md`, machine-rebuilt `NAMING_AUDIT.json`, release/privacy audits |
 
 There are **zero unresolved high-severity findings addressable without one of
 those approvals**. Lower-severity copy, traceability, figure, and construct
@@ -83,7 +83,6 @@ findings have been closed locally.
 2. No human baseline or independent practitioner review has been collected.
 3. The verified local microsite and benchmark branch do not yet have live public URLs.
 4. Held-out prompts and traces remain sealed, so public reviewers can verify hashes now but cannot reproduce row-level results until disclosure.
-5. The RAND-derived name requires the documented owner decision before broad publication.
-6. The stronger v2 complementarity suite and its repeated sub-$5 Terra/Luna run contract are frozen but uncollected; current prompt-ablation results remain v1 results and cannot establish v2 model difficulty.
+5. The stronger v2 complementarity suite and its repeated sub-$5 Terra/Luna run contract are frozen but uncollected; current prompt-ablation results remain v1 results and cannot establish v2 model difficulty.
 
 None invalidates the contest proposal as a concrete evaluation protocol. All limit empirical claims about current frontier systems or real-world strategic competence.

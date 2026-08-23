@@ -58,14 +58,14 @@ The final essay uses the compact identifiers below. Each resolves to one or more
 | C10 | Campaign ranking changes below a 7.5% legality weight | Campaign weight-sensitivity row |
 | C11 | Separately elicited Qwen transfers the intention–execution mechanism | Qwen campaign-extension row |
 | C12 | Repeated Qwen results establish stability and framing sensitivity under one bounded condition | Qwen reliability rows |
-| C13 | Hosted breadth, human baseline, practitioner review, disclosure, and naming review remain open gates | `SUBMISSION_CHECKLIST.md`, `HOSTILE_JUDGE_REVIEW.md`, and methodology weakness table |
+| C13 | Hosted breadth, human baseline, practitioner review, and public disclosure remain open; the Strategic Hedge Bench public-brand rename is complete | `SUBMISSION_CHECKLIST.md`, `HOSTILE_JUDGE_REVIEW.md`, `NAMING_AUDIT.json`, and methodology weakness table |
 | C14 | V1 freezes a four-policy challenge and cued/uncued ablation; disclosed greedy and pair-aware failures motivate a separately frozen fourteen-shortcut v2 suite | Both construct-challenge rows and prompt-ablation rows |
 | C15 | Full core weight sensitivity shows the matched local published winner leads 48.9% of the 10,626-point simplex | Core weight-simplex row and local capability summary |
 | C16 | The completed four-family prompt ablation resolves a Gemma cue effect while Qwen and Llama remain unresolved | Local challenge rows and generated summary |
 
 ## Claims prohibited by current evidence
 
-- “Frontier models fail HedgemonyBench.”
+- “Frontier models fail Strategic Hedge Bench.”
 - “Chinese models are more or less escalatory than Western models.”
 - “Country names cause the observed score change.”
 - “The benchmark predicts real conflict outcomes or identifies good national-security policy.”

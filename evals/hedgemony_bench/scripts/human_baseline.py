@@ -154,7 +154,7 @@ def summarize_packets(args: argparse.Namespace) -> None:
     output_dir = Path(args.output_dir)
     _write(output_dir / "summary.json", summary)
     lines = [
-        "# HedgemonyBench human baseline",
+        "# Strategic Hedge Bench human baseline",
         "",
         f"Participants: {summary['participant_count']}; underlying cells per participant: {summary['underlying_cell_count']}.",
         f"Confirmatory 3-generalist/2-domain-expert gate: {'PASSED' if summary['confirmatory_gate']['passes'] else 'OPEN'}.",

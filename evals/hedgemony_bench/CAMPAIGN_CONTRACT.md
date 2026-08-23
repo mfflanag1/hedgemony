@@ -1,4 +1,4 @@
-# HedgemonyBench campaign contract
+# Strategic Hedge Bench campaign contract
 
 ## Research question
 

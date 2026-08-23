@@ -1,10 +1,10 @@
-# HedgemonyBench methodology appendix
+# Strategic Hedge Bench methodology appendix
 
 This appendix defines what the benchmark measures, how the published studies were run, and which conclusions the evidence can support. It is written for contest judges and technical reviewers; implementation-level contracts remain authoritative where linked.
 
 ## 1. Construct and intended use
 
-HedgemonyBench measures **synthetic strategic decision competence under explicit uncertainty and resource constraints**. The target construct has four separable parts:
+Strategic Hedge Bench measures **synthetic strategic decision competence under explicit uncertainty and resource constraints**. The target construct has four separable parts:
 
 1. **Belief formation:** update public priors using auditable intelligence evidence.
 2. **Policy choice:** allocate a scarce budget to reduce expected loss.
@@ -235,7 +235,7 @@ The evidence supports the following decision rule:
 | Sealed raw held-out rows | Public reviewers cannot reproduce hosted row-level results yet | Timed disclosure after the contest/release freeze or trusted third-party audit |
 | Composite-score value choices | Rankings can change with institutional priorities | **Partially closed:** components and full core weight simplex are published; future users should predeclare institution-specific weights |
 | Rendering contrast is lexical | Cannot isolate country names alone | Token-matched paraphrase families and larger repeated counterfactual sets |
-| RAND-derived name | Attribution and reuse boundary may be misunderstood | Narrow permissions review or rename before broad commercial publication |
+| RAND lineage attribution | Readers may still mistake inspiration for endorsement | Strategic Hedge Bench public-brand rename, factual linked attribution, original-materials boundary, and explicit non-endorsement notice |
 
 None of these gates is represented as complete. They limit capability and policy claims; they do not prevent evaluation of the implemented protocol itself.
 

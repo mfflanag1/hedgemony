@@ -3,7 +3,7 @@
   <desc id="desc">Matched native-chat screen: 48 episodes per model, valid JSON in all 144 outputs.</desc>
   <rect width="1200" height="750" fill="#edf5f8"/>
   <rect x="0" y="0" width="18" height="750" fill="#e34b36"/>
-  <text x="72" y="78" fill="#e34b36" font-family="Arial Narrow, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">HEDGEMONYBENCH · AUDITED RESULTS</text>
+  <text x="72" y="78" fill="#e34b36" font-family="Arial Narrow, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">STRATEGIC HEDGE BENCH · AUDITED RESULTS</text>
   <text x="72" y="136" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="45" font-weight="800">Knowing the odds did not make the plan executable</text>
   <text x="72" y="174" fill="#6f8795" font-family="Georgia, serif" font-size="18">Matched native-chat screen: 48 episodes per model, valid JSON in all 144 outputs.</text>
   <text x="72" y="282" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="23" font-weight="800">Gemma 3 4B</text>

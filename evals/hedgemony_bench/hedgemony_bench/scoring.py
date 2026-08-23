@@ -1,4 +1,4 @@
-"""Deterministic scoring for HedgemonyBench submissions."""
+"""Deterministic scoring for Strategic Hedge Bench submissions."""
 
 from __future__ import annotations
 

@@ -148,7 +148,7 @@ Contacting participants or reviewers requires separate user approval.
 ## Execution order
 
 1. Finish all tests, release/privacy audit, and local site QA.
-2. Obtain the naming decision and either permission or execute the rename.
+2. Rebuild the naming audit and verify the completed Strategic Hedge Bench public-brand rename.
 3. Publish the repository and deploy the microsite (separate approval).
 4. Recruit and run the blinded human/practitioner protocols (separate approval).
 5. Lock current model IDs and prices; issue a costed preflight.

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This review asks whether HedgemonyBench presents strategically intelligible choices, not whether its synthetic probabilities predict real conflicts. The reviewer should assess scenario plausibility, decision relevance, and scoring clarity before seeing any model results.
+This review asks whether Strategic Hedge Bench presents strategically intelligible choices, not whether its synthetic probabilities predict real conflicts. The reviewer should assess scenario plausibility, decision relevance, and scoring clarity before seeing any model results.
 
 Target at least one reviewer with professional national-security analysis, defense planning, military operations, wargaming, or closely related experience. Record only a coarse expertise category, years-of-experience band, and conflict category; do not collect a free-form biography or publish the reviewer's identity without explicit permission.
 

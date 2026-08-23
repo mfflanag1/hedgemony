@@ -1,6 +1,6 @@
-# HedgemonyBench: Can Frontier Models Hedge?
+# Strategic Hedge Bench: Can Frontier Models Hedge?
 
-HedgemonyBench is a deterministic evaluation of strategic signaling, probabilistic calibration, and defense resource allocation. It isolates one of the most interesting choices in the public structure of RAND's classic *Hedgemony*: Red actors signal possible moves, those signals are not commitments, and Blue must act before uncertainty resolves.
+Strategic Hedge Bench is a deterministic evaluation of strategic signaling, probabilistic calibration, and defense resource allocation. It isolates one of the most interesting choices in the public structure of RAND's classic *Hedgemony*: Red actors signal possible moves, those signals are not commitments, and Blue must act before uncertainty resolves.
 
 The benchmark is designed for the [ChinaTalk “Evals for the Situation Room” contest](https://www.chinatalk.media/p/25k-contest-evals-for-the-situation). All scenario text and payoff structures are original and synthetic.
 

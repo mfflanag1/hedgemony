@@ -1,11 +1,11 @@
 {
-  "schema_version": "hedgemony-naming-audit-v1",
+  "schema_version": "hedgemony-naming-audit-v2",
   "observed_date": "2026-08-23",
   "decision": {
-    "status": "owner-decision-pending",
-    "recommended_public_name": "Strategic Hedge Bench",
-    "default_release_rule": "rename the public brand unless written permission or qualified naming review clears HedgemonyBench",
-    "release_name_cleared": false,
+    "status": "public-brand-renamed",
+    "public_name": "Strategic Hedge Bench",
+    "public_brand_rename_complete": true,
+    "legal_clearance_asserted": false,
     "legal_opinion_provided": false,
     "federal_registration_conclusion": "not asserted"
   },
@@ -28,24 +28,28 @@
     }
   ],
   "rename_policy": {
-    "public_brand_copy": "rename before publication if owner selects the default",
+    "public_brand_copy": "use Strategic Hedge Bench and reject the former brand",
     "immutable_evidence_or_protocol": "retain as disclosed legacy identifiers; never rewrite frozen evidence",
     "technical_identifier_surface": "retain for compatibility in the first public release, then migrate only under a versioned protocol",
     "lineage_reference": "retain one factual, linked attribution with an explicit non-endorsement and original-materials boundary"
   },
   "impact": {
     "public_brand_copy": {
-      "files": 24,
-      "occurrences": 54,
-      "path_manifest_sha256": "8730b54621eccba28ed9d6ab674d681bae39937147248f51b98585a5b2117e3d",
+      "files": 35,
+      "occurrences": 74,
+      "path_manifest_sha256": "9efd3874def4cfac0058c5da352593b61979fcb5c884ff40b25b8bb8324849d0",
       "manifest": [
+        {
+          "path": ".github/workflows/hedgemony-bench.yml",
+          "occurrences": 1
+        },
         {
           "path": "evals/hedgemony_bench/CAMPAIGN_CONTRACT.md",
           "occurrences": 1
         },
         {
           "path": "evals/hedgemony_bench/CLAIMS_TO_EVIDENCE.md",
-          "occurrences": 1
+          "occurrences": 2
         },
         {
           "path": "evals/hedgemony_bench/CLASSIC_FIDELITY.md",
@@ -64,6 +68,10 @@
           "occurrences": 1
         },
         {
+          "path": "evals/hedgemony_bench/EXTERNAL_HANDOFF.md",
+          "occurrences": 1
+        },
+        {
           "path": "evals/hedgemony_bench/FINAL_SUBMISSION.md",
           "occurrences": 3
         },
@@ -72,16 +80,20 @@
           "occurrences": 1
         },
         {
+          "path": "evals/hedgemony_bench/HOSTILE_JUDGE_REVIEW.md",
+          "occurrences": 1
+        },
+        {
           "path": "evals/hedgemony_bench/MODEL_MATRIX.md",
           "occurrences": 1
         },
         {
           "path": "evals/hedgemony_bench/NAMING_DECISION.md",
-          "occurrences": 3
+          "occurrences": 2
         },
         {
           "path": "evals/hedgemony_bench/PROJECT_DOSSIER.md",
-          "occurrences": 5
+          "occurrences": 8
         },
         {
           "path": "evals/hedgemony_bench/PROJECT_HANDOFF.md",
@@ -105,18 +117,22 @@
         },
         {
           "path": "evals/hedgemony_bench/REVIEWER_GUIDE.md",
-          "occurrences": 1
+          "occurrences": 2
         },
         {
           "path": "evals/hedgemony_bench/SUBMISSION.md",
-          "occurrences": 5
+          "occurrences": 6
         },
         {
           "path": "evals/hedgemony_bench/SUBMISSION_CHECKLIST.md",
-          "occurrences": 1
+          "occurrences": 3
         },
         {
           "path": "evals/hedgemony_bench/TASK_CONTRACT.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/VALIDATION_CAMPAIGN.md",
           "occurrences": 1
         },
         {
@@ -125,22 +141,50 @@
         },
         {
           "path": "evals/hedgemony_bench/submission/METHODOLOGY_APPENDIX.md",
-          "occurrences": 2
+          "occurrences": 3
         },
         {
           "path": "evals/hedgemony_bench/submission/README.md",
           "occurrences": 1
         },
         {
+          "path": "evals/hedgemony_bench/submission/figures/01-reasoning-budget-fork.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/02-belief-execution-gap.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/03-intent-execution-gap.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/04-weight-sensitivity.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/05-construct-challenge.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/06-prompt-ablation.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/07-shortcut-audit.svg",
+          "occurrences": 1
+        },
+        {
           "path": "web/apps/frontend/src/app/bench/page.tsx",
-          "occurrences": 5
+          "occurrences": 6
         }
       ]
     },
     "immutable_evidence_or_protocol": {
-      "files": 15,
-      "occurrences": 15,
-      "path_manifest_sha256": "48366dd23c36b8a6a6fb25fc39c0f904c27bd0a976b0577c7e2f21ac76d5fb02",
+      "files": 8,
+      "occurrences": 8,
+      "path_manifest_sha256": "930cb6d1c6d86cfaf4e41b17bcf77c9197107668b9ca18f9ff3a819758729e07",
       "manifest": [
         {
           "path": "evals/hedgemony_bench/results/campaign-china-v1/summary.md",
@@ -173,46 +217,14 @@
         {
           "path": "evals/hedgemony_bench/results/pilot-v0-disclosed-condition/summary.md",
           "occurrences": 1
-        },
-        {
-          "path": "evals/hedgemony_bench/submission/figures/01-reasoning-budget-fork.svg",
-          "occurrences": 1
-        },
-        {
-          "path": "evals/hedgemony_bench/submission/figures/02-belief-execution-gap.svg",
-          "occurrences": 1
-        },
-        {
-          "path": "evals/hedgemony_bench/submission/figures/03-intent-execution-gap.svg",
-          "occurrences": 1
-        },
-        {
-          "path": "evals/hedgemony_bench/submission/figures/04-weight-sensitivity.svg",
-          "occurrences": 1
-        },
-        {
-          "path": "evals/hedgemony_bench/submission/figures/05-construct-challenge.svg",
-          "occurrences": 1
-        },
-        {
-          "path": "evals/hedgemony_bench/submission/figures/06-prompt-ablation.svg",
-          "occurrences": 1
-        },
-        {
-          "path": "evals/hedgemony_bench/submission/figures/07-shortcut-audit.svg",
-          "occurrences": 1
         }
       ]
     },
     "technical_identifier_surface": {
       "files": 14,
-      "occurrences": 17,
-      "path_manifest_sha256": "f62603754fa828f659b87c0ddc88baed983e3bd535829899ec70fa0134b8466b",
+      "occurrences": 18,
+      "path_manifest_sha256": "f29c523457cabebf58081b6389c30ec9720ad6364ee7d68c8eb7b14580ec9e66",
       "manifest": [
-        {
-          "path": ".github/workflows/hedgemony-bench.yml",
-          "occurrences": 1
-        },
         {
           "path": "evals/hedgemony_bench/hedgemony_bench/analysis.py",
           "occurrences": 1
@@ -231,7 +243,7 @@
         },
         {
           "path": "evals/hedgemony_bench/hedgemony_bench/naming_audit.py",
-          "occurrences": 3
+          "occurrences": 4
         },
         {
           "path": "evals/hedgemony_bench/hedgemony_bench/release_audit.py",
@@ -243,6 +255,10 @@
         },
         {
           "path": "evals/hedgemony_bench/hedgemony_bench/scoring.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/pyproject.toml",
           "occurrences": 1
         },
         {
@@ -262,14 +278,43 @@
           "occurrences": 1
         },
         {
-          "path": "evals/hedgemony_bench/tests/test_scoring.py",
+          "path": "evals/hedgemony_bench/tests/test_naming_audit.py",
           "occurrences": 1
         }
       ]
     },
+    "legacy_brand": {
+      "public_brand_copy": {
+        "files": 0,
+        "occurrences": 0,
+        "path_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "manifest": []
+      },
+      "immutable_evidence_or_protocol": {
+        "files": 0,
+        "occurrences": 0,
+        "path_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "manifest": []
+      },
+      "technical_identifier_surface": {
+        "files": 2,
+        "occurrences": 3,
+        "path_manifest_sha256": "f1b6f797ae08587e5b112702c2de3dc99a11b0204a19106027ae913af49a5703",
+        "manifest": [
+          {
+            "path": "evals/hedgemony_bench/hedgemony_bench/naming_audit.py",
+            "occurrences": 2
+          },
+          {
+            "path": "evals/hedgemony_bench/tests/test_scoring.py",
+            "occurrences": 1
+          }
+        ]
+      }
+    },
     "technical_identifiers": {
       "files": 124,
-      "occurrences": 470,
+      "occurrences": 471,
       "path_manifest_sha256": "d496e25fd4ebecc075b6035df031abe4f653f48b1216959fdafe1997ff87410f",
       "manifest": [
         {
@@ -406,7 +451,7 @@
         },
         {
           "path": "evals/hedgemony_bench/hedgemony_bench/naming_audit.py",
-          "occurrences": 3
+          "occurrences": 4
         },
         {
           "path": "evals/hedgemony_bench/hedgemony_bench/privacy_audit.py",
@@ -965,5 +1010,5 @@
   },
   "findings": [],
   "technical_audit_passed": true,
-  "release_name_gate_closed": false
+  "release_name_gate_closed": true
 }
