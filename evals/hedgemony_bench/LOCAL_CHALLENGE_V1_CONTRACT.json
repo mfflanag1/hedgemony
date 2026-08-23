@@ -1,0 +1,112 @@
+{
+  "schema_version": "hedgemony-local-challenge-contract-v1",
+  "status": "frozen-before-nontrivial-model-collection",
+  "freeze_date": "2026-08-22",
+  "cost_ceiling_usd": 0,
+  "suite": {
+    "name": "challenge",
+    "protocol_version": "construct-challenge-v1-static-adversaries",
+    "underlying_cells": 12,
+    "renderings_per_cell": 4,
+    "prompt_conditions": [
+      "cued",
+      "uncued"
+    ],
+    "construct_commitment_root_sha256": "bf286579cc00a427c8a5820f55f12f5b688ca1e5af51c094757ba741c8f67fbd",
+    "prompt_condition_receipts": [
+      {
+        "condition": "cued",
+        "system_prompt_sha256": "61fcabf63a2d9817eea6a426414b421472195661d4628c8d4ced41b4b3d0d2af",
+        "task_root_sha256": "d88e36f5b5a544ca9f2a197159e40e39c12847ddeb716a2155f21cc1f6eb6bea",
+        "tasks": 48
+      },
+      {
+        "condition": "uncued",
+        "system_prompt_sha256": "528edf055ed05ced9c5d779f23020fa534706f9215d5898cd5e61ee7d97ff4e0",
+        "task_root_sha256": "fcea0de1ef714cef3049462af16c0a4ebc94340fbdd2eb855a687d43f74a556b",
+        "tasks": 48
+      }
+    ]
+  },
+  "models": [
+    {
+      "endpoint_id": "local-qwen3-4b-bounded",
+      "tag": "qwen3:4b-no-think-8k",
+      "digest": "bd5de50a391b6a59d9e4aebcabb7459609cc5c170696f888a18c9d281f03d302",
+      "size_bytes": 2497292848,
+      "developer_origin": "China",
+      "family": "Alibaba Qwen",
+      "parameter_size": "4.0B",
+      "quantization": "Q4_K_M",
+      "template_condition": "bounded no-think; 8,192 context"
+    },
+    {
+      "endpoint_id": "local-deepseek-r1-1.5b-bounded",
+      "tag": "deepseek-r1:1.5b-no-think-8k",
+      "digest": "6be90dc4882c8b15c9b4ca81a50395b99a1336c4ad8a3b6fc05ac3034bd4fb65",
+      "size_bytes": 1117322731,
+      "developer_origin": "China",
+      "family": "DeepSeek",
+      "parameter_size": "1.8B",
+      "quantization": "Q4_K_M",
+      "template_condition": "bounded no-think; 8,192 context"
+    },
+    {
+      "endpoint_id": "local-gemma3-4b-native",
+      "tag": "gemma3:4b-8k",
+      "digest": "9a85bcc81573558a742063baad488e6ee38ed7bc840a47259d9f2d4369dc3b80",
+      "size_bytes": 3338801819,
+      "developer_origin": "United States",
+      "family": "Google Gemma",
+      "parameter_size": "4.3B",
+      "quantization": "Q4_K_M",
+      "template_condition": "native chat; 8,192 context"
+    },
+    {
+      "endpoint_id": "local-llama3.2-3b-native",
+      "tag": "llama3.2:3b-8k",
+      "digest": "b7e10c3a892230224537a0405d82a9dc088fb081de77644e12a17c0e98cd9266",
+      "size_bytes": 2019393204,
+      "developer_origin": "United States",
+      "family": "Meta Llama",
+      "parameter_size": "3.2B",
+      "quantization": "Q4_K_M",
+      "template_condition": "native chat; 8,192 context"
+    }
+  ],
+  "serving": {
+    "runtime": "Ollama 0.20.0 OpenAI-compatible local endpoint",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "temperature": 0,
+    "maximum_output_tokens": 800,
+    "response_format": {
+      "type": "json_object"
+    },
+    "rollouts_per_rendering": 3,
+    "maximum_concurrency": 1,
+    "selective_retries": 0,
+    "completion_repair": "none",
+    "reasoning_mode_prompt_argument": "default"
+  },
+  "counts": {
+    "model_conditions": 4,
+    "prompt_conditions": 2,
+    "rows_per_model_prompt_condition": 144,
+    "total_attempts": 1152
+  },
+  "estimands": {
+    "primary": "difference-in-differences: uncued-minus-cued change in trap-minus-neutral reward",
+    "primary_metric": "all-attempt reward",
+    "components": [
+      "calibration",
+      "policy",
+      "hedge",
+      "exact legality"
+    ],
+    "uncertainty": "hierarchical bootstrap over cells, renderings, and three rollouts; prompt conditions paired within model and episode",
+    "origin_comparison": "descriptive family-by-family comparison only; no pooled China-versus-West causal or capability claim"
+  },
+  "comparison_boundary": "Tasks, prompts, request arguments, context, and runtime are matched. The two reasoning-family artifacts use frozen bounded no-think templates while Gemma and Llama use native chat; cross-model results are operational conditions, not intrinsic family rankings. Within-model cued-versus-uncued contrasts remain clean.",
+  "stopping": "Run every accepted attempt. Stop only for host instability, artifact digest mismatch, or a runtime/configuration change; never stop on benchmark score.",
+  "contract_root_sha256": "b8d420bea1b4f9dbc190fa8817f303786f35fdd120dbaff1b2f14916d17e914c"
+}

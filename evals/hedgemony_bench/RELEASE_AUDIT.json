@@ -48,7 +48,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "b3da209947c8c2cb8e6f1c28c627159a22f12d86845d2c051d3fad19debe6644",
+    "root_sha256": "5e0fa162d05b2fdad207f291e42a6a9949231c149dde85c763ac9b8ee830548c",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -91,6 +91,10 @@
         "sha256": "a105278857b8561b85659d247dc1059c8beb7c831ba5d9fe555374c07604cfe2"
       },
       {
+        "path": "LOCAL_CHALLENGE_V1_CONTRACT.json",
+        "sha256": "aac4eb69b17aef6af1ec9c57817aa2d799c029b43141f64f340a348234e2c577"
+      },
+      {
         "path": "NAMING_DECISION.md",
         "sha256": "a67c53a904d661128963514f830dc40ea21c1dafbdb01083262a9f733db0d8f7"
       },
@@ -100,7 +104,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "cbe97552013b6fe232097805e8f2e9f53edd350b1f16cd56c8fdab911978afd3"
+        "sha256": "a7a3444f1d486c92f85f36048dce67b00a91183edef277a38c7793627556a5bb"
       },
       {
         "path": "README.md",
@@ -129,6 +133,14 @@
       {
         "path": "configs/frontier-openai-heldout-v2.toml",
         "sha256": "73c7a20d17266049cca7f87e5cf6ae442257346fd4c948b4da2d58068ec4e33c"
+      },
+      {
+        "path": "configs/local-challenge-endpoints.toml",
+        "sha256": "ab2dd461fb3d46614d5ec2020d52cdafcab6f386903926c86676f3097a0fa722"
+      },
+      {
+        "path": "configs/local-challenge-v1.toml",
+        "sha256": "d3e093aa7f4ce7ea2e24485e97470d4b414739c3e023883d0fe889fd4137d115"
       },
       {
         "path": "configs/local-smoke.toml",
@@ -192,7 +204,7 @@
       },
       {
         "path": "hedgemony_bench/release_audit.py",
-        "sha256": "ff5dd0faff63ccac559ae7a3256c362026a7def0d922c50299bb121e04f8545d"
+        "sha256": "9e9ccf4167ad9b366b1247b3773d4ec67a20636a0bb27132b67c134dd8056eea"
       },
       {
         "path": "hedgemony_bench/scenarios.py",
@@ -285,6 +297,10 @@
       {
         "path": "scripts/freeze_construct_validation.py",
         "sha256": "3ed864076d82329686827ada950152dc5d39ee4b227bea04fb66dda6c0fffaa9"
+      },
+      {
+        "path": "scripts/freeze_local_challenge.py",
+        "sha256": "25256acbc1fac0b4ddc09b1c5cccfe81ae7ba96824668932fb1915e3ff30cb21"
       },
       {
         "path": "scripts/freeze_manifest.py",
@@ -395,6 +411,10 @@
         "sha256": "e8f832e46eb1f7089fd0a3c520993e308585e9d4e78a07822778776ea0c5be97"
       },
       {
+        "path": "tests/test_local_challenge_contract.py",
+        "sha256": "7df280d2dce181de79dd87ea4a9aebea55ed54cb791261bb6933969e4575be9a"
+      },
+      {
         "path": "tests/test_manifest.py",
         "sha256": "a67c4ea2b12150e12d0f60631ccb8902f32957db57350c05d3bd318c7c5c4b17"
       },
@@ -422,9 +442,9 @@
   },
   "privacy_integrity": {
     "verified": true,
-    "files_scanned": 202,
+    "files_scanned": 207,
     "findings": 0,
-    "report_sha256": "cbe97552013b6fe232097805e8f2e9f53edd350b1f16cd56c8fdab911978afd3"
+    "report_sha256": "a7a3444f1d486c92f85f36048dce67b00a91183edef277a38c7793627556a5bb"
   },
   "zero_row_serving_failures": {
     "verified": true,
