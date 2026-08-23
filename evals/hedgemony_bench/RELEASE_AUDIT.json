@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "15a382a0e76e7d5eda70dc7e63e23e7d842be48ea6c4ecd0ca7e28087e85973a",
+    "root_sha256": "911455de6b6d3da20bd65bd3dcbf287bf427cd7b4b932a7cbbf50805ee75f58e",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -134,11 +134,11 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "67fb45224779c77796620d3a59a57338f641b1d6d2f2dad38bbdb97acaa05431"
+        "sha256": "1ff4e82b9aa3b28710c7b513f33e949b32a9ce1ac52ce7b0c5a570ac2f4e5e1a"
       },
       {
         "path": "PUBLICATION_PREFLIGHT.json",
-        "sha256": "2e0ad06d3bc590bc5ec4fd483a0b16dfb296df96dd2e8062299e5daffa01a7c4"
+        "sha256": "ece7707d7dd3ffa7ec6d63ed2337ba52149f6bd9b6655b3a02e94291c561f04e"
       },
       {
         "path": "PUBLICATION_RUNBOOK.md",
@@ -611,7 +611,7 @@
     "verified": true,
     "files_scanned": 260,
     "findings": 0,
-    "report_sha256": "67fb45224779c77796620d3a59a57338f641b1d6d2f2dad38bbdb97acaa05431"
+    "report_sha256": "1ff4e82b9aa3b28710c7b513f33e949b32a9ce1ac52ce7b0c5a570ac2f4e5e1a"
   },
   "naming_integrity": {
     "verified": true,

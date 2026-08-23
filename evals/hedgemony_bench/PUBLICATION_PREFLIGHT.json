@@ -10,16 +10,16 @@
     "release_branch_remote_exists": false
   },
   "release_delta": {
-    "verified_commit": "ce089afc8d241d77c052d5ea5ad57ad5e3d64f34",
+    "verified_commit": "00edb5ae7c8cf4d6c8bfee9756d3cedca2f3ee9f",
     "base_is_ancestor": true,
-    "commits_ahead": 31,
-    "changed_files": 258,
-    "added_lines": 39910,
+    "commits_ahead": 34,
+    "changed_files": 263,
+    "added_lines": 41318,
     "deleted_lines": 0,
-    "changed_blob_bytes": 28843876,
-    "path_manifest_sha256": "29208f128b04ab418eb04c61986e6b172a4ff7a16835b4c7ba35f59277726f64",
+    "changed_blob_bytes": 28894405,
+    "path_manifest_sha256": "fab6311373b5eb1ca7ce8b79d36f1c61d9ac246041185f4b1ceed40f25115007",
     "category_counts": {
-      "benchmark_package": 251,
+      "benchmark_package": 256,
       "microsite": 4,
       "release_infrastructure": 2,
       "repository_hygiene": 1
@@ -72,10 +72,10 @@
   "integrity": {
     "scope_passed": true,
     "privacy_audit_passed": true,
-    "privacy_audit_sha256": "87c4e31550c02bd83d42f9084a2c89cfcc3cbde6cb402503696794d23209b8cc",
-    "public_tree_content_root_sha256": "8ede38dfa7c813023af11a7d2d043b5b10c02509e13309710dcc32de734f224a",
+    "privacy_audit_sha256": "67fb45224779c77796620d3a59a57338f641b1d6d2f2dad38bbdb97acaa05431",
+    "public_tree_content_root_sha256": "0ee3ab4e153c452b25884ca70d3642d128074fdd12fff5ca3be27694f3fe6d7f",
     "release_audit_passed": true,
-    "release_audit_sha256": "9baedd4248128fad1404426d271abbfbec1c8c4d957c08c06f8f6ac9d6d77208",
+    "release_audit_sha256": "b18db696274204ccc94ccf7fc55ebe95a2d6b291639c4e22b8ac27c707795627",
     "score_rows_recomputed": 2128,
     "committed_tree_only": true,
     "worktree_changes_cannot_enter_without_a_new_commit_and_preflight": true
