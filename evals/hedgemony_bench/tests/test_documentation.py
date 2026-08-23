@@ -63,6 +63,43 @@ class DocumentationTests(unittest.TestCase):
             body = re.split(r"\n### |\n## ", body, maxsplit=1)[0]
             self.assertLessEqual(len(_words(body)), 300, f"Idea {index}")
 
+    def test_submission_bundle_contains_every_named_deliverable(self):
+        submission = PACKAGE_ROOT / "submission"
+        for relative in (
+            "README.md",
+            "ESSAY.md",
+            "METHODOLOGY_APPENDIX.md",
+            "figures/README.md",
+            "figures/01-reasoning-budget-fork.svg",
+            "figures/02-belief-execution-gap.svg",
+            "figures/03-intent-execution-gap.svg",
+        ):
+            self.assertTrue((submission / relative).is_file(), relative)
+
+        essay = (submission / "ESSAY.md").read_text()
+        appendix = (submission / "METHODOLOGY_APPENDIX.md").read_text()
+        self.assertGreaterEqual(len(_words(essay)), 1500)
+        self.assertIn("## 12. Remaining weaknesses and closure tests", appendix)
+        self.assertIn("../REPRODUCIBILITY.md", (submission / "README.md").read_text())
+
+    def test_essay_claim_ids_resolve_to_the_claims_ledger(self):
+        essay = (PACKAGE_ROOT / "submission" / "ESSAY.md").read_text()
+        ledger = (PACKAGE_ROOT / "CLAIMS_TO_EVIDENCE.md").read_text()
+        expected = {f"C{index}" for index in range(1, 14)}
+        essay_ids = set(re.findall(r"\[C(\d+)\]", essay))
+        essay_ids = {f"C{value}" for value in essay_ids}
+        ledger_ids = set(re.findall(r"\| (C\d+) \|", ledger))
+        self.assertEqual(essay_ids, expected)
+        self.assertTrue(expected.issubset(ledger_ids))
+
+    def test_submission_svgs_have_accessible_metadata(self):
+        figures = PACKAGE_ROOT / "submission" / "figures"
+        for figure in sorted(figures.glob("*.svg")):
+            text = figure.read_text()
+            self.assertIn('role="img"', text, figure.name)
+            self.assertIn("<title", text, figure.name)
+            self.assertIn("<desc", text, figure.name)
+
 
 if __name__ == "__main__":
     unittest.main()

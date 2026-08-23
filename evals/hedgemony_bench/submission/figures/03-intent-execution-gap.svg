@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730" role="img" aria-labelledby="title desc">
+  <title id="title">The campaign recorded intent—and whether intent reached the state</title>
+  <desc id="desc">Forty five-turn campaigns per model; 600 matched decisions in total.</desc>
+  <rect width="1200" height="730" fill="#edf5f8"/>
+  <rect x="0" y="0" width="18" height="730" fill="#e34b36"/>
+  <text x="72" y="78" fill="#e34b36" font-family="Arial Narrow, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">HEDGEMONYBENCH · AUDITED RESULTS</text>
+  <text x="72" y="136" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="45" font-weight="800">The campaign recorded intent—and whether intent reached the state</text>
+  <text x="72" y="174" fill="#6f8795" font-family="Georgia, serif" font-size="18">Forty five-turn campaigns per model; 600 matched decisions in total.</text>
+  <text x="72" y="278" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="23" font-weight="800">Llama 3.2 3B</text>
+  <rect x="330" y="250" width="650" height="32" fill="#d7e9f2"/>
+  <rect x="330" y="250" width="292.5" height="32" fill="#146b87"/>
+  <text x="1000" y="275" fill="#146b87" font-family="monospace" font-size="19" font-weight="700">45.0% INTENDED</text>
+  <rect x="330" y="296" width="650" height="32" fill="#d7e9f2"/>
+  <rect x="330" y="296" width="16.2" height="32" fill="#e34b36"/>
+  <text x="1000" y="321" fill="#e34b36" font-family="monospace" font-size="19" font-weight="700">2.5% APPLIED</text>
+  <text x="72" y="404" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="23" font-weight="800">Gemma 3 4B</text>
+  <rect x="330" y="376" width="650" height="32" fill="#d7e9f2"/>
+  <rect x="330" y="376" width="650.0" height="32" fill="#146b87"/>
+  <text x="1000" y="401" fill="#146b87" font-family="monospace" font-size="19" font-weight="700">100.0% INTENDED</text>
+  <rect x="330" y="422" width="650" height="32" fill="#d7e9f2"/>
+  <rect x="330" y="422" width="65.0" height="32" fill="#e34b36"/>
+  <text x="1000" y="447" fill="#e34b36" font-family="monospace" font-size="19" font-weight="700">10.0% APPLIED</text>
+  <text x="72" y="530" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="23" font-weight="800">Granite 4 3B</text>
+  <rect x="330" y="502" width="650" height="32" fill="#d7e9f2"/>
+  <rect x="330" y="502" width="650.0" height="32" fill="#146b87"/>
+  <text x="1000" y="527" fill="#146b87" font-family="monospace" font-size="19" font-weight="700">100.0% INTENDED</text>
+  <rect x="330" y="548" width="650" height="32" fill="#d7e9f2"/>
+  <rect x="330" y="548" width="19.5" height="32" fill="#e34b36"/>
+  <text x="1000" y="573" fill="#e34b36" font-family="monospace" font-size="19" font-weight="700">3.0% APPLIED</text>
+  <text x="72" y="652" fill="#6f8795" font-family="Georgia, serif" font-size="17">Illegal portfolios are preserved as evidence, then replaced by reserve-only play for state progression.</text>
+  <line x1="72" y1="676" x2="1128" y2="676" stroke="#6f8795" stroke-width="1"/>
+  <text x="72" y="706" fill="#6f8795" font-family="Arial, sans-serif" font-size="12">Source: committed aggregate summaries · cell-clustered inference where shown · no LLM judge</text>
+</svg>

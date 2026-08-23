@@ -6,7 +6,7 @@ The benchmark is designed for the [ChinaTalk “Evals for the Situation Room” 
 
 For a complete account of the project's origin, implementation, protocols, evaluation runs, findings, validation, contest materials, completed work, and remaining gates, see the [project dossier](PROJECT_DOSSIER.md).
 
-**Contest judge?** Start with the [five-minute review](FIVE_MINUTE_REVIEW.md), then use the [final form packet](FINAL_SUBMISSION.md) and [claims-to-evidence map](CLAIMS_TO_EVIDENCE.md). The public-link and submitter-owned steps are isolated in the [last-mile checklist](SUBMISSION_CHECKLIST.md).
+**Contest judge?** Start with the [complete submission package](submission/README.md), which links the final essay, methodology appendix, generated figures, reproduction path, and form-ready copy. The [five-minute review](FIVE_MINUTE_REVIEW.md) and [claims-to-evidence map](CLAIMS_TO_EVIDENCE.md) provide the shortest technical audit. Public-link and submitter-owned steps are isolated in the [last-mile checklist](SUBMISSION_CHECKLIST.md).
 
 ## Why this is an eval rather than a trivia test
 

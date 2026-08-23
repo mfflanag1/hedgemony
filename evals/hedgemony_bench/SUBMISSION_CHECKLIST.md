@@ -2,6 +2,15 @@
 
 The research and local package are complete enough to submit as a concrete eval protocol. The actions below require the submitter or public-release authority and were intentionally not performed by Codex.
 
+## Completed local package
+
+- [x] Final 1,800-word publication essay with `C1`–`C13` evidence identifiers.
+- [x] Technical methodology appendix with estimands, inference, deviations, and closure tests.
+- [x] Three deterministic disclosure-safe SVG figures generated from aggregate JSON.
+- [x] Exact 150-word evaluation-form abstract and under-300-word broader-contest pitch.
+- [x] No-cost reproducibility path, release audit, and private held-out verification.
+- [x] Desktop and 390-pixel mobile microsite QA with no console errors or horizontal overflow.
+
 ## Before August 23 — broader submission contest
 
 - [ ] Choose whether to submit the optional broader-contest pitch in `FINAL_SUBMISSION.md`.

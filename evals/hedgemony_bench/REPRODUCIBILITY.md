@@ -60,6 +60,19 @@ npm run build
 
 The production build also executes fixed-cell scoring-parity fixtures for the Bayes reference and the three recorded model traces. Desktop and 390-pixel mobile layouts have been visually inspected; the mobile page has no horizontal overflow.
 
+## Regenerate the submission figures
+
+```bash
+python evals/hedgemony_bench/scripts/submission_figures.py
+git diff --exit-code -- evals/hedgemony_bench/submission/figures
+```
+
+The three SVGs are rebuilt only from committed disclosure-safe aggregate JSON. The generator does not open the private held-out directory or raw hosted traces. A zero exit from `git diff` confirms that the published artwork agrees with the current summaries.
+
+The complete judge-facing bundle is indexed at
+`evals/hedgemony_bench/submission/README.md`. Quantitative essay identifiers
+`C1`–`C13` resolve through `CLAIMS_TO_EVIDENCE.md`.
+
 ## Evidence selection
 
 Do not glob output directories into an analysis. The four versioned registries are the only authoritative inclusion lists. They record included, superseded, incomplete, and serving-failure conditions so unsuccessful attempts cannot disappear from the audit trail.

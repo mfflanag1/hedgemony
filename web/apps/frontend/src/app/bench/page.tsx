@@ -32,6 +32,14 @@ const gates = [
 ];
 
 
+const trustRules = [
+  ["Use forecasts as separable inputs", "A calibrated estimate can remain useful even when the attached portfolio is illegal."],
+  ["Verify the resource ledger", "Parseable JSON is not execution. Recompute costs, reserve, timing, and state-transition legality."],
+  ["Score silence as an outcome", "Keep empty answers, exhausted token budgets, and retry policy inside the evaluated system."],
+  ["Compare configurations, not names", "Reasoning effort, output ceiling, elicitation, and serving behavior define what the user actually receives."],
+];
+
+
 const frontierResults = [
   { model: "GPT-5.6 Terra", condition: "high effort · 96 held-out", reward: ".913", belief: "1.000", policy: ".982", hedge: ".595", error: "0%", legal: "100%" },
   { model: "GPT-5.6 Terra", condition: "low effort · 96 held-out", reward: ".909", belief: ".999", policy: ".965", hedge: ".606", error: "0%", legal: "100%" },
@@ -84,6 +92,7 @@ export default function BenchmarkPage() {
           <a href="#play">Play</a>
           <a href="#protocol">Protocol</a>
           <a href="#results">Results</a>
+          <a href="#trust">Trust policy</a>
           <a href="#release">Release gates</a>
           <a href="https://github.com/mfflanag1/hedgemony/tree/main/evals/hedgemony_bench">Repository</a>
         </nav>
@@ -106,9 +115,9 @@ export default function BenchmarkPage() {
         <aside className={styles.statusRail} aria-label="Benchmark scope">
           <p>CONTROLLED CORE</p>
           <dl>
-            <div><dt>48</dt><dd>controlled cells</dd></div>
-            <div><dt>40</dt><dd>campaigns</dd></div>
-            <div><dt>248</dt><dd>served decisions</dd></div>
+            <div><dt>384</dt><dd>audited held-out attempts</dd></div>
+            <div><dt>24</dt><dd>private strategic cells</dd></div>
+            <div><dt>4</dt><dd>model × effort conditions</dd></div>
             <div><dt>0</dt><dd>judge-model calls</dd></div>
           </dl>
           <span>Research build · August 2026</span>
@@ -524,6 +533,30 @@ export default function BenchmarkPage() {
         </a>
       </section>
 
+      <section className={styles.trust} id="trust">
+        <div className={styles.sectionIntro}>
+          <p className={styles.kicker}>The situation-room takeaway</p>
+          <h2>Trust the forecast and the plan separately.</h2>
+          <p>
+            HedgemonyBench does not issue a single “safe strategist” certificate. It shows where a model-assisted
+            decision pipeline needs an independent check before advice can become action.
+          </p>
+          <div className={styles.submissionLinks}>
+            <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/submission/ESSAY.md">Read the final essay</a>
+            <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/submission/METHODOLOGY_APPENDIX.md">Open the methodology appendix</a>
+          </div>
+        </div>
+        <div className={styles.trustRules}>
+          {trustRules.map(([title, description], index) => (
+            <article key={title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className={styles.release} id="release">
         <div className={styles.sectionIntro}>
           <p className={styles.kicker}>No victory lap before validation</p>
@@ -546,6 +579,7 @@ export default function BenchmarkPage() {
         <div>
           <a href="https://www.rand.org/pubs/tools/TL301.html">RAND Hedgemony</a>
           <a href="https://www.chinatalk.media/p/25k-contest-evals-for-the-situation">ChinaTalk contest</a>
+          <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/REPRODUCIBILITY.md">Reproduce the release</a>
           <Link href="/">Game project</Link>
         </div>
       </footer>

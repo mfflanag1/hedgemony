@@ -48,7 +48,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "ed3ca4c9329de086764beafaf0a72ae7f3e436061ad436ec61a68124c1817e80",
+    "root_sha256": "806b9a3cf1dff361edc3f77136a43d4a50052769734603d1127d93337326a20d",
     "files": [
       {
         "path": "CLASSIC_FIDELITY.md",
@@ -255,6 +255,10 @@
         "sha256": "e0501e494087f84554d4a851645684cf6ec979e2224d1b6c985763d9bd82e3ac"
       },
       {
+        "path": "scripts/submission_figures.py",
+        "sha256": "680f358ead16b711ea4835583e1d412437b5a4885956925d7f1264400c1e3989"
+      },
+      {
         "path": "superseded/HELDOUT_COMMITMENT.v1.json",
         "sha256": "1af38ac07c67609047b748864795ae559d114f5be1b776815ead0e83847b9be2"
       },
@@ -268,7 +272,7 @@
       },
       {
         "path": "tests/test_documentation.py",
-        "sha256": "539c8fa7cce8bdd71724bb1a6b852aa1a6bfc43ecaf00eac25b504cc5494544b"
+        "sha256": "a93f2c0be0b59d0a21dabee3b0f77e6f4c1ff52c0966811d01571ef0a056b5e6"
       },
       {
         "path": "tests/test_expert_review.py",
