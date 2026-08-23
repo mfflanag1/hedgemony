@@ -119,7 +119,7 @@ Metric failures do not cascade unnecessarily. A valid forecast vector can still 
 
 ## Quickstart
 
-Reviewers should start with the [five-minute judge path](FIVE_MINUTE_REVIEW.md), [claims-to-evidence map](CLAIMS_TO_EVIDENCE.md), and deterministic [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json). The release also carries a reproducible [`PRIVACY_AUDIT.json`](PRIVACY_AUDIT.json). The full no-model procedure is in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+Reviewers should start with the [five-minute judge path](FIVE_MINUTE_REVIEW.md), [claims-to-evidence map](CLAIMS_TO_EVIDENCE.md), and deterministic [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json). The release also carries a reproducible [`PRIVACY_AUDIT.json`](PRIVACY_AUDIT.json) and an isolated [`CLEAN_CHECKOUT_RECEIPT.json`](CLEAN_CHECKOUT_RECEIPT.json). The full no-model procedure is in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 From the Hedgemony repository root:
 
@@ -133,6 +133,11 @@ PYTHONPATH=evals/hedgemony_bench python \
 PYTHONPATH=evals/hedgemony_bench python -m pytest -q \
   evals/hedgemony_bench/tests
 ```
+
+The stronger v2 suite also has a frozen, dry-by-default 384-attempt
+Terra/Luna validation contract with a conservative $4.6464 maximum token
+envelope. See [`OPENAI_CONSTRUCT_V2_CONTRACT.json`](OPENAI_CONSTRUCT_V2_CONTRACT.json);
+running its preflight makes no provider request.
 
 Running a new provider model is optional, outside the bundled reproduction path, and may incur cost. If authorized, limit the environment during development:
 

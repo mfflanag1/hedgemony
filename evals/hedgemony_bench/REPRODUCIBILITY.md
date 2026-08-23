@@ -60,6 +60,11 @@ PYTHONPATH=evals/hedgemony_bench python -m pytest -q \
   evals/hedgemony_bench/tests
 ```
 
+The committed [`CLEAN_CHECKOUT_RECEIPT.json`](CLEAN_CHECKOUT_RECEIPT.json)
+records the same sequence executed from a detached Git worktree at commit
+`5bedd68`, including the exact toolchain and results. It is local-release
+evidence, not a substitute for the required post-publication clone check.
+
 ## Reproduce deterministic reference bounds
 
 ```bash
@@ -73,9 +78,30 @@ PYTHONPATH=evals/hedgemony_bench python \
 
 ```bash
 cd web
+pnpm install --frozen-lockfile
 pnpm --filter @hedgemony/frontend typecheck
 pnpm --filter @hedgemony/frontend build
 ```
+
+The recorded clean-checkout check used `--offline` because every lockfile
+artifact was already present in the local pnpm store; a new reviewer may omit
+`--offline` while retaining `--frozen-lockfile`.
+
+## Dry-run the frozen sub-$5 v2 model validation
+
+This verifies the 384-attempt Terra/Luna contract, frozen task roots, serial
+20-attempt failure gates, and $4.6464 worst-case token envelope without making
+an API call:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/freeze_openai_construct_v2.py --check
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/run_openai_construct_v2.py
+```
+
+Execution additionally requires `OPENAI_API_KEY`, `--execute`, and the exact
+approved-budget flag. The dry run deliberately remains the public default.
 
 The production build also executes fixed-cell scoring-parity fixtures for the Bayes reference and the three recorded model traces. Desktop and 390-pixel mobile layouts have been visually inspected; the mobile page has no horizontal overflow.
 

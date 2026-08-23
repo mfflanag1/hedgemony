@@ -137,6 +137,7 @@ def build_dataset(
     max_examples: int = -1,
     suite: str = "core",
     prompt_condition: str = "cued",
+    start_example: int = 0,
 ) -> Dataset:
     if prompt_condition not in {"cued", "uncued"}:
         raise ValueError("prompt_condition must be 'cued' or 'uncued'")
@@ -154,6 +155,9 @@ def build_dataset(
         raise ValueError(
             "suite must be 'core', 'challenge', 'challenge_v2', or 'pilot'"
         )
+    if start_example < 0:
+        raise ValueError("start_example must be nonnegative")
+    variants = variants[start_example:]
     if max_examples >= 0:
         variants = variants[:max_examples]
     rows = [
@@ -185,6 +189,7 @@ def load_environment(
     suite: str = "core",
     reasoning_mode: str = "default",
     prompt_condition: str = "cued",
+    start_example: int = 0,
     private_dir: str | None = None,
     commitment_path: str | None = None,
     **_: Any,
@@ -236,6 +241,7 @@ def load_environment(
             max_examples=max_examples,
             suite=suite,
             prompt_condition=prompt_condition,
+            start_example=start_example,
         ),
         system_prompt=system_prompt,
         rubric=rubric,

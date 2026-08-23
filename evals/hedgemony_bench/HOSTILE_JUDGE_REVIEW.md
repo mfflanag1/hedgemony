@@ -34,7 +34,7 @@ findings have been closed locally.
 | Construct validity | 16/20 | 20/20 | The post-hoc v1 greedy failure and rejected early-v2 pair-aware failure are disclosed rather than rationalized; twelve final v2 cells defeat fourteen defined shortcuts without model-based selection, while exhaustive optimization remains an explicit limit. |
 | Reward validity | 14/20 | 19/20 | Components lead every report; both campaign crossover and the full 10,626-point core simplex expose normative rank dependence. |
 | Controls and inference | 17/20 | 20/20 | The frozen 2×2 family-origin floor, matched cue arms, three repeats per rendering, cell hierarchy, and exclusions decided before analysis close the local design gap. Pure origin causality remains prohibited. |
-| Reproducibility | 20/20 | 20/20 | Deterministic scorer, frozen manifests, five raw registries, 2,128-row score recomputation, exact figure regeneration, and clean package installation are unusually strong. |
+| Reproducibility | 20/20 | 20/20 | Deterministic scorer, frozen manifests, five raw registries, 2,128-row score recomputation, exact figure regeneration, and a recorded detached-worktree install/test/build pass are unusually strong. |
 | External validity | 9/20 | 15/20 | Matched local developer-origin breadth now exists, while human, practitioner, hosted-family, and public-disclosure gates remain open. |
 
 **Hostile objection:** “Your headline result is mostly a bookkeeping test.”
@@ -71,7 +71,7 @@ findings have been closed locally.
 | Clarity | 12/20 | 19/20 | The exact 150-word abstract leads with the failure, explains one task, and now includes heuristic resistance and uncertainty rather than inventory alone. |
 | Concrete achievement | 19/20 | 20/20 | Installable environment, raw evidence, scorer, campaign, audit, and interactive exceed the “concepts of a plan” bar. |
 | ChinaTalk fit | 13/20 | 20/20 | The interactive now pairs a Chinese/Western local matrix with a clean, resolved Gemma prompt result without turning it into a regional claim. |
-| Completion and presentation | 13/20 | 17/20 | Six generated figures and the collapsed evidence archive improve the package; live URLs and external validation still prevent a final-release score. |
+| Completion and presentation | 13/20 | 17/20 | Seven generated figures and the collapsed evidence archive improve the package; live URLs and external validation still prevent a final-release score. |
 
 **Hostile objection:** “There are too many documents and too many numbers.”
 
@@ -84,6 +84,6 @@ findings have been closed locally.
 3. The verified local microsite and benchmark branch do not yet have live public URLs.
 4. Held-out prompts and traces remain sealed, so public reviewers can verify hashes now but cannot reproduce row-level results until disclosure.
 5. The RAND-derived name requires the documented owner decision before broad publication.
-6. The stronger v2 complementarity suite is frozen but uncollected; current prompt-ablation results remain v1 results and cannot establish v2 model difficulty.
+6. The stronger v2 complementarity suite and its repeated sub-$5 Terra/Luna run contract are frozen but uncollected; current prompt-ablation results remain v1 results and cannot establish v2 model difficulty.
 
 None invalidates the contest proposal as a concrete evaluation protocol. All limit empirical claims about current frontier systems or real-world strategic competence.

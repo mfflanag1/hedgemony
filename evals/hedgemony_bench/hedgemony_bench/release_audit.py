@@ -68,6 +68,8 @@ IMPLEMENTATION_GLOBS = (
     "HELDOUT_COMMITMENT.json",
     "HELDOUT_POLICY.md",
     "OPENAI_HELDOUT_V2_CONTRACT.json",
+    "OPENAI_CONSTRUCT_V2_CONTRACT.json",
+    "CLEAN_CHECKOUT_RECEIPT.json",
     "CONSTRUCT_VALIDITY_COMMITMENT.json",
     "CONSTRUCT_VALIDITY_V2_COMMITMENT.json",
     "LOCAL_CHALLENGE_V1_CONTRACT.json",
@@ -202,6 +204,16 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
         raise AssertionError(
             "CONSTRUCT_VALIDITY_V2_COMMITMENT.json does not rebuild exactly"
         )
+    construct_run_contract_path = root / "OPENAI_CONSTRUCT_V2_CONTRACT.json"
+    construct_run_contract = json.loads(construct_run_contract_path.read_text())
+    if (
+        construct_run_contract["status"] != "frozen-unexecuted"
+        or construct_run_contract["construct_commitment_root_sha256"]
+        != recorded_construct_v2["commitment_root_sha256"]
+        or construct_run_contract["execution"]["total_attempts"] != 384
+        or construct_run_contract["cost_controls"]["total_worst_case_usd"] >= 5
+    ):
+        raise AssertionError("OpenAI construct-v2 run contract failed release gates")
 
     registry_reports = []
     total_included_rows = 0
@@ -394,6 +406,15 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
                 ]
             ),
             "report_sha256": _sha256(construct_v2_path),
+        },
+        "construct_v2_run_contract_integrity": {
+            "verified": True,
+            "status": construct_run_contract["status"],
+            "attempts": construct_run_contract["execution"]["total_attempts"],
+            "worst_case_cost_usd": construct_run_contract["cost_controls"][
+                "total_worst_case_usd"
+            ],
+            "contract_sha256": _sha256(construct_run_contract_path),
         },
         "privacy_integrity": {
             "verified": True,

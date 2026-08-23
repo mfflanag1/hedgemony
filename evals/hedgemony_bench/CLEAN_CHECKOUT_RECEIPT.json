@@ -1,0 +1,58 @@
+{
+  "schema_version": "hedgemony-clean-checkout-receipt-v1",
+  "verification_date": "2026-08-23",
+  "verified_commit": "5bedd689c3dd52a6dafc4b7a3497654981161f47",
+  "checkout_type": "detached Git worktree at the exact committed revision",
+  "toolchain": {
+    "python": "3.10.14",
+    "prime_cli": "0.5.40",
+    "uv": "0.9.26",
+    "node": "25.6.1",
+    "pnpm": "9.15.9"
+  },
+  "checks": [
+    {
+      "name": "prime_environment_install",
+      "result": "passed"
+    },
+    {
+      "name": "release_audit",
+      "result": "passed",
+      "score_rows_recomputed": 2128
+    },
+    {
+      "name": "construct_v2_commitment_and_seed_search",
+      "result": "passed"
+    },
+    {
+      "name": "privacy_audit",
+      "result": "passed",
+      "findings": 0
+    },
+    {
+      "name": "python_tests",
+      "result": "passed",
+      "tests": 110
+    },
+    {
+      "name": "deterministic_core_and_campaign_baselines",
+      "result": "passed"
+    },
+    {
+      "name": "submission_figure_regeneration",
+      "result": "passed",
+      "figures": 7
+    },
+    {
+      "name": "fresh_frontend_offline_install_typecheck_and_production_build",
+      "result": "passed"
+    }
+  ],
+  "network_api_calls": 0,
+  "paid_api_cost_usd": 0,
+  "limitations": [
+    "This receipt verifies the committed local release, not a public deployment.",
+    "The private held-out audit remains separately reproducible only by maintainers with the sealed directory.",
+    "The subsequent receipt-and-preflight commit must be rechecked after publication by public CI or a fresh clone."
+  ]
+}

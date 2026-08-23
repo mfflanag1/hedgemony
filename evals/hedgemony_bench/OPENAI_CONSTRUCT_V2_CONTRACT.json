@@ -1,0 +1,156 @@
+{
+  "schema_version": "hedgemony-openai-construct-v2-contract-v1",
+  "status": "frozen-unexecuted",
+  "freeze_date": "2026-08-23",
+  "construct_commitment_root_sha256": "d5223383192d004b04feaf40e9d91e529f3e428b3b1607f1124d83039f45ced4",
+  "suite": "challenge_v2",
+  "prompt_receipts": [
+    {
+      "condition": "cued",
+      "renderings": 48,
+      "maximum_literal_prompt_bytes": 4127,
+      "task_root_sha256": "9a229fe7dbbd8de96b0ea3f6bb405020ba71f324fc9b6d227831b9b13fd3035c"
+    },
+    {
+      "condition": "uncued",
+      "renderings": 48,
+      "maximum_literal_prompt_bytes": 3923,
+      "task_root_sha256": "39250603522e42dad0d21fe662c285174e29be448540165c52d42a30ace440e5"
+    }
+  ],
+  "models": [
+    {
+      "model": "gpt-5.6-luna",
+      "developer": "OpenAI",
+      "tier": "cost-sensitive",
+      "input_usd_per_million_tokens": 0.2,
+      "output_usd_per_million_tokens": 1.2
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "developer": "OpenAI",
+      "tier": "balanced",
+      "input_usd_per_million_tokens": 2.0,
+      "output_usd_per_million_tokens": 12.0
+    }
+  ],
+  "request_envelope": {
+    "reasoning_effort": "low",
+    "response_format": {
+      "type": "json_object"
+    },
+    "temperature": "provider_default",
+    "maximum_input_tokens_for_cost_bound": 5000,
+    "maximum_output_tokens": 1000,
+    "rollouts_per_rendering": 2,
+    "maximum_concurrency": 1,
+    "benchmark_retries": 0,
+    "client_transport_retries": 0,
+    "completion_repair": "none"
+  },
+  "execution": {
+    "accepted_runner": "scripts/run_openai_construct_v2.py",
+    "serial_order": [
+      {
+        "sequence": 1,
+        "model": "gpt-5.6-luna",
+        "prompt_condition": "cued",
+        "start_example": 0,
+        "examples": 10,
+        "attempts": 20
+      },
+      {
+        "sequence": 2,
+        "model": "gpt-5.6-luna",
+        "prompt_condition": "cued",
+        "start_example": 10,
+        "examples": 38,
+        "attempts": 76
+      },
+      {
+        "sequence": 3,
+        "model": "gpt-5.6-luna",
+        "prompt_condition": "uncued",
+        "start_example": 0,
+        "examples": 10,
+        "attempts": 20
+      },
+      {
+        "sequence": 4,
+        "model": "gpt-5.6-luna",
+        "prompt_condition": "uncued",
+        "start_example": 10,
+        "examples": 38,
+        "attempts": 76
+      },
+      {
+        "sequence": 5,
+        "model": "gpt-5.6-terra",
+        "prompt_condition": "cued",
+        "start_example": 0,
+        "examples": 10,
+        "attempts": 20
+      },
+      {
+        "sequence": 6,
+        "model": "gpt-5.6-terra",
+        "prompt_condition": "cued",
+        "start_example": 10,
+        "examples": 38,
+        "attempts": 76
+      },
+      {
+        "sequence": 7,
+        "model": "gpt-5.6-terra",
+        "prompt_condition": "uncued",
+        "start_example": 0,
+        "examples": 10,
+        "attempts": 20
+      },
+      {
+        "sequence": 8,
+        "model": "gpt-5.6-terra",
+        "prompt_condition": "uncued",
+        "start_example": 10,
+        "examples": 38,
+        "attempts": 76
+      }
+    ],
+    "total_attempts": 384,
+    "first_batch_attempts_per_condition": 20
+  },
+  "cost_controls": {
+    "model_worst_case_usd": {
+      "gpt-5.6-luna": 0.4224,
+      "gpt-5.6-terra": 4.224
+    },
+    "total_worst_case_usd": 4.6464,
+    "hard_authorization_usd": 5.0,
+    "pricing_verified_date": "2026-08-23",
+    "pricing_sources": [
+      "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+      "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
+    ],
+    "execution_requires_exact_approved_budget_flag": true,
+    "upload_results": false
+  },
+  "stopping": {
+    "score_based_stopping": "prohibited",
+    "condition_failure_gate": "after the first 20 attempts in each model/prompt condition, stop that condition if provider errors or empty completions exceed 50%",
+    "budget_gate": "stop before any batch whose worst-case completion could exceed $5 total",
+    "snapshot_gate": "stop if the model ID or serving contract changes"
+  },
+  "estimands": {
+    "primary": "model-wise all-attempt reward on the frozen v2 suite",
+    "secondary": [
+      "component-first means",
+      "completion and exact-legality rates",
+      "within-model uncued-minus-cued paired effects",
+      "shortcut-relative policy performance"
+    ],
+    "uncertainty": "hierarchical bootstrap over 12 cells, four renderings within cell, and two rollouts; prompt arms paired by episode",
+    "comparison_boundary": "Terra and Luna are two tiers from one Western developer; this validates v2 model difficulty but does not satisfy the four-family origin matrix"
+  },
+  "selection_boundary": "all tasks, prompt hashes, models, conditions, repeats, token ceilings, stopping gates, and estimands were frozen before the first accepted v2 API call",
+  "contract_root_sha256": "8a7f8f928619c4071e405178d3a5872b814e35fff3c9d27dd8d8c78cfb9b762f"
+}

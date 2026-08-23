@@ -7,6 +7,10 @@ collection contract is [`LOCAL_CHALLENGE_V1_CONTRACT.json`](LOCAL_CHALLENGE_V1_C
 and its generated result is [`results/local-challenge-v1/summary.md`](results/local-challenge-v1/summary.md).
 The stronger, uncollected complementarity suite is bound by
 [`CONSTRUCT_VALIDITY_V2_COMMITMENT.json`](CONSTRUCT_VALIDITY_V2_COMMITMENT.json).
+Its first paid model collection is separately frozen in
+[`OPENAI_CONSTRUCT_V2_CONTRACT.json`](OPENAI_CONSTRUCT_V2_CONTRACT.json): two
+OpenAI tiers, both prompt arms, two repeats, 384 attempts, and a $4.6464
+worst-case envelope. The contract remains unexecuted.
 
 ## What this closes
 
@@ -55,7 +59,9 @@ of oracle gain and a `0.721` runner-up gap.
 
 V2 defeats those fourteen algorithms, not exhaustive optimization. A solver
 that reconstructs the public world model and enumerates every legal portfolio
-can still reach the oracle by design. No v2 model or human result exists yet.
+can still reach the oracle by design. No v2 model or human result exists yet;
+the dry-by-default paid runner cannot change that status without the API key,
+the execution flag, and the exact $5 approval flag.
 
 ## Prompt conditions
 

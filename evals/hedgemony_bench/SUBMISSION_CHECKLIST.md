@@ -15,6 +15,8 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Complete the 1,152-attempt challenge across two Chinese-developed and two U.S.-developed local families; publish the paired hierarchical analysis and exclusions.
 - [x] Publish hierarchical intervals and the full 10,626-point core weight simplex in generated summaries.
 - [x] Pass a reproducible privacy/secret scan over the benchmark package and `/bench` public surface.
+- [x] Reproduce installation, 110 tests, release/privacy audits, deterministic baselines, seven figures, and the production frontend build from detached commit `5bedd68`; retain `CLEAN_CHECKOUT_RECEIPT.json`.
+- [x] Freeze a repeated 384-attempt Terra/Luna v2 validation with a conservative $4.6464 worst-case envelope and a 20-attempt failure gate before any accepted API call.
 
 ## Before August 23 — broader submission contest
 

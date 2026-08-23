@@ -94,6 +94,21 @@ class ConstructChallengeV2Tests(unittest.TestCase):
                 {structural_fingerprint(answers[0])},
             )
 
+    def test_v2_batch_slices_reconstruct_the_frozen_suite(self):
+        complete = list(build_dataset(suite="challenge_v2"))
+        first = list(
+            build_dataset(suite="challenge_v2", start_example=0, max_examples=10)
+        )
+        remainder = list(
+            build_dataset(suite="challenge_v2", start_example=10, max_examples=38)
+        )
+        self.assertEqual(
+            [row["info"]["episode_id"] for row in first + remainder],
+            [row["info"]["episode_id"] for row in complete],
+        )
+        with self.assertRaises(ValueError):
+            build_dataset(suite="challenge_v2", start_example=-1)
+
     def test_joint_effects_enter_expected_loss_and_prompt(self):
         scenario = build_construct_challenge_v2_cell(CONSTRUCT_CHALLENGE_V2_SEEDS[1])
         effect = scenario["joint_effects"][0]
