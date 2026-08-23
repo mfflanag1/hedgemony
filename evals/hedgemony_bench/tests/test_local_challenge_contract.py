@@ -92,11 +92,14 @@ class LocalChallengeContractTests(unittest.TestCase):
     def test_excluded_parallel_pilot_is_complete_and_disjoint(self):
         exclusions = json.loads(
             (PACKAGE_ROOT / "LOCAL_CHALLENGE_V1_EXCLUSIONS.json").read_text()
-        )["exclusions"][0]
-        fragments = exclusions["run_fragments"]
+        )["exclusions"]
+        pilot = exclusions[0]
+        fragments = pilot["run_fragments"]
         self.assertEqual(sum(item["rows"] for item in fragments), 72)
         self.assertEqual(len({item["run_id"] for item in fragments}), len(fragments))
-        self.assertEqual(exclusions["disposition"].split()[0], "never")
+        self.assertEqual(pilot["disposition"].split()[0], "never")
+        self.assertEqual(exclusions[1]["partial_attempts"], 81)
+        self.assertEqual(exclusions[1]["run_fragments"][0]["run_id"], "dcda795f")
 
 
 if __name__ == "__main__":

@@ -4,13 +4,17 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 from typing import Any
 from urllib.request import urlopen
+
+import verifiers as vf
+from verifiers.types import ClientConfig, EvalConfig
+from verifiers.utils.eval_utils import print_results, run_evaluation
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -23,14 +27,13 @@ OUTPUT_ROOT = PACKAGE / "outputs/evals"
 
 
 def load_contract() -> dict[str, Any]:
-    check = subprocess.run(
-        [sys.executable, str(PACKAGE / "scripts/freeze_local_challenge.py"), "--check"],
-        cwd=REPO,
-        check=False,
-    )
-    if check.returncode:
+    from freeze_local_challenge import build_contract
+
+    recorded = json.loads(CONTRACT_PATH.read_text())
+    if recorded != build_contract():
         raise SystemExit("frozen local challenge contract failed exact rebuild check")
-    return json.loads(CONTRACT_PATH.read_text())
+    print(f"local challenge contract verified: {CONTRACT_PATH}")
+    return recorded
 
 
 def verify_local_artifacts(contract: dict[str, Any]) -> None:
@@ -53,23 +56,31 @@ def run_directories(model: str) -> set[Path]:
     return {path.parent.resolve() for path in root.glob("*/metadata.json")}
 
 
-def command_for(model: dict[str, Any], prompt_condition: str) -> list[str]:
-    return [
-        "prime", "eval", "run", "hedgemony-bench", "--skip-upload",
-        "-p", str(PACKAGE.parent),
-        "-e", str(ENDPOINTS_PATH),
-        "-m", model["endpoint_id"],
-        "-b", "http://127.0.0.1:11434/v1",
-        "-k", "OLLAMA_API_KEY",
-        "-a", json.dumps({"suite": "challenge", "prompt_condition": prompt_condition}),
-        "-n", "48", "-r", "3", "-c", "1", "-t", "800", "-T", "0",
-        "-S", json.dumps({
+def config_for(model: dict[str, Any], prompt_condition: str) -> EvalConfig:
+    return EvalConfig(
+        env_id="hedgemony-bench",
+        env_args={"suite": "challenge", "prompt_condition": prompt_condition},
+        env_dir_path=str(PACKAGE.parent),
+        endpoint_id=model["endpoint_id"],
+        model=model["tag"],
+        client_config=ClientConfig(
+            api_key_var="OLLAMA_API_KEY",
+            api_base_url="http://127.0.0.1:11434/v1",
+            timeout=600,
+            max_retries=0,
+        ),
+        sampling_args={
             "response_format": {"type": "json_object"},
             "max_tokens": 800,
             "temperature": 0,
-        }),
-        "--max-retries", "0", "-s", "-d",
-    ]
+        },
+        num_examples=48,
+        rollouts_per_example=3,
+        max_concurrent=1,
+        max_retries=0,
+        debug=True,
+        save_results=True,
+    )
 
 
 def main() -> None:
@@ -82,16 +93,20 @@ def main() -> None:
     verify_local_artifacts(contract)
     models = {item["endpoint_id"]: item for item in contract["models"]}
     accepted: list[dict[str, Any]] = []
-    environment = {**os.environ, "OLLAMA_API_KEY": "local"}
+    os.environ["OLLAMA_API_KEY"] = "local"
+    os.chdir(PACKAGE)
 
     for condition in contract["execution"]["serial_order"]:
         sequence = condition["sequence"]
         if sequence < args.start_at:
             continue
         model = models[condition["endpoint_id"]]
-        command = command_for(model, condition["prompt_condition"])
+        config = config_for(model, condition["prompt_condition"])
         if args.dry_run:
-            print(json.dumps({"sequence": sequence, "command": command}))
+            print(json.dumps({
+                "sequence": sequence,
+                "config": config.model_dump(mode="json"),
+            }))
             continue
 
         before = run_directories(model["tag"])
@@ -99,7 +114,8 @@ def main() -> None:
             f"[{sequence}/8] {model['tag']} / {condition['prompt_condition']}",
             flush=True,
         )
-        subprocess.run(command, cwd=REPO, env=environment, check=True)
+        result = asyncio.run(run_evaluation(config))
+        print_results(result)
         created = sorted(run_directories(model["tag"]) - before)
         if len(created) != 1:
             raise SystemExit(

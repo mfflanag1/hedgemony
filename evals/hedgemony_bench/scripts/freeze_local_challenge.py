@@ -84,7 +84,7 @@ def build_contract() -> dict[str, Any]:
     ]
     body = {
         "schema_version": "hedgemony-local-challenge-contract-v1",
-        "status": "amended-before-accepted-collection-after-excluded-pilot",
+        "status": "timeout-amended-after-qwen-pair-before-remaining-accepted-collection",
         "freeze_date": "2026-08-22",
         "amendment_date": "2026-08-22",
         "cost_ceiling_usd": 0,
@@ -112,6 +112,8 @@ def build_contract() -> dict[str, Any]:
             "maximum_concurrency": 1,
             "maximum_concurrency_scope": "global across the complete matrix",
             "selective_retries": 0,
+            "client_timeout_seconds": 600,
+            "client_transport_retries": 0,
             "completion_repair": "none",
             "reasoning_mode_prompt_argument": "default",
         },
@@ -123,6 +125,18 @@ def build_contract() -> dict[str, Any]:
                 "declarative matrix only; do not execute directly because verifiers 0.1.10 "
                 "runs top-level [[eval]] entries concurrently"
             ),
+            "accepted_before_timeout_amendment": {
+                "prior_contract_root_sha256": "cfcfffc2fa01e521cd7138e80f7f36bd6a6ed719c08b44763a4b8a7de30372d9",
+                "runs": [
+                    {"run_id": "46ec221c", "sequence": 1},
+                    {"run_id": "c9e8d4f2", "sequence": 2},
+                ],
+                "equivalence": (
+                    "Both complete Qwen runs returned all 144 attempts with zero request "
+                    "errors and maximum observed generation below 600 seconds. Applying the "
+                    "new timeout and zero-retry transport rule cannot change either result."
+                ),
+            },
         },
         "counts": {
             "model_conditions": 4,
@@ -153,15 +167,29 @@ def build_contract() -> dict[str, Any]:
             "Run every accepted attempt. Stop only for host instability, artifact digest "
             "mismatch, or a runtime/configuration change; never stop on benchmark score."
         ),
-        "amendment_reason": (
-            "The first launch revealed before completion that verifiers 0.1.10 applies "
-            "max_concurrent within each [[eval]] and runs the eight top-level entries with "
-            "asyncio.gather. It was interrupted after 72 partial rows. Those rows are "
-            "irrevocably excluded; no scores were inspected before this amendment. The "
-            "accepted runner launches one condition process at a time. Model artifacts, "
-            "tasks, prompts, sampling arguments, estimands, counts, and stopping rule are "
-            "unchanged."
-        ),
+        "amendments": [
+            {
+                "stage": "before-any-accepted-collection",
+                "prior_contract_root_sha256": "b8d420bea1b4f9dbc190fa8817f303786f35fdd120dbaff1b2f14916d17e914c",
+                "reason": (
+                    "The first launch revealed that verifiers 0.1.10 runs top-level [[eval]] "
+                    "entries concurrently. It was interrupted after 72 partial rows, which "
+                    "were excluded before score inspection. The accepted runner was changed "
+                    "to launch one condition process at a time."
+                ),
+            },
+            {
+                "stage": "after-complete-qwen-pair-before-any-accepted-deepseek-row",
+                "prior_contract_root_sha256": "cfcfffc2fa01e521cd7138e80f7f36bd6a6ed719c08b44763a4b8a7de30372d9",
+                "reason": (
+                    "A DeepSeek group made no progress for 15 minutes because verifiers "
+                    "0.1.10 defaults to a one-hour HTTP timeout and ten client transport "
+                    "retries. The 81-row fragment was excluded in full. The accepted runner "
+                    "now constructs ClientConfig explicitly with a 600-second timeout and "
+                    "zero client retries; timed-out attempts remain scored failures."
+                ),
+            },
+        ],
     }
     return {
         **body,

@@ -17,6 +17,17 @@
         {"run_id": "c1986faa", "model": "llama3.2:3b-8k", "prompt_condition": "cued", "rows": 9},
         {"run_id": "7ec3c35d", "model": "llama3.2:3b-8k", "prompt_condition": "uncued", "rows": 12}
       ]
+    },
+    {
+      "event": "deepseek-serving-instability",
+      "date": "2026-08-23",
+      "decision_timing": "excluded after 15 minutes without row progress and before any accepted DeepSeek collection",
+      "reason": "verifiers 0.1.10 defaulted to a one-hour HTTP timeout and ten hidden client transport retries; one three-rollout group did not resolve within the operational envelope",
+      "disposition": "never analyze, resume, register, or publish these rows",
+      "partial_attempts": 81,
+      "run_fragments": [
+        {"run_id": "dcda795f", "model": "deepseek-r1:1.5b-no-think-8k", "prompt_condition": "cued", "rows": 81}
+      ]
     }
   ]
 }

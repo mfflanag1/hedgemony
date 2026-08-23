@@ -227,6 +227,13 @@ def build_registry(package_root: Path) -> dict[str, Any]:
                 f"expected one complete accepted run for sequence {condition['sequence']}, found {len(candidates)}"
             )
         result_dir, metadata, results_path = candidates[0]
+        prior = contract["execution"]["accepted_before_timeout_amendment"]
+        prior_ids = {item["run_id"] for item in prior["runs"]}
+        collection_contract_root = (
+            prior["prior_contract_root_sha256"]
+            if result_dir.name in prior_ids
+            else contract["contract_root_sha256"]
+        )
         runs.append({
             "run_id": result_dir.name,
             "model": model["tag"],
@@ -255,7 +262,7 @@ def build_registry(package_root: Path) -> dict[str, Any]:
                 "max_tokens": 800,
                 "rollouts_per_example": 3,
             },
-            "contract_root_sha256": contract["contract_root_sha256"],
+            "contract_root_sha256": collection_contract_root,
             "reason": "Complete accepted run collected by the frozen serial runner; every attempt retained.",
         })
     return {"schema_version": "hedgemony-run-registry-v2", "runs": runs}
@@ -327,7 +334,12 @@ def build_summary(package_root: Path, registry: dict[str, Any]) -> dict[str, Any
         }
     return {
         "schema_version": "hedgemony-local-challenge-summary-v1",
-        "contract_root_sha256": registry["runs"][0]["contract_root_sha256"],
+        "contract_root_sha256": json.loads(
+            (package_root / "LOCAL_CHALLENGE_V1_CONTRACT.json").read_text()
+        )["contract_root_sha256"],
+        "collection_contract_roots": sorted(
+            {run["contract_root_sha256"] for run in registry["runs"]}
+        ),
         "included_attempts": sum(run["expected_rows"] for run in registry["runs"]),
         "models": model_reports,
         "descriptive_cross_model_rank_stability": ranks,
