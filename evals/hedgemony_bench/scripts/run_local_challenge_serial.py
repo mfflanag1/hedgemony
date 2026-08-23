@@ -91,6 +91,12 @@ def main() -> None:
 
     contract = load_contract()
     verify_local_artifacts(contract)
+    if str(PACKAGE) not in sys.path:
+        sys.path.insert(0, str(PACKAGE))
+    # Fail before collection if the exact local environment cannot be imported.
+    vf.load_environment(
+        env_id="hedgemony-bench", suite="challenge", prompt_condition="cued"
+    )
     models = {item["endpoint_id"]: item for item in contract["models"]}
     accepted: list[dict[str, Any]] = []
     os.environ["OLLAMA_API_KEY"] = "local"
