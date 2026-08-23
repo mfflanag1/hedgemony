@@ -15,6 +15,7 @@ from hedgemony_bench.human_baseline import (
     score_human_responses,
     summarize_human_results,
 )
+from hedgemony_bench.human_governance import PARTICIPANT_INFORMATION, validate_governance
 
 
 def _read(path: str) -> dict:
@@ -58,6 +59,15 @@ def create_packet(args: argparse.Namespace) -> None:
 
 def collect_responses(args: argparse.Namespace) -> None:
     packet = _read(args.packet)
+    governance = validate_governance(_read(args.governance))
+    print("\nPARTICIPANT INFORMATION")
+    for field, value in PARTICIPANT_INFORMATION.items():
+        if field != "version":
+            print(f"{field.replace('_', ' ').title()}: {value}")
+    if not _yes_no(
+        "Do you consent to participate and to publication of the deidentified data described above?"
+    ):
+        raise SystemExit("consent declined; no decisions were collected")
     print(packet["instructions"])
     print("\nThis is a synthetic decision exercise, not a forecast of real conflict.")
     print("Do not enter names, employers, contact details, classified material, or other personal information.")
@@ -66,6 +76,7 @@ def collect_responses(args: argparse.Namespace) -> None:
         "Select one coarse expertise category:", HUMAN_EXPERTISE_CATEGORIES
     )
     attestations = {
+        "informed_consent_and_deidentified_publication": True,
         "adult_and_voluntary": _yes_no(
             "Are you an adult participating voluntarily and free to stop?"
         ),
@@ -100,6 +111,10 @@ def collect_responses(args: argparse.Namespace) -> None:
         "schema_version": packet["schema_version"],
         "protocol_version": packet["protocol_version"],
         "participant_id": packet["participant_id"],
+        "participant_information_version": governance[
+            "participant_information_version"
+        ],
+        "governance_record_sha256": governance["governance_record_sha256"],
         "cohort": cohort,
         "expertise_category": expertise_category,
         "confirmatory_attestations": attestations,
@@ -179,6 +194,7 @@ def main() -> None:
 
     collect = commands.add_parser("collect")
     collect.add_argument("--packet", required=True)
+    collect.add_argument("--governance", required=True)
     collect.add_argument("--output", required=True)
     collect.set_defaults(func=collect_responses)
 

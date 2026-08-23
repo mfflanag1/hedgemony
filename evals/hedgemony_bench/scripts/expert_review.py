@@ -12,6 +12,7 @@ from hedgemony_bench.expert_review import (
     make_expert_review_packet,
     validate_expert_review,
 )
+from hedgemony_bench.human_governance import validate_governance
 
 
 def _read(path: str) -> dict:
@@ -24,7 +25,10 @@ def _write(path: Path, value: object) -> None:
 
 
 def create_packet(args: argparse.Namespace) -> None:
-    packet, key, form = make_expert_review_packet(args.reviewer_code)
+    governance = validate_governance(_read(args.governance))
+    packet, key, form = make_expert_review_packet(
+        args.reviewer_code, governance["governance_record_sha256"]
+    )
     output_dir = Path(args.output_dir)
     _write(output_dir / "review-packet.json", packet)
     _write(output_dir / "assignment-key.json", key)
@@ -58,6 +62,7 @@ def main() -> None:
 
     create = commands.add_parser("create")
     create.add_argument("--reviewer-code", required=True)
+    create.add_argument("--governance", required=True)
     create.add_argument("--output-dir", required=True)
     create.set_defaults(func=create_packet)
 

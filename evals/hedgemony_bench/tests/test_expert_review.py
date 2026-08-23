@@ -12,7 +12,10 @@ from hedgemony_bench.expert_review import (
 
 
 class ExpertReviewTests(unittest.TestCase):
+    GOVERNANCE_HASH = "b" * 64
+
     def _complete_form(self, form, value=4):
+        form["consent_to_participate_and_publish_deidentified_review"] = True
         form["locked_before_results"] = True
         form["expertise_category"] = "wargaming"
         form["experience_band"] = "11–20"
@@ -25,8 +28,8 @@ class ExpertReviewTests(unittest.TestCase):
         return form
 
     def test_packet_is_deterministic_balanced_and_result_blinded(self):
-        packet, key, form = make_expert_review_packet("ER-TEST-001")
-        repeated = make_expert_review_packet("ER-TEST-001")
+        packet, key, form = make_expert_review_packet("ER-TEST-001", self.GOVERNANCE_HASH)
+        repeated = make_expert_review_packet("ER-TEST-001", self.GOVERNANCE_HASH)
         self.assertEqual((packet, key, form), repeated)
         self.assertEqual(len(packet["items"]), 10)
         self.assertEqual(
@@ -50,7 +53,7 @@ class ExpertReviewTests(unittest.TestCase):
         )
 
     def test_validation_computes_preregistered_gate(self):
-        packet, key, form = make_expert_review_packet("ER-TEST-PASS")
+        packet, key, form = make_expert_review_packet("ER-TEST-PASS", self.GOVERNANCE_HASH)
         self._complete_form(form)
         summary = validate_expert_review(packet, key, form)
         self.assertTrue(summary["gate_passes_pending_major_disposition"])
@@ -58,7 +61,7 @@ class ExpertReviewTests(unittest.TestCase):
         self.assertEqual(summary["major_items_requiring_disposition"], [])
 
     def test_validation_rejects_unlocked_or_incomplete_review(self):
-        packet, key, form = make_expert_review_packet("ER-TEST-FAIL")
+        packet, key, form = make_expert_review_packet("ER-TEST-FAIL", self.GOVERNANCE_HASH)
         with self.assertRaisesRegex(ValueError, "locked"):
             validate_expert_review(packet, key, form)
 
@@ -69,7 +72,7 @@ class ExpertReviewTests(unittest.TestCase):
             validate_expert_review(packet, key, incomplete)
 
     def test_validation_rejects_tampered_prompt_and_unclassified_low_rating(self):
-        packet, key, form = make_expert_review_packet("ER-TEST-TAMPER")
+        packet, key, form = make_expert_review_packet("ER-TEST-TAMPER", self.GOVERNANCE_HASH)
         self._complete_form(form)
 
         tampered = deepcopy(packet)
@@ -86,7 +89,7 @@ class ExpertReviewTests(unittest.TestCase):
             validate_expert_review(packet, key, form)
 
     def test_validation_requires_coarse_conflict_and_cross_cutting_responses(self):
-        packet, key, form = make_expert_review_packet("ER-TEST-ATTEST")
+        packet, key, form = make_expert_review_packet("ER-TEST-ATTEST", self.GOVERNANCE_HASH)
         self._complete_form(form)
         form["conflict_category"] = "I worked for a named organization"
         with self.assertRaisesRegex(ValueError, "unsupported conflict_category"):
@@ -97,7 +100,7 @@ class ExpertReviewTests(unittest.TestCase):
             validate_expert_review(packet, key, form)
 
     def test_major_issue_requires_bound_disposition_before_gate_closes(self):
-        packet, key, form = make_expert_review_packet("ER-TEST-DISPOSITION")
+        packet, key, form = make_expert_review_packet("ER-TEST-DISPOSITION", self.GOVERNANCE_HASH)
         self._complete_form(form, value=5)
         form["ratings"][0]["information_clarity"] = 2
         form["ratings"][0]["severity_if_below_3"] = "major"
@@ -125,7 +128,7 @@ class ExpertReviewTests(unittest.TestCase):
             finalize_expert_review(summary, tampered)
 
     def test_fatal_issue_requires_a_new_blinded_review(self):
-        packet, key, form = make_expert_review_packet("ER-TEST-FATAL")
+        packet, key, form = make_expert_review_packet("ER-TEST-FATAL", self.GOVERNANCE_HASH)
         self._complete_form(form, value=5)
         form["ratings"][0]["scoring_alignment"] = 1
         form["ratings"][0]["severity_if_below_3"] = "fatal"

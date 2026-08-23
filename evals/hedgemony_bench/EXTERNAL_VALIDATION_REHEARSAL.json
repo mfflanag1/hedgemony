@@ -2,8 +2,12 @@
   "schema_version": "hedgemony-external-validation-rehearsal-v1",
   "rehearsal_date": "2026-08-23",
   "status": "synthetic-rehearsal-only",
+  "synthetic_governance": {
+    "governance_gate_rehearsed": true,
+    "real_owner_governance_gate_closed": false
+  },
   "human_pipeline": {
-    "packet_schema": "hedgemony-human-v2",
+    "packet_schema": "hedgemony-human-v3",
     "synthetic_participants_created": 6,
     "eligible_synthetic_participants": 5,
     "eligible_cohort_counts": {
@@ -16,7 +20,7 @@
     "ineligible_bundle_rejected_from_summary": true
   },
   "practitioner_pipeline": {
-    "packet_schema": "hedgemony-expert-review-v2",
+    "packet_schema": "hedgemony-expert-review-v3",
     "items": 10,
     "blinding": {
       "reviewer_code_absent": true,
@@ -33,7 +37,7 @@
       "author_disposition_cannot_close_gate": true
     }
   },
-  "synthetic_artifact_root_sha256": "b0b8b661fff3004194808913c0af1e27a37e35386da212dc1caaca042edab971",
+  "synthetic_artifact_root_sha256": "20948d1f2ed8909a155582ced05eead475d29a7dfa5b6f6d95bf46efe33bc072",
   "evidence_guardrails": {
     "human_baseline_evidence_collected": false,
     "practitioner_evidence_collected": false,

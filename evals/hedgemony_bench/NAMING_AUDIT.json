@@ -268,13 +268,13 @@
       ]
     },
     "technical_identifiers": {
-      "files": 121,
-      "occurrences": 460,
-      "path_manifest_sha256": "69c2a9bb450d9add215ffb79928b8166d53dd84e50d51463ef156384a486afef",
+      "files": 124,
+      "occurrences": 470,
+      "path_manifest_sha256": "d496e25fd4ebecc075b6035df031abe4f653f48b1216959fdafe1997ff87410f",
       "manifest": [
         {
           "path": ".github/workflows/hedgemony-bench.yml",
-          "occurrences": 24
+          "occurrences": 25
         },
         {
           "path": "evals/hedgemony_bench/CAMPAIGN_MATRIX.md",
@@ -309,6 +309,10 @@
           "occurrences": 10
         },
         {
+          "path": "evals/hedgemony_bench/HUMAN_RESEARCH_GOVERNANCE.md",
+          "occurrences": 2
+        },
+        {
           "path": "evals/hedgemony_bench/OPENAI_CONSTRUCT_V2_CONTRACT.json",
           "occurrences": 1
         },
@@ -334,7 +338,7 @@
         },
         {
           "path": "evals/hedgemony_bench/REPRODUCIBILITY.md",
-          "occurrences": 38
+          "occurrences": 40
         },
         {
           "path": "evals/hedgemony_bench/REVIEWER_GUIDE.md",
@@ -586,7 +590,7 @@
         },
         {
           "path": "evals/hedgemony_bench/scripts/expert_review.py",
-          "occurrences": 1
+          "occurrences": 2
         },
         {
           "path": "evals/hedgemony_bench/scripts/external_validation_rehearsal.py",
@@ -626,7 +630,11 @@
         },
         {
           "path": "evals/hedgemony_bench/scripts/human_baseline.py",
-          "occurrences": 1
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/human_governance.py",
+          "occurrences": 2
         },
         {
           "path": "evals/hedgemony_bench/scripts/naming_audit.py",
@@ -711,6 +719,10 @@
         {
           "path": "evals/hedgemony_bench/tests/test_human_baseline.py",
           "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_human_governance.py",
+          "occurrences": 1
         },
         {
           "path": "evals/hedgemony_bench/tests/test_local_challenge_analysis.py",

@@ -53,6 +53,15 @@ blinding, major-issue disposition, and fatal-issue stop. It deliberately reports
 that no external person was contacted and no human or practitioner evidence was
 collected.
 
+Verify that the public governance template remains non-authorizing, the
+participant/practitioner information remains versioned, and Codex has not
+asserted an IRB or legal determination:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/human_governance.py audit --check
+```
+
 Verify the prospective complementarity suite and replay its deterministic
 first-twelve-seed search without any model call:
 

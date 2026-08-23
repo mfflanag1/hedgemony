@@ -21,7 +21,9 @@ Create a deterministic, result-blinded packet containing exactly those materials
 
 ```bash
 PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/expert_review.py create \
-  --reviewer-code ER-001 --output-dir expert-data/ER-001
+  --reviewer-code ER-001 \
+  --governance /private/path/governance.json \
+  --output-dir expert-data/ER-001
 ```
 
 Give the reviewer `review-packet.json` and `review-form.json`, but retain
@@ -30,6 +32,11 @@ named-neutral controlled decisions and four named campaign openings sampled
 without replacement. It contains no episode IDs, answer keys, model results, or
 condition-effect labels. The arbitrary reviewer code is hashed and never written
 to the packet.
+
+Packet creation refuses a pending governance record. The packet embeds the
+versioned practitioner information sheet and governance receipt hash; the
+completed form must explicitly consent to participation and publication of a
+deidentified review before validation.
 
 ## Item rubric
 

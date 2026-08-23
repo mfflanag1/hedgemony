@@ -13,6 +13,7 @@ from .construct_challenges_v2 import build_construct_v2_commitment
 from .campaign import campaign_metrics
 from .external_validation_rehearsal import build_external_validation_rehearsal
 from .frontier_results import public_receipt, render_frontier_markdown
+from .human_governance import build_governance_audit
 from .local_challenge import (
     build_registry as build_local_challenge_registry,
     build_summary as build_local_challenge_summary,
@@ -74,6 +75,9 @@ IMPLEMENTATION_GLOBS = (
     "OPENAI_REASONING_BUDGET_CONTRACT.json",
     "CLEAN_CHECKOUT_RECEIPT.json",
     "EXTERNAL_VALIDATION_REHEARSAL.json",
+    "HUMAN_GOVERNANCE_AUDIT.json",
+    "HUMAN_RESEARCH_GOVERNANCE.md",
+    "HUMAN_RESEARCH_GOVERNANCE_TEMPLATE.json",
     "CONSTRUCT_VALIDITY_COMMITMENT.json",
     "CONSTRUCT_VALIDITY_V2_COMMITMENT.json",
     "LOCAL_CHALLENGE_V1_CONTRACT.json",
@@ -415,6 +419,13 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
     ]:
         raise AssertionError("stale or failing external-validation rehearsal")
 
+    governance_path = root / "HUMAN_GOVERNANCE_AUDIT.json"
+    governance_report = json.loads(governance_path.read_text())
+    if governance_report != build_governance_audit() or not governance_report[
+        "audit_passed"
+    ]:
+        raise AssertionError("stale or failing human-governance audit")
+
     return {
         "schema_version": "hedgemony-release-audit-v2",
         "protocol": {
@@ -493,6 +504,19 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
                 "external_people_contacted"
             ],
             "report_sha256": _sha256(rehearsal_path),
+        },
+        "human_governance_integrity": {
+            "verified": True,
+            "governance_gate_closed": governance_report[
+                "governance_gate_closed"
+            ],
+            "external_recruitment_authorized": governance_report[
+                "external_recruitment_authorized"
+            ],
+            "legal_or_irb_determination_made_by_codex": governance_report[
+                "legal_or_irb_determination_made_by_codex"
+            ],
+            "report_sha256": _sha256(governance_path),
         },
         "zero_row_serving_failures": {
             "verified": True,

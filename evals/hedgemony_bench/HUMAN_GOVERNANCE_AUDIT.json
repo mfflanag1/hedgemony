@@ -1,0 +1,68 @@
+{
+  "schema_version": "hedgemony-human-governance-audit-v1",
+  "observed_date": "2026-08-23",
+  "official_guidance": [
+    {
+      "url": "https://www.hhs.gov/ohrp/regulations-and-policy/decision-charts-2018/index.html",
+      "boundary": "OHRP charts help decide coverage, exemption, IRB review, and consent but are generalizations; applicable provisions and other requirements must be considered."
+    },
+    {
+      "url": "https://www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/informed-consent/index.html",
+      "boundary": "When applicable, consent is prospective and requires disclosure, understanding, and voluntariness."
+    }
+  ],
+  "participant_information": {
+    "version": "hedgemony-participant-information-v1",
+    "purpose": "Compare how people and AI systems make synthetic strategic choices under uncertainty and a fixed resource budget.",
+    "procedures": "Complete twelve synthetic decisions without correctness feedback; coarse cohort and expertise categories plus decision time are recorded.",
+    "expected_duration": "approximately 25\u201345 minutes",
+    "foreseeable_risks": "Possible fatigue or discomfort with fictional defense scenarios; do not enter personal, employer-confidential, classified, or controlled information.",
+    "benefits": "No direct personal benefit is promised.",
+    "voluntary": "Participation is voluntary. You may stop before submitting the packet without penalty.",
+    "data_use": "Deidentified responses, timing, coarse cohort/expertise, and aggregate scores may be analyzed and published with the benchmark.",
+    "withdrawal": "Use the question/contact route in the invitation to request deletion before the deidentified dataset and aggregate analysis are frozen. After that point, a response may no longer be linkable to the request.",
+    "questions": "Use the study contact route supplied in the invitation."
+  },
+  "practitioner_information": {
+    "version": "hedgemony-practitioner-information-v1",
+    "purpose": "Assess whether synthetic strategic choices and scoring are intelligible and decision-relevant before viewing model results.",
+    "procedures": "Review ten blinded items, rate four rubric dimensions, answer five cross-cutting questions, and disclose only coarse expertise and conflict bands.",
+    "expected_duration": "approximately 45\u201375 minutes",
+    "foreseeable_risks": "Possible fatigue or professional discomfort; do not enter classified, employer-confidential, controlled, or identifying information.",
+    "benefits": "No direct personal benefit is promised.",
+    "voluntary": "Participation is voluntary and may stop before form submission.",
+    "data_use": "A deidentified review summary, coarse expertise/conflict bands, issue dispositions, and change log may be published.",
+    "withdrawal": "Use the invitation contact route before the deidentified review and change log are frozen; afterward the review may no longer be linkable to the request.",
+    "questions": "Use the study contact route supplied in the invitation."
+  },
+  "public_template": {
+    "schema_version": "hedgemony-human-research-governance-v1",
+    "participant_information_version": "hedgemony-participant-information-v1",
+    "practitioner_information_version": "hedgemony-practitioner-information-v1",
+    "oversight": {
+      "status": "pending",
+      "determination_reference_recorded_privately": false
+    },
+    "study_contact_channel_configured": false,
+    "compensation": {
+      "model": "pending",
+      "amount": null,
+      "currency": null
+    },
+    "data_management": {
+      "collect_direct_identifiers_in_benchmark_folder": false,
+      "publish_only_deidentified_records": true,
+      "retention_days": null,
+      "withdrawal_available_until_deidentified_freeze": true,
+      "payment_or_contact_records_stored_separately": true
+    },
+    "external_recruitment_authorized": false,
+    "governance_gate_closed": false
+  },
+  "template_is_non_authorizing": true,
+  "owner_completed_private_record_present": false,
+  "external_recruitment_authorized": false,
+  "governance_gate_closed": false,
+  "legal_or_irb_determination_made_by_codex": false,
+  "audit_passed": true
+}

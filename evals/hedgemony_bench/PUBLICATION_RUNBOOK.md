@@ -26,8 +26,8 @@ held-out directory, API keys, participant identities, reviewer contact details,
 or ignored local output folders.
 
 The committed workflow has read-only repository permissions and no secrets. It
-rebuilds frozen commitments, the synthetic external-validation rehearsal,
-naming/privacy/release receipts, seven figures, 133-test suite, TypeScript
+rebuilds frozen commitments, external-validation rehearsal and governance,
+naming/privacy/release receipts, seven figures, 136-test suite, TypeScript
 check, and production frontend on every relevant PR
 and `main` push. It never runs a provider model or uploads results.
 

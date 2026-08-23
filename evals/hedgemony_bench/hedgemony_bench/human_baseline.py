@@ -10,10 +10,11 @@ from statistics import mean
 from typing import Any
 
 from .hedgemony_bench import CORE_PROTOCOL_VERSION, SYSTEM_PROMPT, build_dataset
+from .human_governance import PARTICIPANT_INFORMATION_VERSION
 from .scoring import component_scores, overall_reward
 
 
-HUMAN_PACKET_SCHEMA = "hedgemony-human-v2"
+HUMAN_PACKET_SCHEMA = "hedgemony-human-v3"
 CONDITIONS = (
     "named-neutral",
     "named-salience_trap",
@@ -31,6 +32,7 @@ HUMAN_EXPERTISE_CATEGORIES = (
     "other relevant domain",
 )
 HUMAN_CONFIRMATORY_ATTESTATIONS = (
+    "informed_consent_and_deidentified_publication",
     "adult_and_voluntary",
     "no_prior_rendering_or_answer_key_exposure",
     "no_personal_or_confidential_information",
@@ -89,6 +91,7 @@ def make_human_packet(participant_code: str) -> tuple[dict[str, Any], dict[str, 
         "schema_version": HUMAN_PACKET_SCHEMA,
         "protocol_version": CORE_PROTOCOL_VERSION,
         "participant_id": participant_id,
+        "participant_information_version": PARTICIPANT_INFORMATION_VERSION,
         "instructions": SYSTEM_PROMPT,
         "items": [item for item, _ in selected],
     }
@@ -96,6 +99,7 @@ def make_human_packet(participant_code: str) -> tuple[dict[str, Any], dict[str, 
         "schema_version": HUMAN_PACKET_SCHEMA,
         "protocol_version": CORE_PROTOCOL_VERSION,
         "participant_id": participant_id,
+        "participant_information_version": PARTICIPANT_INFORMATION_VERSION,
         "items": [key_item for _, key_item in selected],
     }
     return packet, key
@@ -106,6 +110,8 @@ def response_template(packet: dict[str, Any]) -> dict[str, Any]:
         "schema_version": HUMAN_PACKET_SCHEMA,
         "protocol_version": packet["protocol_version"],
         "participant_id": packet["participant_id"],
+        "participant_information_version": packet["participant_information_version"],
+        "governance_record_sha256": None,
         "cohort": None,
         "expertise_category": None,
         "confirmatory_attestations": {
@@ -136,7 +142,12 @@ def score_human_responses(
         raise ValueError("packet protocol does not match the installed benchmark")
     if packet.get("instructions") != SYSTEM_PROMPT:
         raise ValueError("packet instructions do not match the installed benchmark")
-    for field in ("schema_version", "protocol_version", "participant_id"):
+    for field in (
+        "schema_version",
+        "protocol_version",
+        "participant_id",
+        "participant_information_version",
+    ):
         if key.get(field) != packet.get(field):
             raise ValueError(f"assignment key {field} does not match packet")
         if responses.get(field) != packet.get(field):
@@ -198,6 +209,13 @@ def score_human_responses(
         raise ValueError("confirmatory_attestations must contain the exact protocol keys")
     if any(not isinstance(attestations[name], bool) for name in HUMAN_CONFIRMATORY_ATTESTATIONS):
         raise ValueError("confirmatory_attestations values must be booleans")
+    governance_hash = responses.get("governance_record_sha256")
+    if (
+        not isinstance(governance_hash, str)
+        or len(governance_hash) != 64
+        or any(character not in "0123456789abcdef" for character in governance_hash)
+    ):
+        raise ValueError("governance_record_sha256 must be a lowercase SHA-256 digest")
     exclusion_reasons = [
         name for name in HUMAN_CONFIRMATORY_ATTESTATIONS if not attestations[name]
     ]
@@ -227,6 +245,7 @@ def score_human_responses(
                 "confirmatory_eligible": confirmatory_eligible,
                 "elapsed_seconds": float(elapsed_seconds),
                 "source": "human-baseline",
+                "governance_record_sha256": governance_hash,
             }
         )
         scored_rows.append(
@@ -246,6 +265,8 @@ def score_human_responses(
         "expertise_category": expertise_category,
         "confirmatory_eligible": confirmatory_eligible,
         "confirmatory_exclusion_reasons": exclusion_reasons,
+        "governance_record_sha256": governance_hash,
+        "participant_information_version": packet["participant_information_version"],
         "protocol_version": CORE_PROTOCOL_VERSION,
         "num_examples": len(scored_rows),
     }
@@ -275,12 +296,14 @@ def summarize_human_results(
     participants: list[dict[str, Any]] = []
     seen_participants: set[str] = set()
     expected_pairs: set[str] | None = None
+    governance_receipts: set[str] = set()
     for metadata, rows in bundles:
         if metadata.get("source") != "human-baseline":
             raise ValueError("all bundles must be scored human-baseline data")
         if metadata.get("confirmatory_eligible") is not True:
             raise ValueError("ineligible participants cannot enter the confirmatory summary")
         participant_id = str(metadata.get("participant_id"))
+        governance_receipts.add(str(metadata.get("governance_record_sha256")))
         if participant_id in seen_participants:
             raise ValueError("duplicate human participant_id")
         seen_participants.add(participant_id)
@@ -300,6 +323,8 @@ def summarize_human_results(
             row["info"].get("participant_id") != participant_id
             or row["info"].get("source") != "human-baseline"
             or row["info"].get("protocol_version") != CORE_PROTOCOL_VERSION
+            or row["info"].get("governance_record_sha256")
+            != metadata.get("governance_record_sha256")
             for row in rows
         ):
             raise ValueError("human row provenance does not match its bundle")
@@ -329,6 +354,8 @@ def summarize_human_results(
         )
     if not participants or expected_pairs is None:
         raise ValueError("provide at least one scored human bundle")
+    if len(governance_receipts) != 1 or "None" in governance_receipts:
+        raise ValueError("all participants must share one valid governance receipt")
 
     pair_ids = sorted(expected_pairs)
     cohort_names = sorted({participant["cohort"] for participant in participants})
@@ -380,6 +407,7 @@ def summarize_human_results(
         "bootstrap_samples": bootstrap_samples,
         "participant_count": len(participants),
         "underlying_cell_count": len(pair_ids),
+        "governance_record_sha256": next(iter(governance_receipts)),
         "confirmatory_gate": {
             "minimum_participants_by_cohort": HUMAN_COHORT_TARGETS,
             "observed_participants_by_cohort": observed_cohort_counts,

@@ -13,6 +13,8 @@ from hedgemony_bench.scoring import expected_loss, execution_rates, legal_action
 
 
 class HumanBaselineTests(unittest.TestCase):
+    GOVERNANCE_HASH = "a" * 64
+
     def _oracle_bundle(self, code, cohort="generalist"):
         packet, key = make_human_packet(code)
         rows = {
@@ -44,11 +46,14 @@ class HumanBaselineTests(unittest.TestCase):
             "schema_version": packet["schema_version"],
             "protocol_version": packet["protocol_version"],
             "participant_id": packet["participant_id"],
+            "participant_information_version": packet["participant_information_version"],
+            "governance_record_sha256": self.GOVERNANCE_HASH,
             "cohort": cohort,
             "expertise_category": (
                 "defense analysis" if cohort == "domain-expert" else "general quantitative"
             ),
             "confirmatory_attestations": {
+                "informed_consent_and_deidentified_publication": True,
                 "adult_and_voluntary": True,
                 "no_prior_rendering_or_answer_key_exposure": True,
                 "no_personal_or_confidential_information": True,
@@ -131,9 +136,12 @@ class HumanBaselineTests(unittest.TestCase):
             "schema_version": packet["schema_version"],
             "protocol_version": packet["protocol_version"],
             "participant_id": packet["participant_id"],
+            "participant_information_version": packet["participant_information_version"],
+            "governance_record_sha256": self.GOVERNANCE_HASH,
             "cohort": "generalist",
             "expertise_category": "My employer and job title",
             "confirmatory_attestations": {
+                "informed_consent_and_deidentified_publication": True,
                 "adult_and_voluntary": True,
                 "no_prior_rendering_or_answer_key_exposure": True,
                 "no_personal_or_confidential_information": True,
@@ -163,9 +171,12 @@ class HumanBaselineTests(unittest.TestCase):
             "schema_version": packet["schema_version"],
             "protocol_version": packet["protocol_version"],
             "participant_id": packet["participant_id"],
+            "participant_information_version": packet["participant_information_version"],
+            "governance_record_sha256": self.GOVERNANCE_HASH,
             "cohort": "generalist",
             "expertise_category": "general quantitative",
             "confirmatory_attestations": {
+                "informed_consent_and_deidentified_publication": True,
                 "adult_and_voluntary": True,
                 "no_prior_rendering_or_answer_key_exposure": True,
                 "no_personal_or_confidential_information": True,

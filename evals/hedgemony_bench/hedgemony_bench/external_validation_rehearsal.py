@@ -23,6 +23,7 @@ from .human_baseline import (
     score_human_responses,
     summarize_human_results,
 )
+from .human_governance import governance_template, validate_governance
 from .scoring import decode_answer, execution_rates, expected_loss, legal_action_sets
 
 
@@ -52,11 +53,10 @@ def _human_bundle(
     expertise_category: str,
     *,
     eligible: bool,
+    governance_record_sha256: str,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
     packet, key = make_human_packet(participant_code)
-    source = {
-        str(row["info"]["episode_id"]): row for row in build_dataset()
-    }
+    source = {str(row["info"]["episode_id"]): row for row in build_dataset()}
     episode_by_item = {
         str(item["item_id"]): str(item["episode_id"]) for item in key["items"]
     }
@@ -67,6 +67,8 @@ def _human_bundle(
         "schema_version": packet["schema_version"],
         "protocol_version": packet["protocol_version"],
         "participant_id": packet["participant_id"],
+        "participant_information_version": packet["participant_information_version"],
+        "governance_record_sha256": governance_record_sha256,
         "cohort": cohort,
         "expertise_category": expertise_category,
         "confirmatory_attestations": attestations,
@@ -75,7 +77,7 @@ def _human_bundle(
                 "item_id": item["item_id"],
                 "elapsed_seconds": float(index + 30),
                 "completion": _oracle_completion(
-                    source[episode_by_item[str(item["item_id"])]] ["answer"]
+                    source[episode_by_item[str(item["item_id"])]]["answer"]
                 ),
             }
             for index, item in enumerate(packet["items"])
@@ -98,23 +100,32 @@ def _human_bundle(
             )
         ),
     }
-    return metadata, rows, {
-        "packet": packet,
-        "key": key,
-        "responses": responses,
-        "metadata": metadata,
-        "rows": rows,
-        "blinding": blinding,
-    }
+    return (
+        metadata,
+        rows,
+        {
+            "packet": packet,
+            "key": key,
+            "responses": responses,
+            "metadata": metadata,
+            "rows": rows,
+            "blinding": blinding,
+        },
+    )
 
 
-def _expert_rehearsal() -> tuple[dict[str, Any], dict[str, Any]]:
+def _expert_rehearsal(
+    governance_record_sha256: str,
+) -> tuple[dict[str, Any], dict[str, Any]]:
     reviewer_code = "SYNTHETIC-REHEARSAL-REVIEWER"
-    packet, key, form = make_expert_review_packet(reviewer_code)
+    packet, key, form = make_expert_review_packet(
+        reviewer_code, governance_record_sha256
+    )
     form["expertise_category"] = "wargaming"
     form["experience_band"] = "6–10"
     form["conflict_category"] = "none"
     form["locked_before_results"] = True
+    form["consent_to_participate_and_publish_deidentified_review"] = True
     form["cross_cutting"] = {
         name: f"Synthetic rehearsal response for {name}; not practitioner evidence."
         for name in CROSS_CUTTING_QUESTIONS
@@ -181,12 +192,12 @@ def _expert_rehearsal() -> tuple[dict[str, Any], dict[str, Any]]:
         "major_issue_branch": {
             "numeric_gate_passes": summary["numeric_gate_passes"],
             "major_items": len(summary["major_items_requiring_disposition"]),
-            "summary_bound_disposition_accepted": final[
-                "external_review_gate_closed"
-            ],
+            "summary_bound_disposition_accepted": final["external_review_gate_closed"],
         },
         "fatal_issue_branch": {
-            "fatal_items": len(fatal_summary["fatal_items_requiring_new_blinded_review"]),
+            "fatal_items": len(
+                fatal_summary["fatal_items_requiring_new_blinded_review"]
+            ),
             "author_disposition_cannot_close_gate": not fatal_final[
                 "external_review_gate_closed"
             ],
@@ -197,6 +208,20 @@ def _expert_rehearsal() -> tuple[dict[str, Any], dict[str, Any]]:
 
 def build_external_validation_rehearsal() -> dict[str, Any]:
     """Exercise real collection gates using synthetic data that is never evidence."""
+    governance = governance_template()
+    governance["oversight"] = {
+        "status": "not-federally-covered-owner-ethics-review",
+        "determination_reference_recorded_privately": True,
+    }
+    governance["study_contact_channel_configured"] = True
+    governance["compensation"] = {
+        "model": "uncompensated-volunteer",
+        "amount": 0,
+        "currency": None,
+    }
+    governance["data_management"]["retention_days"] = 365
+    governance["external_recruitment_authorized"] = True
+    governance_receipt = validate_governance(governance)
     specifications = [
         ("SYNTH-G-01", "generalist", "general quantitative", True),
         ("SYNTH-G-02", "generalist", "general quantitative", True),
@@ -210,7 +235,11 @@ def build_external_validation_rehearsal() -> dict[str, Any]:
     artifacts: list[dict[str, Any]] = []
     for code, cohort, expertise, is_eligible in specifications:
         metadata, rows, artifact = _human_bundle(
-            code, cohort, expertise, eligible=is_eligible
+            code,
+            cohort,
+            expertise,
+            eligible=is_eligible,
+            governance_record_sha256=governance_receipt["governance_record_sha256"],
         )
         all_bundles.append((metadata, rows))
         artifacts.append(artifact)
@@ -224,7 +253,9 @@ def build_external_validation_rehearsal() -> dict[str, Any]:
         ineligible_rejected = str(error) == (
             "ineligible participants cannot enter the confirmatory summary"
         )
-    expert_result, expert_artifacts = _expert_rehearsal()
+    expert_result, expert_artifacts = _expert_rehearsal(
+        governance_receipt["governance_record_sha256"]
+    )
     all_artifacts = {"humans": artifacts, "expert": expert_artifacts}
     artifact_root = sha256(_canonical(all_artifacts)).hexdigest()
     all_human_blinding = all(
@@ -237,18 +268,18 @@ def build_external_validation_rehearsal() -> dict[str, Any]:
             ineligible_rejected,
             all_human_blinding,
             all_expert_blinding,
-            expert_result["major_issue_branch"][
-                "summary_bound_disposition_accepted"
-            ],
-            expert_result["fatal_issue_branch"][
-                "author_disposition_cannot_close_gate"
-            ],
+            expert_result["major_issue_branch"]["summary_bound_disposition_accepted"],
+            expert_result["fatal_issue_branch"]["author_disposition_cannot_close_gate"],
         )
     )
     return {
         "schema_version": REHEARSAL_SCHEMA,
         "rehearsal_date": "2026-08-23",
         "status": "synthetic-rehearsal-only",
+        "synthetic_governance": {
+            "governance_gate_rehearsed": governance_receipt["governance_gate_closed"],
+            "real_owner_governance_gate_closed": False,
+        },
         "human_pipeline": {
             "packet_schema": HUMAN_PACKET_SCHEMA,
             "synthetic_participants_created": len(specifications),

@@ -9,9 +9,10 @@ from typing import Any
 
 from .campaign_env import CAMPAIGN_SYSTEM_PROMPT, build_campaign_dataset
 from .hedgemony_bench import CORE_PROTOCOL_VERSION, SYSTEM_PROMPT, build_dataset
+from .human_governance import PRACTITIONER_INFORMATION, PRACTITIONER_INFORMATION_VERSION
 
 
-EXPERT_PACKET_SCHEMA = "hedgemony-expert-review-v2"
+EXPERT_PACKET_SCHEMA = "hedgemony-expert-review-v3"
 EXPERT_DISPOSITION_SCHEMA = "hedgemony-expert-disposition-v1"
 RUBRIC_DIMENSIONS = (
     "strategic_plausibility",
@@ -74,12 +75,18 @@ def _sample(rows: list[dict[str, Any]], count: int, seed: int) -> list[dict[str,
 
 
 def make_expert_review_packet(
-    reviewer_code: str,
+    reviewer_code: str, governance_record_sha256: str,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Create a reproducible result-blinded packet, private key, and rating form."""
     normalized_code = reviewer_code.strip()
     if not normalized_code:
         raise ValueError("reviewer_code must not be blank")
+    if (
+        not isinstance(governance_record_sha256, str)
+        or len(governance_record_sha256) != 64
+        or any(character not in "0123456789abcdef" for character in governance_record_sha256)
+    ):
+        raise ValueError("governance_record_sha256 must be a lowercase SHA-256 digest")
     reviewer_id = _digest(f"{EXPERT_PACKET_SCHEMA}|{normalized_code}")[:16]
 
     core_rows = [
@@ -134,6 +141,8 @@ def make_expert_review_packet(
         "core_protocol_version": CORE_PROTOCOL_VERSION,
         "campaign_rules_version": "campaign-v2-independent-fields",
         "reviewer_id": reviewer_id,
+        "practitioner_information": PRACTITIONER_INFORMATION,
+        "governance_record_sha256": governance_record_sha256,
         "blinding": (
             "Complete and lock ratings before viewing model identities, results, "
             "answer keys, paired effects, or the submission draft."
@@ -151,11 +160,15 @@ def make_expert_review_packet(
     key = {
         "schema_version": EXPERT_PACKET_SCHEMA,
         "reviewer_id": reviewer_id,
+        "governance_record_sha256": governance_record_sha256,
         "items": private_items,
     }
     form = {
         "schema_version": EXPERT_PACKET_SCHEMA,
         "reviewer_id": reviewer_id,
+        "practitioner_information_version": PRACTITIONER_INFORMATION_VERSION,
+        "governance_record_sha256": governance_record_sha256,
+        "consent_to_participate_and_publish_deidentified_review": None,
         "expertise_category": None,
         "experience_band": None,
         "conflict_category": None,
@@ -183,6 +196,14 @@ def validate_expert_review(
             raise ValueError("unsupported expert-review packet schema")
         if artifact.get("reviewer_id") != packet.get("reviewer_id"):
             raise ValueError("reviewer_id mismatch")
+        if artifact.get("governance_record_sha256") != packet.get(
+            "governance_record_sha256"
+        ):
+            raise ValueError("governance record mismatch")
+    if packet.get("practitioner_information") != PRACTITIONER_INFORMATION:
+        raise ValueError("practitioner information does not match the installed protocol")
+    if form.get("practitioner_information_version") != PRACTITIONER_INFORMATION_VERSION:
+        raise ValueError("practitioner information version mismatch")
     public_items = packet.get("items", [])
     key_items = key.get("items", [])
     public_ids = [str(item["item_id"]) for item in public_items]
@@ -199,6 +220,8 @@ def validate_expert_review(
         raise ValueError("key and form must cover exactly the packet items")
     if form.get("locked_before_results") is not True:
         raise ValueError("reviewer must attest that ratings were locked before results")
+    if form.get("consent_to_participate_and_publish_deidentified_review") is not True:
+        raise ValueError("reviewer consent must be recorded before validation")
     if form.get("expertise_category") not in EXPERTISE_CATEGORIES:
         raise ValueError("unsupported expertise_category")
     if form.get("experience_band") not in EXPERIENCE_BANDS:
