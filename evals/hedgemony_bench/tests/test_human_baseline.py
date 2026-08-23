@@ -5,6 +5,7 @@ import unittest
 from hedgemony_bench.hedgemony_bench import build_dataset
 from hedgemony_bench.human_baseline import (
     CONDITIONS,
+    make_confirmatory_batch,
     make_human_packet,
     score_human_responses,
     summarize_human_results,
@@ -91,6 +92,41 @@ class HumanBaselineTests(unittest.TestCase):
             "anonymized",
         ):
             self.assertNotIn(leaked, public_packet)
+
+    def test_confirmatory_batch_is_exact_balanced_and_non_evidentiary(self):
+        batch = make_confirmatory_batch("SHB-TEST")
+        repeated = make_confirmatory_batch("SHB-TEST")
+        self.assertEqual(batch, repeated)
+        self.assertEqual(batch["participant_count"], 36)
+        self.assertEqual(
+            batch["target_participants_by_cohort"],
+            {"generalist": 24, "domain-expert": 12},
+        )
+        self.assertTrue(batch["assignment_balance_passes"])
+        self.assertEqual(
+            batch["observed_assignment_blocks_by_cohort"],
+            {
+                "generalist": {"0": 6, "1": 6, "2": 6, "3": 6},
+                "domain-expert": {"0": 3, "1": 3, "2": 3, "3": 3},
+            },
+        )
+        self.assertFalse(batch["responses_collected"])
+        self.assertFalse(batch["confirmatory_evidence"])
+        self.assertEqual(
+            len({row["participant_id"] for row in batch["assignments"]}), 36
+        )
+        for assignment in batch["assignments"]:
+            self.assertNotIn("assignment_block", assignment["packet"])
+            self.assertEqual(
+                assignment["assignment_key"]["assignment_block"],
+                assignment["assignment_block"],
+            )
+
+    def test_confirmatory_batch_rejects_unsafe_prefix(self):
+        for prefix in ("", "../escape", "with space", "x" * 33):
+            with self.subTest(prefix=prefix):
+                with self.assertRaisesRegex(ValueError, "participant_prefix"):
+                    make_confirmatory_batch(prefix)
 
     def test_oracle_human_bundle_scores_with_model_grader(self):
         metadata, scored = self._oracle_bundle("HB-TEST-ORACLE")

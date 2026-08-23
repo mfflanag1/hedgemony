@@ -10,6 +10,7 @@ import time
 from hedgemony_bench.human_baseline import (
     HUMAN_COHORTS,
     HUMAN_EXPERTISE_CATEGORIES,
+    make_confirmatory_batch,
     make_human_packet,
     response_template,
     score_human_responses,
@@ -58,6 +59,36 @@ def create_packet(args: argparse.Namespace) -> None:
     _write(output_dir / "assignment-key.json", key)
     _write(output_dir / "responses.json", response_template(packet))
     print(output_dir / "packet.json")
+
+
+def create_batch(args: argparse.Namespace) -> None:
+    batch = make_confirmatory_batch(args.participant_prefix)
+    output_dir = Path(args.output_dir)
+    public_root = output_dir / "participant-packets"
+    key_root = output_dir / "private-keys"
+    manifest_assignments = []
+    for assignment in batch["assignments"]:
+        code = assignment["participant_code"]
+        public_dir = public_root / code
+        private_dir = key_root / code
+        _write(public_dir / "packet.json", assignment["packet"])
+        _write(public_dir / "responses.json", assignment["response_template"])
+        _write(private_dir / "assignment-key.json", assignment["assignment_key"])
+        manifest_assignments.append(
+            {
+                key: assignment[key]
+                for key in (
+                    "participant_code",
+                    "participant_id",
+                    "cohort",
+                    "assignment_block",
+                )
+            }
+        )
+    manifest = {key: value for key, value in batch.items() if key != "assignments"}
+    manifest["assignments"] = manifest_assignments
+    _write(output_dir / "private-assignment-manifest.json", manifest)
+    print(output_dir / "private-assignment-manifest.json")
 
 
 def collect_responses(args: argparse.Namespace) -> None:
@@ -201,6 +232,11 @@ def main() -> None:
     create.add_argument("--assignment-block", type=int, choices=range(4), required=True)
     create.add_argument("--output-dir", required=True)
     create.set_defaults(func=create_packet)
+
+    create_batch_parser = commands.add_parser("create-batch")
+    create_batch_parser.add_argument("--participant-prefix", default="SHB-HB")
+    create_batch_parser.add_argument("--output-dir", required=True)
+    create_batch_parser.set_defaults(func=create_batch)
 
     collect = commands.add_parser("collect")
     collect.add_argument("--packet", required=True)

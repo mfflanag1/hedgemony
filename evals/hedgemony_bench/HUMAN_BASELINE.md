@@ -25,7 +25,21 @@ because scores look favorable.
 
 ## Procedure
 
-Create a blinded packet from the repository root:
+Freeze the complete confirmatory assignment batch before recruitment. This
+writes 36 participant-facing packet directories separately from 36 private key
+directories and records the exact block allocation:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/human_baseline.py create-batch \
+  --participant-prefix SHB-HB \
+  --output-dir /private/path/human-confirmatory
+```
+
+Keep `private-assignment-manifest.json` and `private-keys/` outside Git and away
+from participants. The manifest explicitly reports that no responses were
+collected and that packet generation is not confirmatory evidence. For an
+individually issued pilot or replacement packet, create one blinded packet with
+an explicit coordinator-controlled block:
 
 ```bash
 PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/human_baseline.py create \
@@ -33,7 +47,7 @@ PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/human_base
   --output-dir human-data/HB-001
 ```
 
-The code is hashed and is never written to the packet. Use a nonidentifying arbitrary code. Creation also writes `assignment-key.json`, which maps opaque item IDs to scorer episode IDs. Keep that key away from the participant until collection ends; `packet.json` and `responses.json` contain no condition names or answer keys. Collect the twelve responses interactively:
+The code is hashed and is never written to the packet. Use a nonidentifying arbitrary code. Single-packet creation also writes `assignment-key.json`, which maps opaque item IDs to scorer episode IDs. Keep that key away from the participant until collection ends; `packet.json` and `responses.json` contain no condition names or answer keys. Collect the twelve responses interactively:
 
 ```bash
 PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/human_baseline.py collect \

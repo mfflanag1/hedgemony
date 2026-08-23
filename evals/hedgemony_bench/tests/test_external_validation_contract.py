@@ -36,9 +36,9 @@ class ExternalValidationContractTests(unittest.TestCase):
         self.assertIn("Two separately sampled, outcome-blinded", handoff)
         self.assertIn("operational pilot", handoff)
         self.assertIn("cannot support\nconfirmatory human claims", handoff)
-        self.assertEqual(
-            handoff.count("--governance /private/path/governance.json"), 2
-        )
+        self.assertIn("human_baseline.py create-batch", handoff)
+        self.assertIn("private-assignment-manifest.json", handoff)
+        self.assertEqual(handoff.count("--governance /private/path/governance.json"), 2)
         self.assertNotIn("Recruit the five human-baseline participants", handoff)
         self.assertNotIn("One outcome-blinded wargaming", handoff)
 

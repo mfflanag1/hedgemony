@@ -318,7 +318,7 @@
     },
     "technical_identifiers": {
       "files": 126,
-      "occurrences": 479,
+      "occurrences": 483,
       "path_manifest_sha256": "7e9fc1c909da5c941f018dcc0bfe4fc6c4bc2600da154e778c5c79f71253fc52",
       "manifest": [
         {
@@ -343,7 +343,7 @@
         },
         {
           "path": "evals/hedgemony_bench/EXTERNAL_HANDOFF.md",
-          "occurrences": 8
+          "occurrences": 10
         },
         {
           "path": "evals/hedgemony_bench/FRONTIER_RUNBOOK.md",
@@ -355,7 +355,7 @@
         },
         {
           "path": "evals/hedgemony_bench/HUMAN_BASELINE.md",
-          "occurrences": 10
+          "occurrences": 12
         },
         {
           "path": "evals/hedgemony_bench/HUMAN_RESEARCH_GOVERNANCE.md",

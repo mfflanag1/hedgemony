@@ -28,7 +28,18 @@ crossed with underlying cells.
 
 ## Human packet workflow
 
-From the repository root, generate one packet per participant using the next
+From the repository root, freeze the complete balanced assignment batch before
+recruitment. Participant packets and private keys are written to separate trees:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/human_baseline.py create-batch \
+  --participant-prefix SHB-HB \
+  --output-dir /private/path/human-confirmatory
+```
+
+Retain `private-assignment-manifest.json` and `private-keys/` outside Git. For
+an individually issued pilot or replacement packet, use the next
 coordinator-controlled block in the balanced assignment schedule:
 
 ```bash

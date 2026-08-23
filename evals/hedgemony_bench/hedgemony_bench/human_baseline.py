@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 import math
 import random
+import re
 from statistics import mean
 from typing import Any
 
@@ -41,6 +42,7 @@ HUMAN_CONFIRMATORY_ATTESTATIONS = (
 HUMAN_PILOT_FLOORS = {"generalist": 3, "domain-expert": 2}
 HUMAN_COHORT_TARGETS = {"generalist": 24, "domain-expert": 12}
 ASSIGNMENT_BLOCKS = tuple(range(len(CONDITIONS)))
+HUMAN_BATCH_SCHEMA = "hedgemony-human-confirmatory-batch-v1"
 SUMMARY_METRICS = (
     "reward",
     "format_score",
@@ -109,6 +111,59 @@ def make_human_packet(
         "items": [key_item for _, key_item in selected],
     }
     return packet, key
+
+
+def make_confirmatory_batch(participant_prefix: str) -> dict[str, Any]:
+    """Build the complete balanced 24+12 assignment batch before collection."""
+    prefix = participant_prefix.strip()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,31}", prefix):
+        raise ValueError(
+            "participant_prefix must be 1-32 path-safe letters, digits, hyphens, or underscores"
+        )
+    assignments = []
+    observed = {
+        cohort: {str(block): 0 for block in ASSIGNMENT_BLOCKS}
+        for cohort in HUMAN_COHORTS
+    }
+    cohort_labels = {"generalist": "G", "domain-expert": "E"}
+    for cohort in HUMAN_COHORTS:
+        for index in range(HUMAN_COHORT_TARGETS[cohort]):
+            block = ASSIGNMENT_BLOCKS[index % len(ASSIGNMENT_BLOCKS)]
+            participant_code = f"{prefix}-{cohort_labels[cohort]}-{index + 1:03d}"
+            packet, key = make_human_packet(participant_code, block)
+            observed[cohort][str(block)] += 1
+            assignments.append(
+                {
+                    "participant_code": participant_code,
+                    "participant_id": packet["participant_id"],
+                    "cohort": cohort,
+                    "assignment_block": block,
+                    "packet": packet,
+                    "assignment_key": key,
+                    "response_template": response_template(packet),
+                }
+            )
+    expected = {
+        cohort: {
+            str(block): HUMAN_COHORT_TARGETS[cohort] // len(ASSIGNMENT_BLOCKS)
+            for block in ASSIGNMENT_BLOCKS
+        }
+        for cohort in HUMAN_COHORTS
+    }
+    return {
+        "schema_version": HUMAN_BATCH_SCHEMA,
+        "packet_schema_version": HUMAN_PACKET_SCHEMA,
+        "protocol_version": CORE_PROTOCOL_VERSION,
+        "participant_prefix": prefix,
+        "participant_count": len(assignments),
+        "target_participants_by_cohort": dict(HUMAN_COHORT_TARGETS),
+        "expected_assignment_blocks_by_cohort": expected,
+        "observed_assignment_blocks_by_cohort": observed,
+        "assignment_balance_passes": observed == expected,
+        "responses_collected": False,
+        "confirmatory_evidence": False,
+        "assignments": assignments,
+    }
 
 
 def response_template(packet: dict[str, Any]) -> dict[str, Any]:

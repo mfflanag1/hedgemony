@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "09c640fb7448f81f3d132404494f22dab039ce3014bbfd2cd4bc61cc8429ce2e",
+    "root_sha256": "40eb9cabe464dfb6f534f7c4edf5a2b9bd267b7e82bf5ef7607edf421452056c",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -134,7 +134,7 @@
       },
       {
         "path": "NAMING_AUDIT.json",
-        "sha256": "a9e42ac320ce056c030ae9de92db0726ea9355cd78923350be69f8fdcd078c7a"
+        "sha256": "9a8dfef479903dce965f727e44935e0dbbc95bb154707fed0c19ee5897afc170"
       },
       {
         "path": "NAMING_DECISION.md",
@@ -154,7 +154,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "d79f76ba04f44bc65363b14fb0616b80568ff03e2a1639df7b797f31579e0c90"
+        "sha256": "da4eaa014dd22009803ddbe0771cd94d9f8d9dd7da329a4fccd4ce6512aa2b65"
       },
       {
         "path": "PUBLICATION_PREFLIGHT.json",
@@ -262,7 +262,7 @@
       },
       {
         "path": "hedgemony_bench/human_baseline.py",
-        "sha256": "a917ddde4fba6bd44218507180f80a7a4e0bc542b055d59206e8baa76678caa9"
+        "sha256": "64403a6c8b0d3ba3f76246d30a1474745ee77d9486500f6f7887b0e69976b763"
       },
       {
         "path": "hedgemony_bench/human_governance.py",
@@ -442,7 +442,7 @@
       },
       {
         "path": "scripts/human_baseline.py",
-        "sha256": "41f1518f702a7affb7ee19f269ffbb15eb11f63206731f12eb258e2ff24381b7"
+        "sha256": "3b6bb95d8e7089f66c038b21b2201d7b3f04b114ca21e8c8de627bc33093adbe"
       },
       {
         "path": "scripts/human_governance.py",
@@ -562,7 +562,7 @@
       },
       {
         "path": "tests/test_external_validation_contract.py",
-        "sha256": "4bed7d0067697f4c60994e3981f1b75fe2147a1b3c356aeac72f15889f571aa5"
+        "sha256": "c9db1186622e947db5754eb276d5427063b94ea92276910bd3db1c33de5b4b1e"
       },
       {
         "path": "tests/test_external_validation_rehearsal.py",
@@ -582,7 +582,7 @@
       },
       {
         "path": "tests/test_human_baseline.py",
-        "sha256": "70470b32f3b37a3698b0b89404d481a3469bd558a40ba76669d4d3d6a393c795"
+        "sha256": "5ff6c62b2834ca030dbd38c2aac3a49388eb49962e794ccba2fdc554f60ce084"
       },
       {
         "path": "tests/test_human_governance.py",
@@ -667,14 +667,14 @@
     "verified": true,
     "files_scanned": 274,
     "findings": 0,
-    "report_sha256": "d79f76ba04f44bc65363b14fb0616b80568ff03e2a1639df7b797f31579e0c90"
+    "report_sha256": "da4eaa014dd22009803ddbe0771cd94d9f8d9dd7da329a4fccd4ce6512aa2b65"
   },
   "naming_integrity": {
     "verified": true,
     "technical_audit_passed": true,
     "release_name_gate_closed": true,
     "public_brand_files": 35,
-    "report_sha256": "a9e42ac320ce056c030ae9de92db0726ea9355cd78923350be69f8fdcd078c7a"
+    "report_sha256": "9a8dfef479903dce965f727e44935e0dbbc95bb154707fed0c19ee5897afc170"
   },
   "external_validation_rehearsal_integrity": {
     "verified": true,
