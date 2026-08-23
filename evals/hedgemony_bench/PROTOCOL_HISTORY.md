@@ -12,6 +12,18 @@ HedgemonyBench treats prompt defects as protocol changes, not as harmless implem
 
 The current core and campaign prompt/answer root is recorded in [PROTOCOL_MANIFEST.json](PROTOCOL_MANIFEST.json). Every included raw run must repeat its current protocol identifier in all row metadata; the registries and their tests enforce that binding.
 
+## External-validation packet history
+
+No human or practitioner response had been collected when these packet-only
+changes were made.
+
+| Version | Status | Change | Treatment |
+| --- | --- | --- | --- |
+| `hedgemony-human-v1` | superseded before collection | Accepted free-form expertise, arbitrary cohort labels, and lacked an explicit 3+2 completion gate. | Do not recruit or publish v1 packets. |
+| `hedgemony-human-v2` | current, uncollected | Restricts cohort/expertise fields, records exact eligibility attestations, validates timing, rejects ineligible bundles from confirmatory inference, and exposes the target-floor gate. | Use for all human recruitment. |
+| `hedgemony-expert-review-v1` | superseded before collection | Did not require completed cross-cutting answers or a machine-bound major-issue disposition. | Do not send v1 packets. |
+| `hedgemony-expert-review-v2` | current, uncollected | Restricts conflict disclosure, requires complete deidentified substance, publishes item-level issue metadata, and binds final dispositions to the locked summary. Fatal issues require a new blinded review. | Use for all practitioner recruitment. |
+
 ## Why v1 scores are not “adjusted”
 
 The defect changed text seen by the model, so no statistical correction can reconstruct the counterfactual response to fluent prose. Rescoring the old completions would preserve the confound. The only valid remedy is regeneration under a new frozen protocol.

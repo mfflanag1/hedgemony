@@ -45,7 +45,15 @@ class HumanBaselineTests(unittest.TestCase):
             "protocol_version": packet["protocol_version"],
             "participant_id": packet["participant_id"],
             "cohort": cohort,
-            "self_reported_expertise": "synthetic test",
+            "expertise_category": (
+                "defense analysis" if cohort == "domain-expert" else "general quantitative"
+            ),
+            "confirmatory_attestations": {
+                "adult_and_voluntary": True,
+                "no_prior_rendering_or_answer_key_exposure": True,
+                "no_personal_or_confidential_information": True,
+                "first_submission_only": True,
+            },
             "responses": responses,
         }
         return score_human_responses(packet, key, response_bundle)
@@ -92,6 +100,57 @@ class HumanBaselineTests(unittest.TestCase):
         self.assertEqual(summary["cohorts"]["domain-expert"]["participant_count"], 1)
         self.assertEqual(summary["cohorts"]["all"]["row_count"], 36)
         self.assertGreater(summary["cohorts"]["all"]["metrics"]["reward"]["mean"], 0.8)
+        self.assertFalse(summary["confirmatory_gate"]["passes"])
+
+    def test_summary_gate_requires_three_generalists_and_two_domain_experts(self):
+        bundles = [
+            self._oracle_bundle(f"HB-GATE-G-{index}", "generalist")
+            for index in range(3)
+        ] + [
+            self._oracle_bundle(f"HB-GATE-E-{index}", "domain-expert")
+            for index in range(2)
+        ]
+        summary = summarize_human_results(bundles, bootstrap_samples=20, seed=9)
+        self.assertTrue(summary["confirmatory_gate"]["passes"])
+        self.assertEqual(
+            summary["confirmatory_gate"]["observed_participants_by_cohort"],
+            {"generalist": 3, "domain-expert": 2},
+        )
+
+    def test_free_text_expertise_and_ineligible_bundle_are_rejected(self):
+        packet, key = make_human_packet("HB-TEST-PRIVACY")
+        rows = [
+            {
+                "item_id": item["item_id"],
+                "elapsed_seconds": 1.0,
+                "completion": {},
+            }
+            for item in packet["items"]
+        ]
+        responses = {
+            "schema_version": packet["schema_version"],
+            "protocol_version": packet["protocol_version"],
+            "participant_id": packet["participant_id"],
+            "cohort": "generalist",
+            "expertise_category": "My employer and job title",
+            "confirmatory_attestations": {
+                "adult_and_voluntary": True,
+                "no_prior_rendering_or_answer_key_exposure": True,
+                "no_personal_or_confidential_information": True,
+                "first_submission_only": True,
+            },
+            "responses": rows,
+        }
+        with self.assertRaisesRegex(ValueError, "unsupported expertise_category"):
+            score_human_responses(packet, key, responses)
+
+        responses["expertise_category"] = "general quantitative"
+        responses["confirmatory_attestations"][
+            "no_prior_rendering_or_answer_key_exposure"
+        ] = False
+        bundle = score_human_responses(packet, key, responses)
+        with self.assertRaisesRegex(ValueError, "ineligible participants"):
+            summarize_human_results([bundle], bootstrap_samples=10)
 
     def test_summary_rejects_duplicate_participant(self):
         bundle = self._oracle_bundle("HB-SUMMARY-DUP")
@@ -104,8 +163,16 @@ class HumanBaselineTests(unittest.TestCase):
             "schema_version": packet["schema_version"],
             "protocol_version": packet["protocol_version"],
             "participant_id": packet["participant_id"],
+            "cohort": "generalist",
+            "expertise_category": "general quantitative",
+            "confirmatory_attestations": {
+                "adult_and_voluntary": True,
+                "no_prior_rendering_or_answer_key_exposure": True,
+                "no_personal_or_confidential_information": True,
+                "first_submission_only": True,
+            },
             "responses": [
-                {"item_id": item["item_id"], "completion": {}}
+                {"item_id": item["item_id"], "elapsed_seconds": 1.0, "completion": {}}
                 for item in packet["items"]
             ],
         }

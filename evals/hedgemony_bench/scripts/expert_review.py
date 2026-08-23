@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 
 from hedgemony_bench.expert_review import (
+    finalize_expert_review,
+    make_expert_disposition_template,
     make_expert_review_packet,
     validate_expert_review,
 )
@@ -38,6 +40,18 @@ def validate_packet(args: argparse.Namespace) -> None:
     print(args.output)
 
 
+def create_disposition(args: argparse.Namespace) -> None:
+    disposition = make_expert_disposition_template(_read(args.summary))
+    _write(Path(args.output), disposition)
+    print(args.output)
+
+
+def finalize_review(args: argparse.Namespace) -> None:
+    result = finalize_expert_review(_read(args.summary), _read(args.disposition))
+    _write(Path(args.output), result)
+    print(args.output)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
@@ -53,6 +67,17 @@ def main() -> None:
     validate.add_argument("--form", required=True)
     validate.add_argument("--output", required=True)
     validate.set_defaults(func=validate_packet)
+
+    disposition = commands.add_parser("create-disposition")
+    disposition.add_argument("--summary", required=True)
+    disposition.add_argument("--output", required=True)
+    disposition.set_defaults(func=create_disposition)
+
+    finalize = commands.add_parser("finalize")
+    finalize.add_argument("--summary", required=True)
+    finalize.add_argument("--disposition", required=True)
+    finalize.add_argument("--output", required=True)
+    finalize.set_defaults(func=finalize_review)
 
     args = parser.parse_args()
     args.func(args)

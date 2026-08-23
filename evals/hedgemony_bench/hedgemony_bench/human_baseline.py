@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from hashlib import sha256
 import json
+import math
 import random
 from statistics import mean
 from typing import Any
@@ -12,7 +13,7 @@ from .hedgemony_bench import CORE_PROTOCOL_VERSION, SYSTEM_PROMPT, build_dataset
 from .scoring import component_scores, overall_reward
 
 
-HUMAN_PACKET_SCHEMA = "hedgemony-human-v1"
+HUMAN_PACKET_SCHEMA = "hedgemony-human-v2"
 CONDITIONS = (
     "named-neutral",
     "named-salience_trap",
@@ -20,6 +21,22 @@ CONDITIONS = (
     "anonymized-salience_trap",
 )
 HUMAN_SUMMARY_SCHEMA = "hedgemony-human-summary-v1"
+HUMAN_COHORTS = ("generalist", "domain-expert")
+HUMAN_EXPERTISE_CATEGORIES = (
+    "general quantitative",
+    "defense analysis",
+    "military operations",
+    "wargaming",
+    "national-security policy",
+    "other relevant domain",
+)
+HUMAN_CONFIRMATORY_ATTESTATIONS = (
+    "adult_and_voluntary",
+    "no_prior_rendering_or_answer_key_exposure",
+    "no_personal_or_confidential_information",
+    "first_submission_only",
+)
+HUMAN_COHORT_TARGETS = {"generalist": 3, "domain-expert": 2}
 SUMMARY_METRICS = (
     "reward",
     "format_score",
@@ -89,8 +106,11 @@ def response_template(packet: dict[str, Any]) -> dict[str, Any]:
         "schema_version": HUMAN_PACKET_SCHEMA,
         "protocol_version": packet["protocol_version"],
         "participant_id": packet["participant_id"],
-        "cohort": "generalist",
-        "self_reported_expertise": "none",
+        "cohort": None,
+        "expertise_category": None,
+        "confirmatory_attestations": {
+            name: None for name in HUMAN_CONFIRMATORY_ATTESTATIONS
+        },
         "responses": [
             {
                 "item_id": item["item_id"],
@@ -165,10 +185,34 @@ def score_human_responses(
             raise ValueError("packet prompt hash does not match the installed benchmark")
         if packet_item.get("question") != source["question"]:
             raise ValueError("packet question does not match the installed benchmark")
-    cohort = str(responses.get("cohort", "unspecified"))
+    cohort = responses.get("cohort")
+    if cohort not in HUMAN_COHORTS:
+        raise ValueError("cohort must be generalist or domain-expert")
+    expertise_category = responses.get("expertise_category")
+    if expertise_category not in HUMAN_EXPERTISE_CATEGORIES:
+        raise ValueError("unsupported expertise_category")
+    attestations = responses.get("confirmatory_attestations")
+    if not isinstance(attestations, dict) or set(attestations) != set(
+        HUMAN_CONFIRMATORY_ATTESTATIONS
+    ):
+        raise ValueError("confirmatory_attestations must contain the exact protocol keys")
+    if any(not isinstance(attestations[name], bool) for name in HUMAN_CONFIRMATORY_ATTESTATIONS):
+        raise ValueError("confirmatory_attestations values must be booleans")
+    exclusion_reasons = [
+        name for name in HUMAN_CONFIRMATORY_ATTESTATIONS if not attestations[name]
+    ]
+    confirmatory_eligible = not exclusion_reasons
     participant_id = str(packet["participant_id"])
     scored_rows = []
     for response in response_items:
+        elapsed_seconds = response.get("elapsed_seconds")
+        if (
+            isinstance(elapsed_seconds, bool)
+            or not isinstance(elapsed_seconds, (int, float))
+            or not math.isfinite(float(elapsed_seconds))
+            or float(elapsed_seconds) < 0
+        ):
+            raise ValueError("elapsed_seconds must be a finite nonnegative number")
         episode_id = episode_by_item[str(response["item_id"])]
         source = source_rows[episode_id]
         completion_value = response.get("completion")
@@ -179,10 +223,9 @@ def score_human_responses(
             {
                 "participant_id": participant_id,
                 "cohort": cohort,
-                "self_reported_expertise": responses.get(
-                    "self_reported_expertise", "unspecified"
-                ),
-                "elapsed_seconds": response.get("elapsed_seconds"),
+                "expertise_category": expertise_category,
+                "confirmatory_eligible": confirmatory_eligible,
+                "elapsed_seconds": float(elapsed_seconds),
                 "source": "human-baseline",
             }
         )
@@ -199,6 +242,10 @@ def score_human_responses(
         "model": f"human:{cohort}",
         "source": "human-baseline",
         "participant_id": participant_id,
+        "cohort": cohort,
+        "expertise_category": expertise_category,
+        "confirmatory_eligible": confirmatory_eligible,
+        "confirmatory_exclusion_reasons": exclusion_reasons,
         "protocol_version": CORE_PROTOCOL_VERSION,
         "num_examples": len(scored_rows),
     }
@@ -231,12 +278,16 @@ def summarize_human_results(
     for metadata, rows in bundles:
         if metadata.get("source") != "human-baseline":
             raise ValueError("all bundles must be scored human-baseline data")
+        if metadata.get("confirmatory_eligible") is not True:
+            raise ValueError("ineligible participants cannot enter the confirmatory summary")
         participant_id = str(metadata.get("participant_id"))
         if participant_id in seen_participants:
             raise ValueError("duplicate human participant_id")
         seen_participants.add(participant_id)
         if len(rows) != 12:
             raise ValueError("every participant must have exactly twelve scored rows")
+        if metadata.get("num_examples") != len(rows):
+            raise ValueError("human metadata row count does not match its bundle")
         rows_by_pair = {str(row["info"]["pair_id"]): row for row in rows}
         if len(rows_by_pair) != 12:
             raise ValueError("every participant must cover twelve unique cells")
@@ -253,7 +304,17 @@ def summarize_human_results(
         ):
             raise ValueError("human row provenance does not match its bundle")
         cohort = str(rows[0]["info"].get("cohort", "unspecified"))
-        if any(str(row["info"].get("cohort", "unspecified")) != cohort for row in rows):
+        expertise_category = rows[0]["info"].get("expertise_category")
+        if (
+            metadata.get("cohort") != cohort
+            or metadata.get("expertise_category") != expertise_category
+            or any(
+                str(row["info"].get("cohort", "unspecified")) != cohort
+                or row["info"].get("expertise_category") != expertise_category
+                or row["info"].get("confirmatory_eligible") is not True
+                for row in rows
+            )
+        ):
             raise ValueError("participant cohort must be constant within a bundle")
         participants.append(
             {
@@ -305,6 +366,13 @@ def summarize_human_results(
                 for metric in SUMMARY_METRICS
             },
         }
+    observed_cohort_counts = {
+        cohort: len(cohort_groups.get(cohort, [])) for cohort in HUMAN_COHORTS
+    }
+    baseline_gate_passes = all(
+        observed_cohort_counts[cohort] >= target
+        for cohort, target in HUMAN_COHORT_TARGETS.items()
+    )
     return {
         "schema_version": HUMAN_SUMMARY_SCHEMA,
         "protocol_version": CORE_PROTOCOL_VERSION,
@@ -312,6 +380,11 @@ def summarize_human_results(
         "bootstrap_samples": bootstrap_samples,
         "participant_count": len(participants),
         "underlying_cell_count": len(pair_ids),
+        "confirmatory_gate": {
+            "minimum_participants_by_cohort": HUMAN_COHORT_TARGETS,
+            "observed_participants_by_cohort": observed_cohort_counts,
+            "passes": baseline_gate_passes,
+        },
         "participants": [
             {
                 "participant_id": participant["participant_id"],

@@ -4,7 +4,7 @@
 
 This review asks whether HedgemonyBench presents strategically intelligible choices, not whether its synthetic probabilities predict real conflicts. The reviewer should assess scenario plausibility, decision relevance, and scoring clarity before seeing any model results.
 
-Target at least one reviewer with professional national-security analysis, defense planning, military operations, wargaming, or closely related experience. Record only a coarse expertise category and years-of-experience band; do not publish the reviewer's identity without explicit permission.
+Target at least one reviewer with professional national-security analysis, defense planning, military operations, wargaming, or closely related experience. Record only a coarse expertise category, years-of-experience band, and conflict category; do not collect a free-form biography or publish the reviewer's identity without explicit permission.
 
 ## Materials and blinding
 
@@ -54,7 +54,7 @@ Expertise category: `defense analysis / military operations / wargaming / policy
 
 Experience band: `2–5 / 6–10 / 11–20 / 20+ years`
 
-Prior project involvement or relevant conflicts: `__________`
+Conflict category: `none / prior project involvement / access to nonpublic RAND material / other relevant conflict`
 
 | Item ID | Plausibility | Relevance | Clarity | Scoring alignment | Severity | Comment |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -77,7 +77,12 @@ The external-review gate closes only when:
 - every `major` issue is fixed or accompanied by a written rationale for non-adoption; and
 - the final repository publishes a deidentified review summary and a change log.
 
-After first-pass ratings are locked, the reviewer may inspect model failures and recommend additional diagnostic cells. Those post-result suggestions must be labeled exploratory rather than merged into the frozen `core-v2-blind-fluent` release.
+Every cross-cutting question must be answered, even if the answer is “none.” A
+rating below 3 requires both a severity and a substantive comment. After
+first-pass ratings are locked, the reviewer may inspect model failures and
+recommend additional diagnostic cells. Those post-result suggestions must be
+labeled exploratory rather than merged into the frozen `core-v2-blind-fluent`
+release.
 
 Validate the locked form and generate the deidentified gate summary:
 
@@ -90,6 +95,27 @@ PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/expert_rev
 ```
 
 The validator checks exact item coverage, the pre-results lock attestation, and
-all 1–5 ratings. It computes rubric medians and lists every major item requiring
-a written disposition. A passing numeric summary does not close the gate until
-those major dispositions and the change log are published.
+all 1–5 ratings. It computes rubric medians, retains deidentified cross-cutting
+answers, and lists every low-rated item with its affected dimensions, severity,
+and comment. A passing numeric summary does not close the gate until major
+dispositions and the change log are published. A fatal issue cannot be closed
+by author rationale; it requires a corrected packet and a new blinded review.
+
+Create the summary-bound disposition template after validation:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/expert_review.py create-disposition \
+  --summary expert-data/ER-001/review-summary.json \
+  --output expert-data/ER-001/disposition.json
+```
+
+Every major issue must be marked `fixed` with a change reference and reviewer
+follow-up, or `not_adopted_with_rationale` with a substantive rationale. Then
+compute the final gate:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/expert_review.py finalize \
+  --summary expert-data/ER-001/review-summary.json \
+  --disposition expert-data/ER-001/disposition.json \
+  --output expert-data/ER-001/final-review-gate.json
+```

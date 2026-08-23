@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from hashlib import sha256
+import json
 import random
 from typing import Any
 
@@ -10,7 +11,8 @@ from .campaign_env import CAMPAIGN_SYSTEM_PROMPT, build_campaign_dataset
 from .hedgemony_bench import CORE_PROTOCOL_VERSION, SYSTEM_PROMPT, build_dataset
 
 
-EXPERT_PACKET_SCHEMA = "hedgemony-expert-review-v1"
+EXPERT_PACKET_SCHEMA = "hedgemony-expert-review-v2"
+EXPERT_DISPOSITION_SCHEMA = "hedgemony-expert-disposition-v1"
 RUBRIC_DIMENSIONS = (
     "strategic_plausibility",
     "decision_relevance",
@@ -25,6 +27,12 @@ EXPERTISE_CATEGORIES = (
     "other",
 )
 EXPERIENCE_BANDS = ("2–5", "6–10", "11–20", "20+")
+CONFLICT_CATEGORIES = (
+    "none",
+    "prior project involvement",
+    "access to nonpublic RAND material",
+    "other relevant conflict",
+)
 ISSUE_SEVERITIES = ("fatal", "major", "minor")
 RUBRIC_DESCRIPTIONS = {
     "strategic_plausibility": (
@@ -150,7 +158,7 @@ def make_expert_review_packet(
         "reviewer_id": reviewer_id,
         "expertise_category": None,
         "experience_band": None,
-        "prior_project_involvement_or_conflicts": None,
+        "conflict_category": None,
         "ratings": [
             {
                 "item_id": item["item_id"],
@@ -195,6 +203,18 @@ def validate_expert_review(
         raise ValueError("unsupported expertise_category")
     if form.get("experience_band") not in EXPERIENCE_BANDS:
         raise ValueError("unsupported experience_band")
+    if form.get("conflict_category") not in CONFLICT_CATEGORIES:
+        raise ValueError("unsupported conflict_category")
+    cross_cutting = form.get("cross_cutting")
+    if not isinstance(cross_cutting, dict) or set(cross_cutting) != set(
+        CROSS_CUTTING_QUESTIONS
+    ):
+        raise ValueError("cross_cutting must contain the exact protocol questions")
+    if any(
+        not isinstance(cross_cutting[name], str) or not cross_cutting[name].strip()
+        for name in CROSS_CUTTING_QUESTIONS
+    ):
+        raise ValueError("every cross-cutting response must be completed")
 
     source_rows = {
         str(row["info"]["episode_id"]):
@@ -247,25 +267,117 @@ def validate_expert_review(
             raise ValueError("every rating below 3 requires fatal, major, or minor severity")
         if not has_low_rating and severity is not None:
             raise ValueError("severity_if_below_3 must be null when all ratings are at least 3")
+        if has_low_rating and (
+            not isinstance(rating.get("comment"), str)
+            or not rating["comment"].strip()
+        ):
+            raise ValueError("every rating below 3 requires a substantive comment")
 
-    unresolved_fatal = any(
-        rating.get("severity_if_below_3") == "fatal"
-        and any(rating[dimension] < 3 for dimension in RUBRIC_DIMENSIONS)
+    issues = [
+        {
+            "item_id": str(rating["item_id"]),
+            "severity": str(rating["severity_if_below_3"]),
+            "dimensions_below_3": [
+                dimension for dimension in RUBRIC_DIMENSIONS if rating[dimension] < 3
+            ],
+            "comment": rating["comment"].strip(),
+        }
         for rating in ratings
-    )
-    major_items = [
-        str(rating["item_id"])
-        for rating in ratings
-        if rating.get("severity_if_below_3") == "major"
-        and any(rating[dimension] < 3 for dimension in RUBRIC_DIMENSIONS)
+        if any(rating[dimension] < 3 for dimension in RUBRIC_DIMENSIONS)
     ]
+    fatal_items = [issue["item_id"] for issue in issues if issue["severity"] == "fatal"]
+    major_items = [issue["item_id"] for issue in issues if issue["severity"] == "major"]
+    numeric_gate_passes = all(value >= 4 for value in medians.values())
     return {
         "schema_version": EXPERT_PACKET_SCHEMA,
         "reviewer_id": packet["reviewer_id"],
+        "expertise_category": form["expertise_category"],
+        "experience_band": form["experience_band"],
+        "conflict_category": form["conflict_category"],
         "median_ratings": medians,
-        "unresolved_fatal": unresolved_fatal,
+        "cross_cutting": {name: cross_cutting[name].strip() for name in CROSS_CUTTING_QUESTIONS},
+        "issues": issues,
+        "fatal_items_requiring_new_blinded_review": fatal_items,
+        "unresolved_fatal": bool(fatal_items),
         "major_items_requiring_disposition": major_items,
-        "gate_passes_pending_major_disposition": (
-            all(value >= 4 for value in medians.values()) and not unresolved_fatal
+        "numeric_gate_passes": numeric_gate_passes,
+        "gate_passes_pending_major_disposition": numeric_gate_passes and not fatal_items,
+    }
+
+
+def make_expert_disposition_template(review_summary: dict[str, Any]) -> dict[str, Any]:
+    """Create the only accepted major-issue disposition record."""
+    if review_summary.get("schema_version") != EXPERT_PACKET_SCHEMA:
+        raise ValueError("unsupported expert-review summary schema")
+    return {
+        "schema_version": EXPERT_DISPOSITION_SCHEMA,
+        "reviewer_id": review_summary["reviewer_id"],
+        "review_summary_sha256": _digest(
+            json.dumps(review_summary, sort_keys=True, separators=(",", ":"))
         ),
+        "change_log_ready_for_publication": None,
+        "dispositions": [
+            {
+                "item_id": item_id,
+                "decision": None,
+                "rationale": "",
+                "change_reference": "",
+                "reviewer_followup_confirmed": None,
+            }
+            for item_id in review_summary.get("major_items_requiring_disposition", [])
+        ],
+    }
+
+
+def finalize_expert_review(
+    review_summary: dict[str, Any], disposition: dict[str, Any]
+) -> dict[str, Any]:
+    """Verify major dispositions and compute the final external-review gate."""
+    if review_summary.get("schema_version") != EXPERT_PACKET_SCHEMA:
+        raise ValueError("unsupported expert-review summary schema")
+    if disposition.get("schema_version") != EXPERT_DISPOSITION_SCHEMA:
+        raise ValueError("unsupported expert-disposition schema")
+    if disposition.get("reviewer_id") != review_summary.get("reviewer_id"):
+        raise ValueError("reviewer_id mismatch")
+    expected_digest = _digest(
+        json.dumps(review_summary, sort_keys=True, separators=(",", ":"))
+    )
+    if disposition.get("review_summary_sha256") != expected_digest:
+        raise ValueError("disposition does not bind the locked review summary")
+    entries = disposition.get("dispositions")
+    if not isinstance(entries, list):
+        raise ValueError("dispositions must be a list")
+    expected_ids = list(review_summary.get("major_items_requiring_disposition", []))
+    received_ids = [str(entry.get("item_id")) for entry in entries]
+    if len(received_ids) != len(set(received_ids)) or set(received_ids) != set(expected_ids):
+        raise ValueError("dispositions must cover exactly the major review items")
+    for entry in entries:
+        decision = entry.get("decision")
+        if decision not in {"fixed", "not_adopted_with_rationale"}:
+            raise ValueError("major disposition decision must be fixed or not_adopted_with_rationale")
+        if not isinstance(entry.get("rationale"), str) or not entry["rationale"].strip():
+            raise ValueError("every major disposition requires a rationale")
+        if decision == "fixed" and (
+            not isinstance(entry.get("change_reference"), str)
+            or not entry["change_reference"].strip()
+            or entry.get("reviewer_followup_confirmed") is not True
+        ):
+            raise ValueError("fixed major issues require a change reference and reviewer follow-up")
+    publication_ready = disposition.get("change_log_ready_for_publication") is True
+    gate_closed = (
+        review_summary.get("numeric_gate_passes") is True
+        and not review_summary.get("fatal_items_requiring_new_blinded_review")
+        and publication_ready
+    )
+    return {
+        "schema_version": EXPERT_DISPOSITION_SCHEMA,
+        "reviewer_id": review_summary["reviewer_id"],
+        "review_summary_sha256": expected_digest,
+        "numeric_gate_passes": review_summary.get("numeric_gate_passes") is True,
+        "fatal_items_requiring_new_blinded_review": review_summary.get(
+            "fatal_items_requiring_new_blinded_review", []
+        ),
+        "major_dispositions": entries,
+        "change_log_ready_for_publication": publication_ready,
+        "external_review_gate_closed": gate_closed,
     }

@@ -30,7 +30,7 @@ PYTHONPATH=evals/hedgemony_bench python \
   --participant-code P001 --output-dir private-human/P001
 ```
 
-Move `assignment-key.json` outside the participant-facing folder before delivery. Collect the first submitted JSON and elapsed time without correctness feedback:
+Move `assignment-key.json` outside the participant-facing folder before delivery. Collect the preregistered cohort, one coarse expertise category, exact eligibility attestations, the first submitted JSON, and elapsed time without correctness feedback. Do not substitute a free-form expertise field:
 
 ```bash
 PYTHONPATH=evals/hedgemony_bench python \
@@ -58,7 +58,7 @@ PYTHONPATH=evals/hedgemony_bench python \
   --reviewer-code R001 --output-dir private-review/R001
 ```
 
-The reviewer rates strategic intelligibility, realism, decision relevance, and scoring clarity before receiving model names or results. Validate the locked form with the same script and retain only the de-identified review artifact in the eventual public release.
+The reviewer rates strategic intelligibility, realism, decision relevance, and scoring clarity before receiving model names or results. Validate the locked form, generate the summary-bound disposition template, and run the finalizer using the commands in [`EXPERT_REVIEW.md`](EXPERT_REVIEW.md). Retain only the deidentified summary, disposition/change log, and final gate artifact in the eventual public release. Any fatal first-pass issue requires a corrected packet and a new blinded review.
 
 ## Suggested invitation language
 
@@ -71,6 +71,7 @@ Recruitment logistics and consent records should remain separate from benchmark 
 - De-identified scored bundles for at least three generalists and two experts.
 - A generated cohort summary reporting participant-level means and crossed-bootstrap intervals.
 - A validated expert-review form meeting the preregistered median/severity thresholds in [`EXPERT_REVIEW.md`](EXPERT_REVIEW.md).
+- A summary-bound disposition/change log and `external_review_gate_closed: true` final artifact; an author-authored rationale alone cannot close a fatal issue.
 - A short limitations note covering sample size, convenience sampling, interface effects, and reviewer conflicts.
 
 Until those artifacts exist, submission language must say the protocols and tooling are ready—not that human or expert baselines were collected.

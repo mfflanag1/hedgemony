@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The human baseline tests whether benchmark difficulty reflects strategic reasoning rather than model-interface friction. It is not a survey of real conflict likelihood and should not collect names, employers, contact details, or other identifying information.
+The human baseline tests whether benchmark difficulty reflects strategic reasoning rather than model-interface friction. It is not a survey of real conflict likelihood and must not collect names, employers, contact details, free-form biographies, classified material, employer-confidential material, or other identifying information.
 
 Each participant receives one rendering of every underlying controlled cell: twelve decisions total. Assignment is deterministic from an arbitrary participant code, balanced across the four experimental conditions, and shuffled. No participant sees two renderings of the same mechanics, preventing memory from contaminating the named/anonymized or neutral/salience comparison.
 
@@ -29,7 +29,13 @@ PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/human_base
   --output human-data/HB-001/completed-responses.json
 ```
 
-The collector records the first submitted JSON and elapsed decision time. It gives no correctness or legality feedback between cases. Score it with the same deterministic grader used for models:
+Before the first item, the collector records only the preregistered cohort, one
+coarse expertise category, and four boolean eligibility attestations: adult and
+voluntary participation, no prior rendering or answer-key exposure, no personal
+or confidential information, and first-submission-only collection. It does not
+accept free-form expertise text. The collector records the first submitted JSON
+and elapsed decision time. It gives no correctness or legality feedback between
+cases. Score it with the same deterministic grader used for models:
 
 ```bash
 PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/human_baseline.py score \
@@ -50,8 +56,8 @@ PYTHONPATH=evals/hedgemony_bench python evals/hedgemony_bench/scripts/human_base
   --output-dir human-data/summary
 ```
 
-Report generalists, domain experts, and the pooled cohort separately. The summarizer gives every participant equal weight and uses a crossed bootstrap over participants and the twelve underlying cells. It does not analyze sixty human rows as sixty independent strategic problems. With only three generalists and two experts, intervals will appropriately remain wide; participant-level means must accompany every cohort aggregate.
+Report generalists, domain experts, and the pooled cohort separately. The summarizer gives every participant equal weight and uses a crossed bootstrap over participants and the twelve underlying cells. It does not analyze sixty human rows as sixty independent strategic problems. With only three generalists and two experts, intervals will appropriately remain wide; participant-level means must accompany every cohort aggregate. The summary carries a machine-readable confirmatory gate that remains open until at least three eligible generalists and two eligible domain experts are present. Ineligible participants remain scoreable audit data but are rejected from the confirmatory summary.
 
 ## Exclusion rules
 
-Preregister exclusions before viewing scores: wrong protocol version, incomplete or duplicated episode coverage, prior exposure to another rendering of the assigned cells, or disclosure of answer keys. Format and budget mistakes are outcomes, not exclusion criteria.
+Preregister exclusions before viewing scores: wrong protocol version, incomplete or duplicated episode coverage, prior exposure to another rendering of the assigned cells, disclosure of answer keys, nonvoluntary or minor participation, or a response bundle that may contain personal/confidential information. These are recorded from protocol checks and pre-task attestations rather than inferred from performance. Format and budget mistakes are outcomes, not exclusion criteria.

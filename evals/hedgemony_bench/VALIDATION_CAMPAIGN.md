@@ -138,8 +138,9 @@ generation and validation scripts. Close the gates only after:
 - at least five humans, including two domain experts, complete the packet;
 - the crossed participant × cell bootstrap is published with participant-level
   means;
-- a practitioner locks pre-result ratings, every fatal issue is resolved, and
-  every major issue has a public disposition; and
+- a practitioner locks pre-result ratings, every fatal issue triggers a corrected
+  packet and new blinded review, every major issue has a summary-bound public
+  disposition, and the finalizer reports `external_review_gate_closed: true`; and
 - only deidentified summaries are committed.
 
 Contacting participants or reviewers requires separate user approval.

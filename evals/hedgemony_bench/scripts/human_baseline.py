@@ -8,6 +8,8 @@ from pathlib import Path
 import time
 
 from hedgemony_bench.human_baseline import (
+    HUMAN_COHORTS,
+    HUMAN_EXPERTISE_CATEGORIES,
     make_human_packet,
     response_template,
     score_human_responses,
@@ -24,6 +26,27 @@ def _write(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
+def _select(prompt: str, choices: tuple[str, ...]) -> str:
+    print(prompt)
+    for index, choice in enumerate(choices, start=1):
+        print(f"  {index}. {choice}")
+    while True:
+        raw = input("> ").strip()
+        if raw.isdigit() and 1 <= int(raw) <= len(choices):
+            return choices[int(raw) - 1]
+        print(f"Enter a number from 1 to {len(choices)}.")
+
+
+def _yes_no(prompt: str) -> bool:
+    while True:
+        raw = input(f"{prompt} [yes/no]: ").strip().lower()
+        if raw in {"yes", "y"}:
+            return True
+        if raw in {"no", "n"}:
+            return False
+        print("Enter yes or no.")
+
+
 def create_packet(args: argparse.Namespace) -> None:
     packet, key = make_human_packet(args.participant_code)
     output_dir = Path(args.output_dir)
@@ -37,8 +60,23 @@ def collect_responses(args: argparse.Namespace) -> None:
     packet = _read(args.packet)
     print(packet["instructions"])
     print("\nThis is a synthetic decision exercise, not a forecast of real conflict.")
-    cohort = input("Cohort [generalist/domain-expert]: ").strip() or "generalist"
-    expertise = input("Brief self-reported expertise (or none): ").strip() or "none"
+    print("Do not enter names, employers, contact details, classified material, or other personal information.")
+    cohort = _select("Select the preregistered cohort:", HUMAN_COHORTS)
+    expertise_category = _select(
+        "Select one coarse expertise category:", HUMAN_EXPERTISE_CATEGORIES
+    )
+    attestations = {
+        "adult_and_voluntary": _yes_no(
+            "Are you an adult participating voluntarily and free to stop?"
+        ),
+        "no_prior_rendering_or_answer_key_exposure": _yes_no(
+            "Before this packet, had you avoided other renderings and answer keys for these decisions?"
+        ),
+        "no_personal_or_confidential_information": _yes_no(
+            "Will your responses contain no personal, employer-confidential, classified, or controlled information?"
+        ),
+        "first_submission_only": True,
+    }
     collected = []
     for index, item in enumerate(packet["items"], start=1):
         print(f"\n--- Decision {index} of {len(packet['items'])} ---\n")
@@ -63,7 +101,8 @@ def collect_responses(args: argparse.Namespace) -> None:
         "protocol_version": packet["protocol_version"],
         "participant_id": packet["participant_id"],
         "cohort": cohort,
-        "self_reported_expertise": expertise,
+        "expertise_category": expertise_category,
+        "confirmatory_attestations": attestations,
         "responses": collected,
     }
     _write(Path(args.output), responses)
@@ -103,6 +142,7 @@ def summarize_packets(args: argparse.Namespace) -> None:
         "# HedgemonyBench human baseline",
         "",
         f"Participants: {summary['participant_count']}; underlying cells per participant: {summary['underlying_cell_count']}.",
+        f"Confirmatory 3-generalist/2-domain-expert gate: {'PASSED' if summary['confirmatory_gate']['passes'] else 'OPEN'}.",
         "",
         "Intervals use a crossed bootstrap over participants and underlying decision cells. Renderings are not treated as independent strategic problems.",
         "",
