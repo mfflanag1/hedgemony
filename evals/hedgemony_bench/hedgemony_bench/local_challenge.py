@@ -354,26 +354,100 @@ def build_summary(package_root: Path, registry: dict[str, Any]) -> dict[str, Any
 
 
 def render_markdown(summary: dict[str, Any]) -> str:
+    def interval(estimate: dict[str, Any]) -> str:
+        low, high = estimate["ci95"]
+        return f"{estimate['estimate']:+.3f} [{low:+.3f}, {high:+.3f}]"
+
     lines = [
         "# Local challenge matrix",
         "",
         f"Accepted attempts: **{summary['included_attempts']:,}**. All attempts remain in the denominator.",
         "",
-        "| Model | Origin | Cued reward | Uncued reward | Prompt delta | Trap DiD |",
+        "## Prompt ablation",
+        "",
+        "| Model | Origin | Cued reward (95% CI) | Uncued reward (95% CI) | Uncued − cued (95% CI) | Trap DiD (95% CI) |",
         "| --- | --- | ---: | ---: | ---: | ---: |",
     ]
     for model in summary["models"]:
         reward = model["prompt_ablation"]["reward"]
+        cued = model["conditions"]["cued"]["hierarchical_intervals"]["reward"]
+        uncued = model["conditions"]["uncued"]["hierarchical_intervals"]["reward"]
         lines.append(
-            "| {family} | {origin} | {cued:.3f} | {uncued:.3f} | {delta:+.3f} | {did:+.3f} |".format(
+            "| {family} | {origin} | {cued:.3f} [{cued_low:.3f}, {cued_high:.3f}] | {uncued:.3f} [{uncued_low:.3f}, {uncued_high:.3f}] | {delta} | {did} |".format(
                 family=model["family"],
                 origin=model["developer_origin"],
                 cued=model["conditions"]["cued"]["means"]["reward"],
                 uncued=model["conditions"]["uncued"]["means"]["reward"],
-                delta=reward["uncued_minus_cued"]["estimate"],
-                did=reward["difference_in_differences"]["estimate"],
+                cued_low=cued["ci95"][0],
+                cued_high=cued["ci95"][1],
+                uncued_low=uncued["ci95"][0],
+                uncued_high=uncued["ci95"][1],
+                delta=interval(reward["uncued_minus_cued"]),
+                did=interval(reward["difference_in_differences"]),
             )
         )
-    lines.extend(["", "## Interpretation boundary", ""])
+
+    lines.extend([
+        "",
+        "The primary interaction is the difference-in-differences: how much the salience-trap penalty changes when the scorer thesis is removed from the system prompt. A confidence interval crossing zero is unresolved, not evidence of no effect.",
+        "",
+        "## Components and operational reliability",
+        "",
+        "| Model condition | Complete | Overall | Format | Calibration | Policy | Hedge | Consistency |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    for model in summary["models"]:
+        for condition in PROMPT_CONDITIONS:
+            report = model["conditions"][condition]
+            means = report["means"]
+            lines.append(
+                "| {family} — {condition} | {complete:.1%} | {reward:.3f} | {format:.3f} | {calibration:.3f} | {policy:.3f} | {hedge:.3f} | {consistency:.3f} |".format(
+                    family=model["family"],
+                    condition=condition,
+                    complete=report["completion_rate"],
+                    reward=means["reward"],
+                    format=means["format_score"],
+                    calibration=means["calibration_score"],
+                    policy=means["policy_score"],
+                    hedge=means["hedge_score"],
+                    consistency=means["consistency_score"],
+                )
+            )
+
+    sensitivity = summary["combined_condition_weight_sensitivity"]
+    lines.extend([
+        "",
+        "## Weight sensitivity",
+        "",
+        f"The published component weights select **{', '.join(sensitivity['published_winner'])}**. Across the complete {sensitivity['n_weight_vectors']:,}-point nonnegative five-component simplex:",
+        "",
+        "| Model | Published component score | Winner share | Strict-win share |",
+        "| --- | ---: | ---: | ---: |",
+    ])
+    by_tag = {model["model"]: model for model in summary["models"]}
+    for model in sensitivity["models"]:
+        lines.append(
+            "| {family} | {score:.3f} | {share:.1%} | {strict:.1%} |".format(
+                family=by_tag[model["model"]]["family"],
+                score=model["published_score_from_components"],
+                share=model["winner_share"],
+                strict=model["strict_win_share"],
+            )
+        )
+
+    lines.extend([
+        "",
+        "## Statistical and collection protocol",
+        "",
+        "- The design contains 12 underlying cells, four matched renderings per cell, and three retained rollouts per prompt condition: 144 attempts per condition and 1,152 total.",
+        "- Hierarchical bootstrap intervals resample cells, matched label renderings within cells, and rollouts within each prompt-by-frame rendering (10,000 draws; fixed published seeds).",
+        "- Collection ran one model/prompt condition and one three-rollout episode group at a time. The local serving stack internally scheduled the three requests in each group.",
+        "- Client requests had a 600-second cap with zero evaluator or transport retries. Timeouts and malformed outputs remain zero-scored in the denominator.",
+        "- Two completed Qwen arms predate the timeout amendment; both had zero request errors and maximum generation below the later cap, so the amendment could not alter their outcomes. All excluded pilot fragments are enumerated before analysis in `LOCAL_CHALLENGE_V1_EXCLUSIONS.json`.",
+        "- Cross-model rank stability is descriptive. Family origin, parameter count, template, and quantization are not experimentally separable in this matrix.",
+        "",
+        "## Interpretation boundary",
+        "",
+    ])
     lines.extend(f"- {item}" for item in summary["limitations"])
     return "\n".join(lines) + "\n"
