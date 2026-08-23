@@ -2,8 +2,8 @@
 
 **Project:** HedgemonyBench — Can Frontier Models Hedge?
 **Repository package:** `evals/hedgemony_bench` inside the local Hedgemony project
-**Status date:** August 21, 2026
-**Current status:** contest protocol package implemented and verified; public URLs and submitter fields remain open, while external evidence gates limit publication-grade capability claims
+**Status date:** August 23, 2026
+**Current status:** contest protocol, audited Terra/Luna pilot, and 1,152-attempt four-family local challenge implemented; public URLs, human/practitioner validation, hosted breadth, naming review, and submitter fields remain open
 
 ## Executive summary
 
@@ -18,11 +18,11 @@ The benchmark asks a harder question than whether a model can write a plausible 
 
 The controlled core contains twelve underlying strategic decisions rendered four ways—named or anonymized, crossed with neutral or vividly misleading rhetoric—for 48 served episodes. A second layer contains twenty five-turn campaigns, each served as a named/anonymized twin, for 40 rollouts and 200 sequential decisions per model condition. Across both layers, the frozen suite contains 112 unique underlying decisions and 248 served decisions per complete model evaluation.
 
-The current evidence bundle contains 976 included raw result rows selected by four tested registries, 394 quarantined rows, four documented zero-row serving failures, and five deterministically regenerated analysis reports. The protocol and answer-key manifest root is `2e0e8780fe8b7f3d765681611db2d0d9cc914fdd8596ce5aea2faa4d802522a2`.
+The current evidence bundle contains 2,128 included public raw result rows selected by five tested registries, 394 previously quarantined rows, a separate 153-row local-challenge exclusion ledger, four documented zero-row serving failures, and six deterministically regenerated analysis reports. The protocol and answer-key manifest root is `2e0e8780fe8b7f3d765681611db2d0d9cc914fdd8596ce5aea2faa4d802522a2`.
 
 The central empirical finding is a belief–execution gap. Models often estimate the synthetic probabilities well and sometimes choose an admissible strategic portfolio, yet fail exact resource accounting or otherwise submit a plan that cannot legally reach the simulated state. In the matched five-turn screen, only 31 of 600 turns—5.2%—applied any active policy. The highest aggregate-scoring model mostly remained legally inactive. A separately preregistered Qwen3 4B extension reproduced the intention–execution gap in a Chinese-developed family while also achieving the strongest observed strategic outcome; because its elicitation differed, it is reported separately and never used to make a cross-track ranking claim.
 
-The project now includes the environment, deterministic generators and graders, campaign engine, statistical analysis, raw-run provenance, release audit, human-baseline and expert-review tooling, contest-ready copy, a polished interactive microsite route, and an audited 384-row Terra/Luna held-out pilot. It has not yet collected real human or external-expert evidence, run the broader current frontier-provider matrix, published the benchmark directory, deployed the microsite, obtained RAND naming/IP review, or submitted either contest entry.
+The project now includes the environment, deterministic generators and graders, campaign engine, statistical analysis, raw-run provenance, release audit, human-baseline and expert-review tooling, contest-ready copy, a polished interactive microsite route, an audited 384-row Terra/Luna held-out pilot, and a completed matched local prompt ablation across two Chinese-developed and two U.S.-developed families. It has not yet collected real human or external-expert evidence, run the broader current frontier-provider matrix or hosted reasoning × output-budget factorial, published the benchmark directory, deployed the microsite, obtained RAND naming/IP review, or submitted either contest entry.
 
 ## 1. Origin and intended use
 
@@ -355,6 +355,30 @@ Failures were preserved as evidence rather than hidden:
 
 Four zero-row serving attempts appear in [SERVING_FAILURES.json](outputs/SERVING_FAILURES.json). They receive no score and cannot enter an analysis registry. The one-row DeepSeek native run is quarantined in the family registry. These are operational elicitation findings, not capability rankings.
 
+### 6.7 Four-family local prompt ablation
+
+The public anti-heuristic challenge was frozen before collection and then run
+under eight serial model/prompt conditions: Alibaba Qwen and DeepSeek from
+Chinese developers, plus Google Gemma and Meta Llama from U.S. developers. Each
+condition contains 144 attempts, yielding 1,152 accepted rows. Three repeats per
+rendering support a hierarchical bootstrap over cells, label renderings, and
+rollouts.
+
+| Family | Cued | Uncued | Uncued − cued, 95% CI | Trap DiD, 95% CI |
+| --- | ---: | ---: | ---: | ---: |
+| DeepSeek | 0.000 | 0.000 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
+| Google Gemma | 0.408 | 0.262 | −0.146 [−0.239, −0.062] | −0.082 [−0.178, −0.002] |
+| Meta Llama | 0.531 | 0.506 | −0.025 [−0.061, +0.007] | +0.024 [−0.016, +0.072] |
+| Alibaba Qwen | 0.594 | 0.558 | −0.036 [−0.125, +0.035] | +0.046 [−0.013, +0.119] |
+
+Only Gemma resolved both the overall cue effect and the preregistered salience
+interaction. DeepSeek completed 284/288 requests but never returned scoreable
+JSON. Qwen and Llama intervals crossed zero. Exact digests and collection roots
+are in [LOCAL_CHALLENGE_RUN_REGISTRY.json](outputs/LOCAL_CHALLENGE_RUN_REGISTRY.json);
+all stopped or concurrent pilot fragments are locked in
+[LOCAL_CHALLENGE_V1_EXCLUSIONS.json](LOCAL_CHALLENGE_V1_EXCLUSIONS.json). These
+are local mechanism probes, not regional or frontier rankings.
+
 ## 7. Principal findings
 
 ### 7.1 Belief quality is not decision quality
@@ -399,12 +423,13 @@ The Qwen campaign extension shows the intention–execution gap in a Chinese-dev
 
 ### 8.2 Run registries
 
-Four versioned registries are the authoritative inclusion lists:
+Five versioned registries are the authoritative inclusion lists:
 
 - [RUN_REGISTRY.json](outputs/RUN_REGISTRY.json) — operational controlled-core runs;
 - [RELIABILITY_RUN_REGISTRY.json](outputs/RELIABILITY_RUN_REGISTRY.json) — five-repeat Qwen runs;
 - [FAMILY_RUN_REGISTRY.json](outputs/FAMILY_RUN_REGISTRY.json) — matched local-family and bounded-operation runs; and
-- [CAMPAIGN_RUN_REGISTRY.json](outputs/CAMPAIGN_RUN_REGISTRY.json) — matched campaign and Chinese extension runs.
+- [CAMPAIGN_RUN_REGISTRY.json](outputs/CAMPAIGN_RUN_REGISTRY.json) — matched campaign and Chinese extension runs; and
+- [LOCAL_CHALLENGE_RUN_REGISTRY.json](outputs/LOCAL_CHALLENGE_RUN_REGISTRY.json) — accepted four-family cued/uncued challenge runs.
 
 Each included run records protocol, expected row count, elicitation envelope, result directory, model identity, and exact artifact hashes. Tests bind those records back to raw metadata and result files.
 
@@ -414,10 +439,10 @@ Each included run records protocol, expected row count, elicitation envelope, re
 
 | Evidence class | Count |
 | --- | ---: |
-| Included raw rows | 976 |
+| Included raw rows | 2,128 |
 | Excluded/quarantined raw rows | 394 |
-| Registries | 4 |
-| Bundled reports rebuilt byte for byte | 5 |
+| Registries | 5 |
+| Bundled reports rebuilt byte for byte | 6 |
 | Private held-out rows audited and rescored | 384 |
 | Zero-row serving failures verified | 4 |
 
@@ -427,7 +452,7 @@ The release audit regenerates the manifest, verifies every included file digest 
 
 At the current checkpoint:
 
-- all **60 Python tests pass**;
+- all **103 Python tests pass**;
 - `PROTOCOL_MANIFEST.json --check` passes;
 - `RELEASE_AUDIT.json --check` passes;
 - the Next.js production build passes;
@@ -552,13 +577,14 @@ npm run build
 - [x] Complete a matched three-family native-chat screen.
 - [x] Complete 120 matched native-chat campaigns and 600 decisions.
 - [x] Preregister, run, and separately analyze a 40-campaign Chinese-family extension.
+- [x] Complete and audit a 1,152-attempt cued/uncued challenge across two Chinese-developed and two U.S.-developed local families.
 - [x] Build blinded human-baseline packet, collection, scoring, and summary tooling.
 - [x] Build outcome-blinded expert-review packet and validation tooling.
 - [x] Create local model runner definitions and document exact hashes and terminal failures.
-- [x] Produce five generated analysis reports and a reviewer evidence path.
+- [x] Produce six generated analysis reports and a reviewer evidence path.
 - [x] Draft both ChinaTalk contest entries against the live forms and word limits.
 - [x] Build and visually verify the interactive `/bench` microsite.
-- [x] Pass all 64 tests, manifest verification, release-audit verification, and the production site build.
+- [x] Pass all 103 tests, manifest verification, release-audit verification, and the production site build.
 
 ## 13. Remaining external-evidence and publication gates
 
@@ -567,6 +593,7 @@ These items are **not complete** and should not be implied otherwise in public c
 - [ ] Run at least six current model families under the final comparison design.
 - [x] Complete and audit the precommitted two-model Terra/Luna held-out pilot.
 - [ ] Complete the broader provider-hosted frontier matrix, including at least two Chinese-developed frontier families and separate native/bounded conditions where supported.
+- [ ] Complete a hosted repeated reasoning × output-budget factorial under a separate frozen paid contract.
 - [ ] Collect five blinded human baselines: at least three generalists and two domain experts.
 - [ ] Obtain and disposition at least one outcome-blinded national-security or wargaming review.
 - [ ] Publish the benchmark directory, raw evidence, analysis, and model metadata to the public repository.

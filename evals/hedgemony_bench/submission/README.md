@@ -6,7 +6,7 @@ This directory is the judge-facing publication bundle for **HedgemonyBench: Can 
 
 1. [Final essay](ESSAY.md) — the publication narrative and decision-maker takeaway.
 2. [Methodology appendix](METHODOLOGY_APPENDIX.md) — task, design, estimands, scoring, integrity controls, and limitations.
-3. [Results figures](figures/README.md) — five disclosure-safe SVGs regenerated from committed aggregate summaries and commitments.
+3. [Results figures](figures/README.md) — six disclosure-safe SVGs regenerated from committed aggregate summaries and commitments.
 4. [Reproducibility instructions](../REPRODUCIBILITY.md) — clean-checkout commands, expected outputs, and paid-run boundary.
 5. [Claims-to-evidence ledger](../CLAIMS_TO_EVIDENCE.md) — every quantitative public claim and its authoritative artifact.
 6. [Paste-ready form fields](../FINAL_SUBMISSION.md) — exact fields requested by the live contest form.
@@ -15,8 +15,8 @@ This directory is the judge-facing publication bundle for **HedgemonyBench: Can 
 
 - The 150-word contest abstract and evaluation title are final-form.
 - The essay and methodology appendix contain no private held-out prompts, answer keys, or traces.
-- All five figures are generated from committed aggregate JSON, not hand-entered values.
-- A fixed 12-cell challenge defeats four preregistered static policies and binds the cued/uncued prompt ablation before collection.
+- All six figures are generated from committed aggregate JSON, not hand-entered values.
+- A fixed 12-cell challenge defeats four preregistered static policies; its completed four-family cued/uncued ablation contains 1,152 retained attempts.
 - Core result packages publish hierarchical intervals and the complete 10,626-point component-weight simplex.
 - The Terra/Luna study contains 384 audited rows, 96 per condition, over 24 underlying held-out cells.
 - Public claims distinguish all-attempt results from selection-conditioned answered-only analysis.
@@ -27,4 +27,4 @@ The contributor name, email, optional LinkedIn, two-sentence bio, work-interest 
 
 ## Publication boundary
 
-This is a concrete evaluation protocol with an audited two-model hosted pilot and broader local engineering evidence. It is not a universal frontier-model leaderboard, a measure of real-world geopolitical wisdom, or evidence that reasoning effort is generally harmful. The package does not reproduce RAND game components and does not imply RAND endorsement.
+This is a concrete evaluation protocol with an audited two-model hosted pilot and a completed four-family local mechanism probe. It is not a universal frontier-model leaderboard, a regional comparison, a measure of real-world geopolitical wisdom, or evidence that reasoning effort is generally harmful. The package does not reproduce RAND game components and does not imply RAND endorsement.

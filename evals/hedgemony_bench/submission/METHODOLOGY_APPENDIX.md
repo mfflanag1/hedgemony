@@ -105,6 +105,18 @@ estimand and clustering rule were frozen before collection. See
 [`CONSTRUCT_VALIDITY_COMMITMENT.json`](../CONSTRUCT_VALIDITY_COMMITMENT.json) and
 [`VALIDATION_CAMPAIGN.md`](../VALIDATION_CAMPAIGN.md).
 
+The completed local matrix contains four exact artifacts × two prompt conditions
+× 48 renderings × three repeats, or 1,152 retained attempts. Hierarchical
+bootstrap intervals resample cells, label renderings within cells, and rollouts
+within prompt-by-frame renderings. Gemma's uncued-minus-cued reward difference
+was −0.146 (95% CI −0.239 to −0.062); its trap difference-in-differences was
+−0.082 (CI −0.178 to −0.002). Qwen and Llama intervals crossed zero. DeepSeek
+produced no scoreable JSON. Exact artifact hashes, contract amendments, accepted
+runs, and excluded fragments are in `LOCAL_CHALLENGE_V1_CONTRACT.json`,
+`outputs/LOCAL_CHALLENGE_RUN_REGISTRY.json`, and
+`LOCAL_CHALLENGE_V1_EXCLUSIONS.json`. Because artifact size, template, and
+developer origin vary together, cross-family contrasts are descriptive only.
+
 ## 8. Hosted Terra/Luna study
 
 ### Frozen factors

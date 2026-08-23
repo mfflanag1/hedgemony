@@ -10,14 +10,23 @@ What to notice: belief, policy, hedge, and exact legality are scored separately.
 
 Read the recorded Gemma, Granite, and Llama traces below the score. Gemma and Llama choose the same admissible hedge but misstate reserve. Granite reconciles its budget but selects a weaker policy. The comparison is the benchmark in miniature.
 
-## 3:30–4:20 — Inspect held-out frontier behavior
+## 3:30–4:05 — Inspect held-out frontier behavior
 
 Open the Terra/Luna held-out report. Terra's high-effort advantage was only
 +0.004 (95% CI −0.003 to +0.011). Luna high effort lost 0.094 versus low effort
 because 12/96 requests exhausted the bounded response without final JSON; on
 jointly answered episodes, its descriptive difference was +0.018.
 
-## 4:20–4:40 — Inspect the replicated mechanism
+## 4:05–4:35 — Inspect the prompt ablation
+
+Open the 1,152-attempt four-family challenge. Gemma fell from 0.408 cued to
+0.262 uncued (Δ −0.146, 95% hierarchical CI −0.239 to −0.062), and its
+preregistered trap interaction was −0.082 (CI −0.178 to −0.002). Qwen and Llama
+effects were unresolved. DeepSeek produced no scoreable JSON. Notice the claim
+boundary: these compact local artifacts probe mechanisms, not regional or
+frontier capability.
+
+## 4:35–4:50 — Inspect the replicated mechanism
 
 Jump to the matched-family and campaign findings:
 
@@ -25,6 +34,6 @@ Jump to the matched-family and campaign findings:
 - across 600 campaign turns, only 31 applied an active policy; and
 - the apparent campaign winner mainly stayed legally inactive, with its rank depending on the chosen legality weight.
 
-## 4:40–5:00 — Verify rather than trust
+## 4:50–5:00 — Verify rather than trust
 
-Open `CLAIMS_TO_EVIDENCE.md`, then run the command in `REPRODUCIBILITY.md`. The public receipt independently recalculates all 976 bundled rows, reproduces the generated reports, and checks the frontier aggregate receipt. Maintainers can additionally re-audit all 384 private held-out rows. Finish with the boundary: this is a two-model held-out pilot, not a universal frontier leaderboard or real-world policy oracle.
+Open `CLAIMS_TO_EVIDENCE.md`, then run the command in `REPRODUCIBILITY.md`. The public receipt independently recalculates all 2,128 bundled rows, reproduces the generated reports, and checks the frontier aggregate receipt. Maintainers can additionally re-audit all 384 private held-out rows. Finish with the boundary: this is a two-model held-out pilot plus local mechanism probes, not a universal frontier leaderboard or real-world policy oracle.

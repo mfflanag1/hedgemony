@@ -17,7 +17,7 @@ PYTHONPATH=evals/hedgemony_bench python \
   --check
 ```
 
-This reconstructs the public task manifest, verifies all bundled raw-file hashes and registry decisions, independently recalculates 976 bundled score rows, reconstructs every generated report, checks the implementation receipt, and verifies internal consistency of the disclosure-safe frontier summary and artifact receipt.
+This reconstructs the public task manifest, verifies all bundled raw-file hashes and registry decisions, independently recalculates 2,128 bundled score rows, reconstructs every generated report—including the 1,152-attempt local challenge—checks the implementation receipt, and verifies internal consistency of the disclosure-safe frontier summary and artifact receipt.
 
 The release audit also requires the recorded privacy scan to rebuild exactly.
 It covers every tracked or publication-candidate file in the benchmark package

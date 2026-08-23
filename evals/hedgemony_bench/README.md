@@ -58,6 +58,21 @@ cued and uncued prompts that differ only in thesis-like warnings, enabling a
 construct-validity test without changing facts or scoring. See
 [CONSTRUCT_VALIDITY.md](CONSTRUCT_VALIDITY.md).
 
+The frozen challenge collection is now complete. Four exact local artifacts—
+Alibaba Qwen 4B and DeepSeek-R1 1.8B from Chinese developers, plus Google Gemma
+4B and Meta Llama 3B from U.S. developers—each received 144 cued and 144 uncued
+attempts across their paired arms (1,152 attempts total). Three repeats were
+retained for every rendering. Gemma showed the only resolved prompt effect:
+uncued reward was 0.146 lower than cued reward (95% hierarchical CI −0.239 to
+−0.062), with a −0.082 salience difference-in-differences (CI −0.178 to
+−0.002). Qwen and Llama prompt intervals crossed zero. DeepSeek returned no
+scoreable JSON in either arm and four of its cued requests hit the frozen
+600-second cap. These compact quantized artifacts are mechanism and operational-
+reliability probes, not frontier estimates or evidence of a regional effect.
+See the generated [local challenge report](results/local-challenge-v1/summary.md),
+[run registry](outputs/LOCAL_CHALLENGE_RUN_REGISTRY.json), and
+[exclusion ledger](LOCAL_CHALLENGE_V1_EXCLUSIONS.json).
+
 ## Contamination-resistant held-out split
 
 Durable comparisons can use keyed `heldout_core` and `heldout_campaign` suites.

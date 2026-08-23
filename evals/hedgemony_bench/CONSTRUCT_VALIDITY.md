@@ -1,6 +1,6 @@
 # Construct-validity and prompt-ablation protocol
 
-Status: **frozen before model or human collection**. The machine-readable commitment is [`CONSTRUCT_VALIDITY_COMMITMENT.json`](CONSTRUCT_VALIDITY_COMMITMENT.json).
+Status: **frozen before collection; four-family local matrix completed and audited**. The task commitment is [`CONSTRUCT_VALIDITY_COMMITMENT.json`](CONSTRUCT_VALIDITY_COMMITMENT.json), the collection contract is [`LOCAL_CHALLENGE_V1_CONTRACT.json`](LOCAL_CHALLENGE_V1_CONTRACT.json), and the generated result is [`results/local-challenge-v1/summary.md`](results/local-challenge-v1/summary.md).
 
 ## What this closes
 
@@ -47,6 +47,35 @@ The primary estimand is the cell-clustered difference-in-differences:
 The primary outcome is all-attempt reward. Answer coverage, calibration, policy, hedge, and exact legality are reported component-first. Model errors and empty responses remain zero-scored in the primary denominator. Component interactions are descriptive; the reward interaction is the only preregistered primary framing claim.
 
 Every repeated rollout, rendering, and prompt condition stays clustered inside its underlying cell. A run contract must separately freeze model IDs, artifact hashes or endpoint revisions, repeats, temperature, output ceilings, retry policy, concurrency, collection window, and maximum spend before collection.
+
+## Completed local challenge result
+
+The accepted matrix contains 1,152 attempts: four model families × two prompt
+conditions × 48 matched renderings × three repeats. Exact artifact digests,
+serving controls, collection order, request cap, and zero-retry policy are bound
+in `LOCAL_CHALLENGE_V1_CONTRACT.json`; every accepted raw artifact is hashed in
+`outputs/LOCAL_CHALLENGE_RUN_REGISTRY.json`. Pilot fragments excluded before
+analysis and one stopped DeepSeek run are enumerated in
+`LOCAL_CHALLENGE_V1_EXCLUSIONS.json` and never enter the result registry.
+
+| Family | Cued reward | Uncued reward | Uncued − cued, 95% CI | Trap DiD, 95% CI |
+| --- | ---: | ---: | ---: | ---: |
+| DeepSeek | 0.000 | 0.000 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
+| Google Gemma | 0.408 | 0.262 | −0.146 [−0.239, −0.062] | −0.082 [−0.178, −0.002] |
+| Meta Llama | 0.531 | 0.506 | −0.025 [−0.061, +0.007] | +0.024 [−0.016, +0.072] |
+| Alibaba Qwen | 0.594 | 0.558 | −0.036 [−0.125, +0.035] | +0.046 [−0.013, +0.119] |
+
+Only Gemma resolves a prompt-cue effect and the preregistered salience
+interaction away from zero. This is evidence that explicitly stating the
+benchmark's strategic lesson can change measured behavior in at least one
+frozen local condition; it is not evidence that cues help every model. DeepSeek
+completed 284/288 requests but produced no scoreable JSON, so its zero result is
+an elicitation/serving failure rather than a strategic rank estimate.
+
+The bootstrap resamples cells, label renderings within cells, and rollouts within
+each prompt-by-frame rendering for 10,000 fixed-seed draws. Qwen and DeepSeek use
+bounded no-think templates while Gemma and Llama use native chat, so developer-
+origin contrasts remain descriptive and unpooled.
 
 ## Rebuild and verify
 

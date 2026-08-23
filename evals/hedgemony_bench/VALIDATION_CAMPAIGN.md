@@ -6,7 +6,7 @@ actions that require money, publication, or contact with other people.
 
 ## Frozen hypotheses
 
-### H1 — instruction cue dependence
+### H1 — instruction cue dependence — completed locally
 
 The public `challenge` suite is evaluated under two prompt conditions:
 
@@ -15,11 +15,17 @@ The public `challenge` suite is evaluated under two prompt conditions:
 - `uncued`: all facts, equations, schema, and budget constraints remain, but
   those thesis-like warnings are removed.
 
-The primary estimand is the within-model, within-cell difference in the
-static-policy gap between uncued and cued prompts. Component outcomes are
+The primary estimand is the within-model, within-cell change in the
+trap-minus-neutral reward contrast between uncued and cued prompts. Component outcomes are
 calibration, policy quality, hedge quality, exact legality, and format. The
 commitment, task hashes, prompt hashes, exclusions, and stopping rules are in
 [`CONSTRUCT_VALIDITY_COMMITMENT.json`](CONSTRUCT_VALIDITY_COMMITMENT.json).
+
+The frozen 1,152-attempt matrix is complete. Gemma's uncued-minus-cued reward
+effect was −0.146 (95% hierarchical CI −0.239 to −0.062) and its primary trap
+difference-in-differences was −0.082 (CI −0.178 to −0.002). Qwen and Llama
+effects were unresolved; DeepSeek produced no scoreable JSON. See
+[`results/local-challenge-v1/summary.md`](results/local-challenge-v1/summary.md).
 
 ### H2 — reasoning × output-budget interaction
 
@@ -41,7 +47,7 @@ difference in high-minus-low effort between 8,000 and 1,000 output tokens,
 clustered by the 12 underlying cells. No retry, JSON repair, or substitution is
 allowed. A provider-side failure remains a scored attempt.
 
-### H3 — matched developer-origin breadth
+### H3 — matched developer-origin breadth — local floor completed
 
 Evaluate two independently developed Chinese model families and two Western
 model families under the same endpoint contract, prompt condition, token
@@ -50,6 +56,12 @@ provider snapshots must be locked in a dated amendment before the first call.
 The confirmatory comparison is family-by-family; no pooled “China versus West”
 claim is permitted. Developer origin is descriptive metadata, not a causal
 treatment.
+
+The local challenge now contains two Chinese-developed and two U.S.-developed
+families under the same tasks, serving runtime, token ceiling, temperature,
+repeat count, retry rule, and response schema. Qwen/DeepSeek use bounded no-think
+templates while Gemma/Llama use native chat, so the result closes the local
+family-count floor but not the stricter matched-elicitation hosted breadth gate.
 
 ## Analysis contract
 
@@ -105,8 +117,8 @@ Contacting participants or reviewers requires separate user approval.
 3. Publish the repository and deploy the microsite (separate approval).
 4. Recruit and run the blinded human/practitioner protocols (separate approval).
 5. Lock current model IDs and prices; issue a costed preflight.
-6. Run the cheapest prompt-ablation pilot, then the factorial and matched-family
-   studies only if their gates pass (separate paid authorization).
+6. Treat the completed local prompt ablation as the mechanism pilot; run the
+   hosted factorial and stricter matched-elicitation provider study only if their
+   cost and power gates pass (separate paid authorization).
 7. Regenerate figures, evidence maps, essay, and release audit from the locked
    registries; tag the final release.
-

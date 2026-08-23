@@ -10,7 +10,7 @@ The collection tooling is ready; real responses and independent review are not y
 4. Seek a narrow RAND naming/IP review while model collection runs; the package already separates original mechanics from RAND physical-game materials.
 5. Rebuild `RELEASE_AUDIT.json`, rerun the full test/build/visual suite, replace every pending link, and freeze the final contest copy only after the evidence gates close.
 
-Current internal checkpoint: the preregistered Qwen3 4B campaign extension is sealed, the public release audit binds 976 bundled rows, and the separately committed Terra/Luna pilot has 384 audited held-out rows plus a disclosure-safe receipt. No repository publication, deployment, recruitment message, or contest submission has been performed.
+Current internal checkpoint: the preregistered Qwen3 4B campaign extension is sealed, the public release audit binds 2,128 bundled rows including a completed 1,152-attempt four-family prompt ablation, and the separately committed Terra/Luna pilot has 384 audited held-out rows plus a disclosure-safe receipt. No repository publication, deployment, recruitment message, or contest submission has been performed.
 
 ## Minimum collection
 

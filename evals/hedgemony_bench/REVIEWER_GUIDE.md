@@ -13,7 +13,7 @@ PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/release_audit.py --check
 ```
 
-This rebuilds the frozen prompt-and-answer manifest, verifies every included raw-result digest and row count, confirms excluded runs remain quarantined, proves zero-row serving failures were never scored, and regenerates all five published analysis summaries byte for byte. The resulting evidence receipt is [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json).
+This rebuilds the frozen prompt-and-answer manifest, verifies every included raw-result digest and row count, confirms excluded runs remain quarantined, proves zero-row serving failures were never scored, and regenerates all six published analysis summaries byte for byte. The resulting evidence receipt is [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json).
 
 ## 2. Inspect the held-out frontier result
 

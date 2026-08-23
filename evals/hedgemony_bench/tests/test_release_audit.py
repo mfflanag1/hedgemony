@@ -12,8 +12,8 @@ class ReleaseAuditTests(unittest.TestCase):
         report = build_release_audit(PACKAGE_ROOT)
 
         self.assertTrue(report["raw_run_integrity"]["verified"])
-        self.assertEqual(report["raw_run_integrity"]["included_rows"], 976)
-        self.assertEqual(report["raw_run_integrity"]["score_rows_recomputed"], 976)
+        self.assertEqual(report["raw_run_integrity"]["included_rows"], 2128)
+        self.assertEqual(report["raw_run_integrity"]["score_rows_recomputed"], 2128)
         self.assertTrue(report["implementation_integrity"]["verified"])
         self.assertGreater(len(report["implementation_integrity"]["files"]), 20)
         self.assertEqual(report["zero_row_serving_failures"]["attempts"], 4)

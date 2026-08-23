@@ -303,6 +303,7 @@
 .resultRow { min-height: 88px; border-top: 1px solid rgba(215, 233, 242, 0.2); }
 .resultRow b { font: 800 24px/1 "Arial Narrow", sans-serif; text-transform: uppercase; }
 .resultRow b small { display: block; margin-top: 8px; color: #78c6d4; font: 800 9px/1.2 ui-monospace, monospace; letter-spacing: 0.08em; }
+.resultRow b .mobileEffect { display: none; }
 .resultRow span { font: 800 27px/1 ui-monospace, monospace; }
 .resultRow span:nth-child(2) { color: var(--amber); }
 .resultRow span:nth-child(6) { color: #ff8170; }
@@ -409,6 +410,7 @@
   .resultHeader, .resultRow { grid-template-columns: 1.3fr repeat(2, 0.7fr); }
   .resultHeader span:nth-child(n+4), .resultRow span:nth-child(n+4) { display: none; }
   .resultRow b { font-size: 19px; }
+  .resultRow b .mobileEffect { display: block; color: var(--amber); line-height: 1.35; letter-spacing: 0; }
   .resultRow span { font-size: 22px; }
   .footer { display: block; }
   .footer > div:last-child { align-items: start; margin-top: 30px; }

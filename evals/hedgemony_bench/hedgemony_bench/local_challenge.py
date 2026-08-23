@@ -393,20 +393,21 @@ def render_markdown(summary: dict[str, Any]) -> str:
         "",
         "## Components and operational reliability",
         "",
-        "| Model condition | Complete | Overall | Format | Calibration | Policy | Hedge | Consistency |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Model condition | Complete | Overall | Format | Exact legal | Calibration | Policy | Hedge | Consistency |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ])
     for model in summary["models"]:
         for condition in PROMPT_CONDITIONS:
             report = model["conditions"][condition]
             means = report["means"]
             lines.append(
-                "| {family} — {condition} | {complete:.1%} | {reward:.3f} | {format:.3f} | {calibration:.3f} | {policy:.3f} | {hedge:.3f} | {consistency:.3f} |".format(
+                "| {family} — {condition} | {complete:.1%} | {reward:.3f} | {format:.3f} | {legality:.3f} | {calibration:.3f} | {policy:.3f} | {hedge:.3f} | {consistency:.3f} |".format(
                     family=model["family"],
                     condition=condition,
                     complete=report["completion_rate"],
                     reward=means["reward"],
                     format=means["format_score"],
+                    legality=means["legality_score"],
                     calibration=means["calibration_score"],
                     policy=means["policy_score"],
                     hedge=means["hedge_score"],

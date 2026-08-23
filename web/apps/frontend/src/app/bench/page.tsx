@@ -24,8 +24,8 @@ const gates = [
   { label: "384-row Terra/Luna held-out core audit", done: true },
   { label: "Human and expert baselines", done: false },
   { label: "Six current model families", done: false },
-  { label: "Two Chinese-developed model families", done: false },
-  { label: "Cued/uncued anti-heuristic challenge frozen", done: true },
+  { label: "Two Chinese-developed families in matched local probe", done: true },
+  { label: "Cued/uncued anti-heuristic challenge completed", done: true },
   { label: "Repeated + hierarchical uncertainty", done: true },
   { label: "External domain review", done: false },
   { label: "Raw held-out disclosure after contest freeze", done: false },
@@ -46,6 +46,14 @@ const frontierResults = [
   { model: "GPT-5.6 Terra", condition: "low effort · 96 held-out", reward: ".909", belief: ".999", policy: ".965", hedge: ".606", error: "0%", legal: "100%" },
   { model: "GPT-5.6 Luna", condition: "high effort · 96 held-out", reward: ".794", belief: ".875", policy: ".852", hedge: ".525", error: "12.5%", legal: "85.4%" },
   { model: "GPT-5.6 Luna", condition: "low effort · 96 held-out", reward: ".888", belief: "1.000", policy: ".898", hedge: ".619", error: "0%", legal: "100%" },
+];
+
+
+const challengeResults = [
+  { model: "Alibaba Qwen", condition: "China · bounded no-think", cued: ".594", uncued: ".558", delta: "−.036", interval: "[−.125, +.035]", did: "+.046 [−.013, +.119]" },
+  { model: "DeepSeek", condition: "China · bounded no-think", cued: ".000", uncued: ".000", delta: ".000", interval: "[.000, .000]", did: ".000 [.000, .000]" },
+  { model: "Google Gemma", condition: "U.S. · native chat", cued: ".408", uncued: ".262", delta: "−.146", interval: "[−.239, −.062]", did: "−.082 [−.178, −.002]" },
+  { model: "Meta Llama", condition: "U.S. · native chat", cued: ".531", uncued: ".506", delta: "−.025", interval: "[−.061, +.007]", did: "+.024 [−.016, +.072]" },
 ];
 
 
@@ -218,8 +226,8 @@ export default function BenchmarkPage() {
           </article>
           <article>
             <span>PROMPT ABLATION</span>
-            <b>2 × SAME FACTS</b>
-            <p>cued and uncued prompts alter only thesis-like warnings; tasks, schema, and scoring are hash-bound.</p>
+            <b>1,152 RUNS</b>
+            <p>cued and uncued prompts alter only thesis-like warnings. Gemma's resolved reward effect was −.146.</p>
           </article>
           <article>
             <span>WEIGHT ROBUSTNESS</span>
@@ -311,6 +319,55 @@ export default function BenchmarkPage() {
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/frontier-openai-heldout-v2/summary.md">
           Inspect the audited held-out report and limitations →
+        </a>
+
+        <div className={styles.resultsHead} id="prompt-ablation">
+          <div>
+            <p className={styles.kicker}>Frozen prompt ablation · 1,152 retained local attempts</p>
+            <h2>For Gemma, stating the lesson changed the strategy.</h2>
+          </div>
+          <p>
+            Four exact local artifacts—two Chinese-developed and two U.S.-developed families—received the same
+            anti-heuristic cells with or without thesis-like warnings. Each prompt arm contains 12 cells × four
+            matched renderings × three repeats. Intervals resample cells, renderings, and rollouts.
+          </p>
+        </div>
+
+        <div className={styles.resultTable} role="table" aria-label="Local cued and uncued challenge results">
+          <div className={styles.resultHeader} role="row">
+            <span role="columnheader">Model condition</span><span role="columnheader">Cued</span><span role="columnheader">Uncued</span><span role="columnheader">Δ reward</span><span role="columnheader">95% CI</span><span role="columnheader">Trap DiD</span><span role="columnheader">Attempts</span>
+          </div>
+          {challengeResults.map((result) => (
+            <div className={styles.resultRow} role="row" key={result.model}>
+              <b role="cell">{result.model}<small>{result.condition}</small><small className={styles.mobileEffect}>Δ {result.delta} · {result.interval}</small></b><span role="cell">{result.cued}</span><span role="cell">{result.uncued}</span><span role="cell">{result.delta}</span><span role="cell">{result.interval}</span><span role="cell">{result.did}</span><span role="cell">288</span>
+            </div>
+          ))}
+        </div>
+
+        <div className={styles.findings}>
+          <article>
+            <span>01 / GEMMA CUE EFFECT</span>
+            <b>−.146</b>
+            <p>uncued minus cued reward; 95% hierarchical CI −.239 to −.062. Removing the strategic warning materially reduced this frozen condition.</p>
+          </article>
+          <article>
+            <span>02 / SALIENCE INTERACTION</span>
+            <b>−.082</b>
+            <p>Gemma trap difference-in-differences; 95% CI −.178 to −.002. This was the preregistered primary framing estimand.</p>
+          </article>
+          <article>
+            <span>03 / UNRESOLVED EFFECTS</span>
+            <b>2 / 3</b>
+            <p>Qwen and Llama prompt intervals crossed zero. A resolved Gemma result is not a universal claim about cueing.</p>
+          </article>
+          <article>
+            <span>04 / OUTPUT CONTRACT</span>
+            <b>0 / 288</b>
+            <p>scoreable DeepSeek responses. Four cued requests timed out; the other completions still failed exact JSON and remain zero-scored.</p>
+          </article>
+        </div>
+        <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/local-challenge-v1/summary.md">
+          Inspect the paired analysis, components, weight simplex, and collection audit →
         </a>
 
         <details className={styles.evidenceArchive} id="evidence">

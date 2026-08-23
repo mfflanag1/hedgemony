@@ -41,7 +41,7 @@ Other geopolitical benchmarks ask what a model recommends; HedgemonyBench can te
 - a preregistered six-family local matrix with an explicit frontier-service boundary;
 - a dated six-provider frontier runbook covering OpenAI, Anthropic, Google, DeepSeek, Qwen, and xAI;
 - a cryptographic release manifest covering every prompt and answer key;
-- a deterministic release audit binding 976 included raw rows to four registries and five regenerated reports;
+- a deterministic release audit binding 2,128 included raw rows to five registries and six regenerated reports;
 - a balanced blinded human packet, collector, and same-scorer ingestion path;
 - an executable outcome-blinded external domain-review packet, validator, and acceptance rubric;
 - research design and explicit validation gates;
@@ -71,6 +71,14 @@ The five-repeat Qwen study is now complete: 480 scored rollouts with no recorded
 The matched `local-capability-v1` screen now adds Gemma 3 4B, Llama 3.2 3B, and Granite 4 3B under one native-chat envelope. Their overall scores were 0.580, 0.629, and 0.628 respectively. Llama's paired advantage over Granite is +0.001 reward (cell-clustered 95% CI −0.044 to +0.049), and it wins only 51.1% of bootstrap draws, so the raw ordering is not defensible. The robust finding is a cross-family belief–execution gap. Every one of the 144 outputs was valid JSON, yet exact legality ranged from 0% to 10.4%. On 29 of the same 48 episodes, all three models supplied valid beliefs and an admissible portfolio but failed solely because the declared reserve did not reconcile with the budget. In other words, the models often parse the signal and choose a plausible hedge, then fail the operational bookkeeping needed to execute it.
 
 The preregistered five-turn campaign screen extends that failure from bookkeeping to strategy over time. All 120 campaigns and 600 model decisions completed without evaluator errors. Belief quality remained high—0.830 for Llama, 0.906 for Gemma, and 0.864 for Granite—but legal-turn rates were 56%, 10%, and 3%. The trajectory audit makes the mechanism visible. Gemma and Granite submitted active policies on every turn, but illegality meant only 10% and 3% of turns actually applied a non-reserve lever. Llama won the published composite at 0.494 largely through legal all-reserve behavior: only 2.5% of its turns applied an active policy, and its 0.277 strategic outcome nearly matched the calibrated all-reserve control's 0.274. Gemma achieved the best outcome, 0.300. A post-hoc weight diagnostic makes the normative dependence explicit: preserving the published outcome-to-belief ratio, Llama overtakes Gemma only when legality receives at least 7.5% weight, versus 15% in the frozen score. The benchmark therefore distinguishes three failures that a one-shot memo cannot: making a poor plan, making an unexecutable plan, and remaining legally inert.
+
+The frozen public challenge adds a direct construct test: 1,152 retained attempts
+across two Chinese-developed and two U.S.-developed local families, with matched
+cued/uncued prompts and three repeats per rendering. Gemma fell 0.146 without
+thesis-like guidance (95% hierarchical CI −0.239 to −0.062), and its salience
+interaction was −0.082 (CI −0.178 to −0.002). Qwen and Llama effects were
+unresolved; DeepSeek returned no scoreable JSON. These are local mechanism
+probes, not a frontier or regional leaderboard.
 
 A separately preregistered Chinese-family extension shows that this is not just a Western-model artifact. Qwen3 4B completed another 40 campaigns and 200 decisions under an audited bounded no-think template, with zero evaluator errors. It scored 0.484 overall, 0.319 on strategic outcome, and 0.880 on beliefs. Although it submitted an active policy on 86% of turns, only 11.5% legally reached the simulated state. Qwen produced the best strategic outcome observed so far—0.045 above the all-reserve control—while still losing almost three quarters of turns to illegality. Because its elicitation differs, it is reported as a mechanism-transfer result and never pooled into the native-chat ranking.
 

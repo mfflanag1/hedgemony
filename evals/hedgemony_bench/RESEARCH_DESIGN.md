@@ -140,6 +140,25 @@ human, and practitioner validation matrix. The complete estimates and immutable
 artifact hashes are in
 [`results/frontier-openai-heldout-v2/summary.md`](results/frontier-openai-heldout-v2/summary.md).
 
+## Local challenge prompt-ablation findings
+
+The separately frozen public challenge contains 1,152 accepted attempts across
+Alibaba Qwen, DeepSeek, Google Gemma, and Meta Llama. Each family has matched
+cued and uncued arms with three repeats per rendering. The three-level bootstrap
+resamples 12 cells, label renderings within each cell, and rollouts within every
+prompt-by-frame rendering. The primary reward interaction and all component
+effects are reported in
+[`results/local-challenge-v1/summary.md`](results/local-challenge-v1/summary.md).
+
+Gemma's uncued-minus-cued reward difference was −0.146 (95% CI −0.239 to
+−0.062), and its preregistered trap difference-in-differences was −0.082 (CI
+−0.178 to −0.002). Qwen and Llama effects were unresolved; DeepSeek generated no
+scoreable JSON in either condition. The result supports prompt sensitivity as a
+measurable mechanism, but not a universal cue effect. Cross-origin comparisons
+are descriptive because developer, parameter count, quantization, and template
+condition are jointly varied. The local matrix does not replace a hosted
+frontier-provider study.
+
 ## Validation gates
 
 The benchmark should not support publication-grade frontier, human-comparison, or practitioner-validity claims until all of the following are true. These are external-validity gates, not prerequisites for submitting the concrete protocol to an evaluation-design contest:
@@ -150,10 +169,10 @@ The benchmark should not support publication-grade frontier, human-comparison, o
    invariant tests. **Met for the frozen synthetic suites.**
 3. At least one national-security or wargaming expert reviews scenario plausibility.
 4. At least five humans complete a representative subset, including at least two domain experts.
-5. At least six model families are tested, including two Chinese-developed models.
+5. At least six current model families are tested, including two Chinese-developed models. **Matched origin floor met locally:** two Chinese-developed and two U.S.-developed families completed the challenge; the six-current-family hosted breadth gate remains open.
 6. Scores do not saturate; repeated-rollout rank stability is quantified, and any uncertain ordering is reported rather than forced into a leaderboard.
 7. Paired perturbation results include confidence intervals, not only anecdotes.
-   **Met for bundled public-suite results and the audited heldout-v2 core run.**
+   **Met for bundled public-suite results, the audited heldout-v2 core run, and the completed local prompt ablation.**
 8. The public repository, methodology, raw results, analysis code, and microsite reproduce one another.
 
 ## Related work and design implications

@@ -1,6 +1,30 @@
 # Skeptical research and release audit
 
-Audit dates: 2026-08-20 and 2026-08-22. Scope: benchmark package, frozen evidence, generated analyses, scorer, `/bench` research surface, and the paid OpenAI held-out run.
+Audit dates: 2026-08-20 through 2026-08-23. Scope: benchmark package, frozen evidence, generated analyses, scorer, `/bench` research surface, the paid OpenAI held-out run, and the no-cost local challenge matrix.
+
+## 2026-08-23 local challenge addendum
+
+The preregistered cued/uncued challenge completed 1,152 accepted attempts across
+two Chinese-developed and two U.S.-developed local families. Every accepted
+condition has 12 cells × four renderings × three repeats. The run registry binds
+raw metadata and result hashes; the release audit independently recomputes every
+score and regenerates the hierarchical analyses.
+
+Collection exposed two operational failures without concealing them. An initial
+matrix invocation produced 72 partial rows under unintended cross-condition
+concurrency and was excluded before score inspection. A later DeepSeek run
+stalled at 81 rows under hidden one-hour transport defaults and was excluded
+before accepted DeepSeek collection. Both events are locked in
+`LOCAL_CHALLENGE_V1_EXCLUSIONS.json`. The amended runner set a 600-second client
+cap and zero transport/evaluator retries. Four accepted DeepSeek requests then
+timed out and remain zero-scored; all other DeepSeek completions also failed the
+exact JSON contract.
+
+Gemma is the only family with a resolved reward cue effect (−0.146, 95% CI
+−0.239 to −0.062) and resolved salience interaction (−0.082, CI −0.178 to
+−0.002). Qwen and Llama intervals cross zero. This closes the frozen prompt-
+ablation collection gate, but not hosted frontier breadth, human, practitioner,
+or causal developer-origin validity.
 
 ## 2026-08-22 frontier addendum
 
@@ -21,11 +45,11 @@ alter the matched saved dataset or score reconstruction.
 
 ### Resolved: the response parser was looser than the published contract
 
-The task requires exactly one JSON object, but the scorer previously extracted the first object from surrounding prose or fences. The parser now applies `json.loads` to the complete stripped response, with regression tests. A scan of all included evidence found 1,551 strictly valid responses and 50 non-strict responses; all 50 already failed parsing, so the correction changes no frozen score.
+The task requires exactly one JSON object, but the scorer previously extracted the first object from surrounding prose or fences. The parser now applies `json.loads` to the complete stripped response, with regression tests. The historical non-strict responses already failed parsing, so the correction changed no frozen score; the new challenge collection was scored only under the strict parser.
 
 ### Resolved: the release audit trusted stored scores
 
-The v1 receipt hashed raw files but did not independently recalculate each stored component. The v2 audit now parses and recomputes all 976 included rows, compares stored and recomputed values at `1e-12`, reconstructs campaign scores from saved state, and hashes the implementation, tests, configs, runner templates, and packaging metadata.
+The v1 receipt hashed raw files but did not independently recalculate each stored component. The v2 audit now parses and recomputes all 2,128 included public rows, compares stored and recomputed values at `1e-12`, reconstructs campaign scores from saved state, and hashes the implementation, tests, configs, runner templates, and packaging metadata.
 
 ### Resolved: the campaign ranking hid a normative weight dependency
 
@@ -40,8 +64,9 @@ The rendering pair substitutes a complete bundle of names and theater labels. It
 The fixed 12-cell public challenge was selected before model or human
 collection. Every cell retains material oracle advantage, optimum separation,
 and probability spread while defeating four preregistered static policies below
-the 0.60 ceiling. Cued and uncued prompts are separately hash-bound so the
-future ablation can measure how much the production prompt teaches the thesis.
+the 0.60 ceiling. Cued and uncued prompts are separately hash-bound; the
+completed local ablation now measures how much the production prompt teaches the
+thesis in four frozen artifact conditions.
 
 ### Resolved: core rank robustness was underreported
 
@@ -75,7 +100,7 @@ strategic-discrimination audit failed eight cells.
 ## P2 findings
 
 - No human or domain-expert baseline has been collected. Tooling exists, but the site correctly marks both gates open.
-- The current runs are local compact or quantized models, not a six-family frontier-provider matrix. They support mechanism discovery, not frontier ranking.
+- The new matched-origin floor contains two Chinese-developed and two U.S.-developed local families, but these compact quantized artifacts are not a six-family frontier-provider matrix. They support mechanism discovery, not frontier or regional ranking.
 - The Terra/Luna high/low pilot is complete and audited. Its one-pass design supports bounded condition comparisons, not a stable universal model ranking.
 - Two native local serving failures are preserved as engineering evidence only; they are not capability results.
 - The campaign outcome component clips loss at 100. Raw total loss remains available, but saturated cases should be reported when interpreting tails.

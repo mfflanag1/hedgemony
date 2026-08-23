@@ -17,7 +17,7 @@ The package contains a 48-cell controlled core, five-turn campaign extensions, l
 
 ### Evidence and analysis
 
-- Preserved 976 included scored rows across controlled, reliability, matched-family, and campaign studies; superseded and failed runs remain registered rather than silently discarded.
+- Preserved 2,128 included scored rows across controlled, reliability, matched-family, campaign, and local-challenge studies; superseded and failed runs remain registered or explicitly excluded rather than silently discarded.
 - Added clustered bootstrap analyses and matched rendering effects.
 - Added campaign composite-weight sensitivity, including the 7.5% Llama/Gemma legality crossover.
 - Added deterministic controls and scaffolding for human and expert comparisons.

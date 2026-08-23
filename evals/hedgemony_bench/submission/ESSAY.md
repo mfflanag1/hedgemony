@@ -90,13 +90,21 @@ Third, score nonresponse as a result. Reasoning budgets, output budgets, retry p
 
 Fourth, monitor strategy across controlled presentation changes and repeated runs. One answer cannot establish a behavioral tendency. A five-repeat Qwen study in the public suite changed the impression of one salience effect and showed materially different portfolio stability between 4B and 8B conditions. [C12]
 
+The frozen four-family challenge makes that warning concrete. Across 1,152
+retained local attempts, Gemma's score fell from 0.408 with the strategic lesson
+stated to 0.262 without it: −0.146, with a 95 percent hierarchical interval from
+−0.239 to −0.062. Its salience interaction was also resolved. Qwen and Llama
+effects were not. DeepSeek never produced scoreable JSON. The lesson is not that
+one prompt always works; it is that measured strategy can depend on whether the
+evaluation teaches the behavior it hopes to observe. [C16]
+
 Finally, do not infer operational reliability from fluent analysis. The benchmark's most consistent finding is not that models cannot reason. It is that apparently good reasoning can disappear at the handoff between belief, choice, accounting, and action.
 
 ## What remains unknown
 
 HedgemonyBench is a concrete protocol, not a finished science of machine statecraft.
 
-The hosted evidence covers two model aliases and one rollout per rendering, not a broad provider leaderboard or a reliability study across dates and endpoints. The synthetic cells offer exact ground truth at the cost of realism. The anti-heuristic challenge and cued-versus-uncued ablation are frozen but have not yet been run on the matched frontier matrix. No generalist-human or domain-expert baseline has been completed. No independent national-security practitioner has yet validated the scenarios. The held-out prompts and traces remain sealed to preserve the split, so public reviewers can verify commitments and aggregate hashes but cannot reproduce individual hosted rows until disclosure. The name and RAND attribution boundary still merit narrow permissions review before broad commercial publication. [C13]
+The hosted evidence covers two model aliases and one rollout per rendering, not a broad provider leaderboard or a reliability study across dates and endpoints. The synthetic cells offer exact ground truth at the cost of realism. The completed local ablation uses compact quantized artifacts and different native versus bounded templates, so it is neither a frontier nor regional comparison. No generalist-human or domain-expert baseline has been completed. No independent national-security practitioner has yet validated the scenarios. The held-out prompts and traces remain sealed to preserve the split, so public reviewers can verify commitments and aggregate hashes but cannot reproduce individual hosted rows until disclosure. The name and RAND attribution boundary still merit narrow permissions review before broad commercial publication. [C13]
 
 Those limitations define the next experiments: repeat hosted runs, widen the provider matrix under matched elicitation, collect blinded human decisions, obtain outcome-blinded practitioner review, and disclose the private split after the contest freeze. They do not erase the present result.
 
