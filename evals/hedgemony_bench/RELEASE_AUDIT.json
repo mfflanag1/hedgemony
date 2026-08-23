@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "c4ae04b6c63c3634072ab3b7b1fa80da62ca7e2c81dadd3a6a6a54189613339a",
+    "root_sha256": "8b07b4016a4bb2d352dfbddb18768882374d842cb28ceb542ea248de99b24844",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -70,7 +70,7 @@
       },
       {
         "path": "CLEAN_CHECKOUT_RECEIPT.json",
-        "sha256": "c6eeb61e8c2cc135340676450658d107ef9136e5d0646b405d789da38f826611"
+        "sha256": "502ece86e25db30b834a9af740c0da213f9a872c0aa9c483b359579c235b59b1"
       },
       {
         "path": "CONSTRUCT_VALIDITY.md",
@@ -110,7 +110,7 @@
       },
       {
         "path": "HOSTILE_JUDGE_REVIEW.md",
-        "sha256": "6f4897518122ef46f3835723a2570b0542728ef85531005965eb9c81ebf5cdcb"
+        "sha256": "613e61010df20aaa3861df5959da6a31d10d02fac21266844b82fb13cd97f1c6"
       },
       {
         "path": "HUMAN_GOVERNANCE_AUDIT.json",
@@ -154,7 +154,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "b0e01b563fb2834f028d0f8c5a6a7b818bfd1d0a89ff3239631b6dd905c9d58b"
+        "sha256": "6e581d5e1f574c774f0125a4f67bc225a34354fb6bce44bd0a28ab87c15f988f"
       },
       {
         "path": "PUBLICATION_PREFLIGHT.json",
@@ -170,11 +170,11 @@
       },
       {
         "path": "REPRODUCIBILITY.md",
-        "sha256": "0579de949e46a7d9bbdfb0f349db23bc2bf960650046d4bb05cf811ba63c1b00"
+        "sha256": "eaf930cdf574385be86cbbf1210c0e8163486dc0b2d4c18859d4790080725d91"
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "c7b498695eb7513ac1cd94a9f3e565b0bae2eac69cfb5b9f0a0a1d4746fc448d"
+        "sha256": "37587b6d9b028d1189dbca63852b2f2146306f2648d541c7aecf98833e6fb91a"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
@@ -667,7 +667,7 @@
     "verified": true,
     "files_scanned": 274,
     "findings": 0,
-    "report_sha256": "b0e01b563fb2834f028d0f8c5a6a7b818bfd1d0a89ff3239631b6dd905c9d58b"
+    "report_sha256": "6e581d5e1f574c774f0125a4f67bc225a34354fb6bce44bd0a28ab87c15f988f"
   },
   "naming_integrity": {
     "verified": true,
