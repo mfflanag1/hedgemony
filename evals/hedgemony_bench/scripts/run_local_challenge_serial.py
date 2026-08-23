@@ -54,7 +54,7 @@ def run_directories(model: str) -> set[Path]:
 def command_for(model: dict[str, Any], prompt_condition: str) -> list[str]:
     return [
         "prime", "eval", "run", "hedgemony-bench", "--skip-upload",
-        "-p", str(PACKAGE),
+        "-p", str(PACKAGE.parent),
         "-e", str(ENDPOINTS_PATH),
         "-m", model["endpoint_id"],
         "-b", "http://127.0.0.1:11434/v1",
