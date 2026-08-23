@@ -38,7 +38,7 @@
     "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/32b37ca3/results.jsonl",
     "bytes": 2343363
   },
-  "public_tree_content_root_sha256": "d088cbfef40ee4a9aee6277f99d47211ec780a50c0aa2a29eb9843e862b3133c",
+  "public_tree_content_root_sha256": "8bee4c4a6557a21c2f7c630b4367ff12d8231d3e89c56300a92a43ee808ccb88",
   "findings": [],
   "passed": true
 }
