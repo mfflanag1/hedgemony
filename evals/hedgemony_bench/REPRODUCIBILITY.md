@@ -161,11 +161,13 @@ PYTHONPATH=evals/hedgemony_bench python \
 The runner remains dry by default. Recollection would require a new protocol
 and authorization; do not resume or fill the stopped arm selectively.
 
-## Dry-run the frozen reasoning × output-budget factorial
+## Dry-run the frozen three-mode reasoning × output-budget mechanism factorial
 
-The larger repeated study has its own contract and cannot consume the sub-$5
-authorization. Verify its task hashes, 2×4×5 matrix, counterbalanced serial
-batches, and $13.20 buffered preflight without a provider request:
+The superseding study has its own contract and cannot consume the earlier
+sub-$5 authorization. It crosses full decision making, supplied-belief strategy,
+and exact transcription with low/high reasoning and 1K/2K/4K/8K output ceilings.
+Verify its task hashes, exact 1,728-request counterbalanced schedule, telemetry
+schema, and $11.88 buffered preflight without a provider request:
 
 ```bash
 PYTHONPATH=evals/hedgemony_bench python \
@@ -177,10 +179,11 @@ PYTHONPATH=evals/hedgemony_bench python \
 Execution is intentionally rejected unless a later user separately authorizes
 exactly $15 and the key is present in that execution shell.
 
-After either prospective collection, `scripts/finalize_prospective.py` is the
-only accepted registry/summary builder. Both run contracts hash that finalizer
-and `hedgemony_bench/prospective_analysis.py`; changing either requires a
-disclosed pre-result amendment or a new analysis version.
+For this mechanism study, `scripts/finalize_reasoning_mechanism.py` is the only
+accepted registry/summary builder and `hedgemony_bench/mechanism_analysis.py`
+is the frozen analyzer. The completed construct-v2 collection retains its own
+previously frozen `finalize_prospective.py` path. Changing either mechanism file
+requires a disclosed pre-result amendment or a new analysis version.
 
 The production build also executes fixed-cell scoring-parity fixtures for the Bayes reference and the three recorded model traces. Desktop and 390-pixel mobile layouts have been visually inspected; the mobile page has no horizontal overflow.
 

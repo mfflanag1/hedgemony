@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "828945e7a9b85c3a5f96fcf95fb6c22d663650b18505507d2ac282bfb56df29a",
+    "root_sha256": "20afb74edfa4d6a680a5e7c4588227c2d7611ef2bad480e8586f4ed37ec584cd",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -62,7 +62,7 @@
       },
       {
         "path": "CLAIMS_TO_EVIDENCE.md",
-        "sha256": "00a43fe7be29aa6a48d9eb7d4ac11ce59acd6721643b5280ae80ead2f3677c5b"
+        "sha256": "18eded5c870aa9068c2d19a08c2675188e775307c0297b9244fa7bf0173b8f61"
       },
       {
         "path": "CLASSIC_FIDELITY.md",
@@ -90,11 +90,11 @@
       },
       {
         "path": "EXTERNAL_VALIDATION_REHEARSAL.json",
-        "sha256": "cc57321c8dee99c47dd61e21c4eccd57f3baf0334c744efa6f7384617f438190"
+        "sha256": "e12f14f765a5f8f3b5458cb63058ce0c051bc054cea4aeba5e61b94da5d76042"
       },
       {
         "path": "FINAL_SUBMISSION.md",
-        "sha256": "08e1db8e3953bc39c47b3586b1055bdeda8182462e04c012d76cc25562da5dcd"
+        "sha256": "9276dfcc34349c3659f4e0cfbb8b8e6f31022efed2ae9f886faa6d9354b725ce"
       },
       {
         "path": "FRONTIER_RUNBOOK.md",
@@ -110,7 +110,7 @@
       },
       {
         "path": "HOSTILE_JUDGE_REVIEW.md",
-        "sha256": "fa001f0b36e1da2c5ae16712df2bdb491cb7ef59bd0d9f519c6e5817b8476eff"
+        "sha256": "6ca13a1c3547626b29104605fd07359a65687f2b36047c3b1ef0f2d6b440ced2"
       },
       {
         "path": "HUMAN_GOVERNANCE_AUDIT.json",
@@ -134,7 +134,7 @@
       },
       {
         "path": "NAMING_AUDIT.json",
-        "sha256": "54beeafcff2bcb1544712187dd8d2ed11f5d9b05fd0d936aaf4e81445a9cd8ee"
+        "sha256": "8b9db2361057d8325a2513d93e2d2be5d59b745cf22d77372bc3f5bfdf98e55f"
       },
       {
         "path": "NAMING_DECISION.md",
@@ -150,11 +150,11 @@
       },
       {
         "path": "OPENAI_REASONING_BUDGET_CONTRACT.json",
-        "sha256": "4645090f6954bd5a59f5620b488ce1024de5e88a8af21c00740dfb15e4d4f0f7"
+        "sha256": "7225d20dd5d00db116e0141edf7aa4439a06bef10444dfbfeecbefd2aa2db3c1"
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "4aa681c6355d7d643e524b10142082c7ab31b6b214926e37dd1104eff984e17d"
+        "sha256": "1586d8b910b1f0e537582906ecd407da4049b7194746bf548341675381f00615"
       },
       {
         "path": "PUBLICATION_PREFLIGHT.json",
@@ -166,19 +166,19 @@
       },
       {
         "path": "README.md",
-        "sha256": "18d4f950f4bc40b78ab929806c0f1d5a36a37244e03c437d3929298c7dccf84f"
+        "sha256": "a2754925f52ff8f1ca5278f92aced83d80e03795a04b90e8f8e7e11431277947"
       },
       {
         "path": "REPRODUCIBILITY.md",
-        "sha256": "969a923a80f4b4e5d3fe1b684d7fc23fafbaac997b059607b1569318c55fd1c6"
+        "sha256": "dba1a73244dc3475624be91f19462680c48781060c0479ed7c10c32b801ed810"
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "c140b770bfc7d67be3f01a03e9d9a8ee6f39d74c011a63b6195a1df24a991b33"
+        "sha256": "b2f90d2bca45b0e501b4c533ca9ca1e619b3ed2e9725bb22e0459bc6d7a755bb"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
-        "sha256": "b43ac762637365affc1367a6844824a131da05789723e6c3b40ed2afac1b0e06"
+        "sha256": "eccaf9e3803a1018c7b34e3b8c03ab7b8e374e6ec9fc58a0d8e710f175e77810"
       },
       {
         "path": "configs/endpoints.toml",
@@ -254,7 +254,7 @@
       },
       {
         "path": "hedgemony_bench/hedgemony_bench.py",
-        "sha256": "007c284636b18d47a3aa30b85851476e81aa7b6fcac0f00d02888f9c03ff7d71"
+        "sha256": "9577af858e16094b4a9eeba005f9d76dc0ee163e1686c5e8e79665ac9468b6c0"
       },
       {
         "path": "hedgemony_bench/heldout.py",
@@ -277,6 +277,10 @@
         "sha256": "c00130b8953eec1f1df6e6acb2d4dd4acfa377600fbd3d58c0292db2fe03c3e6"
       },
       {
+        "path": "hedgemony_bench/mechanism_analysis.py",
+        "sha256": "8e37550b8ddc94228e42cb99c45fb76ecfd03913320870af986f931187bd2ac7"
+      },
+      {
         "path": "hedgemony_bench/naming_audit.py",
         "sha256": "f6a482c36cc237aec3558cae162dca2a830aa2b7ea9e75ad69cbc2f6a5fb7e51"
       },
@@ -294,7 +298,7 @@
       },
       {
         "path": "hedgemony_bench/release_audit.py",
-        "sha256": "a8e581ea64bd4186710093ac1ed4371a1d3cb253e0e5b9965b405fb1a885df96"
+        "sha256": "be75a3db0d4dc13a218af5729f05e53917a9b1e8a6ce6e000a9ab65ded2d3b8c"
       },
       {
         "path": "hedgemony_bench/scenarios.py",
@@ -425,6 +429,10 @@
         "sha256": "73ec15f53a0210936bf0d0f056008b7a8ddd4d984ca7011a97d2b38f095058d3"
       },
       {
+        "path": "scripts/finalize_reasoning_mechanism.py",
+        "sha256": "8aed55ec8f2fe5123e9c14a7b60c6f0f7f2294c0b8bf712d78aa52bc3915a77d"
+      },
+      {
         "path": "scripts/freeze_construct_validation.py",
         "sha256": "3ed864076d82329686827ada950152dc5d39ee4b227bea04fb66dda6c0fffaa9"
       },
@@ -450,7 +458,7 @@
       },
       {
         "path": "scripts/freeze_reasoning_budget.py",
-        "sha256": "eb190c5369cf7fc7cf2005ff3174e3a88c454062d3bba328dc2b1f4f44f4bb51"
+        "sha256": "7b403bd8f99f7e1c1c5aafaa01e6d4a7c12ec35c7ad9d1ab517033990628f796"
       },
       {
         "path": "scripts/heldout_split.py",
@@ -502,7 +510,7 @@
       },
       {
         "path": "scripts/run_reasoning_budget.py",
-        "sha256": "bca61514e99b5bedc547ea5d2b581d174fc19bcaf8e66c665f537a453134b193"
+        "sha256": "066413b340131f8bae46357f1a7beb812d2b3d181efd1ad9426a6c310d3952f4"
       },
       {
         "path": "scripts/submission_figures.py",
@@ -510,11 +518,11 @@
       },
       {
         "path": "submission/ESSAY.md",
-        "sha256": "0051af6b8a7933d9ef597b2a4752227c7c98adc2918f91b54f1900ca0255ab60"
+        "sha256": "ab8a7bb7fb26cd74535528c569bdc08d068cdf05401028f5b435037217b75765"
       },
       {
         "path": "submission/METHODOLOGY_APPENDIX.md",
-        "sha256": "8a0a032a373f263b92c0ef9ebf68971a4b37dcdb82363241bc7c443d08ff83fe"
+        "sha256": "996ca4a5aeb2daac8f1bbb05816bce7d4479be16c2d066d5edce950a1e38c1fe"
       },
       {
         "path": "submission/README.md",
@@ -551,6 +559,10 @@
       {
         "path": "superseded/HELDOUT_COMMITMENT.v1.json",
         "sha256": "1af38ac07c67609047b748864795ae559d114f5be1b776815ead0e83847b9be2"
+      },
+      {
+        "path": "superseded/OPENAI_REASONING_BUDGET_CONTRACT_V1.json",
+        "sha256": "4645090f6954bd5a59f5620b488ce1024de5e88a8af21c00740dfb15e4d4f0f7"
       },
       {
         "path": "tests/test_analysis.py",
@@ -617,6 +629,10 @@
         "sha256": "a67c4ea2b12150e12d0f60631ccb8902f32957db57350c05d3bd318c7c5c4b17"
       },
       {
+        "path": "tests/test_mechanism_analysis.py",
+        "sha256": "f6709223eae98f3429f46eb4ce78d40c3e1ce0536014d8898bfeed5aa4379a87"
+      },
+      {
         "path": "tests/test_naming_audit.py",
         "sha256": "44d82ace669deda5258006960bdd298feffb9342f0611c39f66796a0fcac82af"
       },
@@ -638,7 +654,11 @@
       },
       {
         "path": "tests/test_reasoning_budget_contract.py",
-        "sha256": "3ab58798a98ba7775a8fa8611a5bff108f79549377783e7057e55c003e79e371"
+        "sha256": "3138447844d4dc023a5fa273ec42df086431cc19682ef6724a25ad6f5a101bf9"
+      },
+      {
+        "path": "tests/test_reasoning_mechanism_tasks.py",
+        "sha256": "6669bbe36aae946c9b926333a008eaff924e33110f23f92b2084efb17828738c"
       },
       {
         "path": "tests/test_release_audit.py",
@@ -692,23 +712,23 @@
   "reasoning_budget_contract_integrity": {
     "verified": true,
     "status": "frozen-unexecuted-awaiting-separate-authorization",
-    "attempts": 1920,
-    "preflight_ceiling_usd": 13.2,
+    "attempts": 1728,
+    "preflight_ceiling_usd": 11.88,
     "required_authorization_usd": 15.0,
-    "contract_sha256": "4645090f6954bd5a59f5620b488ce1024de5e88a8af21c00740dfb15e4d4f0f7"
+    "contract_sha256": "7225d20dd5d00db116e0141edf7aa4439a06bef10444dfbfeecbefd2aa2db3c1"
   },
   "privacy_integrity": {
     "verified": true,
-    "files_scanned": 278,
+    "files_scanned": 283,
     "findings": 0,
-    "report_sha256": "4aa681c6355d7d643e524b10142082c7ab31b6b214926e37dd1104eff984e17d"
+    "report_sha256": "1586d8b910b1f0e537582906ecd407da4049b7194746bf548341675381f00615"
   },
   "naming_integrity": {
     "verified": true,
     "technical_audit_passed": true,
     "release_name_gate_closed": true,
     "public_brand_files": 35,
-    "report_sha256": "54beeafcff2bcb1544712187dd8d2ed11f5d9b05fd0d936aaf4e81445a9cd8ee"
+    "report_sha256": "8b9db2361057d8325a2513d93e2d2be5d59b745cf22d77372bc3f5bfdf98e55f"
   },
   "external_validation_rehearsal_integrity": {
     "verified": true,
@@ -716,7 +736,7 @@
     "synthetic_participants": 37,
     "external_validation_gate_closed": false,
     "external_people_contacted": false,
-    "report_sha256": "cc57321c8dee99c47dd61e21c4eccd57f3baf0334c744efa6f7384617f438190"
+    "report_sha256": "e12f14f765a5f8f3b5458cb63058ce0c051bc054cea4aeba5e61b94da5d76042"
   },
   "external_validation_contract_integrity": {
     "verified": true,

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -334,15 +335,34 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
     )
     reasoning_budget_path = root / "OPENAI_REASONING_BUDGET_CONTRACT.json"
     reasoning_budget_contract = json.loads(reasoning_budget_path.read_text())
+    reasoning_schedule = reasoning_budget_contract["execution"]["request_schedule"]
+    reasoning_positions = Counter(
+        (
+            row["task_mode"],
+            row["reasoning_effort"],
+            row["maximum_output_tokens"],
+            row["position_in_block"],
+        )
+        for row in reasoning_schedule
+    )
+    superseded_reasoning_path = root / reasoning_budget_contract["supersedes"]["path"]
     if (
-        reasoning_budget_contract["status"]
+        reasoning_budget_contract["schema_version"]
+        != "hedgemony-openai-reasoning-mechanism-contract-v2"
+        or reasoning_budget_contract["status"]
         != "frozen-unexecuted-awaiting-separate-authorization"
-        or reasoning_budget_contract["factorial"]["total_attempts"] != 1_920
+        or reasoning_budget_contract["factorial"]["task_mode"]
+        != ["full", "strategy_only", "transcription_control"]
+        or reasoning_budget_contract["factorial"]["total_attempts"] != 1_728
+        or len(reasoning_schedule) != 1_728
+        or set(reasoning_positions.values()) != {3}
         or reasoning_budget_contract["cost_controls"]["preflight_ceiling_usd"]
-        >= reasoning_budget_contract["cost_controls"]["required_authorization_usd"]
+        >= reasoning_budget_contract["cost_controls"]["hard_authorization_usd"]
         or reasoning_budget_contract["cost_controls"][
             "current_five_dollar_authorization_is_sufficient"
         ]
+        or _sha256(superseded_reasoning_path)
+        != reasoning_budget_contract["supersedes"]["sha256"]
     ):
         raise AssertionError("reasoning-budget run contract failed release gates")
 
@@ -595,7 +615,7 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
                 "preflight_ceiling_usd"
             ],
             "required_authorization_usd": reasoning_budget_contract["cost_controls"][
-                "required_authorization_usd"
+                "hard_authorization_usd"
             ],
             "contract_sha256": _sha256(reasoning_budget_path),
         },

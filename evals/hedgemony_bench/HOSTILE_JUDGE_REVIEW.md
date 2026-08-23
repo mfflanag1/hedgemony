@@ -19,7 +19,7 @@ severity findings still require external action or explicit user authority.
 | --- | --- | --- |
 | No blinded human or practitioner result | Open — consent-bound v4 packets, a balanced 24+12 human gate, and a two-practitioner complementary/conflict-free panel gate are ready; external contact approval required | Deidentified human summary, two locked reviews, bound issue dispositions, final panel artifact |
 | No live public repository or microsite | Open — publication/deployment approval required | Live URLs plus clean-checkout and production QA receipts |
-| No repeated hosted reasoning × output-budget result | Open — the 1,920-attempt contract is frozen; separate $15 approval and collection are required | Raw registry, repeated hierarchical analysis, reliability/quality interaction figure |
+| No repeated hosted reasoning × output-budget result | Open — the superseding 1,728-attempt three-mode mechanism contract is frozen; new exact $15 approval and collection are required | Raw registry, telemetry-complete hierarchical analysis, coverage interaction and strategy-vs-transcription figure |
 | Former public name remained close to RAND *Hedgemony* | **Closed** — reader-facing copy, submission materials, workflow label, generated figures, and microsite now use Strategic Hedge Bench; frozen technical IDs retain disclosed provenance | `NAMING_DECISION.md`, machine-rebuilt `NAMING_AUDIT.json`, release/privacy audits |
 
 There are **zero unresolved high-severity findings addressable without one of
@@ -80,7 +80,7 @@ findings have been closed locally.
 
 ## Residual risks that copy cannot fix
 
-1. The hosted-frontier evidence is a two-model, one-rollout-per-rendering pilot. The completed matched local prompt ablation and frozen 1,920-attempt factorial contract do not substitute for actually collecting the still-open hosted reasoning × output-budget study.
+1. The hosted-frontier evidence is a two-model, one-rollout-per-rendering pilot. The completed matched local prompt ablation and frozen 1,728-attempt three-mode mechanism contract do not substitute for actually collecting the still-open hosted reasoning × output-budget study.
 2. No human baseline or independent practitioner review has been collected.
 3. The verified local microsite and benchmark branch do not yet have live public URLs.
 4. Held-out prompts and traces remain sealed, so public reviewers can verify hashes now but cannot reproduce row-level results until disclosure.

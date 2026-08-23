@@ -49,14 +49,14 @@ allowed. A provider-side failure remains a scored attempt.
 
 This design is now machine-frozen in
 [`OPENAI_REASONING_BUDGET_CONTRACT.json`](OPENAI_REASONING_BUDGET_CONTRACT.json).
-It uses Luna, the cued 48-rendering v1 challenge, five rollouts per arm, global
-concurrency one, and serial failure-gate batches. The two co-primary outcomes
-are the 8,000-versus-1,000 high-minus-low interaction in all-attempt reward and
-in final-answer coverage; Holm adjustment covers those two tests. Answered-only
-quality is explicitly secondary and selection-conditioned. The 1,920-attempt
-raw worst case is $10.56; its 25% preflight ceiling is $13.20, requiring a
-separate exact $15 authorization. The current $5 authorization cannot execute
-this contract.
+It uses Luna and the neutral named/anonymized pair from each of the twelve v2
+complementarity cells. Full decision making, supplied-belief strategy, and
+exact transcription are crossed with low/high reasoning and four output
+ceilings, with three repeats. Co-primary outcomes are the full-task coverage
+interaction and strategy-only minus transcription-control policy at 8K; Holm
+adjustment covers both. Answered-only quality is explicitly secondary and
+selection-conditioned. The 1,728-attempt raw worst case is $9.504; its 25%
+preflight ceiling is $11.88, requiring a new exact $15 authorization.
 
 ### H3 — matched developer-origin breadth — local floor completed
 

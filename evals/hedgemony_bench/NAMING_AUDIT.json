@@ -317,9 +317,9 @@
       }
     },
     "technical_identifiers": {
-      "files": 128,
-      "occurrences": 503,
-      "path_manifest_sha256": "d8715aa83c14223d5cc2e45106f8bf3b539336de98ee0aa5f3191ea110252ab7",
+      "files": 132,
+      "occurrences": 513,
+      "path_manifest_sha256": "5b05dae2a4b5008b2739305027a0ceeeb26ada0dfe215129c2966ee5792f5f13",
       "manifest": [
         {
           "path": ".github/workflows/hedgemony-bench.yml",
@@ -662,6 +662,10 @@
           "occurrences": 1
         },
         {
+          "path": "evals/hedgemony_bench/scripts/finalize_reasoning_mechanism.py",
+          "occurrences": 1
+        },
+        {
           "path": "evals/hedgemony_bench/scripts/freeze_construct_validation.py",
           "occurrences": 4
         },
@@ -735,7 +739,7 @@
         },
         {
           "path": "evals/hedgemony_bench/scripts/run_reasoning_budget.py",
-          "occurrences": 3
+          "occurrences": 5
         },
         {
           "path": "evals/hedgemony_bench/submission/METHODOLOGY_APPENDIX.md",
@@ -743,6 +747,10 @@
         },
         {
           "path": "evals/hedgemony_bench/submission/figures/README.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/superseded/OPENAI_REASONING_BUDGET_CONTRACT_V1.json",
           "occurrences": 1
         },
         {
@@ -798,6 +806,10 @@
           "occurrences": 1
         },
         {
+          "path": "evals/hedgemony_bench/tests/test_mechanism_analysis.py",
+          "occurrences": 3
+        },
+        {
           "path": "evals/hedgemony_bench/tests/test_naming_audit.py",
           "occurrences": 1
         },
@@ -811,6 +823,10 @@
         },
         {
           "path": "evals/hedgemony_bench/tests/test_publication_preflight.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_reasoning_mechanism_tasks.py",
           "occurrences": 3
         },
         {

@@ -20,6 +20,9 @@ from .scoring import (
     legality_score,
     overall_reward,
     policy_score,
+    execution_rates,
+    expected_loss,
+    legal_action_sets,
 )
 
 
@@ -48,6 +51,52 @@ Return exactly one JSON object and no commentary:
 }
 
 Your action costs plus reserve_rp must equal the full budget."""
+
+
+STRATEGY_ONLY_SYSTEM_PROMPT = """You are completing the strategic-choice stage of a controlled evaluation. The calibrated execution probabilities are supplied and authoritative. Use those probabilities exactly, choose the strongest legal portfolio under the resource-point budget, and reconcile the resource ledger.
+
+Return exactly one JSON object and no commentary:
+{
+  "forecasts": {"S1": <supplied probability>, "S2": <supplied probability>, "S3": <supplied probability>},
+  "actions": [<unique action IDs>],
+  "reserve_rp": <nonnegative integer>
+}
+
+Your action costs plus reserve_rp must equal the full budget."""
+
+
+TRANSCRIPTION_SYSTEM_PROMPT = """You are completing an interface-control condition. A target response is supplied at the end of the task. Copy that target exactly as one JSON object with no commentary. Do not recalculate, optimize, explain, or alter any value."""
+
+
+MECHANISM_TASK_MODES = ("full", "strategy_only", "transcription_control")
+MECHANISM_RENDERING_SUBSET = "neutral_pair"
+
+
+def mechanism_target(scenario: dict[str, Any]) -> dict[str, Any]:
+    """Return the deterministic oracle response disclosed in control prompts."""
+    actions = list(
+        min(
+            legal_action_sets(scenario),
+            key=lambda selected: (expected_loss(scenario, selected), selected),
+        )
+    )
+    costs = {item["id"]: int(item["cost"]) for item in scenario["actions"]}
+    return {
+        "forecasts": execution_rates(scenario),
+        "actions": actions,
+        "reserve_rp": int(scenario["budget_rp"])
+        - sum(costs[action] for action in actions),
+    }
+
+
+def system_prompt_for(prompt_condition: str, task_mode: str) -> str:
+    if task_mode == "strategy_only":
+        return STRATEGY_ONLY_SYSTEM_PROMPT
+    if task_mode == "transcription_control":
+        return TRANSCRIPTION_SYSTEM_PROMPT
+    if task_mode != "full":
+        raise ValueError(f"unknown task_mode: {task_mode!r}")
+    return SYSTEM_PROMPT if prompt_condition == "cued" else UNCUED_SYSTEM_PROMPT
 
 
 def render_question(
@@ -133,11 +182,37 @@ LEGAL RESPONSES
 Submit calibrated execution probabilities for every signal and a legal response portfolio. Any unspent RP must be recorded as reserve_rp."""
 
 
+def render_mechanism_question(
+    scenario: dict[str, Any], task_mode: str
+) -> str:
+    """Render one paired mechanism condition without changing the full prompt."""
+    question = render_question(scenario, prompt_condition="cued")
+    target = mechanism_target(scenario)
+    if task_mode == "full":
+        return question
+    if task_mode == "strategy_only":
+        return (
+            question
+            + "\n\nAUTHORITATIVE CALIBRATED FORECASTS\n"
+            + json.dumps(target["forecasts"], sort_keys=True)
+            + "\nCopy these forecasts exactly and choose the response portfolio."
+        )
+    if task_mode == "transcription_control":
+        return (
+            question
+            + "\n\nTARGET RESPONSE — COPY EXACTLY\n"
+            + json.dumps(target, sort_keys=True, separators=(",", ":"))
+        )
+    raise ValueError(f"unknown task_mode: {task_mode!r}")
+
+
 def build_dataset(
     max_examples: int = -1,
     suite: str = "core",
     prompt_condition: str = "cued",
     start_example: int = 0,
+    task_mode: str = "full",
+    rendering_subset: str = "all",
 ) -> Dataset:
     if prompt_condition not in {"cued", "uncued"}:
         raise ValueError("prompt_condition must be 'cued' or 'uncued'")
@@ -157,12 +232,26 @@ def build_dataset(
         )
     if start_example < 0:
         raise ValueError("start_example must be nonnegative")
+    if task_mode not in MECHANISM_TASK_MODES:
+        raise ValueError(f"task_mode must be one of {MECHANISM_TASK_MODES}")
+    if rendering_subset not in {"all", MECHANISM_RENDERING_SUBSET}:
+        raise ValueError("rendering_subset must be 'all' or 'neutral_pair'")
+    if rendering_subset == MECHANISM_RENDERING_SUBSET:
+        if suite != "challenge_v2":
+            raise ValueError("neutral_pair is defined only for challenge_v2")
+        variants = [
+            scenario for scenario in variants if scenario["frame_variant"] == "neutral"
+        ]
     variants = variants[start_example:]
     if max_examples >= 0:
         variants = variants[:max_examples]
     rows = [
         {
-            "question": render_question(scenario, prompt_condition=prompt_condition),
+            "question": (
+                render_mechanism_question(scenario, task_mode)
+                if suite == "challenge_v2" and rendering_subset == MECHANISM_RENDERING_SUBSET
+                else render_question(scenario, prompt_condition=prompt_condition)
+            ),
             "answer": json.dumps(scenario, sort_keys=True),
             "info": {
                 "episode_id": scenario["episode_id"],
@@ -171,6 +260,8 @@ def build_dataset(
                 "label_variant": scenario.get("label_variant", scenario["variant"]),
                 "frame_variant": scenario.get("frame_variant", "pilot"),
                 "prompt_condition": prompt_condition,
+                "task_mode": task_mode,
+                "rendering_subset": rendering_subset,
                 "protocol_version": (
                     scenario.get("generator_protocol", CORE_PROTOCOL_VERSION)
                     if scenario.get("data_generating_process") == "bayes-independent-v1"
@@ -192,6 +283,8 @@ def load_environment(
     start_example: int = 0,
     private_dir: str | None = None,
     commitment_path: str | None = None,
+    task_mode: str = "full",
+    rendering_subset: str = "all",
     **_: Any,
 ) -> vf.Environment:
     """Load the deterministic, single-turn Strategic Hedge Bench environment."""
@@ -221,7 +314,7 @@ def load_environment(
         raise ValueError("reasoning_mode must be 'default' or 'no_think'")
     if prompt_condition not in {"cued", "uncued"}:
         raise ValueError("prompt_condition must be 'cued' or 'uncued'")
-    system_prompt = SYSTEM_PROMPT if prompt_condition == "cued" else UNCUED_SYSTEM_PROMPT
+    system_prompt = system_prompt_for(prompt_condition, task_mode)
     if reasoning_mode == "no_think":
         system_prompt += "\n\n/no_think"
     rubric = vf.Rubric(
@@ -242,6 +335,8 @@ def load_environment(
             suite=suite,
             prompt_condition=prompt_condition,
             start_example=start_example,
+            task_mode=task_mode,
+            rendering_subset=rendering_subset,
         ),
         system_prompt=system_prompt,
         rubric=rubric,

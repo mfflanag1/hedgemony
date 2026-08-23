@@ -28,7 +28,7 @@ const gates = [
   { label: "V1 cued/uncued challenge completed", done: true },
   { label: "V2 fourteen-shortcut challenge frozen", done: true },
   { label: "V2 Terra/Luna collection — 308-attempt terminal result audited", done: true },
-  { label: "Reasoning × output-budget result — analysis locked, uncollected", done: false },
+  { label: "Three-mode reasoning × output-budget mechanism — analysis locked, uncollected", done: false },
   { label: "Repeated + hierarchical uncertainty", done: true },
   { label: "Public CI + deployment manifest", done: true },
   { label: "Live repository + production microsite", done: false },
@@ -248,9 +248,9 @@ export default function BenchmarkPage() {
             <p>Luna uncued crossed the frozen 20-attempt failure gate. Partial means are public; the confirmatory cue interaction is not estimable.</p>
           </article>
           <article>
-            <span>REASONING × BUDGET · LOCKED, NOT A RESULT</span>
-            <b>1,920 ATTEMPTS</b>
-            <p>low/high reasoning × 1K/2K/4K/8K output ceilings × five repeats. Buffered preflight $13.20; separate approval required.</p>
+            <span>THREE-MODE REASONING × BUDGET · LOCKED, NOT A RESULT</span>
+            <b>1,728 ATTEMPTS</b>
+            <p>full decisions, supplied-belief strategy, and exact transcription × low/high reasoning × four output ceilings × three repeats. Buffered preflight $11.88; new exact $15 approval required.</p>
           </article>
           <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/VALIDATION_CAMPAIGN.md">
             Inspect the completed evidence, frozen contracts, and locked analysis boundaries →

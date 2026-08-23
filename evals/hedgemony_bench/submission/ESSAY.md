@@ -54,6 +54,15 @@ Luna produced the surprise. Low effort scored 0.888. High effort scored 0.794, a
 
 The result does **not** show that more reasoning generally harms Luna. It shows something more immediately useful for procurement and deployment: answer quality and operational reliability can point in opposite directions under a fixed endpoint and output budget. If an evaluation silently drops empty answers, retries only failures, or reports quality conditional on completion, it can certify a system that is unavailable precisely when its reasoning process runs long.
 
+That diagnosis now has a frozen follow-up rather than a post-hoc story. The
+unexecuted 1,728-attempt mechanism factorial gives the same v2 cells in three
+forms—full decisions, supplied-belief strategy, and exact transcription—across
+low/high reasoning and four output ceilings. Its paired estimands separate
+belief formation, strategic optimization, and interface reliability; the
+transcription control must pass a 95 percent coverage-and-legality gate before
+any strategy-specific interpretation. This is a locked design, not new model
+evidence.
+
 Hedge quality also remained the least saturated part of the hosted task. Calibration and legality approached one in the completed conditions, while average hedge scores ranged from 0.525 to 0.619. The models could often identify the most likely world and buy a strong expected-value portfolio. Preserving options against the world where that forecast failed was harder. [C6]
 
 The matched framing experiment produced no stable headline in the hosted pilot: none of the eight aggregate named-versus-anonymized or salience-trap reward intervals excluded zero. That null is part of the result, not an inconvenience to hide. [C7]

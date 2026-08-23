@@ -85,7 +85,7 @@ The piece would let readers play a five-minute case, compare their decision with
 
 The existing evidence already gives the story a sharp opening. In 29 of 48 matched cases, three unrelated local model families all produced valid forecasts and admissible action sets, then independently misstated their remaining budget and made the plans unexecutable. Across 600 five-turn decisions, only 5.2% of turns applied any active policy; the apparent winner mostly remained legally inactive. A separately analyzed Qwen3 extension shows that the intention–execution gap crosses developer origin, without pretending differently elicited models belong in one ranking.
 
-The benchmark, raw traces, deterministic scorer, release audit, interactive, precommitted Terra/Luna pilot, and four-family local prompt ablation are implemented. A commissioned version would broaden the provider matrix while keeping one-pass, repeated, local, and hosted evidence explicitly separate.
+The benchmark, raw traces, deterministic scorer, release audit, interactive, precommitted Terra/Luna pilot, and four-family local prompt ablation are implemented. Its frozen 1,728-attempt three-mode Luna follow-up separates belief, strategy, and transcription failures; collection remains open.
 
 The completed public challenge defeats four policies frozen before model output. Disclosed post-hoc audits found marginal-gain and pair-aware arithmetic easy, so a v2 suite was frozen against fourteen stronger shortcuts. Its hosted validation ended at the preregistered Luna-uncued reliability stop: 308/384 attempts were accepted and no confirmatory cue interaction was estimated.
 

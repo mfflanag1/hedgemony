@@ -146,11 +146,14 @@ See the [terminal results note](results/openai-construct-v2/README.md), disclosu
 [run registry](outputs/OPENAI_CONSTRUCT_V2_RUN_REGISTRY.json), and frozen
 [`OPENAI_CONSTRUCT_V2_CONTRACT.json`](OPENAI_CONSTRUCT_V2_CONTRACT.json).
 
-The distinct reliability experiment is likewise preregistered in
+The superseding mechanism experiment is preregistered in
 [`OPENAI_REASONING_BUDGET_CONTRACT.json`](OPENAI_REASONING_BUDGET_CONTRACT.json):
-low/high Luna reasoning crossed with 1K/2K/4K/8K output ceilings, five repeats,
-and 1,920 all-attempt observations. Its buffered $13.20 preflight requires a
-separate $15 authorization; it cannot reuse the current sub-$5 approval.
+full decision making, supplied-belief strategy, and exact transcription crossed
+with low/high Luna reasoning and 1K/2K/4K/8K output ceilings, three repeats, and
+1,728 all-attempt observations. The paired modes distinguish belief formation,
+strategic optimization, and final-answer/interface reliability. Its buffered
+$11.88 preflight requires a new exact $15 authorization; it cannot reuse any
+earlier approval. The unexecuted v1 contract is preserved under `superseded/`.
 
 Running a new provider model is optional, outside the bundled reproduction path, and may incur cost. If authorized, limit the environment during development:
 

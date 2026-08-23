@@ -170,19 +170,36 @@ renderings. In one-rollout hosted conditions the last level is explicitly
 degenerate, so those intervals do not estimate provider-time variation. In the
 five-repeat Qwen study all three levels are active.
 
-### Prospective hosted-analysis lock
+### Prospective hosted-analysis locks
 
-The completed complementarity contract and unexecuted reasoning-budget contract hash the analysis
-module and finalizer before the first accepted call. The locked code validates
+The completed complementarity collection retains its frozen
+`prospective_analysis.py` and `finalize_prospective.py` path. That code validates
 contract/runtime metadata, hashes raw batches, independently recomputes every
-deterministic score, and requires the exact balanced cell × rendering × rollout
-grid. It reports components before composites and bootstraps paired cells,
-renderings, and rollouts. Final-answer coverage requires nonempty assistant
-content and no provider error. Answered-only reward is labeled
-selection-conditioned. The complementarity run exercised the preregistered
-stop: Luna uncued failed on 11/20 first-batch attempts, leaving 308 accepted
-attempts. Partial means are published, but the confirmatory interaction is not
-estimated.
+deterministic score, and preserves the preregistered stop: Luna uncued failed on
+11/20 first-batch attempts, leaving 308 accepted attempts. Partial means are
+published, but the confirmatory interaction is not estimated.
+
+The unexecuted successor is a separately hash-locked three-mode mechanism
+factorial over the neutral named/anonymized pair from each of the twelve v2
+complementarity cells. It crosses full decision making, supplied-belief
+strategic optimization, and exact-answer transcription with low/high Luna
+reasoning, 1K/2K/4K/8K output ceilings, and three repeats: 1,728 attempts in 24
+arms. Its frozen `mechanism_analysis.py` and
+`finalize_reasoning_mechanism.py` path independently rescores every row,
+requires the exact paired grid, retains empty answers in the denominator, and
+publishes complete usage, finish-reason, latency, request, and failure-category
+telemetry.
+
+The co-primary estimands are (1) the full-task answer-coverage interaction,
+`(high − low at 8K) − (high − low at 1K)`, and (2) strategy-only minus
+transcription-control policy at 8K, averaged over effort. A paired full-minus-
+supplied-belief calibration contrast at 8K localizes belief formation. The 8K
+transcription arm must reach at least 95% answer coverage and exact legality
+before the strategic contrast receives a strategy-specific interpretation.
+All paired tests cluster the two renderings and three repeats within the twelve
+underlying cells; exact cell sign-flip tests receive Holm adjustment across the
+two co-primary hypotheses. Answered-only results remain explicitly
+selection-conditioned.
 
 ## 9. Public engineering studies
 

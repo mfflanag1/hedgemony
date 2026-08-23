@@ -47,7 +47,7 @@
       "author_disposition_cannot_close_gate": true
     }
   },
-  "synthetic_artifact_root_sha256": "0479aa876392ab9d6a9ad43f1958ab80bdd0964db24bec305bc1f851397fa4b5",
+  "synthetic_artifact_root_sha256": "4200d4f72a000617c89ce9973fc5d963d821d83263891246b914938e343725ba",
   "evidence_guardrails": {
     "human_baseline_evidence_collected": false,
     "practitioner_evidence_collected": false,
