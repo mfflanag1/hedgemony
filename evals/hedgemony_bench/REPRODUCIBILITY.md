@@ -119,6 +119,11 @@ PYTHONPATH=evals/hedgemony_bench python \
 Execution is intentionally rejected unless a later user separately authorizes
 exactly $15 and the key is present in that execution shell.
 
+After either prospective collection, `scripts/finalize_prospective.py` is the
+only accepted registry/summary builder. Both run contracts hash that finalizer
+and `hedgemony_bench/prospective_analysis.py`; changing either requires a
+disclosed pre-result amendment or a new analysis version.
+
 The production build also executes fixed-cell scoring-parity fixtures for the Bayes reference and the three recorded model traces. Desktop and 390-pixel mobile layouts have been visually inspected; the mobile page has no horizontal overflow.
 
 ## Regenerate the submission figures

@@ -121,6 +121,15 @@ This stage can establish that v2 difficulty reaches evaluated models and can
 estimate cell-clustered model-wise performance. It cannot replace the larger
 reasoning × output-budget factorial or the four-family developer-origin matrix.
 
+Both prospective hosted contracts bind the SHA-256 digests of
+`hedgemony_bench/prospective_analysis.py` and
+`scripts/finalize_prospective.py`. Before seeing outputs, that code fixes exact
+batch acceptance, independent score recomputation, component-first arm reports,
+paired cell/rendering/rollout bootstraps, answer-coverage definitions, and the
+selection-conditioned answered-only field. If a preregistered operational stop
+fires, the finalizer publishes partial arm means and explicitly refuses a
+confirmatory interaction rather than silently changing the denominator.
+
 ## External validation gates
 
 The human packet and practitioner packet already have blinded, deterministic

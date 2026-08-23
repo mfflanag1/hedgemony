@@ -11,6 +11,8 @@ Its first paid model collection is separately frozen in
 [`OPENAI_CONSTRUCT_V2_CONTRACT.json`](OPENAI_CONSTRUCT_V2_CONTRACT.json): two
 OpenAI tiers, both prompt arms, two repeats, 384 attempts, and a $4.6464
 worst-case envelope. The contract remains unexecuted.
+It also hashes the prospective registry/finalizer implementation, so acceptance
+rules and hierarchical analysis cannot be rewritten after model collection.
 
 ## What this closes
 

@@ -230,6 +230,16 @@
     "uncertainty": "hierarchical bootstrap over 12 cells, four renderings within cell, and five rollouts; all eight arms paired by episode",
     "multiplicity": "the two 8000-versus-1000 interactions are co-primary and reported with Holm-adjusted p-values plus unadjusted 95% intervals"
   },
+  "analysis_protocol": {
+    "module": "hedgemony_bench/prospective_analysis.py",
+    "module_sha256": "b9747cfce635ef40c6f8d1a01d5586f0c3e613358897180e17f3041b3324f7c9",
+    "finalizer": "scripts/finalize_prospective.py",
+    "finalizer_sha256": "73ec15f53a0210936bf0d0f056008b7a8ddd4d984ca7011a97d2b38f095058d3",
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 20260823,
+    "stored_scores_independently_recomputed": true,
+    "operational_stop_disposition": "publish partial arm means and no confirmatory interaction"
+  },
   "interpretation_boundary": "This is an operational interaction for one model endpoint. It separates all-attempt usefulness and final-answer reliability from answered-only quality; it is not a causal claim about hidden reasoning mechanisms.",
-  "contract_root_sha256": "e4776351bcaa3e48fd86b3dedcd29de770503ddc2dea168765cb24e4e46656e2"
+  "contract_root_sha256": "571176e261e870f124787a68149e835f1874f2f4a27adf1331ebf85fed296c84"
 }

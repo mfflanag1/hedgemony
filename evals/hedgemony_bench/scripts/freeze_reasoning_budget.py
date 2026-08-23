@@ -15,6 +15,8 @@ from hedgemony_bench.hedgemony_bench import SYSTEM_PROMPT, build_dataset
 PACKAGE = Path(__file__).resolve().parents[1]
 COMMITMENT = PACKAGE / "CONSTRUCT_VALIDITY_COMMITMENT.json"
 OUTPUT = PACKAGE / "OPENAI_REASONING_BUDGET_CONTRACT.json"
+ANALYSIS_MODULE = PACKAGE / "hedgemony_bench/prospective_analysis.py"
+FINALIZER = PACKAGE / "scripts/finalize_prospective.py"
 MODEL = "gpt-5.6-luna"
 EFFORTS = ("low", "high")
 OUTPUT_BUDGETS = (1_000, 2_000, 4_000, 8_000)
@@ -208,6 +210,18 @@ def build_contract() -> dict[str, Any]:
             "multiplicity": (
                 "the two 8000-versus-1000 interactions are co-primary and reported "
                 "with Holm-adjusted p-values plus unadjusted 95% intervals"
+            ),
+        },
+        "analysis_protocol": {
+            "module": "hedgemony_bench/prospective_analysis.py",
+            "module_sha256": sha256(ANALYSIS_MODULE.read_bytes()).hexdigest(),
+            "finalizer": "scripts/finalize_prospective.py",
+            "finalizer_sha256": sha256(FINALIZER.read_bytes()).hexdigest(),
+            "bootstrap_samples": 10_000,
+            "bootstrap_seed": 20260823,
+            "stored_scores_independently_recomputed": True,
+            "operational_stop_disposition": (
+                "publish partial arm means and no confirmatory interaction"
             ),
         },
         "interpretation_boundary": (

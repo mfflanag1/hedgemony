@@ -92,7 +92,12 @@ does not replace the preregistered weights or propagate sampling uncertainty.
 The frozen cued-versus-uncued challenge and future reasoning-by-output-budget
 experiment are specified in
 [`CONSTRUCT_VALIDITY.md`](CONSTRUCT_VALIDITY.md) and
-[`VALIDATION_CAMPAIGN.md`](VALIDATION_CAMPAIGN.md).
+[`VALIDATION_CAMPAIGN.md`](VALIDATION_CAMPAIGN.md). Their machine contracts also
+bind the exact prospective analysis and finalizer source hashes. Those routines
+recompute stored scores, validate every batch against runtime metadata, and
+preserve paired cells, renderings, and rollouts in the bootstrap. A frozen
+operational stop produces a descriptive terminal report rather than an
+underpowered confirmatory interaction.
 
 ## Held-out-v2 construct findings
 

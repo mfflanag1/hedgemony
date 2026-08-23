@@ -12,7 +12,7 @@ or ignored local output folders.
 
 The committed workflow has read-only repository permissions and no secrets. It
 rebuilds the frozen commitments, privacy and release receipts, seven figures,
-117-test suite, TypeScript check, and production frontend on every relevant PR
+121-test suite, TypeScript check, and production frontend on every relevant PR
 and `main` push. It never runs a provider model or uploads results.
 
 ## Approval-gated publication sequence

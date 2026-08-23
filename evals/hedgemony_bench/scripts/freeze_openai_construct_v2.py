@@ -19,6 +19,8 @@ from hedgemony_bench.hedgemony_bench import (
 PACKAGE = Path(__file__).resolve().parents[1]
 COMMITMENT = PACKAGE / "CONSTRUCT_VALIDITY_V2_COMMITMENT.json"
 OUTPUT = PACKAGE / "OPENAI_CONSTRUCT_V2_CONTRACT.json"
+ANALYSIS_MODULE = PACKAGE / "hedgemony_bench/prospective_analysis.py"
+FINALIZER = PACKAGE / "scripts/finalize_prospective.py"
 INPUT_TOKEN_BOUND = 5_000
 OUTPUT_TOKEN_BOUND = 1_000
 ROLLOUTS = 2
@@ -181,6 +183,18 @@ def build_contract() -> dict[str, Any]:
             "comparison_boundary": (
                 "Terra and Luna are two tiers from one Western developer; this validates "
                 "v2 model difficulty but does not satisfy the four-family origin matrix"
+            ),
+        },
+        "analysis_protocol": {
+            "module": "hedgemony_bench/prospective_analysis.py",
+            "module_sha256": sha256(ANALYSIS_MODULE.read_bytes()).hexdigest(),
+            "finalizer": "scripts/finalize_prospective.py",
+            "finalizer_sha256": sha256(FINALIZER.read_bytes()).hexdigest(),
+            "bootstrap_samples": 10_000,
+            "bootstrap_seed": 20260823,
+            "stored_scores_independently_recomputed": True,
+            "operational_stop_disposition": (
+                "publish partial arm means and no confirmatory interaction"
             ),
         },
         "selection_boundary": (

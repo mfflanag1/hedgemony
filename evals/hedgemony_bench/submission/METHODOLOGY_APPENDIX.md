@@ -169,6 +169,18 @@ renderings. In one-rollout hosted conditions the last level is explicitly
 degenerate, so those intervals do not estimate provider-time variation. In the
 five-repeat Qwen study all three levels are active.
 
+### Prospective hosted-analysis lock
+
+The unexecuted complementarity and reasoning-budget contracts hash the analysis
+module and finalizer before the first accepted call. The locked code validates
+contract/runtime metadata, hashes raw batches, independently recomputes every
+deterministic score, and requires the exact balanced cell × rendering × rollout
+grid. It reports components before composites and bootstraps paired cells,
+renderings, and rollouts. Final-answer coverage requires nonempty assistant
+content and no provider error. Answered-only reward is labeled
+selection-conditioned. If a preregistered failure gate stops an arm, partial
+means remain publishable but confirmatory interactions are not estimated.
+
 ## 9. Public engineering studies
 
 The release separates studies with different elicitation envelopes rather than pooling them into one leaderboard:

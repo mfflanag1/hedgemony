@@ -151,6 +151,16 @@
     "uncertainty": "hierarchical bootstrap over 12 cells, four renderings within cell, and two rollouts; prompt arms paired by episode",
     "comparison_boundary": "Terra and Luna are two tiers from one Western developer; this validates v2 model difficulty but does not satisfy the four-family origin matrix"
   },
+  "analysis_protocol": {
+    "module": "hedgemony_bench/prospective_analysis.py",
+    "module_sha256": "b9747cfce635ef40c6f8d1a01d5586f0c3e613358897180e17f3041b3324f7c9",
+    "finalizer": "scripts/finalize_prospective.py",
+    "finalizer_sha256": "73ec15f53a0210936bf0d0f056008b7a8ddd4d984ca7011a97d2b38f095058d3",
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 20260823,
+    "stored_scores_independently_recomputed": true,
+    "operational_stop_disposition": "publish partial arm means and no confirmatory interaction"
+  },
   "selection_boundary": "all tasks, prompt hashes, models, conditions, repeats, token ceilings, stopping gates, and estimands were frozen before the first accepted v2 API call",
-  "contract_root_sha256": "8a7f8f928619c4071e405178d3a5872b814e35fff3c9d27dd8d8c78cfb9b762f"
+  "contract_root_sha256": "3a10f6d66e219fa722ab9d570d6ddd91ab3def30992ece7a169d20f4ee5ec03f"
 }
