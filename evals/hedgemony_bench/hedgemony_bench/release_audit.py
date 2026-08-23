@@ -18,6 +18,7 @@ from .local_challenge import (
     render_markdown as render_local_challenge_markdown,
 )
 from .manifest import build_protocol_manifest
+from .naming_audit import build_naming_audit
 from .privacy_audit import build_privacy_audit
 from .scoring import component_scores, overall_reward
 
@@ -78,6 +79,7 @@ IMPLEMENTATION_GLOBS = (
     "CONSTRUCT_VALIDITY.md",
     "VALIDATION_CAMPAIGN.md",
     "NAMING_DECISION.md",
+    "NAMING_AUDIT.json",
     "PRIVACY_AUDIT.json",
     "CLAIMS_TO_EVIDENCE.md",
     "FINAL_SUBMISSION.md",
@@ -394,6 +396,15 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
     if privacy_report != regenerated_privacy or not privacy_report["passed"]:
         raise AssertionError("stale or failing privacy audit")
 
+    naming_path = root / "NAMING_AUDIT.json"
+    naming_report = json.loads(naming_path.read_text())
+    regenerated_naming = build_naming_audit(root)
+    if (
+        naming_report != regenerated_naming
+        or not naming_report["technical_audit_passed"]
+    ):
+        raise AssertionError("stale or failing naming audit")
+
     return {
         "schema_version": "hedgemony-release-audit-v2",
         "protocol": {
@@ -449,6 +460,15 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
             "files_scanned": privacy_report["files_scanned"],
             "findings": len(privacy_report["findings"]),
             "report_sha256": _sha256(privacy_path),
+        },
+        "naming_integrity": {
+            "verified": True,
+            "technical_audit_passed": naming_report["technical_audit_passed"],
+            "release_name_gate_closed": naming_report["release_name_gate_closed"],
+            "public_brand_files": naming_report["impact"]["public_brand_copy"][
+                "files"
+            ],
+            "report_sha256": _sha256(naming_path),
         },
         "zero_row_serving_failures": {
             "verified": True,

@@ -26,8 +26,8 @@ held-out directory, API keys, participant identities, reviewer contact details,
 or ignored local output folders.
 
 The committed workflow has read-only repository permissions and no secrets. It
-rebuilds the frozen commitments, privacy and release receipts, seven figures,
-129-test suite, TypeScript check, and production frontend on every relevant PR
+rebuilds the frozen commitments, naming/privacy/release receipts, seven figures,
+131-test suite, TypeScript check, and production frontend on every relevant PR
 and `main` push. It never runs a provider model or uploads results.
 
 ## Approval-gated publication sequence
@@ -38,6 +38,8 @@ From a clean clone of the intended public repository:
 git status --short
 git log -1 --oneline
 
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/naming_audit.py --check
 PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/privacy_audit.py --check
 PYTHONPATH=evals/hedgemony_bench python \

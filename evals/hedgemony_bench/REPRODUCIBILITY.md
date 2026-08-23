@@ -30,6 +30,17 @@ PYTHONPATH=evals/hedgemony_bench python \
 
 The recorded result is a technical preflight, not permission to push or deploy.
 
+Verify the source-backed naming boundary, exact rename-impact manifest, required
+RAND attribution/non-endorsement notices, and still-open owner decision gate:
+
+```bash
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/naming_audit.py --check
+```
+
+This check intentionally passes its technical rules while reporting
+`release_name_gate_closed: false`; it is not legal clearance or an owner choice.
+
 Verify the prospective complementarity suite and replay its deterministic
 first-twelve-seed search without any model call:
 
@@ -73,9 +84,8 @@ PYTHONPATH=evals/hedgemony_bench python -m pytest -q \
 
 The committed [`CLEAN_CHECKOUT_RECEIPT.json`](CLEAN_CHECKOUT_RECEIPT.json)
 records the same sequence executed from a detached Git worktree at commit
-`0ba902f`, including 129 tests, all three integrity checks, both prospective
-dry-run preflights, the exact
-toolchain, and all other results. It is local-release
+`0ba902f`, including 129 tests, the three then-committed integrity checks, both
+prospective dry-run preflights, the exact toolchain, and all other results. It is local-release
 evidence, not a substitute for the required post-publication clone check.
 
 ## Reproduce deterministic reference bounds

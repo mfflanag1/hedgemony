@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "2f2457d87b3fe98c3b2aef1667aca8553eca4b3f7cedebc7de41816e790ebbab",
+    "root_sha256": "15a382a0e76e7d5eda70dc7e63e23e7d842be48ea6c4ecd0ca7e28087e85973a",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -113,8 +113,12 @@
         "sha256": "6e40de7db59de049f700ae39646b47bdc2c817f26f0c3cbff40fc58f0b4268e8"
       },
       {
+        "path": "NAMING_AUDIT.json",
+        "sha256": "06603ef68086ea6f4e18cc4c3234be6889d607275b1fe8a306e1a33c8563988e"
+      },
+      {
         "path": "NAMING_DECISION.md",
-        "sha256": "a67c53a904d661128963514f830dc40ea21c1dafbdb01083262a9f733db0d8f7"
+        "sha256": "9759711ccdd1aa80b688f28f767e70b89af3a11068bc0e433553fd3bd6da3898"
       },
       {
         "path": "OPENAI_CONSTRUCT_V2_CONTRACT.json",
@@ -130,7 +134,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "e400627f4e72a4313ae5333b5acb4b3d151fd2a88c7fe85a1f678b05ea00aee8"
+        "sha256": "67fb45224779c77796620d3a59a57338f641b1d6d2f2dad38bbdb97acaa05431"
       },
       {
         "path": "PUBLICATION_PREFLIGHT.json",
@@ -138,7 +142,7 @@
       },
       {
         "path": "PUBLICATION_RUNBOOK.md",
-        "sha256": "64d464520ce0a6b3b814f17b4a07d9ea4d4b29bb5f471a961101449a9bc239a2"
+        "sha256": "7dd34d26c78a1e9f6ea12578d4f89104ecc28b6397108ce97acb5595a8ed8246"
       },
       {
         "path": "README.md",
@@ -146,11 +150,11 @@
       },
       {
         "path": "REPRODUCIBILITY.md",
-        "sha256": "6eb719727c9251694d45f73a2557e1bc756222e1d973cdb27b24c62808a1949c"
+        "sha256": "a4c7ef2301160bbd4ce50e49539bd33c8429d5ed1743fc450d3b907f52a09650"
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "c79c85bebd7944becbfb5da6cd3f5d8a027188933f24208942cd802dfde9b1fb"
+        "sha256": "8d0ccc483be2f52571d9d3b0a645277528c5a827583f068c36d790170378eb3e"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
@@ -241,6 +245,10 @@
         "sha256": "c00130b8953eec1f1df6e6acb2d4dd4acfa377600fbd3d58c0292db2fe03c3e6"
       },
       {
+        "path": "hedgemony_bench/naming_audit.py",
+        "sha256": "84661c93971f7e2bc4eb1b5a451763c375d7542e083b99c505b71525a043dbf5"
+      },
+      {
         "path": "hedgemony_bench/privacy_audit.py",
         "sha256": "e6bab9178cf183e69d2e78c573751a69bbbe04f5ca8c1239b29098ae0ac65747"
       },
@@ -254,7 +262,7 @@
       },
       {
         "path": "hedgemony_bench/release_audit.py",
-        "sha256": "e76237000ead3746fdf98297e7d27bc58a2d094fa976d1b1fbdfbe205bd5d5b7"
+        "sha256": "491fc85b95291ddc2acb1c277c031a4b4ee37a0daf1caf160b0a3489644d7326"
       },
       {
         "path": "hedgemony_bench/scenarios.py",
@@ -397,6 +405,10 @@
         "sha256": "f9fe0eb02888bd2ada36df1822305e08587e941777b75c8928319112492d25aa"
       },
       {
+        "path": "scripts/naming_audit.py",
+        "sha256": "5c73154f9907e614f2c59e4a4346697b037fcdb760d2d2b3d773bc169155e33b"
+      },
+      {
         "path": "scripts/offline_baselines.py",
         "sha256": "0b60ce6158df30f9a330425bb9a19256492517df0862f5bc0b3d2770c8da9940"
       },
@@ -533,6 +545,10 @@
         "sha256": "a67c4ea2b12150e12d0f60631ccb8902f32957db57350c05d3bd318c7c5c4b17"
       },
       {
+        "path": "tests/test_naming_audit.py",
+        "sha256": "2d04b8b0ecf3ecaa8b5e6d1a2cdd287a34692392f5a3236126ee5b38ef10a3a9"
+      },
+      {
         "path": "tests/test_openai_construct_v2_contract.py",
         "sha256": "e93f14adf25765e81d4b0bc97556a3a576f588683f7f034fbd87747960318e8e"
       },
@@ -593,9 +609,16 @@
   },
   "privacy_integrity": {
     "verified": true,
-    "files_scanned": 256,
+    "files_scanned": 260,
     "findings": 0,
-    "report_sha256": "e400627f4e72a4313ae5333b5acb4b3d151fd2a88c7fe85a1f678b05ea00aee8"
+    "report_sha256": "67fb45224779c77796620d3a59a57338f641b1d6d2f2dad38bbdb97acaa05431"
+  },
+  "naming_integrity": {
+    "verified": true,
+    "technical_audit_passed": true,
+    "release_name_gate_closed": false,
+    "public_brand_files": 24,
+    "report_sha256": "06603ef68086ea6f4e18cc4c3234be6889d607275b1fe8a306e1a33c8563988e"
   },
   "zero_row_serving_failures": {
     "verified": true,

@@ -22,6 +22,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Hash-lock the prospective registry/finalizer before either new hosted run; enforce raw-artifact hashes, independent rescoring, exact grids, paired hierarchical inference, and no confirmatory estimate after an operational stop.
 - [x] Synchronize `/bench` with the prospective contracts using explicit “locked, not a result” labels and retain every displayed count and cost envelope in the claims ledger.
 - [x] Supersede both uncollected external-validation packet schemas before recruitment: restrict human privacy fields and eligibility, expose the 3+2 gate, require substantive blinded practitioner review, and bind every major disposition to the locked summary.
+- [x] Freeze a source-backed naming and rename-impact audit: 24 reader-facing brand files, immutable legacy-ID policy, required attribution/non-endorsement notices, and an explicit owner gate that cannot be mistaken for legal clearance.
 
 ## Full-objective completion audit
 
@@ -38,7 +39,7 @@ not mean an approval-gated action has occurred.
 | At least two Chinese- and two Western-developed families | Matched four-family local challenge with three repeats per rendering | **Complete as a local mechanism probe;** broader hosted-family claims remain open |
 | Strategically difficult cells resistant to simple heuristics | Frozen v2 complementarity suite defeats fourteen defined shortcuts in every cell | **Complete as construct evidence;** model collection on v2 remains open |
 | Component-first reporting, weight sensitivity, hierarchical uncertainty, figures | Generated reports, 10,626-point simplex, paired hierarchical intervals, seven checked SVGs | **Complete locally** |
-| Naming/IP resolution | `NAMING_DECISION.md` recommends Strategic Hedge Bench absent clearance | **Open:** owner must choose clearance or authorize the full rename before publication |
+| Naming/IP resolution | Source-backed `NAMING_DECISION.md`; machine-rebuilt `NAMING_AUDIT.json`; Strategic Hedge Bench default; immutable legacy-ID policy | **Open:** owner must choose documented clearance or authorize the public-brand rename before publication |
 | Essay, methodology, ledger, microsite, and form copy remain traceable | `C1`–`C16` ledger, checked submission bundle, explicit URL placeholders | **Complete locally;** public-link substitution and live-form recheck remain open |
 | Clean-checkout reproduction and release/privacy integrity | Detached `0ba902f` receipt: install, 129 tests, publication preflight, 2,128-row audit, dry runs, figures, baselines, production build | **Complete locally;** post-publication clone/CI receipt remains open |
 | External-validation artifacts and repeated hosted results | Collection-ready protocols only | **Open** |
