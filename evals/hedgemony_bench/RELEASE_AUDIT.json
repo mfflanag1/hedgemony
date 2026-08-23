@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "d959a4dd97e928d7bd9d1b5b69644b2665aa65588c09cdfa4be9823d75b2a1f3",
+    "root_sha256": "e36bdf871e81ba35fb52516d5ef73fec06b720b1083a10fc34bf06503c335e1d",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -126,7 +126,11 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "c02a76f67c2ebae363f04f3b820f0eb497c84edb398824e8544d1c7c15cf36b7"
+        "sha256": "a0d881d139edd55950ed066caa0ea6a10c7d28e185f3ea462ffe7dd438715eea"
+      },
+      {
+        "path": "PUBLICATION_RUNBOOK.md",
+        "sha256": "4f7d4e22373c10c7bc266ba187b93c406762a644c9ce0f2e7fbfd59fa1a5fa05"
       },
       {
         "path": "README.md",
@@ -134,11 +138,11 @@
       },
       {
         "path": "REPRODUCIBILITY.md",
-        "sha256": "a430a20cb4315d11c4021ed12a77589dbbfeb5a3f47f0db0a9ce9b43c1882639"
+        "sha256": "874019a743bca5b774832d40bc3c0051061a0a97322e399502b65b15e503bc93"
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "5284dbbb18b4fd0ecbd172928e63c81d934e124b5df12ae416c4341ab03a5341"
+        "sha256": "adb963a7d6fd23bd228045333a7683cb050c2f237f0f3f95a5501e4fd5c0a2d2"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
@@ -230,11 +234,11 @@
       },
       {
         "path": "hedgemony_bench/privacy_audit.py",
-        "sha256": "a0e35cb8bc262c5000645cd50cbdf2a2e69aa36c4306e8a4311535f11a705517"
+        "sha256": "e6bab9178cf183e69d2e78c573751a69bbbe04f5ca8c1239b29098ae0ac65747"
       },
       {
         "path": "hedgemony_bench/release_audit.py",
-        "sha256": "335b767cd5c838918b9fa9a2bf46073874a79a3fc5842cd25a40db2a7b135646"
+        "sha256": "375f0a75da52ec9e230d8e1cb6547065d5082785ca974a55d23c9f78607dbc67"
       },
       {
         "path": "hedgemony_bench/scenarios.py",
@@ -537,9 +541,9 @@
   },
   "privacy_integrity": {
     "verified": true,
-    "files_scanned": 242,
+    "files_scanned": 245,
     "findings": 0,
-    "report_sha256": "c02a76f67c2ebae363f04f3b820f0eb497c84edb398824e8544d1c7c15cf36b7"
+    "report_sha256": "a0d881d139edd55950ed066caa0ea6a10c7d28e185f3ea462ffe7dd438715eea"
   },
   "zero_row_serving_failures": {
     "verified": true,

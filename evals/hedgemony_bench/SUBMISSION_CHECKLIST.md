@@ -17,6 +17,7 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Pass a reproducible privacy/secret scan over the benchmark package and `/bench` public surface.
 - [x] Reproduce installation, 110 tests, release/privacy audits, deterministic baselines, seven figures, and the production frontend build from detached commit `5bedd68`; retain `CLEAN_CHECKOUT_RECEIPT.json`.
 - [x] Freeze a repeated 384-attempt Terra/Luna v2 validation with a conservative $4.6464 worst-case envelope and a 20-attempt failure gate before any accepted API call.
+- [x] Commit a read-only, secret-free CI workflow plus locked Vercel build configuration and production acceptance runbook; do not execute publication or deployment without approval.
 
 ## Before August 23 — broader submission contest
 

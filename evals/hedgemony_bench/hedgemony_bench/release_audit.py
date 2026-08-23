@@ -84,6 +84,7 @@ IMPLEMENTATION_GLOBS = (
     "HOSTILE_JUDGE_REVIEW.md",
     "AUDIT_FINDINGS.md",
     "REPRODUCIBILITY.md",
+    "PUBLICATION_RUNBOOK.md",
     "README.md",
     "submission/*.md",
     "submission/figures/*.svg",

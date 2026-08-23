@@ -120,6 +120,9 @@ The complete judge-facing bundle is indexed at
 `evals/hedgemony_bench/submission/README.md`. Quantitative essay identifiers
 `C1`–`C16` resolve through `CLAIMS_TO_EVIDENCE.md`.
 
+The approval-gated public-repository, CI, deployment, and production-QA
+sequence is frozen separately in [`PUBLICATION_RUNBOOK.md`](PUBLICATION_RUNBOOK.md).
+
 ## Evidence selection
 
 Do not glob output directories into an analysis. The five versioned registries are the only authoritative inclusion lists. They record included, superseded, incomplete, and serving-failure conditions so unsuccessful attempts cannot disappear from the audit trail.

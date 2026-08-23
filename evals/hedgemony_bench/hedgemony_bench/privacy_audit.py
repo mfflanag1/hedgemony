@@ -68,6 +68,8 @@ def _public_files(package_root: Path) -> list[Path]:
             "--",
             "evals/hedgemony_bench",
             "web/apps/frontend/src/app/bench",
+            "web/vercel.json",
+            ".github/workflows/hedgemony-bench.yml",
         ],
         cwd=repo_root,
         check=True,
@@ -132,6 +134,8 @@ def build_privacy_audit(package_root: str | Path) -> dict[str, Any]:
         "scope": [
             "evals/hedgemony_bench",
             "web/apps/frontend/src/app/bench",
+            "web/vercel.json",
+            ".github/workflows/hedgemony-bench.yml",
         ],
         "exclusions": sorted(EXCLUDED_FILES),
         "content_scan_exclusions": sorted(CONTENT_SCAN_EXCLUSIONS),
