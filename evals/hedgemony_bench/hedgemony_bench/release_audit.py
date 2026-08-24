@@ -306,6 +306,135 @@ def _verify_construct_v2_public_result(
     }
 
 
+def _verify_reasoning_mechanism_public_result(
+    root: Path, contract: dict[str, Any]
+) -> dict[str, Any]:
+    """Verify the disclosure-safe completed mechanism registry and summaries."""
+    registry_path = root / "outputs/OPENAI_REASONING_BUDGET_RUN_REGISTRY.json"
+    summary_path = root / "results/openai-reasoning-mechanism-v2/summary.json"
+    markdown_path = root / "results/openai-reasoning-mechanism-v2/summary.md"
+    reader_path = root / "results/openai-reasoning-mechanism-v2/RESULTS.md"
+    registry = json.loads(registry_path.read_text())
+    summary = json.loads(summary_path.read_text())
+
+    if registry.get("schema_version") != "hedgemony-reasoning-mechanism-registry-v1":
+        raise AssertionError("unsupported reasoning-mechanism registry schema")
+    if registry.get("contract_root_sha256") != contract["contract_root_sha256"]:
+        raise AssertionError("reasoning-mechanism registry differs from frozen contract")
+    if (
+        registry.get("terminal_status") != "completed"
+        or registry.get("terminal_reason") is not None
+        or registry.get("accepted_attempts") != 1_728
+        or registry.get("planned_attempts") != 1_728
+        or registry.get("observed_response_model") != contract["model"]["id"]
+    ):
+        raise AssertionError("reasoning-mechanism completion ledger is stale")
+    if not math.isclose(
+        float(registry["recorded_cost_usd"]), 2.4611704000000083, rel_tol=0, abs_tol=1e-12
+    ) or float(registry["recorded_cost_usd"]) > contract["cost_controls"][
+        "hard_authorization_usd"
+    ]:
+        raise AssertionError("reasoning-mechanism cost ledger is invalid")
+    expected_raw_sha256 = "eefa14688f3f29bfb7909cf19c5bb5bb03a8c1a597777faaa4b5aab7b3e9b955"
+    expected_failures = {
+        "legal_but_strategically_suboptimal": 23,
+        "oracle_legal_success": 585,
+        "output_limit_without_final_answer": 327,
+        "portfolio_inadmissible": 788,
+        "provider_or_transport_error": 4,
+        "reserve_mismatch": 1,
+    }
+    if (
+        not registry.get("raw_results_withheld")
+        or registry.get("raw_results_sha256") != expected_raw_sha256
+        or registry.get("failure_categories") != expected_failures
+        or sum(expected_failures.values()) != registry["accepted_attempts"]
+    ):
+        raise AssertionError("reasoning-mechanism raw-artifact receipt is invalid")
+
+    if (
+        summary.get("schema_version") != "hedgemony-reasoning-mechanism-summary-v1"
+        or summary.get("included_attempts") != 1_728
+        or len(summary.get("arms", {})) != 24
+        or {arm["attempts"] for arm in summary["arms"].values()} != {72}
+    ):
+        raise AssertionError("reasoning-mechanism balanced summary is stale")
+    gate = summary.get("interface_control_gate", {})
+    if (
+        not gate.get("passed")
+        or gate.get("answer_coverage") != 1.0
+        or gate.get("exact_legality") != 1.0
+    ):
+        raise AssertionError("reasoning-mechanism interface gate did not pass")
+    co_primary = summary.get("co_primary", {})
+    if set(co_primary) != {
+        "full_coverage_reasoning_by_budget_interaction",
+        "strategy_minus_transcription_policy_at_8000",
+    } or any(
+        result.get("holm_adjusted_p") is None
+        for result in co_primary.values()
+    ):
+        raise AssertionError("reasoning-mechanism co-primary analysis is stale")
+    expected_effects = {
+        "full_coverage_reasoning_by_budget_interaction": (
+            0.7083333333333334,
+            [0.5, 0.875],
+        ),
+        "strategy_minus_transcription_policy_at_8000": (
+            -0.9878866631014572,
+            [-1.0, -0.9481533119420767],
+        ),
+    }
+    for name, (estimate, interval) in expected_effects.items():
+        result = co_primary[name]
+        if (
+            not math.isclose(result["estimate"], estimate, rel_tol=0, abs_tol=1e-15)
+            or result["ci95"] != interval
+            or result["exact_cell_sign_flip_p"] != 0.00048828125
+            or result["holm_adjusted_p"] != 0.0009765625
+        ):
+            raise AssertionError(f"reasoning-mechanism result changed: {name}")
+    belief = summary.get("mechanism_decomposition", {}).get(
+        "belief_formation_full_minus_supplied_beliefs_calibration_at_8000", {}
+    )
+    if (
+        not math.isclose(
+            belief.get("estimate", math.inf),
+            -0.006944453278429898,
+            rel_tol=0,
+            abs_tol=1e-15,
+        )
+        or belief.get("ci95")
+        != [-0.04166667700878274, -1.1522530152241472e-9]
+    ):
+        raise AssertionError("reasoning-mechanism belief localization is stale")
+    expected_markdown = (
+        "# Reasoning-budget mechanism result\n\n"
+        "Included attempts: **1,728**.\n\n"
+        f"{summary['interpretation_boundary']}\n\n"
+        "The machine-readable summary is authoritative for all arm means, \n"
+        "paired intervals, exact sign-flip tests, Holm adjustments, telemetry, \n"
+        "and failure categories.\n"
+    )
+    if markdown_path.read_text() != expected_markdown or not reader_path.is_file():
+        raise AssertionError("reasoning-mechanism public report is stale")
+    return {
+        "verified": True,
+        "planned_attempts": 1_728,
+        "accepted_attempts": 1_728,
+        "recorded_cost_usd": registry["recorded_cost_usd"],
+        "interface_control_gate": gate,
+        "co_primary": co_primary,
+        "failure_categories": registry["failure_categories"],
+        "registry_sha256": _sha256(registry_path),
+        "summary_json_sha256": _sha256(summary_path),
+        "summary_markdown_sha256": _sha256(markdown_path),
+        "reader_report_sha256": _sha256(reader_path),
+        "raw_results_sha256": registry["raw_results_sha256"],
+        "raw_results_withheld": True,
+    }
+
+
 def build_release_audit(package_root: str | Path) -> dict[str, Any]:
     """Verify frozen tasks, raw runs, digests, and generated analyses."""
     root = Path(package_root)
@@ -365,6 +494,9 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
         != reasoning_budget_contract["supersedes"]["sha256"]
     ):
         raise AssertionError("reasoning-budget run contract failed release gates")
+    reasoning_mechanism_result = _verify_reasoning_mechanism_public_result(
+        root, reasoning_budget_contract
+    )
 
     registry_reports = []
     total_included_rows = 0
@@ -619,6 +751,7 @@ def build_release_audit(package_root: str | Path) -> dict[str, Any]:
             ],
             "contract_sha256": _sha256(reasoning_budget_path),
         },
+        "reasoning_mechanism_results_integrity": reasoning_mechanism_result,
         "privacy_integrity": {
             "verified": True,
             "files_scanned": privacy_report["files_scanned"],

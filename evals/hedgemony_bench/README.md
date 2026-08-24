@@ -146,14 +146,20 @@ See the [terminal results note](results/openai-construct-v2/README.md), disclosu
 [run registry](outputs/OPENAI_CONSTRUCT_V2_RUN_REGISTRY.json), and frozen
 [`OPENAI_CONSTRUCT_V2_CONTRACT.json`](OPENAI_CONSTRUCT_V2_CONTRACT.json).
 
-The superseding mechanism experiment is preregistered in
+The completed mechanism experiment was preregistered in
 [`OPENAI_REASONING_BUDGET_CONTRACT.json`](OPENAI_REASONING_BUDGET_CONTRACT.json):
 full decision making, supplied-belief strategy, and exact transcription crossed
 with low/high Luna reasoning and 1K/2K/4K/8K output ceilings, three repeats, and
 1,728 all-attempt observations. The paired modes distinguish belief formation,
-strategic optimization, and final-answer/interface reliability. Its buffered
-$11.88 preflight requires a new exact $15 authorization; it cannot reuse any
-earlier approval. The unexecuted v1 contract is preserved under `superseded/`.
+strategic optimization, and final-answer/interface reliability. All 1,728
+attempts completed for a recorded artifact cost of $2.4611704. The transcription
+control passed its gate with 100% answer coverage and exact legality. Raising the
+output ceiling sharply restored full-task answers (reasoning-by-budget coverage
+interaction +0.708, 95% CI 0.500 to 0.875), but at 8K the supplied-belief strategy
+mode remained 0.988 policy points below perfect transcription (95% CI -1.000 to
+-0.948). See the disclosure-safe [result report](results/openai-reasoning-mechanism-v2/RESULTS.md)
+and [run registry](outputs/OPENAI_REASONING_BUDGET_RUN_REGISTRY.json). The
+unexecuted v1 contract is preserved under `superseded/`.
 
 Running a new provider model is optional, outside the bundled reproduction path, and may incur cost. If authorized, limit the environment during development:
 

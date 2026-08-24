@@ -35,9 +35,9 @@
   },
   "impact": {
     "public_brand_copy": {
-      "files": 35,
-      "occurrences": 74,
-      "path_manifest_sha256": "9efd3874def4cfac0058c5da352593b61979fcb5c884ff40b25b8bb8324849d0",
+      "files": 36,
+      "occurrences": 75,
+      "path_manifest_sha256": "d8a05d8ec86207694accc93af39123c6ef34efe9d73b4c9244c4606966f925cf",
       "manifest": [
         {
           "path": ".github/workflows/hedgemony-bench.yml",
@@ -173,6 +173,10 @@
         },
         {
           "path": "evals/hedgemony_bench/submission/figures/07-shortcut-audit.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/08-reasoning-mechanism.svg",
           "occurrences": 1
         },
         {
@@ -317,9 +321,9 @@
       }
     },
     "technical_identifiers": {
-      "files": 132,
-      "occurrences": 513,
-      "path_manifest_sha256": "5b05dae2a4b5008b2739305027a0ceeeb26ada0dfe215129c2966ee5792f5f13",
+      "files": 134,
+      "occurrences": 521,
+      "path_manifest_sha256": "47bcbe41153bb6df032a363352dff979d04e3fb513df825f1d695baa0c146a61",
       "manifest": [
         {
           "path": ".github/workflows/hedgemony-bench.yml",
@@ -387,7 +391,7 @@
         },
         {
           "path": "evals/hedgemony_bench/REPRODUCIBILITY.md",
-          "occurrences": 44
+          "occurrences": 46
         },
         {
           "path": "evals/hedgemony_bench/REVIEWER_GUIDE.md",
@@ -484,6 +488,10 @@
         {
           "path": "evals/hedgemony_bench/outputs/OPENAI_CONSTRUCT_V2_RUN_REGISTRY.json",
           "occurrences": 14
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/OPENAI_REASONING_BUDGET_RUN_REGISTRY.json",
+          "occurrences": 2
         },
         {
           "path": "evals/hedgemony_bench/outputs/RELIABILITY_RUN_REGISTRY.json",
@@ -620,6 +628,10 @@
         {
           "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/c9d0fda9/metadata.json",
           "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/network-preflight-failure-20260823T153949Z/OPENAI_REASONING_BUDGET_PROGRESS.json",
+          "occurrences": 2
         },
         {
           "path": "evals/hedgemony_bench/pyproject.toml",
@@ -843,7 +855,7 @@
         },
         {
           "path": "web/apps/frontend/src/app/bench/page.tsx",
-          "occurrences": 28
+          "occurrences": 30
         },
         {
           "path": "web/vercel.json",
@@ -852,9 +864,9 @@
       ]
     },
     "lineage_references": {
-      "files": 45,
-      "occurrences": 2546,
-      "path_manifest_sha256": "091d45d967a1df6959f46d37b06d66058bb5af1fc3f8b44ec7f72b0de4f60e19",
+      "files": 46,
+      "occurrences": 2547,
+      "path_manifest_sha256": "3d786057f2eccd39c3d3a36cd172461e62e938cf15ab8567049800db78734d25",
       "manifest": [
         {
           "path": "evals/hedgemony_bench/CLASSIC_FIDELITY.md",
@@ -1027,6 +1039,10 @@
         {
           "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/c9d0fda9/results.jsonl",
           "occurrences": 240
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/network-preflight-failure-20260823T153949Z/results.jsonl",
+          "occurrences": 1
         },
         {
           "path": "evals/hedgemony_bench/submission/METHODOLOGY_APPENDIX.md",

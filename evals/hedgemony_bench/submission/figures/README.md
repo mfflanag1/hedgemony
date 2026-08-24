@@ -10,6 +10,7 @@ the frozen public construct commitment:
 5. [`05-construct-challenge.svg`](05-construct-challenge.svg) — performance of four preregistered static policies on the completed v1 challenge; the later greedy-shortcut limitation is disclosed in the essay and methodology.
 6. [`06-prompt-ablation.svg`](06-prompt-ablation.svg) — cued and uncued challenge rewards for four frozen local-family probes with hierarchical intervals.
 7. [`07-shortcut-audit.svg`](07-shortcut-audit.svg) — the disclosed v1 greedy-shortcut failure and the separately frozen v2 complementarity-suite correction.
+8. [`08-reasoning-mechanism.svg`](08-reasoning-mechanism.svg) — output-budget recovery in full-task answer coverage versus the remaining strategy-to-transcription policy gap.
 
 Regenerate from the repository root:
 
@@ -25,5 +26,6 @@ The generator reads only:
 - `CONSTRUCT_VALIDITY_COMMITMENT.json`
 - `results/local-challenge-v1/summary.json`
 - `CONSTRUCT_VALIDITY_V2_COMMITMENT.json`
+- `results/openai-reasoning-mechanism-v2/summary.json`
 
 It does not access the private held-out directory or raw hosted traces. SVG titles and descriptions provide basic accessibility metadata. Captions and claim boundaries are in [ESSAY.md](../ESSAY.md).

@@ -27,7 +27,7 @@ difference-in-differences was −0.082 (CI −0.178 to −0.002). Qwen and Llama
 effects were unresolved; DeepSeek produced no scoreable JSON. See
 [`results/local-challenge-v1/summary.md`](results/local-challenge-v1/summary.md).
 
-### H2 — reasoning × output-budget interaction
+### H2 — reasoning × output-budget interaction — completed
 
 The existing Luna result does not identify a general reasoning effect because
 reasoning effort and the 4,000-token output ceiling interacted. The confirmatory
@@ -37,8 +37,9 @@ experiment crosses:
 | --- | --- |
 | Reasoning effort | low, high |
 | Maximum output tokens | 1,000; 2,000; 4,000; 8,000 |
-| Replicates | 5 per served rendering |
-| Tasks | the 48 public challenge renderings |
+| Task modes | full decision; supplied-belief strategy; exact transcription |
+| Replicates | 3 per served rendering |
+| Tasks | neutral named/anonymized pairs from 12 v2 complementarity cells |
 
 Primary outcomes are all-attempt reward and final-answer coverage. Secondary
 outcomes are component scores, output tokens, exact legality, and answered-only
@@ -55,8 +56,19 @@ exact transcription are crossed with low/high reasoning and four output
 ceilings, with three repeats. Co-primary outcomes are the full-task coverage
 interaction and strategy-only minus transcription-control policy at 8K; Holm
 adjustment covers both. Answered-only quality is explicitly secondary and
-selection-conditioned. The 1,728-attempt raw worst case is $9.504; its 25%
-preflight ceiling is $11.88, requiring a new exact $15 authorization.
+selection-conditioned. The 1,728-attempt raw worst case was $9.504 and its 25%
+preflight ceiling was $11.88. The separately authorized run completed at
+$2.4611704.
+
+The exact-transcription gate passed at 100% answer coverage and legality. The
+full-task reasoning-by-budget coverage interaction was +0.708 (95% CI 0.500 to
+0.875; Holm-adjusted exact p = 0.000977). At 8K, supplied-belief strategy minus
+transcription policy was -0.988 (95% CI -1.000 to -0.948; Holm-adjusted p =
+0.000977). Supplying beliefs barely changed calibration (-0.0069; 95% CI
+-0.0417 to approximately zero). Four provider/transport errors remain in the
+all-attempt denominator under the frozen no-retry rule. These results localize
+the observed deficit beyond belief entry and transcription, but do not support
+a causal claim about hidden reasoning or general strategic competence.
 
 ### H3 — matched developer-origin breadth — local floor completed
 
@@ -119,10 +131,11 @@ accepted 308 attempts at a recorded artifact cost of $2.4423948.
 
 The terminal result establishes serious endpoint reliability and structured
 decision-quality differences, but it cannot estimate the confirmatory prompt
-interaction because one arm stopped. It also cannot replace the larger
-reasoning × output-budget factorial or four-family developer-origin matrix.
+interaction because one arm stopped. It also cannot replace the completed
+larger reasoning × output-budget factorial or four-family developer-origin
+matrix.
 
-Both prospective hosted contracts bind the SHA-256 digests of
+Both prospective hosted contracts bound the SHA-256 digests of
 `hedgemony_bench/prospective_analysis.py` and
 `scripts/finalize_prospective.py`. Before seeing outputs, that code fixes exact
 batch acceptance, independent score recomputation, component-first arm reports,

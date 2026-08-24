@@ -277,6 +277,47 @@ def shortcut_audit(commitment: dict) -> str:
     )
 
 
+def reasoning_mechanism(summary: dict) -> str:
+    arms = summary["arms"]
+    budgets = (1000, 2000, 4000, 8000)
+    groups = []
+    for index, budget in enumerate(budgets):
+        x = 145 + index * 245
+        low = arms[f"full|low|{budget}"]["means"]["answer_coverage"]
+        high = arms[f"full|high|{budget}"]["means"]["answer_coverage"]
+        low_height = 210 * low
+        high_height = 210 * high
+        groups.append(f'''
+  <rect x="{x}" y="{470 - low_height:.1f}" width="72" height="{low_height:.1f}" fill="{BLUE}"/>
+  <rect x="{x + 82}" y="{470 - high_height:.1f}" width="72" height="{high_height:.1f}" fill="{RED}"/>
+  <text x="{x + 36}" y="{490}" fill="{INK}" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700">{low:.1%}</text>
+  <text x="{x + 118}" y="{490}" fill="{INK}" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700">{high:.1%}</text>
+  <text x="{x + 77}" y="{525}" fill="{MUTED}" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="18" font-weight="800">{budget // 1000}K</text>''')
+    coverage = summary["co_primary"]["full_coverage_reasoning_by_budget_interaction"]
+    strategy = summary["co_primary"]["strategy_minus_transcription_policy_at_8000"]
+    body = f'''
+  <text x="72" y="222" fill="{MUTED}" font-family="Arial, sans-serif" font-size="14" font-weight="700">FULL-TASK ANSWER COVERAGE BY OUTPUT CEILING</text>
+  <line x1="110" y1="470" x2="1100" y2="470" stroke="{MUTED}" stroke-width="1"/>
+  {''.join(groups).lstrip()}
+  <rect x="72" y="570" width="500" height="98" fill="{INK}"/>
+  <text x="98" y="608" fill="{AMBER}" font-family="monospace" font-size="29" font-weight="700">{coverage['estimate']:+.3f}</text>
+  <text x="98" y="638" fill="white" font-family="Arial, sans-serif" font-size="14">reasoning × budget coverage interaction</text>
+  <rect x="596" y="570" width="532" height="98" fill="{INK}"/>
+  <text x="622" y="608" fill="{RED}" font-family="monospace" font-size="29" font-weight="700">{strategy['estimate']:+.3f}</text>
+  <text x="622" y="638" fill="white" font-family="Arial, sans-serif" font-size="14">strategy minus perfect transcription policy at 8K</text>
+  <rect x="72" y="690" width="1056" height="42" fill="{MIST}"/>
+  <circle cx="94" cy="711" r="7" fill="{BLUE}"/><text x="110" y="716" fill="{INK}" font-family="Arial, sans-serif" font-size="14">low reasoning</text>
+  <circle cx="250" cy="711" r="7" fill="{RED}"/><text x="266" y="716" fill="{INK}" font-family="Arial, sans-serif" font-size="14">high reasoning</text>
+  <text x="540" y="716" fill="{INK}" font-family="Arial, sans-serif" font-size="14">transcription gate: 100% answer coverage and exact legality</text>'''
+    return svg(
+        "More budget restored answers—not strategy",
+        "GPT-5.6 Luna · 1,728 preregistered attempts · 24 balanced arms.",
+        body,
+        810,
+        "reasoning-mechanism-v2 frozen summary · 12-cell paired inference · no retries",
+    )
+
+
 def build_figures() -> dict[str, str]:
     frontier = load("results/frontier-openai-heldout-v2/summary.json")
     local = load("results/local-capability-v1/summary.json")
@@ -284,6 +325,7 @@ def build_figures() -> dict[str, str]:
     construct = load("CONSTRUCT_VALIDITY_COMMITMENT.json")
     challenge = load("results/local-challenge-v1/summary.json")
     construct_v2 = load("CONSTRUCT_VALIDITY_V2_COMMITMENT.json")
+    mechanism = load("results/openai-reasoning-mechanism-v2/summary.json")
     return {
         "01-reasoning-budget-fork.svg": reasoning_fork(frontier),
         "02-belief-execution-gap.svg": belief_execution(local),
@@ -292,6 +334,7 @@ def build_figures() -> dict[str, str]:
         "05-construct-challenge.svg": construct_challenge(construct),
         "06-prompt-ablation.svg": prompt_ablation(challenge),
         "07-shortcut-audit.svg": shortcut_audit(construct_v2),
+        "08-reasoning-mechanism.svg": reasoning_mechanism(mechanism),
     }
 
 

@@ -3,7 +3,7 @@
 **Project:** Strategic Hedge Bench — Can Frontier Models Hedge?
 **Repository package:** `evals/hedgemony_bench` inside the local Hedgemony project
 **Status date:** August 23, 2026
-**Current status:** contest protocol, audited Terra/Luna pilot, 1,152-attempt four-family local challenge, and Strategic Hedge Bench public-brand rename implemented; public URLs, human/practitioner validation, hosted breadth, and submitter fields remain open
+**Current status:** contest protocol, audited Terra/Luna pilot, 1,152-attempt four-family local challenge, completed 1,728-attempt Luna mechanism study, and Strategic Hedge Bench public-brand rename implemented; public URLs, human/practitioner validation, broader hosted breadth, and submitter fields remain open
 
 ## Executive summary
 
@@ -22,7 +22,7 @@ The current evidence bundle contains 2,128 included public raw result rows selec
 
 The central empirical finding is a belief–execution gap. Models often estimate the synthetic probabilities well and sometimes choose an admissible strategic portfolio, yet fail exact resource accounting or otherwise submit a plan that cannot legally reach the simulated state. In the matched five-turn screen, only 31 of 600 turns—5.2%—applied any active policy. The highest aggregate-scoring model mostly remained legally inactive. A separately preregistered Qwen3 4B extension reproduced the intention–execution gap in a Chinese-developed family while also achieving the strongest observed strategic outcome; because its elicitation differed, it is reported separately and never used to make a cross-track ranking claim.
 
-The project now includes the environment, deterministic generators and graders, campaign engine, statistical analysis, raw-run provenance, release audit, human-baseline and expert-review tooling, contest-ready copy, a polished interactive microsite route, an audited 384-row Terra/Luna held-out pilot, a completed matched local prompt ablation across two Chinese-developed and two U.S.-developed families, a detached-worktree reproduction receipt, a completed 308-attempt terminal Terra/Luna run on the stronger v2 suite, a machine-frozen 1,728-attempt three-mode Luna reasoning × output-budget mechanism factorial with a separately gated $11.88 buffered preflight, and a completed Strategic Hedge Bench public-brand rename. It has not yet collected real human or external-expert evidence, executed the mechanism contract, run the broader current frontier-provider matrix, published the benchmark directory, deployed the microsite, or submitted either contest entry.
+The project now includes the environment, deterministic generators and graders, campaign engine, statistical analysis, raw-run provenance, release audit, human-baseline and expert-review tooling, contest-ready copy, a polished interactive microsite route, an audited 384-row Terra/Luna held-out pilot, a completed matched local prompt ablation across two Chinese-developed and two U.S.-developed families, a detached-worktree reproduction receipt, a completed 308-attempt terminal Terra/Luna run on the stronger v2 suite, a completed preregistered 1,728-attempt three-mode Luna reasoning × output-budget mechanism factorial, and a completed Strategic Hedge Bench public-brand rename. It has not yet collected real human or external-expert evidence, run the broader current frontier-provider matrix, published the benchmark directory, deployed the microsite, or submitted either contest entry.
 
 ## 1. Origin and intended use
 
@@ -409,6 +409,22 @@ were legal on only 2/61 cued answers and 0/9 partial uncued answers. Because the
 operational gate fired, no confirmatory prompt interaction is estimable. The
 disclosure-safe registry binds all raw hashes and records $2.4423948 in usage.
 
+### 6.9 Completed reasoning × output-budget mechanism study
+
+The separately frozen follow-up completed all 1,728 planned Luna attempts: full
+decision making, supplied-belief strategy, and exact transcription crossed with
+low/high reasoning, 1K/2K/4K/8K output ceilings, three repeats, twelve cells,
+and two renderings. Its exact-transcription control passed at 100% answer
+coverage and legality. Raising the ceiling restored full-task availability: the
+preregistered reasoning-by-budget coverage interaction was +0.708 (95% CI 0.500
+to 0.875; Holm-adjusted exact p = 0.000977). It did not restore strategic
+execution. At 8K, supplied-belief strategy scored 0.988 policy points below
+perfect transcription (95% CI -1.000 to -0.948; Holm-adjusted p = 0.000977).
+Supplying beliefs changed calibration by only -0.0069 (95% CI -0.0417 to
+approximately zero). The run retained four provider/transport errors under the
+no-retry rule and recorded $2.4611704 in artifact cost. The public registry and
+summary bind the withheld raw artifact by SHA-256.
+
 ## 7. Principal findings
 
 ### 7.1 Belief quality is not decision quality
@@ -434,6 +450,15 @@ The campaign layer reveals a failure invisible in one-shot advice: models can re
 ### 7.6 The failure mechanism crosses developer origin
 
 The Qwen campaign extension shows the intention–execution gap in a Chinese-developed family without pretending that a bounded condition belongs in a native-chat leaderboard.
+
+### 7.7 More output budget restores answers, not strategy
+
+The completed Luna mechanism study separates interface availability from
+strategic optimization. Exact transcription is reliable and more output budget
+largely repairs full-task answer coverage, yet supplied-belief strategic
+portfolios remain almost a full policy point below the control at 8K. In this
+endpoint, the dominant remaining bottleneck lies after belief entry and before
+executable resource reconciliation.
 
 ## 8. Reproducibility and evidence integrity
 
@@ -611,10 +636,10 @@ npm run build
 - [x] Build blinded human-baseline packet, collection, scoring, and summary tooling.
 - [x] Build outcome-blinded expert-review packet and validation tooling.
 - [x] Create local model runner definitions and document exact hashes and terminal failures.
-- [x] Produce six generated analysis reports and a reviewer evidence path.
+- [x] Produce generated analysis reports, eight disclosure-safe figures, and a reviewer evidence path.
 - [x] Draft both ChinaTalk contest entries against the live forms and word limits.
 - [x] Build and visually verify the interactive `/bench` microsite.
-- [x] Pass all 141 tests, manifest verification, release-audit verification, and the production site build.
+- [x] Pass the full test suite, manifest verification, release-audit verification, and the production site build.
 
 ## 13. Remaining external-evidence and publication gates
 
@@ -623,7 +648,7 @@ These items are **not complete** and should not be implied otherwise in public c
 - [ ] Run at least six current model families under the final comparison design.
 - [x] Complete and audit the precommitted two-model Terra/Luna held-out pilot.
 - [ ] Complete the broader provider-hosted frontier matrix, including at least two Chinese-developed frontier families and separate native/bounded conditions where supported.
-- [ ] Complete a hosted repeated reasoning × output-budget factorial under a separate frozen paid contract.
+- [x] Complete the hosted repeated reasoning × output-budget factorial under its separate frozen paid contract.
 - [x] Collect and audit the frozen v2 complementarity suite; preserve its preregistered terminal stop and never pool it with v1.
 - [ ] Collect 36 blinded human baselines: 24 generalists and 12 domain experts,
   balanced across four private assignment blocks.
@@ -642,7 +667,7 @@ The current public GitHub repository exists, but the benchmark directory is not 
 
 1. Recruit humans and the outcome-blinded reviewer immediately because other people's calendars are the longest lead-time dependency.
 2. Confirm contributor fields and authorize publication plus deployment so public links can be tested early.
-3. Decide whether the completed two-model pilot is sufficient for submission or freeze a separate budget and contract for broader provider coverage; never alter the completed protocol after seeing scores.
+3. Decide whether the completed pilot and Luna mechanism result are sufficient for submission or freeze a separate budget and contract for broader provider coverage; never alter the completed protocols after seeing scores.
 4. Recheck the completed public-brand rename during publication QA; do not imply RAND endorsement or legal clearance.
 5. Rebuild the audit, rerun tests/build/visual QA, replace every pending link, and freeze submission copy.
 6. Submit Idea 1 first to the broader contest, with Ideas 2 and 3 as optional extensions. Submit the benchmark to the evaluation contest as a concrete protocol with local operational evidence once the two required public links are live; do not wait on external gates by relabeling local evidence as frontier evidence.

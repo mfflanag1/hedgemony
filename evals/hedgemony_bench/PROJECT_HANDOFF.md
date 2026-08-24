@@ -17,7 +17,8 @@ The package contains a 48-cell controlled core, five-turn campaign extensions, l
 
 ### Evidence and analysis
 
-- Preserved 2,128 included scored rows across controlled, reliability, matched-family, campaign, and local-challenge studies; superseded and failed runs remain registered or explicitly excluded rather than silently discarded.
+- Preserved 2,128 included public raw-score rows across controlled, reliability, matched-family, campaign, and local-challenge studies; superseded and failed runs remain registered or explicitly excluded rather than silently discarded.
+- Completed all 1,728 preregistered Luna mechanism attempts and published a disclosure-safe registry, paired hierarchical analysis, passing transcription gate, failure taxonomy, and raw-artifact hash.
 - Added clustered bootstrap analyses and matched rendering effects.
 - Added campaign composite-weight sensitivity, including the 7.5% Llama/Gemma legality crossover.
 - Added deterministic controls and scaffolding for human and expert comparisons.
@@ -49,8 +50,8 @@ It does not establish a frontier-model ranking, real-world policy competence, pu
 3. Preserve and eventually disclose the completed heldout-v2 private split under its published policy.
 4. Extend the completed Terra/Luna pilot to six current model families, including two Chinese-developed families, with repeated rollouts and a separately frozen elicitation matrix.
 5. Add campaign outcome-seed repeats and report component-first intervals before any composite ranking.
-6. Produce a concise contest submission centered on one claim: calibrated beliefs do not guarantee executable strategy.
+6. Produce a concise contest submission centered on one claim: more output budget can restore an answer without restoring executable strategy.
 
 ## Cost and operational status
 
-The original build used local tooling. On 2026-08-22, an explicitly authorized paid OpenAI pilot added 384 held-out rows for a recorded artifact cost of $2.5895132; one canceled unsaved startup request may add a few cents on the provider bill. No cloud deployment or external publication has been performed. The checkpoint remains a local Git branch and commit only.
+The original build used local tooling. The explicitly authorized hosted evidence records $2.5895132 for the 384-row held-out pilot, $2.4423948 for the stopped 308-attempt complementarity-v2 run, and $2.4611704 for the completed 1,728-attempt Luna mechanism study. Provider invoices can differ slightly from token-derived artifact costs. No cloud deployment, external publication, or human recruitment has been performed. The checkpoint remains a local Git branch and commit only.

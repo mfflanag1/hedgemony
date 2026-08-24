@@ -13,7 +13,7 @@ PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/release_audit.py --check
 ```
 
-This rebuilds the frozen prompt-and-answer manifest, verifies every included raw-result digest and row count, confirms excluded runs remain quarantined, proves zero-row serving failures were never scored, and regenerates all six published analysis summaries byte for byte. The resulting evidence receipt is [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json).
+This rebuilds the frozen prompt-and-answer manifest, verifies every included raw-result digest and row count, confirms excluded runs remain quarantined, proves zero-row serving failures were never scored, regenerates the public raw-score summaries byte for byte, and verifies the disclosure-safe hosted mechanism registry and result. The resulting evidence receipt is [`RELEASE_AUDIT.json`](RELEASE_AUDIT.json).
 
 ## 2. Inspect the held-out frontier result
 
@@ -29,7 +29,18 @@ The public release audit verifies that the summary and raw-artifact receipt are
 internally consistent. Maintainers can use the sealed private directory to bind
 all 384 rows to the commitment and recompute every score.
 
-## 3. Inspect the local execution mechanism
+## 3. Inspect the completed reasoning mechanism study
+
+Open [`results/openai-reasoning-mechanism-v2/RESULTS.md`](results/openai-reasoning-mechanism-v2/RESULTS.md).
+All 1,728 preregistered Luna attempts are retained. Exact transcription reached
+100% answer coverage and legality. The full-task reasoning-by-budget coverage
+interaction was +0.708 (95% CI 0.500 to 0.875), but at 8K supplied-belief
+strategy remained 0.988 policy points below transcription (95% CI -1.000 to
+-0.948). The release audit binds the public aggregate to the withheld raw
+artifact hash. Treat this as one endpoint and an intentionally easier control,
+not a causal result about hidden reasoning.
+
+## 4. Inspect the local execution mechanism
 
 Open [`results/local-capability-v1/summary.md`](results/local-capability-v1/summary.md). The matched native-chat screen shows:
 
@@ -40,7 +51,7 @@ Open [`results/local-capability-v1/summary.md`](results/local-capability-v1/summ
 
 Those claims are calculated from 144 raw outputs selected by [`outputs/FAMILY_RUN_REGISTRY.json`](outputs/FAMILY_RUN_REGISTRY.json), not copied into the report by hand.
 
-## 4. Inspect the five-turn campaign finding
+## 5. Inspect the five-turn campaign finding
 
 Open [`results/campaign-local-v1/summary.md`](results/campaign-local-v1/summary.md). Across 120 complete campaigns and 600 decisions:
 
@@ -50,15 +61,15 @@ Open [`results/campaign-local-v1/summary.md`](results/campaign-local-v1/summary.
 - the post-hoc weight diagnostic reports that, with format fixed at 5% and the published outcome-to-belief ratio preserved, Llama overtakes Gemma at 7.5% legality weight versus the published 15%; and
 - every raw trajectory is bound to [`outputs/CAMPAIGN_RUN_REGISTRY.json`](outputs/CAMPAIGN_RUN_REGISTRY.json) and checked for five complete turns, balanced matched pairs, and exact file hashes.
 
-## 5. Inspect the Chinese-family extension
+## 6. Inspect the Chinese-family extension
 
 Before leaving the campaign evidence, open [`results/campaign-china-v1/summary.md`](results/campaign-china-v1/summary.md). This separately preregistered bounded Qwen3 4B extension adds 40 complete campaigns and shows that the execution mechanism transfers to a Chinese-developed family: 86.0% of turns submitted an active policy, but only 11.5% applied one after legality. Its 0.319 outcome is higher than every native-chat condition, but it is deliberately absent from the `campaign-local-v1` rank analysis because the elicitation template differs.
 
-## 6. Check repeated-rollout evidence
+## 7. Check repeated-rollout evidence
 
 Open [`results/core-v2-reliability-qwen/summary.md`](results/core-v2-reliability-qwen/summary.md). Five repeats per served episode show that Qwen3 8B is steadier than 4B but not decisively better overall. The bootstrap resamples twelve underlying decisions while preserving all matched renderings and repeats.
 
-## 7. Inspect the scorer
+## 8. Inspect the scorer
 
 The task contract is in [`TASK_CONTRACT.md`](TASK_CONTRACT.md); deterministic scoring lives in [`hedgemony_bench/scoring.py`](hedgemony_bench/scoring.py). Metric failures are deliberately non-cascading: a bookkeeping error loses legality credit without erasing measurable belief or portfolio quality.
 
@@ -72,7 +83,7 @@ by exhaustive enumeration. Its hosted validation ended at the preregistered
 308/384 operational stop, so inspect partial means without claiming a
 confirmatory prompt effect.
 
-## 8. Run the test suite
+## 9. Run the test suite
 
 ```bash
 python -m pytest -q evals/hedgemony_bench/tests
@@ -82,4 +93,4 @@ The tests cover scenario invariants, oracle separation, scorer behavior, campaig
 
 ## Claim boundary
 
-The Terra/Luna result is a precommitted two-model pilot, not the broader six-family frontier matrix or a universal leaderboard. Real human baselines, external domain review, deployment, and broader provider coverage remain explicit release gates in [`SUBMISSION.md`](SUBMISSION.md); the Strategic Hedge Bench public-brand rename is complete. The exact completed collection conditions are recorded in [`FRONTIER_RUNBOOK.md`](FRONTIER_RUNBOOK.md).
+The Terra/Luna pilot and repeated Luna mechanism study are not the broader six-family frontier matrix or a universal leaderboard. Real human baselines, external domain review, deployment, and broader provider coverage remain explicit release gates in [`SUBMISSION.md`](SUBMISSION.md); the Strategic Hedge Bench public-brand rename is complete. The exact completed collection conditions are recorded in [`FRONTIER_RUNBOOK.md`](FRONTIER_RUNBOOK.md) and the two frozen hosted contracts.

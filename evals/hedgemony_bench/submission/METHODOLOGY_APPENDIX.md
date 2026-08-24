@@ -179,7 +179,7 @@ deterministic score, and preserves the preregistered stop: Luna uncued failed on
 11/20 first-batch attempts, leaving 308 accepted attempts. Partial means are
 published, but the confirmatory interaction is not estimated.
 
-The unexecuted successor is a separately hash-locked three-mode mechanism
+The completed successor was a separately hash-locked three-mode mechanism
 factorial over the neutral named/anonymized pair from each of the twelve v2
 complementarity cells. It crosses full decision making, supplied-belief
 strategic optimization, and exact-answer transcription with low/high Luna
@@ -200,6 +200,19 @@ All paired tests cluster the two renderings and three repeats within the twelve
 underlying cells; exact cell sign-flip tests receive Holm adjustment across the
 two co-primary hypotheses. Answered-only results remain explicitly
 selection-conditioned.
+
+All 1,728 planned attempts were accepted under the frozen no-retry rule. Four
+provider/transport errors remain in the denominator, and recorded artifact cost
+was $2.4611704. The transcription gate passed at 100% answer coverage and exact
+legality. The full-task reasoning-by-budget coverage interaction was +0.708
+(95% CI 0.500 to 0.875; Holm-adjusted exact p = 0.000977), while the 8K
+strategy-only minus transcription-control policy contrast was -0.988 (95% CI
+-1.000 to -0.948; Holm-adjusted p = 0.000977). The 8K full-minus-supplied-belief
+calibration contrast was -0.0069 (95% CI -0.0417 to approximately zero). These
+results localize the primary observed deficit beyond transcription and belief
+entry; they do not identify a causal property of hidden reasoning. The public
+registry binds the withheld raw artifact by SHA-256, and the frozen finalizer
+independently rescores every accepted row before producing the aggregate report.
 
 ## 9. Public engineering studies
 

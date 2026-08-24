@@ -116,10 +116,11 @@ PYTHONPATH=evals/hedgemony_bench python -m pytest -q \
 ```
 
 The committed [`CLEAN_CHECKOUT_RECEIPT.json`](CLEAN_CHECKOUT_RECEIPT.json)
-records the same sequence executed from a detached Git worktree at commit
+is a historical pre-result receipt from a detached Git worktree at commit
 `c887717`, including 138 tests, release/privacy/naming/governance checks, both
-prospective dry-run preflights, the exact toolchain, and all other results. It is local-release
-evidence, not a substitute for the required post-publication clone check.
+prospective dry-run preflights, and the exact toolchain. It remains provenance
+for that checkpoint, not evidence for the later mechanism result. Refresh the
+detached receipt after committing this update and again after publication.
 
 ## Reproduce deterministic reference bounds
 
@@ -161,23 +162,25 @@ PYTHONPATH=evals/hedgemony_bench python \
 The runner remains dry by default. Recollection would require a new protocol
 and authorization; do not resume or fill the stopped arm selectively.
 
-## Dry-run the frozen three-mode reasoning × output-budget mechanism factorial
+## Verify the completed three-mode reasoning × output-budget mechanism factorial
 
-The superseding study has its own contract and cannot consume the earlier
-sub-$5 authorization. It crosses full decision making, supplied-belief strategy,
-and exact transcription with low/high reasoning and 1K/2K/4K/8K output ceilings.
-Verify its task hashes, exact 1,728-request counterbalanced schedule, telemetry
-schema, and $11.88 buffered preflight without a provider request:
+The completed study has its own frozen contract. It crosses full decision
+making, supplied-belief strategy, and exact transcription with low/high
+reasoning and 1K/2K/4K/8K output ceilings. Verify its task hashes, exact
+1,728-request counterbalanced schedule, telemetry schema, registry-bound public
+summary, and frozen finalizer without a provider request:
 
 ```bash
 PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/freeze_reasoning_budget.py --check
 PYTHONPATH=evals/hedgemony_bench python \
   evals/hedgemony_bench/scripts/run_reasoning_budget.py
+PYTHONPATH=evals/hedgemony_bench python \
+  evals/hedgemony_bench/scripts/finalize_reasoning_mechanism.py --check
 ```
 
-Execution is intentionally rejected unless a later user separately authorizes
-exactly $15 and the key is present in that execution shell.
+The runner is dry by default. Recollection is not part of reproduction and
+would require a new protocol and authorization; do not retry only failed rows.
 
 For this mechanism study, `scripts/finalize_reasoning_mechanism.py` is the only
 accepted registry/summary builder and `hedgemony_bench/mechanism_analysis.py`
@@ -193,14 +196,14 @@ The production build also executes fixed-cell scoring-parity fixtures for the Ba
 python evals/hedgemony_bench/scripts/submission_figures.py --check
 ```
 
-The seven SVGs are rebuilt only from committed disclosure-safe aggregate JSON
+The eight SVGs are rebuilt only from committed disclosure-safe aggregate JSON
 and the public construct commitment. The generator does not open the private
 held-out directory or raw hosted traces. A zero exit confirms byte-for-byte
 agreement with the source artifacts.
 
 The complete judge-facing bundle is indexed at
 `evals/hedgemony_bench/submission/README.md`. Quantitative essay identifiers
-`C1`–`C16` resolve through `CLAIMS_TO_EVIDENCE.md`.
+`C1`–`C17` resolve through `CLAIMS_TO_EVIDENCE.md`.
 
 The approval-gated public-repository, CI, deployment, and production-QA
 sequence is frozen separately in [`PUBLICATION_RUNBOOK.md`](PUBLICATION_RUNBOOK.md).

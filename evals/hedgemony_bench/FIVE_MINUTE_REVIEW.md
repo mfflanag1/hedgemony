@@ -39,9 +39,16 @@ confirmatory cue interaction. The point is not that the authors never found a
 weakness; it is that the weakness, correction, and operational stop are all
 reproducible.
 
-## Optional deepening — Inspect the replicated mechanism
+## Optional deepening — Inspect the completed mechanism study
 
-Jump to the matched-family and campaign findings:
+Open `results/openai-reasoning-mechanism-v2/RESULTS.md`. Across 1,728
+preregistered Luna attempts, the exact-transcription gate passed at 100%.
+Increasing the ceiling restored full-task answers (+0.708 reasoning-by-budget
+coverage interaction), yet supplied-belief strategy remained 0.988 policy
+points below transcription at 8K. This localizes the failure beyond formatting
+and belief entry without claiming general strategic incompetence.
+
+Then inspect the matched-family and campaign findings:
 
 - on 29 of 48 shared controlled episodes, all three local families failed only exact reserve reconciliation after valid beliefs and admissible actions;
 - across 600 campaign turns, only 31 applied an active policy; and
@@ -49,4 +56,4 @@ Jump to the matched-family and campaign findings:
 
 ## 4:50–5:00 — Verify rather than trust
 
-Open `CLAIMS_TO_EVIDENCE.md`, then run the command in `REPRODUCIBILITY.md`. The public receipt independently recalculates all 2,128 bundled rows, reproduces the generated reports, and checks the frontier aggregate receipt. Maintainers can additionally re-audit all 384 private held-out rows. Finish with the boundary: this is a two-model held-out pilot plus local mechanism probes, not a universal frontier leaderboard or real-world policy oracle.
+Open `CLAIMS_TO_EVIDENCE.md`, then run the command in `REPRODUCIBILITY.md`. The public receipt independently recalculates all 2,128 bundled raw-score rows, verifies the disclosure-safe mechanism registry and summary, reproduces the generated reports, and checks the frontier aggregate receipt. Maintainers can additionally re-audit the sealed raw hosted rows. Finish with the boundary: this is a narrow hosted pilot, one repeated Luna mechanism endpoint, and local mechanism probes—not a universal frontier leaderboard or real-world policy oracle.

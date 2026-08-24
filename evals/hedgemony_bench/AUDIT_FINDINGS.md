@@ -74,7 +74,10 @@ fourteen static, greedy, additive-knapsack, and interaction-ranking shortcuts
 below 0.75 in every cell (observed maximum 0.7474). A pair-aware rule that
 evaluates both disclosed interactions and then fills the budget invalidated an
 earlier v2 draft before the final seed freeze. This resolves the design
-weakness prospectively; v2 model and human collection remains open.
+weakness prospectively. The frozen hosted v2 run later ended at its
+preregistered 308/384 operational stop, so partial model-arm means are public
+but the confirmatory cue interaction is not estimable. Human collection remains
+open.
 
 ### Resolved: core rank robustness was underreported
 

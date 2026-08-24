@@ -4,9 +4,9 @@ The research and local package are complete enough to submit as a concrete eval 
 
 ## Completed local package
 
-- [x] Final publication essay with `C1`–`C16` evidence identifiers.
+- [x] Final publication essay with `C1`–`C17` evidence identifiers.
 - [x] Technical methodology appendix with estimands, inference, deviations, and closure tests.
-- [x] Seven deterministic disclosure-safe SVG figures generated from aggregate JSON and commitments.
+- [x] Eight deterministic disclosure-safe SVG figures generated from aggregate JSON and commitments.
 - [x] Exact 150-word evaluation-form abstract and under-300-word broader-contest pitch.
 - [x] No-cost reproducibility path, release audit, and private held-out verification.
 - [x] Desktop and 390-pixel mobile microsite QA with no console errors or horizontal overflow.
@@ -15,12 +15,13 @@ The research and local package are complete enough to submit as a concrete eval 
 - [x] Complete the 1,152-attempt challenge across two Chinese-developed and two U.S.-developed local families; publish the paired hierarchical analysis and exclusions.
 - [x] Publish hierarchical intervals and the full 10,626-point core weight simplex in generated summaries.
 - [x] Pass a reproducible privacy/secret scan over the benchmark package and `/bench` public surface.
-- [x] Reproduce installation, 138 tests, release/privacy/naming/governance/publication audits, both prospective dry runs, deterministic baselines, seven figures, and the production frontend build from detached commit `c887717`; retain `CLEAN_CHECKOUT_RECEIPT.json`.
+- [x] Retain the historical pre-result detached receipt from commit `c887717` covering installation, 138 tests, release/privacy/naming/governance/publication audits, both prospective dry runs, deterministic baselines, seven figures, and the production frontend build; refresh it after the current result update.
 - [x] Freeze a repeated 384-attempt Terra/Luna v2 validation with a conservative $4.6464 worst-case envelope and a 20-attempt failure gate before any accepted API call.
 - [x] Commit a read-only, secret-free CI workflow plus locked Vercel build configuration and production acceptance runbook; do not execute publication or deployment without approval.
 - [x] Freeze the superseding 1,728-attempt Luna three-mode × low/high reasoning × 1K/2K/4K/8K mechanism factorial, three repeats, co-primary mechanism contrasts, complete telemetry, and a separately gated $11.88 buffered preflight before collection.
+- [x] Complete all 1,728 mechanism attempts under the frozen no-retry contract for $2.4611704; publish the passing transcription gate, hierarchical co-primary contrasts, failure taxonomy, aggregate report, and raw-artifact hash.
 - [x] Hash-lock the prospective registry/finalizer before either new hosted run; enforce raw-artifact hashes, independent rescoring, exact grids, paired hierarchical inference, and no confirmatory estimate after an operational stop.
-- [x] Synchronize `/bench` with the prospective contracts using explicit “locked, not a result” labels and retain every displayed count and cost envelope in the claims ledger.
+- [x] Synchronize `/bench` and the submission package with the completed mechanism result while retaining the frozen design, exact counts, cost, inferential estimates, and interpretation boundary in the claims ledger.
 - [x] Supersede the uncollected external-validation schemas before recruitment: require a balanced 24+12 confirmatory human cohort, label 3+2 as pilot-only, require two complementary conflict-free practitioners, and bind every major disposition and panel decision to locked summaries.
 - [x] Complete the Strategic Hedge Bench public-brand rename with a source-backed audit, immutable legacy-ID policy, required attribution/non-endorsement notices, and no implied legal clearance.
 - [x] Rehearse the real human and practitioner pipelines end to end with synthetic-only packets: exact balanced 24+12 cohort gate, ineligible exclusion, two-reviewer expertise/conflict gate, blinding, summary-bound major disposition, fatal stop, and machine-readable non-evidence guardrails.
@@ -37,16 +38,17 @@ not mean an approval-gated action has occurred.
 | Public repository and five-minute microsite | CI, Vercel manifest, deployment runbook, local production build, desktop/mobile QA | **Open:** publication and deployment require approval; no live URLs exist |
 | Blinded human baseline and independent practitioner review | Frozen v4 consent-bound packets, balanced 24+12 human gate, two-reviewer complementary/conflict-free panel gate, governance and eligibility gates, summary-bound issue dispositions, passing synthetic field rehearsal | **Open:** oversight determination, owner authorization, and real collection remain outstanding |
 | Preregistered cued-versus-uncued ablation | Frozen v1 contract, 1,152 retained attempts, paired hierarchical report | **Complete locally** |
-| Three-mode reasoning × output-budget mechanism experiment | Hash-locked 1,728-attempt contract and dry-run preflight | **Open:** collection requires a new exact $15 authorization |
+| Three-mode reasoning × output-budget mechanism experiment | Frozen contract; 1,728/1,728 accepted attempts; passing transcription gate; paired hierarchical report; $2.4611704 registry-bound artifact cost | **Complete** |
 | At least two Chinese- and two Western-developed families | Matched four-family local challenge with three repeats per rendering | **Complete as a local mechanism probe;** broader hosted-family claims remain open |
 | Strategically difficult cells resistant to simple heuristics | Frozen v2 complementarity suite defeats fourteen defined shortcuts in every cell | **Complete as construct evidence;** model collection on v2 remains open |
-| Component-first reporting, weight sensitivity, hierarchical uncertainty, figures | Generated reports, 10,626-point simplex, paired hierarchical intervals, seven checked SVGs | **Complete locally** |
+| Component-first reporting, weight sensitivity, hierarchical uncertainty, figures | Generated reports, 10,626-point simplex, paired hierarchical intervals, eight checked SVGs | **Complete locally** |
 | Naming/IP resolution | Strategic Hedge Bench public-brand rename; source-backed `NAMING_DECISION.md`; machine-rebuilt `NAMING_AUDIT.json`; immutable legacy-ID policy | **Complete:** reader-facing copy rejects the former brand; no legal-clearance conclusion is asserted |
-| Essay, methodology, ledger, microsite, and form copy remain traceable | `C1`–`C16` ledger, checked submission bundle, explicit URL placeholders | **Complete locally;** public-link substitution and live-form recheck remain open |
-| Clean-checkout reproduction and release/privacy integrity | Detached `c887717` receipt: install, 138 tests, publication/naming/governance preflights, 2,128-row audit, dry runs, figures, baselines, production build | **Complete locally;** post-publication clone/CI receipt remains open |
-| External-validation artifacts and repeated hosted results | Collection-ready protocols only | **Open** |
-| No unresolved high-severity adversarial findings | `HOSTILE_JUDGE_REVIEW.md` records three external-action findings; the naming finding is closed | **Not met** |
-| Final simulated hostile-judge score at least 90/100 | Integrated score 92.3/100 | **Numeric gate met; final-release gate not met** |
+| Essay, methodology, ledger, microsite, and form copy remain traceable | `C1`–`C17` ledger, checked submission bundle, explicit URL placeholders | **Complete locally;** public-link substitution and live-form recheck remain open |
+| Clean-checkout reproduction and release/privacy integrity | Historical detached `c887717` receipt plus current in-tree release/privacy/naming checks | **Complete locally;** refresh the detached receipt after this result update and again after publication |
+| External validation | Collection-ready human and practitioner protocols only | **Open** |
+| Repeated hosted mechanism result | Completed 1,728-attempt Luna study with frozen design and registry-bound report | **Complete for one endpoint;** broader hosted-family breadth remains open |
+| No unresolved high-severity adversarial findings | `HOSTILE_JUDGE_REVIEW.md` records two external-action findings; the naming and repeated-mechanism findings are closed | **Not met** |
+| Final simulated hostile-judge score at least 90/100 | Integrated score 95.3/100 | **Numeric gate met; final-release gate not met** |
 
 ## Before August 23 — broader submission contest
 
@@ -74,7 +76,7 @@ not mean an approval-gated action has occurred.
 - [x] Run the Terra/Luna contract after explicit authorization, audit all 384 rows, and publish disclosure-safe aggregates plus raw-artifact hashes.
 - [ ] Run the broader preregistered provider-hosted frontier matrix under separate approval.
 - [x] Run the frozen cued/uncued local challenge with three repeats per rendering.
-- [ ] Run the separate hosted reasoning × output-budget factorial under a frozen paid contract.
+- [x] Run the separate hosted reasoning × output-budget factorial under its frozen paid contract; preserve all attempts, four provider/transport errors, and the $2.4611704 cost receipt.
 - [x] Collect and audit the separately frozen v2 complementarity suite; preserve its 308/384 terminal stop and do not pool it with the completed v1 prompt ablation.
 - [ ] Collect blinded generalist-human baselines.
 - [ ] Complete outcome-blinded practitioner review.
