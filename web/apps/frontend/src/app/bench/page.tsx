@@ -28,7 +28,7 @@ const gates = [
   { label: "V1 cued/uncued challenge completed", done: true },
   { label: "V2 fourteen-shortcut challenge frozen", done: true },
   { label: "V2 Terra/Luna collection — 308-attempt terminal result audited", done: true },
-  { label: "Three-mode reasoning × output-budget mechanism — analysis locked, uncollected", done: false },
+  { label: "Three-mode reasoning × output-budget mechanism — 1,728-attempt result finalized", done: true },
   { label: "Repeated + hierarchical uncertainty", done: true },
   { label: "Public CI + deployment manifest", done: true },
   { label: "Live repository + production microsite", done: false },
@@ -59,6 +59,16 @@ const constructV2Results = [
   { model: "GPT-5.6 Terra", condition: "uncued · 96 attempts", reward: ".580", belief: ".615", policy: ".577", hedge: ".507", answer: "61.5%", legal: "61.5%" },
   { model: "GPT-5.6 Luna", condition: "cued · 96 attempts", reward: ".203", belief: ".635", policy: ".015", hedge: ".018", answer: "63.5%", legal: "2.1%" },
   { model: "GPT-5.6 Luna", condition: "uncued · stopped at 20", reward: ".135", belief: ".450", policy: ".000", hedge: ".000", answer: "45.0%", legal: "0.0%" },
+];
+
+
+const reasoningMechanismResults = [
+  { condition: "Full · low", answer1k: "72.2%", answer2k: "100%", answer4k: "100%", answer8k: "100%", policy8k: ".031", legal8k: "6.9%" },
+  { condition: "Full · high", answer1k: "0%", answer2k: "33.3%", answer4k: "91.7%", answer8k: "98.6%", policy8k: ".042", legal8k: "4.2%" },
+  { condition: "Strategy · low", answer1k: "50.0%", answer2k: "100%", answer4k: "100%", answer8k: "100%", policy8k: ".010", legal8k: "2.8%" },
+  { condition: "Strategy · high", answer1k: "1.4%", answer2k: "25.0%", answer4k: "68.1%", answer8k: "100%", policy8k: ".014", legal8k: "1.4%" },
+  { condition: "Transcription · low", answer1k: "100%", answer2k: "100%", answer4k: "100%", answer8k: "100%", policy8k: "1.000", legal8k: "100%" },
+  { condition: "Transcription · high", answer1k: "100%", answer2k: "100%", answer4k: "100%", answer8k: "100%", policy8k: "1.000", legal8k: "100%" },
 ];
 
 
@@ -248,9 +258,9 @@ export default function BenchmarkPage() {
             <p>Luna uncued crossed the frozen 20-attempt failure gate. Partial means are public; the confirmatory cue interaction is not estimable.</p>
           </article>
           <article>
-            <span>THREE-MODE REASONING × BUDGET · LOCKED, NOT A RESULT</span>
-            <b>1,728 ATTEMPTS</b>
-            <p>full decisions, supplied-belief strategy, and exact transcription × low/high reasoning × four output ceilings × three repeats. Buffered preflight $11.88; new exact $15 approval required.</p>
+            <span>THREE-MODE REASONING × BUDGET · FINALIZED RESULT</span>
+            <b>1,728 / 1,728</b>
+            <p>The transcription gate passed at 100%. Output budget rescued final answers, but supplied-belief strategy still trailed exact transcription by .988 policy points at 8k. Recorded cost: $2.46.</p>
           </article>
           <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/VALIDATION_CAMPAIGN.md">
             Inspect the completed evidence, frozen contracts, and locked analysis boundaries →
@@ -386,6 +396,56 @@ export default function BenchmarkPage() {
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/openai-construct-v2/README.md">
           Inspect the terminal report, stop disposition, and claim boundary →
+        </a>
+
+        <div className={styles.resultsHead} id="reasoning-mechanism">
+          <div>
+            <p className={styles.kicker}>Reasoning-mechanism-v2 · 1,728 preregistered attempts</p>
+            <h2>More budget restored answers. It did not restore strategy.</h2>
+          </div>
+          <p>
+            GPT-5.6 Luna completed full decisions, supplied-belief strategy, and exact transcription under low/high
+            reasoning and 1k, 2k, 4k, and 8k output ceilings. The interface control passed before any strategy-specific
+            contrast was interpreted. Supplying calibrated beliefs changed 8k calibration by only −.007; the dominant
+            failure remained portfolio optimization and resource reconciliation.
+          </p>
+        </div>
+
+        <div className={styles.resultTable} role="table" aria-label="Luna reasoning by output-budget mechanism results">
+          <div className={styles.resultHeader} role="row">
+            <span role="columnheader">Task · effort</span><span role="columnheader">Answer 1k</span><span role="columnheader">Answer 2k</span><span role="columnheader">Answer 4k</span><span role="columnheader">Answer 8k</span><span role="columnheader">Policy 8k</span><span role="columnheader">Exact legal 8k</span>
+          </div>
+          {reasoningMechanismResults.map((result) => (
+            <div className={styles.resultRow} role="row" key={result.condition}>
+              <b role="cell">{result.condition}</b><span role="cell">{result.answer1k}</span><span role="cell">{result.answer2k}</span><span role="cell">{result.answer4k}</span><span role="cell">{result.answer8k}</span><span role="cell">{result.policy8k}</span><span role="cell">{result.legal8k}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className={styles.findings}>
+          <article>
+            <span>01 / OUTPUT INTERACTION</span>
+            <b>+.708</b>
+            <p>high-versus-low reasoning answer-coverage interaction from 1k to 8k; 95% cell bootstrap .500 to .875, Holm-adjusted p=.00098.</p>
+          </article>
+          <article>
+            <span>02 / INTERFACE GATE</span>
+            <b>100%</b>
+            <p>answer coverage and exact legality across all 576 transcription controls. The model could copy the required portfolio and ledger.</p>
+          </article>
+          <article>
+            <span>03 / STRATEGY GAP AT 8K</span>
+            <b>−.988</b>
+            <p>supplied-belief strategy minus transcription policy score; 95% CI −1.000 to −.948, Holm-adjusted p=.00098.</p>
+          </article>
+          <article>
+            <span>04 / RECORDED COST</span>
+            <b>$2.46</b>
+            <p>token-derived cost for all 1,728 attempts under the authorized $15 ceiling. No retries or repairs were added.</p>
+          </article>
+        </div>
+        <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/openai-reasoning-mechanism-v2/RESULTS.md">
+          Inspect the paired intervals, exact sign-flip tests, telemetry, and claim boundary →
         </a>
 
         <div className={styles.resultsHead} id="prompt-ablation">
