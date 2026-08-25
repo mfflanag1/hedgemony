@@ -80,7 +80,8 @@ class DocumentationTests(unittest.TestCase):
             1,
         )[1].split("\n\n### Idea 2", 1)[0]
         self.assertEqual(entries_pitch, final_pitch)
-        self.assertIn("Both live forms were rechecked read-only on August 23, 2026", entries)
+        self.assertIn("Both live forms were rechecked read-only on August 24, 2026", entries)
+        self.assertIn("published August 23 deadline has passed", entries)
 
     def test_final_packet_covers_required_broader_form_fields(self):
         text = (PACKAGE_ROOT / "FINAL_SUBMISSION.md").read_text()

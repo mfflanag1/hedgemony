@@ -2,11 +2,11 @@
 
 *A ChinaTalk contest submission accompanying Strategic Hedge Bench*
 
-The model had read the warning correctly. It assigned almost exactly the right probabilities to three simultaneous threats. It selected a sensible combination of responses. Then it failed to say how many resources remained.
+The model got the warning right. Its probabilities tracked the generated ground truth, and its chosen actions were admissible. Then its reserve total failed to reconcile with the plan.
 
-In an actual institution, this is where the impressive strategy memo becomes a phone call: *Can we execute this plan or not?* A recommendation that does not reconcile with its own budget is not merely inelegant. It forces a human operator to guess which part of the advice the model meant to sacrifice.
+That may sound like bookkeeping. In an institution, it is the point where analysis stops being executable: a human operator has to decide which action the model meant to sacrifice.
 
-That gap—between knowing, choosing, and executing—is the subject of Strategic Hedge Bench.
+Strategic Hedge Bench measures that gap between belief, choice, and execution.
 
 The benchmark adapts one strategic tension from the publicly described structure of RAND's classic [*Hedgemony: A Game of Strategic Choices*](https://www.rand.org/pubs/tools/TL301.html): officials must allocate finite resources across present threats while preserving capacity for an uncertain future. RAND's game teaches defense professionals to reason across force development, management, posture, and employment under resource and time constraints. Strategic Hedge Bench turns that tension into an original, synthetic, deterministic evaluation for AI systems. It does not reproduce RAND's physical components or claim RAND endorsement.
 
@@ -134,7 +134,7 @@ In the situation room, the last question can matter as much as the first.
 
 ### Evidence note
 
-Identifiers `[C1]`–`[C16]` resolve to exact reports, JSON fields, tests, and caveats in the [claims-to-evidence ledger](../CLAIMS_TO_EVIDENCE.md). Full design details are in the [methodology appendix](METHODOLOGY_APPENDIX.md), and the no-model reproduction path is in [REPRODUCIBILITY.md](../REPRODUCIBILITY.md).
+Identifiers `[C1]`–`[C17]` resolve to exact reports, JSON fields, tests, and caveats in the [claims-to-evidence ledger](../CLAIMS_TO_EVIDENCE.md). Full design details are in the [methodology appendix](METHODOLOGY_APPENDIX.md), and the no-model reproduction path is in [REPRODUCIBILITY.md](../REPRODUCIBILITY.md).
 
 ### External sources
 

@@ -2,7 +2,7 @@
 
 **Project:** Strategic Hedge Bench — Can Frontier Models Hedge?
 **Repository package:** `evals/hedgemony_bench` inside the local Hedgemony project
-**Status date:** August 23, 2026
+**Status date:** August 24, 2026
 **Current status:** contest protocol, audited Terra/Luna pilot, 1,152-attempt four-family local challenge, completed 1,728-attempt Luna mechanism study, and Strategic Hedge Bench public-brand rename implemented; public URLs, human/practitioner validation, broader hosted breadth, and submitter fields remain open
 
 ## Executive summary
@@ -31,7 +31,7 @@ The project began with the user's local Hedgemony game implementation, specifica
 It was designed primarily for two ChinaTalk opportunities:
 
 - **$25k “Evals for the Situation Room” contest:** a concrete strategic or diplomatic evaluation that tells decision-makers what models are useful or unreliable at, produces surprising evidence, and can track model progress over time.
-- **$50k submission and hiring contest:** a broader writing, software, policy, or data project, with up to three short first-round ideas.
+- **$50k submission and hiring contest:** a broader writing, software, policy, or data project, with up to three short first-round ideas. Its published August 23 deadline has passed; the form still loaded on August 24, so use it only as a confirmed late-submission route.
 
 The two entries are intentionally distinct. The evaluation contest receives the benchmark protocol and evidence. The broader contest receives an interactive reported story whose strongest frame is: **the model knew the odds and still made the wrong move**. Form requirements, current deadlines, exact draft copy, and the three editorial pitches are recorded in [CONTEST_ENTRIES.md](CONTEST_ENTRIES.md).
 

@@ -36,7 +36,7 @@
   "impact": {
     "public_brand_copy": {
       "files": 36,
-      "occurrences": 75,
+      "occurrences": 74,
       "path_manifest_sha256": "d8a05d8ec86207694accc93af39123c6ef34efe9d73b4c9244c4606966f925cf",
       "manifest": [
         {
@@ -181,7 +181,7 @@
         },
         {
           "path": "web/apps/frontend/src/app/bench/page.tsx",
-          "occurrences": 6
+          "occurrences": 5
         }
       ]
     },

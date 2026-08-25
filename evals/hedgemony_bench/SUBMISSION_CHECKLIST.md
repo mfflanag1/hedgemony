@@ -50,12 +50,13 @@ not mean an approval-gated action has occurred.
 | No unresolved high-severity adversarial findings | `HOSTILE_JUDGE_REVIEW.md` records two external-action findings; the naming and repeated-mechanism findings are closed | **Not met** |
 | Final simulated hostile-judge score at least 90/100 | Integrated score 95.3/100 | **Numeric gate met; final-release gate not met** |
 
-## Before August 23 — broader submission contest
+## Broader contest — August 23 deadline passed
 
-- [ ] Choose whether to submit the optional broader-contest pitch in `FINAL_SUBMISSION.md`.
+- [ ] Ask ChinaTalk whether it will consider a late entry; the Fillout form still loaded on August 24, but that does not extend the published deadline.
+- [ ] If late entries are accepted, choose whether to submit the optional broader-contest pitch in `FINAL_SUBMISSION.md`.
 - [ ] Supply name, prior-work link, work-interest preference, and any optional employment/language context.
 - [ ] Paste the title and sub-300-word pitch exactly; do not replace the local-screen language with frontier claims.
-- [x] Recheck the live Fillout and evaluation forms read-only on August 23; confirm both remained open and reconcile exact required fields/options without entering data.
+- [x] Recheck both forms read-only on August 24; confirm that the evaluation form remains active and that the broader form still loads without entering data.
 - [x] Freeze an offline-verifiable publication-delta preflight against the observed public `main`; allow only the benchmark, `/bench`, release infrastructure, and held-out ignore rules, with zero deletions and no external actions.
 
 ## Before September 1 — evaluation contest
@@ -86,3 +87,9 @@ not mean an approval-gated action has occurred.
 ## Final go/no-go rule
 
 Submit the present package as a **concrete evaluation protocol with local operational evidence**. Do not submit it as a completed comparison of frontier systems. If the public links cannot be made live, the evaluation form cannot be completed because both are required fields.
+
+The minimum submission sequence is: publish the benchmark directory, deploy
+`/bench`, replace the two URL placeholders, supply the contributor fields,
+verify both public links from a clean browser, submit the evaluation form, and
+save its receipt. Human and practitioner studies would strengthen later claims,
+but the evaluation form does not require them.

@@ -7,10 +7,11 @@ This file keeps the two ChinaTalk contests separate. The evaluation contest asks
 
 ## Form audit status
 
-Both live forms were rechecked read-only on August 23, 2026. They remained open;
-no field was filled and no response was submitted. The broader brief gives no
-time-of-day or time-zone cutoff, so availability should not be assumed beyond
-August 23.
+Both live forms were rechecked read-only on August 24, 2026. The evaluation
+form remains active and states a September 1 closing date. The broader form
+still loads, but its published August 23 deadline has passed; treat it as a
+late-submission route unless ChinaTalk confirms otherwise. No field was filled
+and no response was submitted.
 
 The evaluation form requires contributor name, email, a two-sentence publication bio, title, approximately 150-word abstract, public microsite URL, GitHub URL, and one of `Yes, full time`, `Yes, part time`, or `No thanks`; LinkedIn is optional. The first-round form requires name, a LinkedIn/personal-site/prior-work link, Pitch 1 title and description, and one of `Full time`, `Part time`, or `No, just wanna submit for this contest`; email, Pitches 2–3, anonymity/employment context, and Chinese level are optional. Pitch 1 explicitly asks what the idea is, why it matters, what the finished project looks like, and what would help execute it.
 
@@ -20,7 +21,7 @@ The evaluation form requires contributor name, email, a two-sentence publication
 | Concrete artifact | local benchmark, raw evidence, and microsite ready | playable investigation and three editorial frames ready |
 | User-supplied fields | name, email, bio, LinkedIn, work preference | name, prior-work link, work preference, optional employment/language answers |
 | Public links | blocked on publishing the benchmark path and deploying `/bench` | prior-work link required; project links strengthen the pitch |
-| Deadline | September 1, 2026 | August 23, 2026; reviewed rolling |
+| Deadline | September 1, 2026; form active August 24 | August 23, 2026; deadline passed, form still loads |
 
 The referenced GitHub repository is public, but the benchmark directory is not yet present on its default branch. Do not submit the current repository or microsite placeholders until publication and deployment succeed.
 
@@ -32,7 +33,7 @@ The referenced GitHub repository is public, but the benchmark directory is not y
 
 ### Form-ready abstract (150 words)
 
-Models can calculate odds and fail to produce executable strategy. Strategic Hedge Bench tests decisions under uncertainty: forecast three threats, choose responses, and reconcile a fixed budget before uncertainty resolves. Deterministic rules score calibration, expected loss, worst-case regret, and execution without an LLM judge. In a 384-row held-out pilot, Luna high reasoning scored below low because twelve bounded requests returned no final answer. A preregistered 1,728-attempt follow-up crossed full decisions, supplied-belief strategy, and exact transcription with two reasoning efforts and four output ceilings. Larger budgets restored answers: the high-versus-low coverage interaction was +0.708. Yet at 8,000 tokens, supplied-belief strategy scored 0.988 policy points below perfect transcription, localizing the failure beyond formatting or belief entry. The release includes an installable Verifiers environment, cryptographic commitments, hierarchical uncertainty, audited artifacts, matched local-family probes, and a playable decision demo showing where model advice requires operational verification before it reaches operations.
+Strategic advice fails in quieter ways than a wrong forecast. Strategic Hedge Bench gives a model three uncertain threats, six responses, and nine resource points. It scores the model’s probabilities, portfolio, worst-case hedge, and resource ledger with public arithmetic—no model judge. In a 384-attempt held-out pilot, Luna’s high-reasoning condition lost to low reasoning because twelve requests used the full output allowance without returning an answer. A preregistered 1,728-attempt follow-up varied the reasoning setting, output ceiling, and task: full decision, strategy with supplied beliefs, or exact transcription. Larger ceilings restored answers. They did not restore allocation: at 8,000 tokens, strategy with supplied beliefs scored 0.988 policy points below transcription. The package includes a playable decision, installable Verifiers environment, frozen commitments, audited results, matched local-model probes, and a reproducible scorer. It tests the whole handoff from warning to action, including plans that never become executable in actual operations.
 
 The evaluation form additionally requires contributor name(s), email, an optional LinkedIn URL, a two-sentence publication bio, the deployed microsite URL, the GitHub URL, and work-interest preference. Do not submit placeholders for those identity and deployment fields.
 
@@ -77,17 +78,15 @@ The required first-round fields are name, a link to prior work, Pitch 1 title, a
 
 ### Idea 1 — The AI That Knew the Odds and Still Made the Wrong Move
 
-What if the most dangerous failure in AI-assisted strategy is not a bad prediction, but a good prediction that never becomes an executable plan?
+Strategic AI can fail after it gets the forecast right.
 
-I propose an interactive ChinaTalk investigation using Strategic Hedge Bench, which separates AI belief from choice. Readers and Chinese- and Western-developed models receive identical warnings, evidence, response costs, and a nine-point budget. They estimate threats and commit a portfolio.
+I propose an interactive ChinaTalk investigation built around Strategic Hedge Bench. Readers and models face the same three warnings, likelihood evidence, six responses, and nine-point budget. They forecast which threats will materialize and commit a portfolio before outcomes resolve.
 
-The piece would let readers play a five-minute case, compare their decision with recorded model traces, and inspect a transparent loss calculation rather than an LLM judge's opinion. It would then widen into analysis of when models should be trusted for forecasting, when their resource recommendations require verification, and when operational constraints make apparently intelligent advice unusable.
+The reader first plays a five-minute case. The page then shows exactly how the answer scored and compares it with recorded model traces. No model judge is involved; every loss, cost, and budget check is public arithmetic.
 
-The existing evidence already gives the story a sharp opening. In 29 of 48 matched cases, three unrelated local model families all produced valid forecasts and admissible action sets, then independently misstated their remaining budget and made the plans unexecutable. Across 600 five-turn decisions, only 5.2% of turns applied any active policy; the apparent winner mostly remained legally inactive. A separately analyzed Qwen3 extension shows that the intention–execution gap crosses developer origin, without pretending differently elicited models belong in one ranking.
+The evidence gives the story a clean spine. In 29 of 48 matched cases, three unrelated local model families formed valid beliefs and selected admissible actions, then independently misstated the remaining budget. Across 600 five-turn decisions, only 5.2 percent of turns applied an active policy. A preregistered 1,728-attempt Luna study then separated output failure from strategy: larger token ceilings restored answers, but at 8,000 tokens supplied-belief strategy scored 0.988 policy points below exact transcription.
 
-The benchmark, deterministic scorer, release audit, interactive, precommitted Terra/Luna pilot, and four-family local prompt ablation are implemented. The completed 1,728-attempt Luna follow-up separates belief, strategy, and transcription failures: more output budget restored answers, but supplied-belief strategy remained far below exact transcription.
-
-The completed public challenge defeats four policies frozen before model output. Disclosed post-hoc audits found marginal-gain and pair-aware arithmetic easy, so a v2 suite was frozen against fourteen stronger shortcuts. Its hosted validation ended at the preregistered Luna-uncued reliability stop: 308/384 attempts were accepted and no confirmatory cue interaction was estimated.
+The finished piece would combine the playable case, a reported essay on when model advice needs independent verification, and a public benchmark that future systems can rerun. The software, scorer, audits, and initial evidence already exist. To finish it well, I would value ChinaTalk’s editorial guidance and access to two national-security practitioners for blinded scenario review.
 
 ### Idea 2 — Do Chinese and Western models see the same crisis?
 
@@ -101,4 +100,4 @@ The first 600-decision screen gives the story a sharp opening: three models kept
 
 ## Editorial recommendation
 
-Use [FINAL_SUBMISSION.md](FINAL_SUBMISSION.md) as the canonical paste-ready packet. Submit its Idea 1 first to the broader contest because it contains the sharpest result and strongest interactive hook. Ideas 2 and 3 remain optional extensions: they demonstrate a larger editorial program without making the first paragraph depend on unfinished frontier coverage.
+Use [FINAL_SUBMISSION.md](FINAL_SUBMISSION.md) as the canonical paste-ready packet. Prioritize the September 1 evaluation form. Send Idea 1 to the broader contest only as a late submission or after ChinaTalk confirms it will still review entries. Ideas 2 and 3 remain optional extensions.

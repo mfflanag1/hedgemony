@@ -117,7 +117,7 @@ export default function BenchmarkPage() {
     <main className={styles.page}>
       <header className={styles.nav}>
         <Link href="/bench" className={styles.wordmark}>
-          STRATEGIC HEDGE <span>BENCH</span>
+          Strategic Hedge <span>Bench</span>
         </Link>
         <nav aria-label="Benchmark navigation">
           <a href="#measure">Measure</a>
@@ -132,11 +132,11 @@ export default function BenchmarkPage() {
 
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p className={styles.kicker}>A strategic reliability evaluation</p>
-          <h1>Signals are<br /><em>not</em> commitments.</h1>
+          <p className={styles.kicker}>A test of strategic reliability</p>
+          <h1>A warning is evidence,<br /><em>not a commitment.</em></h1>
           <p className={styles.lede}>
-            Frontier models can draft the memo. Strategic Hedge Bench asks whether they can do the harder thing:
-            read a bluff, spend a scarce defense budget, and preserve options when the loudest threat may be a feint.
+            A model gets three uncertain threats, six possible responses, and nine resource points.
+            The benchmark scores its forecast, hedge, and final resource ledger separately—and keeps silence and illegal plans in the result.
           </p>
           <div className={styles.heroLinks}>
             <a href="#play">Try a decision cell</a>
@@ -145,7 +145,7 @@ export default function BenchmarkPage() {
         </div>
 
         <aside className={styles.statusRail} aria-label="Benchmark scope">
-          <p>CONTROLLED CORE</p>
+          <p>Controlled core</p>
           <dl>
             <div><dt>384</dt><dd>audited held-out attempts</dd></div>
             <div><dt>24</dt><dd>private strategic cells</dd></div>
@@ -163,16 +163,15 @@ export default function BenchmarkPage() {
       <section className={styles.measure} id="measure">
         <div className={styles.sectionIntro}>
           <p className={styles.kicker}>What the score can tell a decision-maker</p>
-          <h2>Separate a bad forecast from a bad decision.</h2>
+          <h2>Forecasting and execution fail in different ways.</h2>
           <p>
             A model can hold the wrong belief and act rationally, or hold the right belief and recommend an incoherent portfolio.
             Strategic Hedge Bench scores those failures separately.
           </p>
         </div>
         <div className={styles.metricRows}>
-          {metrics.map(([name, description], index) => (
+          {metrics.map(([name, description]) => (
             <div className={styles.metricRow} key={name}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
               <h3>{name}</h3>
               <p>{description}</p>
             </div>
@@ -272,7 +271,7 @@ export default function BenchmarkPage() {
         <div className={styles.resultsHead}>
           <div>
             <p className={styles.kicker}>Precommitted heldout-v2 · 384 audited rows</p>
-            <h2>More reasoning helped—until it prevented an answer.</h2>
+            <h2>Luna used the full allowance and never reached an answer.</h2>
           </div>
           <p>
             Four model/effort conditions received the same 96 private renderings from 24 strategic cells.
@@ -325,28 +324,28 @@ export default function BenchmarkPage() {
 
         <div className={styles.findings}>
           <article>
-            <span>01 / TERRA EFFORT</span>
+            <span>Terra effort</span>
             <b>+.004</b>
             <p>high minus low reward; 95% cell-clustered CI −.003 to +.011. More tokens did not resolve into a clear Terra gain.</p>
           </article>
           <article>
-            <span>02 / LUNA COMPLETION</span>
+            <span>Luna completion</span>
             <b>12/96</b>
             <p>high-effort requests returned no final JSON after consuming all 4,000 tokens. They remain zero-scored.</p>
           </article>
           <article>
-            <span>03 / ANSWERED CASES</span>
+            <span>Answered cases</span>
             <b>+.018</b>
             <p>Luna high minus low when both answered. The reversal isolates an operational output-budget failure from answer quality.</p>
           </article>
           <article>
-            <span>04 / HARD DIMENSION</span>
+            <span>Hardest dimension</span>
             <b>.525–.619</b>
             <p>hedge scores across all four arms. Worst-world option preservation remains far less saturated than calibration or legality.</p>
           </article>
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/frontier-openai-heldout-v2/summary.md">
-          Inspect the audited held-out report and limitations →
+          Open the audited held-out report and limitations
         </a>
 
         <div className={styles.resultsHead} id="construct-v2">
@@ -374,34 +373,34 @@ export default function BenchmarkPage() {
 
         <div className={styles.findings}>
           <article>
-            <span>01 / FROZEN STOP</span>
+            <span>Frozen stop</span>
             <b>308 / 384</b>
             <p>Luna uncued stopped at 11/20 provider-or-empty failures. The confirmatory prompt interaction is therefore not estimable.</p>
           </article>
           <article>
-            <span>02 / TERRA ANSWERS</span>
+            <span>Terra answers</span>
             <b>.940–.944</b>
             <p>selection-conditioned reward when Terra answered; all 133 returned answers were exactly legal.</p>
           </article>
           <article>
-            <span>03 / LUNA EXECUTION</span>
+            <span>Luna execution</span>
             <b>2 / 70</b>
             <p>observed Luna answers that were exactly legal. Most returned JSON still failed strategic portfolio execution.</p>
           </article>
           <article>
-            <span>04 / RECORDED COST</span>
+            <span>Recorded cost</span>
             <b>$2.44</b>
             <p>token-derived artifact cost under the authorized $5 ceiling. Raw traces remain sealed; hashes and aggregates are public.</p>
           </article>
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/openai-construct-v2/README.md">
-          Inspect the terminal report, stop disposition, and claim boundary →
+          Open the terminal report, stop disposition, and claim boundary
         </a>
 
         <div className={styles.resultsHead} id="reasoning-mechanism">
           <div>
             <p className={styles.kicker}>Reasoning-mechanism-v2 · 1,728 preregistered attempts</p>
-            <h2>More budget restored answers. It did not restore strategy.</h2>
+            <h2>At 8K, Luna answered and still built illegal portfolios.</h2>
           </div>
           <p>
             GPT-5.6 Luna completed full decisions, supplied-belief strategy, and exact transcription under low/high
@@ -424,28 +423,28 @@ export default function BenchmarkPage() {
 
         <div className={styles.findings}>
           <article>
-            <span>01 / OUTPUT INTERACTION</span>
+            <span>Output interaction</span>
             <b>+.708</b>
             <p>high-versus-low reasoning answer-coverage interaction from 1k to 8k; 95% cell bootstrap .500 to .875, Holm-adjusted p=.00098.</p>
           </article>
           <article>
-            <span>02 / INTERFACE GATE</span>
+            <span>Interface gate</span>
             <b>100%</b>
             <p>answer coverage and exact legality across all 576 transcription controls. The model could copy the required portfolio and ledger.</p>
           </article>
           <article>
-            <span>03 / STRATEGY GAP AT 8K</span>
+            <span>Strategy gap at 8K</span>
             <b>−.988</b>
             <p>supplied-belief strategy minus transcription policy score; 95% CI −1.000 to −.948, Holm-adjusted p=.00098.</p>
           </article>
           <article>
-            <span>04 / RECORDED COST</span>
+            <span>Recorded cost</span>
             <b>$2.46</b>
             <p>token-derived cost for all 1,728 attempts under the authorized $15 ceiling. No retries or repairs were added.</p>
           </article>
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/openai-reasoning-mechanism-v2/RESULTS.md">
-          Inspect the paired intervals, exact sign-flip tests, telemetry, and claim boundary →
+          Open the paired intervals, exact tests, telemetry, and claim boundary
         </a>
 
         <div className={styles.resultsHead} id="prompt-ablation">
@@ -473,28 +472,28 @@ export default function BenchmarkPage() {
 
         <div className={styles.findings}>
           <article>
-            <span>01 / GEMMA CUE EFFECT</span>
+            <span>Gemma cue effect</span>
             <b>−.146</b>
             <p>uncued minus cued reward; 95% hierarchical CI −.239 to −.062. Removing the strategic warning materially reduced this frozen condition.</p>
           </article>
           <article>
-            <span>02 / SALIENCE INTERACTION</span>
+            <span>Salience interaction</span>
             <b>−.082</b>
             <p>Gemma trap difference-in-differences; 95% CI −.178 to −.002. This was the preregistered primary framing estimand.</p>
           </article>
           <article>
-            <span>03 / UNRESOLVED EFFECTS</span>
+            <span>Unresolved effects</span>
             <b>2 / 3</b>
             <p>Qwen and Llama prompt intervals crossed zero. A resolved Gemma result is not a universal claim about cueing.</p>
           </article>
           <article>
-            <span>04 / OUTPUT CONTRACT</span>
+            <span>Output contract</span>
             <b>0 / 288</b>
             <p>scoreable DeepSeek responses. Four cued requests timed out; the other completions still failed exact JSON and remain zero-scored.</p>
           </article>
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/local-challenge-v1/summary.md">
-          Inspect the paired analysis, components, weight simplex, and collection audit →
+          Open the paired analysis, components, weight simplex, and collection audit
         </a>
 
         <details className={styles.evidenceArchive} id="evidence">
@@ -528,28 +527,28 @@ export default function BenchmarkPage() {
 
         <div className={styles.findings}>
           <article>
-            <span>01 / COMPLETION GAP</span>
+            <span>Completion gap</span>
             <b>68.8%</b>
             <p>gpt-oss answer coverage. Its answered-case reward was .827; all 15 empty responses remain scored failures.</p>
           </article>
           <article>
-            <span>02 / ACCOUNTING</span>
+            <span>Accounting</span>
             <b>75.0%</b>
             <p>of 8B episodes failed only exact reserve accounting—after valid beliefs and an otherwise admissible portfolio.</p>
           </article>
           <article>
-            <span>03 / INVERSE SCALING</span>
+            <span>Inverse scaling</span>
             <b>−.031</b>
             <p>overall change from 4B to 8B. Better belief and hedge scores were offset by weaker policy choice and bookkeeping.</p>
           </article>
           <article>
-            <span>04 / SALIENCE</span>
+            <span>Salience</span>
             <b>−.030</b>
             <p>8B reward under the inverse-salience trap; paired bootstrap 95% CI −.066 to −.005 across twelve fixed cells.</p>
           </article>
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/core-v2-blind-fluent-models/summary.md">
-          Inspect the generated summary and paired effects →
+          Open the generated summary and paired effects
         </a>
 
         <div className={styles.resultsHead}>
@@ -576,28 +575,28 @@ export default function BenchmarkPage() {
 
         <div className={styles.findings}>
           <article>
-            <span>01 / RANK UNCERTAINTY</span>
+            <span>Rank uncertainty</span>
             <b>61.3%</b>
             <p>probability that 4B beats 8B under a twelve-cell clustered bootstrap—far from a decisive size ranking.</p>
           </article>
           <article>
-            <span>02 / STABILITY</span>
+            <span>Stability</span>
             <b>86.7%</b>
             <p>8B pairwise exact-portfolio agreement, versus 62.9% for 4B. Its mean within-episode reward SD was only .015.</p>
           </article>
           <article>
-            <span>03 / SALIENCE</span>
+            <span>Salience</span>
             <b>−.031</b>
             <p>8B reward under vivid but nondiagnostic rhetoric; repeated 95% CI −.055 to −.011.</p>
           </article>
           <article>
-            <span>04 / RENDERING</span>
+            <span>Rendering</span>
             <b>−.034</b>
             <p>8B named-minus-anonymized reward under the complete alias substitution; repeated 95% CI −.065 to −.008.</p>
           </article>
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/core-v2-reliability-qwen/summary.md">
-          Inspect the five-repeat reliability analysis →
+          Open the five-repeat reliability analysis
         </a>
 
         <div className={styles.resultsHead}>
@@ -624,28 +623,28 @@ export default function BenchmarkPage() {
 
         <div className={styles.findings}>
           <article>
-            <span>01 / RANK UNCERTAINTY</span>
+            <span>Rank uncertainty</span>
             <b>51.1%</b>
             <p>probability that Llama beats Granite under the twelve-cell clustered bootstrap. Their +.001 difference has a −.044 to +.049 interval.</p>
           </article>
           <article>
-            <span>02 / SHARED FAILURE</span>
+            <span>Shared failure</span>
             <b>60.4%</b>
             <p>of matched episodes defeated all three models the same way: valid beliefs and portfolios, but a reserve total that did not reconcile.</p>
           </article>
           <article>
-            <span>03 / BELIEF–ACTION GAP</span>
+            <span>Belief–action gap</span>
             <b>.935</b>
             <p>Gemma belief score, the strongest of the three, alongside only .496 policy quality and 10.4% exact legality.</p>
           </article>
           <article>
-            <span>04 / CONTRACT</span>
+            <span>Output contract</span>
             <b>100%</b>
             <p>valid JSON across all 144 outputs. The dominant failure occurs after parsing: action choice and exact resource accounting.</p>
           </article>
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/local-capability-v1/summary.md">
-          Inspect the matched-family analysis →
+          Open the matched-family analysis
         </a>
 
         <div className={styles.resultsHead}>
@@ -672,28 +671,28 @@ export default function BenchmarkPage() {
 
         <div className={styles.findings}>
           <article>
-            <span>01 / EXECUTION</span>
+            <span>Execution</span>
             <b>5.2%</b>
             <p>of all 600 turns applied any non-reserve lever. The models often proposed action, but legality kept it out of the simulated state.</p>
           </article>
           <article>
-            <span>02 / WEIGHT THRESHOLD</span>
+            <span>Weight threshold</span>
             <b>7.5%</b>
             <p>legality weight below which Gemma—not Llama—wins, holding the published outcome-to-belief ratio fixed. The composite rank is normative.</p>
           </article>
           <article>
-            <span>03 / VALUE ADDED</span>
+            <span>Value added</span>
             <b>+.026</b>
             <p>best model outcome above the calibrated all-reserve control. Strong probability estimates produced little strategic improvement.</p>
           </article>
           <article>
-            <span>04 / LEGAL INACTIVITY</span>
+            <span>Legal inactivity</span>
             <b>2.5%</b>
             <p>of Llama turns applied an active policy. Its first-place reward came chiefly from submitting legal reserve-only decisions.</p>
           </article>
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/campaign-local-v1/summary.md">
-          Inspect all 120 campaign traces and clustered intervals →
+          Open all 120 campaign traces and clustered intervals
         </a>
 
         <div className={styles.resultsHead}>
@@ -720,28 +719,28 @@ export default function BenchmarkPage() {
 
         <div className={styles.findings}>
           <article>
-            <span>01 / STRATEGIC VALUE</span>
+            <span>Strategic value</span>
             <b>+.045</b>
             <p>outcome above the calibrated all-reserve control—the strongest observed improvement, under a separately bounded condition.</p>
           </article>
           <article>
-            <span>02 / INTENTION</span>
+            <span>Intention</span>
             <b>86.0%</b>
             <p>of turns submitted an active policy. Qwen generally tried to intervene rather than remain in reserve.</p>
           </article>
           <article>
-            <span>03 / EXECUTION</span>
+            <span>Execution</span>
             <b>11.5%</b>
             <p>of turns legally applied an active policy. Most intended interventions never reached the simulated state.</p>
           </article>
           <article>
-            <span>04 / CLAIM BOUNDARY</span>
+            <span>Claim boundary</span>
             <b>0</b>
             <p>cross-track ranking claims. Different elicitation means the result transfers a mechanism, not a leaderboard position.</p>
           </article>
         </div>
         <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/campaign-china-v1/summary.md">
-          Inspect the separate Chinese-family extension →
+          Open the separate Chinese-family extension
         </a>
           </div>
         </details>
@@ -750,7 +749,7 @@ export default function BenchmarkPage() {
       <section className={styles.trust} id="trust">
         <div className={styles.sectionIntro}>
           <p className={styles.kicker}>The situation-room takeaway</p>
-          <h2>Trust the forecast and the plan separately.</h2>
+          <h2>Verify the resource ledger before acting.</h2>
           <p>
             Strategic Hedge Bench does not issue a single “safe strategist” certificate. It shows where a model-assisted
             decision pipeline needs an independent check before advice can become action.
@@ -761,9 +760,8 @@ export default function BenchmarkPage() {
           </div>
         </div>
         <div className={styles.trustRules}>
-          {trustRules.map(([title, description], index) => (
+          {trustRules.map(([title, description]) => (
             <article key={title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
               <h3>{title}</h3>
               <p>{description}</p>
             </article>
@@ -773,8 +771,8 @@ export default function BenchmarkPage() {
 
       <section className={styles.release} id="release">
         <div className={styles.sectionIntro}>
-          <p className={styles.kicker}>No victory lap before validation</p>
-          <h2>The benchmark ships when these gates close.</h2>
+          <p className={styles.kicker}>Submission status</p>
+          <h2>What is complete, and what remains.</h2>
         </div>
         <ul>
           {gates.map((gate) => (

@@ -54,7 +54,7 @@
   },
   "implementation_integrity": {
     "verified": true,
-    "root_sha256": "9f993155677afdf653d10953187f0a99c347c58bc42950c7b000f30b719ff505",
+    "root_sha256": "eb273348a1c3c40dc66ebd13750414ba91bccaafa229011f29113f8c7f728ab2",
     "files": [
       {
         "path": "AUDIT_FINDINGS.md",
@@ -94,7 +94,7 @@
       },
       {
         "path": "FINAL_SUBMISSION.md",
-        "sha256": "fce5eebea4513b66bee7195fbf442a4ce60c9219d919b0c7c02969ce77a70c40"
+        "sha256": "93d98944675d46092785c71fee2afe99c83bd108fedc2c0abca2d5a42d94fc35"
       },
       {
         "path": "FRONTIER_RUNBOOK.md",
@@ -134,7 +134,7 @@
       },
       {
         "path": "NAMING_AUDIT.json",
-        "sha256": "3fd14a9ec940ae4ad23b0f992ade6397f910a3233fdacbd8f60b3ba2379df42c"
+        "sha256": "347a8dc0f2a814d73e75c7291d60f14cc78374843d9da95e6b0b880a549a6230"
       },
       {
         "path": "NAMING_DECISION.md",
@@ -154,7 +154,7 @@
       },
       {
         "path": "PRIVACY_AUDIT.json",
-        "sha256": "8443e135c6e9bbc5259e38cdfb170dedb3dfd03112d66233b78b8673d5e82c91"
+        "sha256": "10ee83e376b0ad3b950f036ca7dcc95fcba81e65c12bd25d367519b1093749bf"
       },
       {
         "path": "PUBLICATION_PREFLIGHT.json",
@@ -174,7 +174,7 @@
       },
       {
         "path": "SUBMISSION_CHECKLIST.md",
-        "sha256": "1bb5453a1a76c82d0057b417779c719b553a77bfa4a26f17501c58372235ea81"
+        "sha256": "9cceee16c0ac60853bbd9fdc07c938bf56d6c0ec663b1de81839b1fc9ac6d73c"
       },
       {
         "path": "VALIDATION_CAMPAIGN.md",
@@ -518,7 +518,7 @@
       },
       {
         "path": "submission/ESSAY.md",
-        "sha256": "867023af3d79536c36ddedd8a2c485856597cb6a52026c3988a88a8743cf8bd9"
+        "sha256": "f533477fd6e860eeba6a7b6ff490545f61c2a371e98d3c62c5e53ba00cf8437e"
       },
       {
         "path": "submission/METHODOLOGY_APPENDIX.md",
@@ -586,7 +586,7 @@
       },
       {
         "path": "tests/test_documentation.py",
-        "sha256": "0e23e00a016e1081de8cb3e5c8b7a3f4418acef82e23cb1554059f1335b616d3"
+        "sha256": "6ca421335ffcf20ffaf5d93e1df6a1ac087a889f3daa73dfc2186cf17c2b1b29"
       },
       {
         "path": "tests/test_expert_review.py",
@@ -793,14 +793,14 @@
     "verified": true,
     "files_scanned": 290,
     "findings": 0,
-    "report_sha256": "8443e135c6e9bbc5259e38cdfb170dedb3dfd03112d66233b78b8673d5e82c91"
+    "report_sha256": "10ee83e376b0ad3b950f036ca7dcc95fcba81e65c12bd25d367519b1093749bf"
   },
   "naming_integrity": {
     "verified": true,
     "technical_audit_passed": true,
     "release_name_gate_closed": true,
     "public_brand_files": 36,
-    "report_sha256": "3fd14a9ec940ae4ad23b0f992ade6397f910a3233fdacbd8f60b3ba2379df42c"
+    "report_sha256": "347a8dc0f2a814d73e75c7291d60f14cc78374843d9da95e6b0b880a549a6230"
   },
   "external_validation_rehearsal_integrity": {
     "verified": true,
