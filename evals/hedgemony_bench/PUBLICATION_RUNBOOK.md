@@ -82,7 +82,7 @@ mobile viewport:
 1. `/bench` returns HTTP 200 over HTTPS and renders the five-minute path.
 2. The playable cell accepts a legal portfolio and reveals the same score as
    the fixed Python parity fixture.
-3. The model-trace table, seven-figure archive, claims ledger, and methodology
+3. The model-trace table, eight-figure archive, claims ledger, and methodology
    links resolve without authentication.
 4. There are no console errors, failed first-party requests, horizontal
    overflow nodes, or mixed-content requests.
