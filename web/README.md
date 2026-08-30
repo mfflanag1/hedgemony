@@ -54,11 +54,22 @@ web/
     spec/         Card-catalog parser and generated source data
 ```
 
-## Deployment
+## Railway deployment
 
-For the public contest microsite, deploy only the frontend. The existing `vercel.json` builds `@hedgemony/frontend` from this workspace.
+For the public contest microsite, deploy one frontend service:
 
-For a public multiplayer game, deploy the frontend and engine as separate services and provision Postgres. Set the frontend's `NEXT_PUBLIC_ENGINE_WS_URL` to the public secure WebSocket URL for the engine. Do not expose the card-editing or room-management surfaces publicly without access controls.
+| Railway setting | Value |
+| --- | --- |
+| Root directory | `/web` |
+| Build command | `pnpm --filter @hedgemony/frontend build` |
+| Start command | `pnpm --filter @hedgemony/frontend start` |
+| Healthcheck path | `/bench` |
+
+The frontend start script binds to `0.0.0.0` and reads Railway's `PORT` variable. The benchmark does not require application variables, a database, or the multiplayer engine.
+
+After the deployment succeeds, generate a public domain under the service's Networking settings and open `/bench`.
+
+For a public multiplayer game, add the engine and Postgres as separate services. Set the frontend's `NEXT_PUBLIC_ENGINE_WS_URL` to the engine's public secure WebSocket URL. Do not expose the card-editing or room-management surfaces publicly without access controls.
 
 ## Source material
 
