@@ -3,6 +3,10 @@ import Link from "next/link";
 import DecisionLab from "./DecisionLab";
 import styles from "./bench.module.css";
 
+const sourceRevision = "201c3b873feed58291913341d3276832064a1738";
+const benchmarkBlob = `https://github.com/mfflanag1/hedgemony/blob/${sourceRevision}/evals/hedgemony_bench`;
+const benchmarkTree = `https://github.com/mfflanag1/hedgemony/tree/${sourceRevision}/evals/hedgemony_bench`;
+
 export const metadata: Metadata = {
   title: "Strategic Hedge Bench — Can models turn warnings into plans?",
   description: "A mechanically scored test of forecasting, hedging, and resource allocation under uncertainty.",
@@ -48,7 +52,7 @@ export default function BenchmarkPage() {
           <a href="#play">Play</a>
           <a href="#results">Result</a>
           <a href="#method">Method</a>
-          <a href="https://github.com/mfflanag1/hedgemony/tree/main/evals/hedgemony_bench">Code</a>
+          <a href={benchmarkTree}>Code</a>
         </nav>
       </header>
 
@@ -76,7 +80,7 @@ export default function BenchmarkPage() {
           <h2>A forecast and a plan are different outputs.</h2>
           <p>Each decision starts with fixed priors, evidence, losses, costs, and mitigation effects. Four renderings change names and rhetorical emphasis while leaving the underlying problem untouched.</p>
           <p>Scoring is deterministic. Empty answers and illegal ledgers stay in the denominator; there is no model grader to smooth them over.</p>
-          <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/RESEARCH_DESIGN.md">Read the research design</a>
+          <a href={`${benchmarkBlob}/RESEARCH_DESIGN.md`}>Read the research design</a>
         </div>
         <div className={styles.scoreParts}>
           {scoreParts.map(([name, description]) => (
@@ -117,7 +121,7 @@ export default function BenchmarkPage() {
           ))}
         </div>
         <p className={styles.resultNote}>Terra barely moved across reasoning settings: high minus low reward was +.004 (95% cell-clustered interval −.003 to +.011). The effect was not a general reward for spending more tokens.</p>
-        <a className={styles.resultsLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/frontier-openai-heldout-v2/summary.md">Held-out report, intervals, and limitations</a>
+        <a className={styles.resultsLink} href={`${benchmarkBlob}/results/frontier-openai-heldout-v2/summary.md`}>Held-out report, intervals, and limitations</a>
       </section>
 
       <section className={styles.mechanism} id="mechanism">
@@ -141,7 +145,7 @@ export default function BenchmarkPage() {
           <p>At 8K, both reasoning settings answered essentially every full task. Yet exact legality was only 6.9% with low reasoning and 4.2% with high reasoning. Giving the model the correct probabilities did not fix the allocation: its 8K policy score remained .988 below the transcription control.</p>
           <p>The control matters. Luna copied a supplied plan with 100% answer coverage and 100% exact legality in all 576 transcription attempts. The interface was usable; the remaining failure lay in choosing and reconciling the strategy.</p>
         </div>
-        <a className={styles.textLink} href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/openai-reasoning-mechanism-v2/RESULTS.md">Full factorial analysis and telemetry</a>
+        <a className={styles.textLink} href={`${benchmarkBlob}/results/openai-reasoning-mechanism-v2/RESULTS.md`}>Full factorial analysis and telemetry</a>
       </section>
 
       <section className={styles.supporting} id="evidence">
@@ -155,7 +159,7 @@ export default function BenchmarkPage() {
             <article key={study}>
               <div><h3>{study}</h3><span>{scope}</span></div>
               <p>{finding}</p>
-              <a href={`https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/results/${path}`}>Report</a>
+              <a href={`${benchmarkBlob}/results/${path}`}>Report</a>
             </article>
           ))}
         </div>
@@ -166,8 +170,8 @@ export default function BenchmarkPage() {
         <div>
           <p>A model’s forecast can be useful even when its recommended portfolio is not executable. A deployment should therefore recompute costs, reserves, timing, and state transitions before advice becomes action—and count silence as a system outcome.</p>
           <div className={styles.submissionLinks}>
-            <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/submission/ESSAY.md">Read the essay</a>
-            <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/submission/METHODOLOGY_APPENDIX.md">Methodology appendix</a>
+            <a href={`${benchmarkBlob}/submission/ESSAY.md`}>Read the essay</a>
+            <a href={`${benchmarkBlob}/submission/METHODOLOGY_APPENDIX.md`}>Methodology appendix</a>
           </div>
         </div>
       </section>
@@ -180,7 +184,7 @@ export default function BenchmarkPage() {
         <div>
           <a href="https://www.rand.org/pubs/tools/TL301.html">RAND Hedgemony</a>
           <a href="https://www.chinatalk.media/p/25k-contest-evals-for-the-situation">ChinaTalk contest</a>
-          <a href="https://github.com/mfflanag1/hedgemony/blob/main/evals/hedgemony_bench/REPRODUCIBILITY.md">Reproduce the release</a>
+          <a href={`${benchmarkBlob}/REPRODUCIBILITY.md`}>Reproduce the release</a>
           <Link href="/">Game project</Link>
         </div>
       </footer>
