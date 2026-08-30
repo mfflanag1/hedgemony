@@ -1,0 +1,96 @@
+name: Strategic Hedge Bench release verification
+
+on:
+  pull_request:
+    paths:
+      - "evals/hedgemony_bench/**"
+      - "web/apps/frontend/src/app/bench/**"
+      - "web/vercel.json"
+      - ".github/workflows/hedgemony-bench.yml"
+  push:
+    branches: [main]
+    paths:
+      - "evals/hedgemony_bench/**"
+      - "web/apps/frontend/src/app/bench/**"
+      - "web/vercel.json"
+      - ".github/workflows/hedgemony-bench.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hedgemony-bench-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  benchmark:
+    name: Deterministic benchmark verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: evals/hedgemony_bench/pyproject.toml
+
+      - name: Install benchmark
+        run: python -m pip install -e evals/hedgemony_bench pytest
+
+      - name: Verify frozen contracts and evidence
+        env:
+          PYTHONPATH: evals/hedgemony_bench
+        run: |
+          python evals/hedgemony_bench/scripts/freeze_construct_validation_v2.py --check --verify-search
+          python evals/hedgemony_bench/scripts/freeze_openai_construct_v2.py --check
+          python evals/hedgemony_bench/scripts/freeze_reasoning_budget.py --check
+          python evals/hedgemony_bench/scripts/external_validation_rehearsal.py --check
+          python evals/hedgemony_bench/scripts/freeze_external_validation.py --check
+          python evals/hedgemony_bench/scripts/human_governance.py audit --check
+          python evals/hedgemony_bench/scripts/naming_audit.py --check
+          python evals/hedgemony_bench/scripts/privacy_audit.py --check
+          python evals/hedgemony_bench/scripts/release_audit.py \
+            --package-root evals/hedgemony_bench \
+            --output evals/hedgemony_bench/RELEASE_AUDIT.json \
+            --check
+          python evals/hedgemony_bench/scripts/publication_preflight.py \
+            --output evals/hedgemony_bench/PUBLICATION_PREFLIGHT.json \
+            --check
+          python evals/hedgemony_bench/scripts/submission_figures.py --check
+
+      - name: Run benchmark tests
+        env:
+          PYTHONPATH: evals/hedgemony_bench
+        run: python -m pytest -q evals/hedgemony_bench/tests
+
+  microsite:
+    name: Production microsite build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck microsite workspace
+        run: pnpm --filter @hedgemony/frontend typecheck
+
+      - name: Build production microsite
+        run: pnpm --filter @hedgemony/frontend build

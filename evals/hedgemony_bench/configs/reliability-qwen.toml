@@ -1,0 +1,21 @@
+endpoints_path = "endpoints.toml"
+env_dir_path = "evals"
+rollouts_per_example = 5
+max_concurrent = 2
+max_tokens = 800
+temperature = 0.2
+sampling_args = { response_format = { type = "json_object" }, max_tokens = 800, temperature = 0.2 }
+save_results = true
+debug = true
+
+[[eval]]
+env_id = "hedgemony-bench"
+endpoint_id = "qwen3:4b-no-think"
+num_examples = 48
+env_args = { suite = "core", reasoning_mode = "no_think" }
+
+[[eval]]
+env_id = "hedgemony-bench"
+endpoint_id = "qwen3:8b-no-think"
+num_examples = 48
+env_args = { suite = "core", reasoning_mode = "no_think" }

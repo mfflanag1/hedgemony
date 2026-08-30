@@ -4,3 +4,24 @@
 .vscode/
 .idea/
 __pycache__/
+.ruff_cache/
+.pytest_cache/
+
+# Local benchmark runs created from the repository root.
+/configs/
+/logs/
+/outputs/
+
+# Failed provider preflight traces are diagnostic-only.
+/evals/hedgemony_bench/outputs/network-preflight-failure-*/
+
+# Local session handoff notes are not part of the public release.
+/SESSION_REVIEW_ARTIFACT.md
+
+# Private held-out traces and provider logs. Publish aggregate receipts only.
+evals/hedgemony_bench/hedgemony_bench/outputs/
+evals/hedgemony_bench/logs/
+
+# Prospective hosted-run checkpoints and sealed raw provider traces.
+evals/hedgemony_bench/outputs/OPENAI_*_PROGRESS.json
+evals/hedgemony_bench/outputs/evals/hedgemony-bench--gpt-5.6-*/

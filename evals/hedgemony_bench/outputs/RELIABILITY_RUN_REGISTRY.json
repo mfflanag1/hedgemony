@@ -1,0 +1,65 @@
+{
+  "schema_version": "hedgemony-run-registry-v2",
+  "runs": [
+    {
+      "run_id": "32b37ca3",
+      "model": "qwen3:4b-no-think",
+      "display_name": "Qwen3 4B — no-think, five repeats",
+      "family": "Qwen3",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama",
+        "quantization": "Q4_K_M",
+        "manifest_sha256": "b517d3e21fdf68f44e44f65bb11c149ede595d0fe099cd72d9eb89f721ccf4d3",
+        "weight_sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+        "metadata_sha256": "0e1099e837fb7c87d21e8244b56dd99e934c40535d8158778e33fb457d604ec0",
+        "results_sha256": "ae88b636d76a4b194fa9d372a36c1d8020a82cc8f0cf064ae60c08a89cb62378"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "included",
+      "expected_rows": 240,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:4b-no-think/32b37ca3",
+      "elicitation": {
+        "track": "reliability-v1",
+        "environment_reasoning_mode": "no_think",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0.2,
+        "max_tokens": 800,
+        "rollouts_per_example": 5
+      },
+      "reason": "Complete five-repeat fluent blinded reliability run."
+    },
+    {
+      "run_id": "c9d0fda9",
+      "model": "qwen3:8b-no-think",
+      "display_name": "Qwen3 8B — no-think, five repeats",
+      "family": "Qwen3",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama",
+        "quantization": "Q4_K_M",
+        "manifest_sha256": "0aeb8e0b1bf3eaf515aa6ff46850166778db8d95b63567c707435d352b797670",
+        "weight_sha256": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f",
+        "metadata_sha256": "d4cca4712e16b3e29dcb266e697f53cc6da2a275de2d35123a9c4e10bc3bedd6",
+        "results_sha256": "6338f3535978c9ddf6038841e5da67ea94ecec37bbd9922dfb13a5edd0ca3fa1"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "included",
+      "expected_rows": 240,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:8b-no-think/c9d0fda9",
+      "elicitation": {
+        "track": "reliability-v1",
+        "environment_reasoning_mode": "no_think",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0.2,
+        "max_tokens": 800,
+        "rollouts_per_example": 5
+      },
+      "reason": "Complete five-repeat fluent blinded reliability run."
+    }
+  ]
+}

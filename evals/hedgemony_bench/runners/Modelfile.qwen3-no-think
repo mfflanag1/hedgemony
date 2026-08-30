@@ -1,0 +1,32 @@
+FROM qwen3:4b
+
+# Qwen3's stock Ollama template opens a <think> block unconditionally. For a
+# decision benchmark, that makes token budgets incomparable and can hide a
+# valid JSON answer behind thousands of reasoning tokens. This runner keeps the
+# same weights but pre-closes the reasoning block before every response.
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}
+{{- range .Messages }}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{- else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{- else if eq .Role "tool" }}<|im_start|>user
+<tool_response>
+{{ .Content }}
+</tool_response><|im_end|>
+{{- end }}
+{{- end }}
+<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+
+PARAMETER num_ctx 4096
+PARAMETER repeat_penalty 1
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER temperature 0

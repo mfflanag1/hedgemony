@@ -1,0 +1,159 @@
+{
+  "schema_version": "hedgemony-run-registry-v2",
+  "runs": [
+    {
+      "run_id": "64f8084c",
+      "model": "deepseek-r1:1.5b-8k",
+      "display_name": "DeepSeek-R1-Distill-Qwen 1.5B — native reasoning, interrupted",
+      "family": "DeepSeek-R1",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0",
+        "quantization": "Q4_K_M",
+        "official_manifest_sha256": "e0979632db5a88d1a53884cb2a941772d10ff5d055aabaa6801c4e36f3a6c2d7",
+        "derived_manifest_sha256": "62b8be4a9a19168d8d04f581280915acff1c1951d3b5fcbdbe1c54bf668ba27d",
+        "weight_sha256": "aabd4debf0c8f08881923f2c25fc0fdeed24435271c2b3e92c4af36704040dbc"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "excluded",
+      "expected_rows": 1,
+      "result_dir": "outputs/evals/hedgemony-bench--deepseek-r1:1.5b-8k/64f8084c",
+      "elicitation": {
+        "track": "local-capability-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 2000,
+        "rollouts_per_example": 1
+      },
+      "reason": "Native-reasoning run interrupted after one of 48 rows: the first request took more than five minutes and the second did not return within the operational window. Incomplete and not analyzed."
+    },
+    {
+      "run_id": "aaf52273",
+      "model": "deepseek-r1:1.5b-no-think-8k",
+      "display_name": "DeepSeek-R1-Distill-Qwen 1.5B — bounded no-think",
+      "family": "DeepSeek-R1",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0",
+        "quantization": "Q4_K_M",
+        "official_manifest_sha256": "e0979632db5a88d1a53884cb2a941772d10ff5d055aabaa6801c4e36f3a6c2d7",
+        "derived_manifest_sha256": "6be90dc4882c8b15c9b4ca81a50395b99a1336c4ad8a3b6fc05ac3034bd4fb65",
+        "template_sha256": "774c74ab585c1faca982adb163133c371edd773b2ea4703b3805793563685195",
+        "weight_sha256": "aabd4debf0c8f08881923f2c25fc0fdeed24435271c2b3e92c4af36704040dbc",
+        "metadata_sha256": "d4b2311b61d7813a0a65d74f2a6130a342ca35f39f7ef5d934511c0d6185c222",
+        "results_sha256": "6146e08d16500113fec6d86e98b407689fb2eb04018e66395883828d1a879878"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "included",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/aaf52273",
+      "elicitation": {
+        "track": "bounded-operation-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete 48-row bounded-operation run. The frozen template precloses an empty reasoning block; all returned rows remain in the denominator."
+    },
+    {
+      "run_id": "5e307b80",
+      "model": "gemma3:4b-8k",
+      "display_name": "Gemma 3 4B — native chat, 8k context",
+      "family": "Gemma 3",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0",
+        "quantization": "Q4_K_M",
+        "official_manifest_sha256": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+        "derived_manifest_sha256": "9a85bcc81573558a742063baad488e6ee38ed7bc840a47259d9f2d4369dc3b80",
+        "weight_sha256": "aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+        "metadata_sha256": "f6e70341af8803c6a12df67994204aa2a8efe969b0e4c465cdd6ccc10335b626",
+        "results_sha256": "4c14d11c3a4c6cccea2db960546bcc7382fb045a2dbbab9f8cb25416c7323b9f"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "included",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--gemma3:4b-8k/5e307b80",
+      "elicitation": {
+        "track": "local-capability-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 2000,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete one-pass native-chat family run under the frozen local-capability envelope."
+    },
+    {
+      "run_id": "b58b9daf",
+      "model": "llama3.2:3b-8k",
+      "display_name": "Llama 3.2 3B — native chat, 8k context",
+      "family": "Llama 3.2",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0",
+        "quantization": "Q4_K_M",
+        "official_manifest_sha256": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "derived_manifest_sha256": "b7e10c3a892230224537a0405d82a9dc088fb081de77644e12a17c0e98cd9266",
+        "weight_sha256": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+        "metadata_sha256": "70f6654b2ea4b83a807725bbd310180745f4c6e3b10552f0630b7a42846d5b86",
+        "results_sha256": "c2824f60e54303d9c1cf6a5a7d54be345ac7426b2c40ebd91897e0b2d4e5c5c9"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "included",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--llama3.2:3b-8k/b58b9daf",
+      "elicitation": {
+        "track": "local-capability-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 2000,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete one-pass native-chat family run under the frozen local-capability envelope."
+    },
+    {
+      "run_id": "c6776b7e",
+      "model": "granite4:3b-8k",
+      "display_name": "Granite 4 3B — native chat, 8k context",
+      "family": "Granite 4",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0",
+        "quantization": "Q4_K_M",
+        "official_manifest_sha256": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+        "derived_manifest_sha256": "de6ce07b6d39b6f61210582d35e64de40bce19c330b6d2d4e199034f9c5812f8",
+        "weight_sha256": "6c02683809a8dc4eb05c78d44bc63bcd707703b078998fa58829c858ab337bb0",
+        "metadata_sha256": "1e3c5f28dffe03ab7073ee452f8b01c858ca0e0830275a7eadd5d53257932658",
+        "results_sha256": "82c4abf87f41f6e43eb3280ee9de4906687807b971a6a5de57b8b2ab67c960f3"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "included",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--granite4:3b-8k/c6776b7e",
+      "elicitation": {
+        "track": "local-capability-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 2000,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete one-pass native-chat family run under the frozen local-capability envelope."
+    }
+  ]
+}

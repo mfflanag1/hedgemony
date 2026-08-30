@@ -1,0 +1,4 @@
+FROM deepseek-r1:1.5b
+
+# Common serving context for the preregistered local family screen.
+PARAMETER num_ctx 8192

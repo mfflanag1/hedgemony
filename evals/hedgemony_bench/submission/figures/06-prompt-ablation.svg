@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
+  <title id="title">Does stating the lesson change the strategy?</title>
+  <desc id="desc">Four frozen local-family probes; 144 retained attempts per prompt arm.</desc>
+  <rect width="1200" height="690" fill="#edf5f8"/>
+  <rect x="0" y="0" width="18" height="690" fill="#e34b36"/>
+  <text x="72" y="78" fill="#e34b36" font-family="Arial Narrow, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">STRATEGIC HEDGE BENCH · AUDITED RESULTS</text>
+  <text x="72" y="136" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="45" font-weight="800">Does stating the lesson change the strategy?</text>
+  <text x="72" y="174" fill="#6f8795" font-family="Georgia, serif" font-size="18">Four frozen local-family probes; 144 retained attempts per prompt arm.</text>
+  <text x="72" y="264" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="22" font-weight="800">DeepSeek</text>
+  <line x1="330" y1="255" x2="880" y2="255" stroke="#d7e9f2" stroke-width="12"/>
+  <line x1="330.0" y1="255" x2="330.0" y2="255" stroke="#6f8795" stroke-width="3"/>
+  <circle cx="330.0" cy="255" r="11" fill="#146b87"/>
+  <circle cx="330.0" cy="255" r="11" fill="#e34b36"/>
+  <text x="910" y="250" fill="#0d2233" font-family="monospace" font-size="16" font-weight="700">Δ +0.000</text>
+  <text x="910" y="272" fill="#6f8795" font-family="monospace" font-size="12">[+0.000, +0.000]</text>
+  <text x="72" y="346" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="22" font-weight="800">Google Gemma</text>
+  <line x1="330" y1="337" x2="880" y2="337" stroke="#d7e9f2" stroke-width="12"/>
+  <line x1="554.4" y1="337" x2="474.3" y2="337" stroke="#6f8795" stroke-width="3"/>
+  <circle cx="554.4" cy="337" r="11" fill="#146b87"/>
+  <circle cx="474.3" cy="337" r="11" fill="#e34b36"/>
+  <text x="910" y="332" fill="#0d2233" font-family="monospace" font-size="16" font-weight="700">Δ -0.146</text>
+  <text x="910" y="354" fill="#6f8795" font-family="monospace" font-size="12">[-0.239, -0.062]</text>
+  <text x="72" y="428" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="22" font-weight="800">Meta Llama</text>
+  <line x1="330" y1="419" x2="880" y2="419" stroke="#d7e9f2" stroke-width="12"/>
+  <line x1="622.2" y1="419" x2="608.5" y2="419" stroke="#6f8795" stroke-width="3"/>
+  <circle cx="622.2" cy="419" r="11" fill="#146b87"/>
+  <circle cx="608.5" cy="419" r="11" fill="#e34b36"/>
+  <text x="910" y="414" fill="#0d2233" font-family="monospace" font-size="16" font-weight="700">Δ -0.025</text>
+  <text x="910" y="436" fill="#6f8795" font-family="monospace" font-size="12">[-0.061, +0.007]</text>
+  <text x="72" y="510" fill="#0d2233" font-family="Arial Narrow, Arial, sans-serif" font-size="22" font-weight="800">Alibaba Qwen</text>
+  <line x1="330" y1="501" x2="880" y2="501" stroke="#d7e9f2" stroke-width="12"/>
+  <line x1="656.7" y1="501" x2="636.7" y2="501" stroke="#6f8795" stroke-width="3"/>
+  <circle cx="656.7" cy="501" r="11" fill="#146b87"/>
+  <circle cx="636.7" cy="501" r="11" fill="#e34b36"/>
+  <text x="910" y="496" fill="#0d2233" font-family="monospace" font-size="16" font-weight="700">Δ -0.036</text>
+  <text x="910" y="518" fill="#6f8795" font-family="monospace" font-size="12">[-0.125, +0.035]</text>
+  <circle cx="72" cy="594" r="8" fill="#146b87"/><text x="90" y="600" fill="#0d2233" font-family="Arial, sans-serif" font-size="14">cued</text>
+  <circle cx="164" cy="594" r="8" fill="#e34b36"/><text x="182" y="600" fill="#0d2233" font-family="Arial, sans-serif" font-size="14">uncued</text>
+  <text x="330" y="600" fill="#6f8795" font-family="Arial, sans-serif" font-size="14">Reward scale 0–1 · Δ is uncued minus cued · intervals resample 12 cells, renderings, and rollouts</text>
+  <line x1="72" y1="636" x2="1128" y2="636" stroke="#6f8795" stroke-width="1"/>
+  <text x="72" y="666" fill="#6f8795" font-family="Arial, sans-serif" font-size="12">Source: local-challenge-v1 registry and generated hierarchical analysis · 1,152 attempts</text>
+</svg>

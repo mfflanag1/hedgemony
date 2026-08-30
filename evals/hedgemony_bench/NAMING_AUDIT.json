@@ -1,0 +1,1066 @@
+{
+  "schema_version": "hedgemony-naming-audit-v2",
+  "observed_date": "2026-08-23",
+  "decision": {
+    "status": "public-brand-renamed",
+    "public_name": "Strategic Hedge Bench",
+    "public_brand_rename_complete": true,
+    "legal_clearance_asserted": false,
+    "legal_opinion_provided": false,
+    "federal_registration_conclusion": "not asserted"
+  },
+  "official_source_evidence": [
+    {
+      "url": "https://www.rand.org/pubs/tools/TL301.html",
+      "observation": "RAND identifies Hedgemony as a 2020 RAND tool and wargame, offers physical copies for purchase, and marks the publication copyright RAND."
+    },
+    {
+      "url": "https://www.rand.org/about/publishing/permissions.html",
+      "observation": "RAND allows direct text links to its documents without written permission but requires written permission to reproduce or reuse its publications."
+    },
+    {
+      "url": "https://www.uspto.gov/trademarks/search/likelihood-confusion",
+      "observation": "USPTO guidance says marks need not be identical; similarity in sound, appearance, meaning, or commercial impression can matter."
+    },
+    {
+      "url": "https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks",
+      "observation": "USPTO guidance recommends federal, state, domain, international, and internet searches because common-law use can matter."
+    }
+  ],
+  "rename_policy": {
+    "public_brand_copy": "use Strategic Hedge Bench and reject the former brand",
+    "immutable_evidence_or_protocol": "retain as disclosed legacy identifiers; never rewrite frozen evidence",
+    "technical_identifier_surface": "retain for compatibility in the first public release, then migrate only under a versioned protocol",
+    "lineage_reference": "retain one factual, linked attribution with an explicit non-endorsement and original-materials boundary"
+  },
+  "impact": {
+    "public_brand_copy": {
+      "files": 36,
+      "occurrences": 74,
+      "path_manifest_sha256": "d8a05d8ec86207694accc93af39123c6ef34efe9d73b4c9244c4606966f925cf",
+      "manifest": [
+        {
+          "path": ".github/workflows/hedgemony-bench.yml",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/CAMPAIGN_CONTRACT.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/CLAIMS_TO_EVIDENCE.md",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/CLASSIC_FIDELITY.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/CONTEST_ENTRIES.md",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/ELICITATION.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/EXPERT_REVIEW.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/EXTERNAL_HANDOFF.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/FINAL_SUBMISSION.md",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/HELDOUT_POLICY.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/HOSTILE_JUDGE_REVIEW.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/MODEL_MATRIX.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/NAMING_DECISION.md",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/PROJECT_DOSSIER.md",
+          "occurrences": 8
+        },
+        {
+          "path": "evals/hedgemony_bench/PROJECT_HANDOFF.md",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/PROTOCOL_HISTORY.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/PUBLICATION_RUNBOOK.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/README.md",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/RESEARCH_DESIGN.md",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/REVIEWER_GUIDE.md",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/SUBMISSION.md",
+          "occurrences": 6
+        },
+        {
+          "path": "evals/hedgemony_bench/SUBMISSION_CHECKLIST.md",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/TASK_CONTRACT.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/VALIDATION_CAMPAIGN.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/ESSAY.md",
+          "occurrences": 7
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/METHODOLOGY_APPENDIX.md",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/README.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/01-reasoning-budget-fork.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/02-belief-execution-gap.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/03-intent-execution-gap.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/04-weight-sensitivity.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/05-construct-challenge.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/06-prompt-ablation.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/07-shortcut-audit.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/08-reasoning-mechanism.svg",
+          "occurrences": 1
+        },
+        {
+          "path": "web/apps/frontend/src/app/bench/page.tsx",
+          "occurrences": 5
+        }
+      ]
+    },
+    "immutable_evidence_or_protocol": {
+      "files": 8,
+      "occurrences": 8,
+      "path_manifest_sha256": "930cb6d1c6d86cfaf4e41b17bcf77c9197107668b9ca18f9ff3a819758729e07",
+      "manifest": [
+        {
+          "path": "evals/hedgemony_bench/results/campaign-china-v1/summary.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/results/campaign-local-v1/summary.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/results/core-v1-blind-models/summary.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/results/core-v1-blind-qwen3/summary.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/results/core-v2-blind-fluent-models/summary.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/results/core-v2-reliability-qwen/summary.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/results/local-capability-v1/summary.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/results/pilot-v0-disclosed-condition/summary.md",
+          "occurrences": 1
+        }
+      ]
+    },
+    "technical_identifier_surface": {
+      "files": 15,
+      "occurrences": 19,
+      "path_manifest_sha256": "6ebb5915ac9ce591295f78b867167d2809089a1e18b705cc12c82fdfcc12f8f7",
+      "manifest": [
+        {
+          "path": "evals/hedgemony_bench/CLEAN_CHECKOUT_RECEIPT.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/analysis.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/campaign.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/campaign_env.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/hedgemony_bench.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/naming_audit.py",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/release_audit.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/scenarios.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/scoring.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/pyproject.toml",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/heldout_split.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/human_baseline.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/release_audit.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/submission_figures.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_naming_audit.py",
+          "occurrences": 1
+        }
+      ]
+    },
+    "legacy_brand": {
+      "public_brand_copy": {
+        "files": 0,
+        "occurrences": 0,
+        "path_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "manifest": []
+      },
+      "immutable_evidence_or_protocol": {
+        "files": 0,
+        "occurrences": 0,
+        "path_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "manifest": []
+      },
+      "technical_identifier_surface": {
+        "files": 2,
+        "occurrences": 3,
+        "path_manifest_sha256": "f1b6f797ae08587e5b112702c2de3dc99a11b0204a19106027ae913af49a5703",
+        "manifest": [
+          {
+            "path": "evals/hedgemony_bench/hedgemony_bench/naming_audit.py",
+            "occurrences": 2
+          },
+          {
+            "path": "evals/hedgemony_bench/tests/test_scoring.py",
+            "occurrences": 1
+          }
+        ]
+      }
+    },
+    "technical_identifiers": {
+      "files": 134,
+      "occurrences": 521,
+      "path_manifest_sha256": "47bcbe41153bb6df032a363352dff979d04e3fb513df825f1d695baa0c146a61",
+      "manifest": [
+        {
+          "path": ".github/workflows/hedgemony-bench.yml",
+          "occurrences": 26
+        },
+        {
+          "path": "evals/hedgemony_bench/CAMPAIGN_MATRIX.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/CLAIMS_TO_EVIDENCE.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/CONSTRUCT_VALIDITY.md",
+          "occurrences": 6
+        },
+        {
+          "path": "evals/hedgemony_bench/EXPERT_REVIEW.md",
+          "occurrences": 10
+        },
+        {
+          "path": "evals/hedgemony_bench/EXTERNAL_HANDOFF.md",
+          "occurrences": 10
+        },
+        {
+          "path": "evals/hedgemony_bench/FRONTIER_RUNBOOK.md",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/HELDOUT_POLICY.md",
+          "occurrences": 6
+        },
+        {
+          "path": "evals/hedgemony_bench/HUMAN_BASELINE.md",
+          "occurrences": 12
+        },
+        {
+          "path": "evals/hedgemony_bench/HUMAN_RESEARCH_GOVERNANCE.md",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/OPENAI_CONSTRUCT_V2_CONTRACT.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/OPENAI_REASONING_BUDGET_CONTRACT.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/PROJECT_DOSSIER.md",
+          "occurrences": 26
+        },
+        {
+          "path": "evals/hedgemony_bench/PUBLICATION_PREFLIGHT.json",
+          "occurrences": 22
+        },
+        {
+          "path": "evals/hedgemony_bench/PUBLICATION_RUNBOOK.md",
+          "occurrences": 13
+        },
+        {
+          "path": "evals/hedgemony_bench/README.md",
+          "occurrences": 34
+        },
+        {
+          "path": "evals/hedgemony_bench/REPRODUCIBILITY.md",
+          "occurrences": 46
+        },
+        {
+          "path": "evals/hedgemony_bench/REVIEWER_GUIDE.md",
+          "occurrences": 5
+        },
+        {
+          "path": "evals/hedgemony_bench/SUBMISSION.md",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/VALIDATION_CAMPAIGN.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/configs/frontier-openai-heldout-v2.toml",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/configs/local-challenge-v1.toml",
+          "occurrences": 8
+        },
+        {
+          "path": "evals/hedgemony_bench/configs/local-smoke.toml",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/configs/reliability-qwen.toml",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/__init__.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/construct_challenges_v2.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/expert_review.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/external_validation_rehearsal.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/frontier_results.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/heldout.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/human_baseline.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/local_challenge.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/manifest.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/naming_audit.py",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/privacy_audit.py",
+          "occurrences": 7
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/publication_preflight.py",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/release_audit.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/CAMPAIGN_RUN_REGISTRY.json",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/FAMILY_RUN_REGISTRY.json",
+          "occurrences": 5
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/LOCAL_CHALLENGE_RUN_REGISTRY.json",
+          "occurrences": 8
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/OPENAI_CONSTRUCT_V2_RUN_REGISTRY.json",
+          "occurrences": 14
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/OPENAI_REASONING_BUDGET_RUN_REGISTRY.json",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/RELIABILITY_RUN_REGISTRY.json",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/RUN_REGISTRY.json",
+          "occurrences": 12
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/SERVING_FAILURES.json",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--deepseek-r1:1.5b-8k/64f8084c/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/32c06af2/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/aaf52273/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/b69911fd/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gemma3:4b-8k/04525d8d/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gemma3:4b-8k/5e307b80/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gemma3:4b-8k/b7e7078c/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gemma3:4b-8k/b9b28559/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gpt-oss-20b-mxfp4/900934c2/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gpt-oss-20b-mxfp4/9f2a139f/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gpt-oss-20b-mxfp4/a653f724/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--granite4:3b-8k/2fb5305a/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--granite4:3b-8k/c6776b7e/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--llama3.2:3b-8k/0f71c0b7/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--llama3.2:3b-8k/43eb0485/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--llama3.2:3b-8k/ab858bf8/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--llama3.2:3b-8k/b58b9daf/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/46ec221c/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/89561e71/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/c9e8d4f2/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/2f7e3382/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/32b37ca3/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/5ba16631/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/75b19594/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/c48a89fc/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/ecbe85ce/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/331c1148/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/6acf0adf/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/9b5d68a0/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/b1a37c0d/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/c9d0fda9/metadata.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/network-preflight-failure-20260823T153949Z/OPENAI_REASONING_BUDGET_PROGRESS.json",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/pyproject.toml",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/results/openai-construct-v2/README.md",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/runners/README.md",
+          "occurrences": 8
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/analyze_results.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/audit_cells.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/audit_frontier_results.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/expert_review.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/external_validation_rehearsal.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/finalize_local_challenge.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/finalize_prospective.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/finalize_reasoning_mechanism.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/freeze_construct_validation.py",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/freeze_construct_validation_v2.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/freeze_external_validation.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/freeze_manifest.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/freeze_openai_construct_v2.py",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/freeze_reasoning_budget.py",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/heldout_split.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/human_baseline.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/human_governance.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/naming_audit.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/offline_baselines.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/offline_campaign_baselines.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/privacy_audit.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/publication_preflight.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/release_audit.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/run_local_challenge_serial.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/run_openai_construct_v2.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/run_openai_heldout.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/scripts/run_reasoning_budget.py",
+          "occurrences": 5
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/METHODOLOGY_APPENDIX.md",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/figures/README.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/superseded/OPENAI_REASONING_BUDGET_CONTRACT_V1.json",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_analysis.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_campaign.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_construct_challenges.py",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_construct_challenges_v2.py",
+          "occurrences": 5
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_expert_review.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_external_validation_contract.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_external_validation_rehearsal.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_frontier_results.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_heldout.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_human_baseline.py",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_human_governance.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_local_challenge_analysis.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_manifest.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_mechanism_analysis.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_naming_audit.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_privacy_audit.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_prospective_analysis.py",
+          "occurrences": 5
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_publication_preflight.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_reasoning_mechanism_tasks.py",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_release_audit.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_scoring.py",
+          "occurrences": 5
+        },
+        {
+          "path": "evals/hedgemony_bench/tests/test_strategic_core.py",
+          "occurrences": 2
+        },
+        {
+          "path": "web/apps/frontend/src/app/bench/page.tsx",
+          "occurrences": 30
+        },
+        {
+          "path": "web/vercel.json",
+          "occurrences": 1
+        }
+      ]
+    },
+    "lineage_references": {
+      "files": 46,
+      "occurrences": 2547,
+      "path_manifest_sha256": "3d786057f2eccd39c3d3a36cd172461e62e938cf15ab8567049800db78734d25",
+      "manifest": [
+        {
+          "path": "evals/hedgemony_bench/CLASSIC_FIDELITY.md",
+          "occurrences": 4
+        },
+        {
+          "path": "evals/hedgemony_bench/EXPERT_REVIEW.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/EXTERNAL_HANDOFF.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/NAMING_DECISION.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/PROJECT_DOSSIER.md",
+          "occurrences": 3
+        },
+        {
+          "path": "evals/hedgemony_bench/README.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/RESEARCH_DESIGN.md",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/SUBMISSION.md",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/TASK_CONTRACT.md",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/campaign_env.py",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/hedgemony_bench.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/hedgemony_bench/naming_audit.py",
+          "occurrences": 2
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--deepseek-r1:1.5b-8k/64f8084c/results.jsonl",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/32c06af2/results.jsonl",
+          "occurrences": 144
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/aaf52273/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/b69911fd/results.jsonl",
+          "occurrences": 144
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gemma3:4b-8k/04525d8d/results.jsonl",
+          "occurrences": 144
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gemma3:4b-8k/5e307b80/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gemma3:4b-8k/b7e7078c/results.jsonl",
+          "occurrences": 40
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gemma3:4b-8k/b9b28559/results.jsonl",
+          "occurrences": 144
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gpt-oss-20b-mxfp4/900934c2/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gpt-oss-20b-mxfp4/9f2a139f/results.jsonl",
+          "occurrences": 47
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gpt-oss-20b-mxfp4/a653f724/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--granite4:3b-8k/2fb5305a/results.jsonl",
+          "occurrences": 40
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--granite4:3b-8k/c6776b7e/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--llama3.2:3b-8k/0f71c0b7/results.jsonl",
+          "occurrences": 40
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--llama3.2:3b-8k/43eb0485/results.jsonl",
+          "occurrences": 144
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--llama3.2:3b-8k/ab858bf8/results.jsonl",
+          "occurrences": 144
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--llama3.2:3b-8k/b58b9daf/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/46ec221c/results.jsonl",
+          "occurrences": 144
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/89561e71/results.jsonl",
+          "occurrences": 40
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/c9e8d4f2/results.jsonl",
+          "occurrences": 144
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/2f7e3382/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/32b37ca3/results.jsonl",
+          "occurrences": 240
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/5ba16631/results.jsonl",
+          "occurrences": 55
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/75b19594/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/c48a89fc/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/ecbe85ce/results.jsonl",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/331c1148/results.jsonl",
+          "occurrences": 50
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/6acf0adf/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/9b5d68a0/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/b1a37c0d/results.jsonl",
+          "occurrences": 48
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/c9d0fda9/results.jsonl",
+          "occurrences": 240
+        },
+        {
+          "path": "evals/hedgemony_bench/outputs/network-preflight-failure-20260823T153949Z/results.jsonl",
+          "occurrences": 1
+        },
+        {
+          "path": "evals/hedgemony_bench/submission/METHODOLOGY_APPENDIX.md",
+          "occurrences": 1
+        },
+        {
+          "path": "web/apps/frontend/src/app/bench/page.tsx",
+          "occurrences": 2
+        }
+      ]
+    }
+  },
+  "required_notices": {
+    "microsite_original_materials_and_no_components": true,
+    "readme_original_materials_boundary": true,
+    "essay_no_endorsement_boundary": true
+  },
+  "findings": [],
+  "technical_audit_passed": true,
+  "release_name_gate_closed": true
+}

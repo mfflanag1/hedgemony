@@ -1,0 +1,102 @@
+{
+  "schema_version": "hedgemony-clean-checkout-receipt-v1",
+  "verification_date": "2026-08-23",
+  "verified_commit": "c8877177a87bba2f940ac91cf4303dffe317f6ce",
+  "checkout_type": "detached Git worktree at the exact committed revision",
+  "toolchain": {
+    "python": "3.10.14",
+    "prime_cli": "0.5.40",
+    "uv": "0.9.26",
+    "node": "25.6.1",
+    "pnpm": "9.15.9"
+  },
+  "checks": [
+    {
+      "name": "prime_environment_install",
+      "result": "passed"
+    },
+    {
+      "name": "release_audit",
+      "result": "passed",
+      "score_rows_recomputed": 2128
+    },
+    {
+      "name": "publication_preflight",
+      "result": "passed",
+      "technical_preflight_passed": true,
+      "publication_gate_closed": false
+    },
+    {
+      "name": "construct_v2_commitment_and_seed_search",
+      "result": "passed"
+    },
+    {
+      "name": "construct_v2_hosted_contract_dry_run",
+      "result": "passed",
+      "attempts": 384,
+      "worst_case_cost_usd": 4.6464,
+      "paid_calls_made": false
+    },
+    {
+      "name": "reasoning_budget_contract_dry_run",
+      "result": "passed",
+      "attempts": 1920,
+      "preflight_ceiling_usd": 13.2,
+      "required_authorization_usd": 15.0,
+      "paid_calls_made": false
+    },
+    {
+      "name": "privacy_audit",
+      "result": "passed",
+      "findings": 0
+    },
+    {
+      "name": "naming_audit",
+      "result": "passed",
+      "public_name": "Strategic Hedge Bench",
+      "legacy_reader_facing_occurrences": 0,
+      "release_name_gate_closed": true
+    },
+    {
+      "name": "human_governance_audit",
+      "result": "passed",
+      "recruitment_authorized": false
+    },
+    {
+      "name": "external_validation_contract",
+      "result": "passed",
+      "status": "frozen-uncollected"
+    },
+    {
+      "name": "external_validation_synthetic_rehearsal",
+      "result": "passed",
+      "real_people_contacted": 0
+    },
+    {
+      "name": "python_tests",
+      "result": "passed",
+      "tests": 138
+    },
+    {
+      "name": "deterministic_core_and_campaign_baselines",
+      "result": "passed"
+    },
+    {
+      "name": "submission_figure_regeneration",
+      "result": "passed",
+      "figures": 7
+    },
+    {
+      "name": "fresh_frontend_offline_install_typecheck_and_production_build",
+      "result": "passed"
+    }
+  ],
+  "network_api_calls": 0,
+  "paid_api_cost_usd": 0,
+  "limitations": [
+    "This receipt verifies the committed local release, not a public deployment.",
+    "The private held-out audit remains separately reproducible only by maintainers with the sealed directory.",
+    "The subsequent receipt-refresh commit must be rechecked after publication by public CI or a fresh clone.",
+    "The detached prime install used normal local macOS system-configuration access because uv cannot read the dynamic store inside the restricted sandbox."
+  ]
+}

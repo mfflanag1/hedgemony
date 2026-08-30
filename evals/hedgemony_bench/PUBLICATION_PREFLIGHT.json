@@ -1,0 +1,94 @@
+{
+  "schema_version": "hedgemony-publication-preflight-v1",
+  "observed_date": "2026-08-23",
+  "remote": {
+    "repository_url": "https://github.com/mfflanag1/hedgemony",
+    "visibility": "PUBLIC",
+    "default_branch": "main",
+    "observed_default_branch_sha": "b1f8793ac94f6f4b657c2814e1d44632c3421c9d",
+    "release_branch": "codex/hedgemony-bench-winning-checkpoint",
+    "release_branch_remote_exists": false
+  },
+  "release_delta": {
+    "verified_commit": "cf82da8c10fcac14f3c4b338687967ec26c1b663",
+    "base_is_ancestor": true,
+    "commits_ahead": 51,
+    "changed_files": 281,
+    "added_lines": 44118,
+    "deleted_lines": 0,
+    "changed_blob_bytes": 29016027,
+    "path_manifest_sha256": "ff07abba0a69ecc06be238fbb715b819895762cb98012fc04a698c4449dba2dc",
+    "category_counts": {
+      "benchmark_package": 274,
+      "microsite": 4,
+      "release_infrastructure": 2,
+      "repository_hygiene": 1
+    },
+    "unexpected_paths": [],
+    "deleted_paths": [],
+    "largest_changed_files": [
+      {
+        "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think/32b37ca3/results.jsonl",
+        "bytes": 2343363
+      },
+      {
+        "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:8b-no-think/c9d0fda9/results.jsonl",
+        "bytes": 2338650
+      },
+      {
+        "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/32c06af2/results.jsonl",
+        "bytes": 1477688
+      },
+      {
+        "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/46ec221c/results.jsonl",
+        "bytes": 1425887
+      },
+      {
+        "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--llama3.2:3b-8k/43eb0485/results.jsonl",
+        "bytes": 1423651
+      },
+      {
+        "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gemma3:4b-8k/04525d8d/results.jsonl",
+        "bytes": 1416827
+      },
+      {
+        "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/c9e8d4f2/results.jsonl",
+        "bytes": 1395428
+      },
+      {
+        "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--llama3.2:3b-8k/ab858bf8/results.jsonl",
+        "bytes": 1394402
+      },
+      {
+        "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gemma3:4b-8k/b9b28559/results.jsonl",
+        "bytes": 1382582
+      },
+      {
+        "path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/b69911fd/results.jsonl",
+        "bytes": 1379967
+      }
+    ]
+  },
+  "integrity": {
+    "scope_passed": true,
+    "privacy_audit_passed": true,
+    "privacy_audit_sha256": "72385e9167c4359e67983784eb3c87dffab6f6209d61be76efc8f5d835d6e288",
+    "public_tree_content_root_sha256": "1c1c340aa35b8b887bbf9652cbad8fb12e1c35c1de5bbdf123de8f086c54a0fe",
+    "release_audit_passed": true,
+    "release_audit_sha256": "27cd868b0855364e5df7ddf2935831b7975943b271739647d950a0e81cda762a",
+    "score_rows_recomputed": 2128,
+    "committed_tree_only": true,
+    "worktree_changes_cannot_enter_without_a_new_commit_and_preflight": true
+  },
+  "actions_performed": {
+    "branch_pushed": false,
+    "pull_request_opened": false,
+    "repository_published": false,
+    "microsite_deployed": false
+  },
+  "blocking_gates": [
+    "explicit publication and deployment approval"
+  ],
+  "technical_preflight_passed": true,
+  "publication_gate_closed": false
+}

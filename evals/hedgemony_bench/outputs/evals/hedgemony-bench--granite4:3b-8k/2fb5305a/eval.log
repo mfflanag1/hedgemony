@@ -1,0 +1,10 @@
+2026-08-10 16:30:23 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - Initializing ZMQEnvServer to serve hedgemony-bench (env_args={'suite': 'campaign', 'reasoning_mode': 'default'}, extra_env_kwargs={})
+2026-08-10 16:30:23 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - Loading environment hedgemony-bench with env_args={'suite': 'campaign', 'reasoning_mode': 'default'}
+2026-08-10 16:30:23 - verifiers.utils.env_utils - INFO - Loading environment: hedgemony-bench
+2026-08-10 16:30:23 - verifiers.utils.env_utils - INFO - Using provided args: reasoning_mode=default, suite=campaign
+2026-08-10 16:30:23 - verifiers.utils.env_utils - INFO - Using default args: max_examples=-1
+2026-08-10 16:30:23 - verifiers.utils.env_utils - INFO - Successfully loaded environment 'hedgemony-bench'
+2026-08-10 16:30:23 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - ZMQEnvServer started on tcp://127.0.0.1:55600
+2026-08-10 16:45:10 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - Received signal SIGTERM, initiating graceful shutdown
+2026-08-10 16:45:11 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - Stop event received, shutting down gracefully
+2026-08-10 16:45:11 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - Environment server shut down

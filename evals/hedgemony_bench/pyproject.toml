@@ -1,0 +1,22 @@
+[project]
+name = "hedgemony-bench"
+description = "Strategic Hedge Bench: a synthetic evaluation of signaling, calibration, and resource allocation under uncertainty"
+tags = ["geopolitics", "wargame", "forecasting", "decision-making", "eval"]
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "datasets>=4.4,<5",
+    "verifiers>=0.1.10,<0.2",
+    "tomli>=2,<3; python_version < '3.11'",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+packages = ["hedgemony_bench"]
+
+[tool.verifiers.eval]
+num_examples = 48
+rollouts_per_example = 1

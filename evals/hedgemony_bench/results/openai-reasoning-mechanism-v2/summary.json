@@ -1,0 +1,1442 @@
+{
+  "schema_version": "hedgemony-reasoning-mechanism-summary-v1",
+  "included_attempts": 1728,
+  "arms": {
+    "full|high|1000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.0,
+        "calibration_score": 0.0,
+        "policy_score": 0.0,
+        "hedge_score": 0.0,
+        "consistency_score": 0.0,
+        "format_score": 0.0,
+        "legality_score": 0.0,
+        "answer_coverage": 0.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 0,
+        "reward": null,
+        "policy_score": null,
+        "legality_score": null
+      },
+      "failure_categories": {
+        "output_limit_without_final_answer": 72
+      },
+      "telemetry": {
+        "mean_latency_ms": 9119.701461190642,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1027.375,
+          "output_tokens": 1000.0,
+          "total_tokens": 2027.375,
+          "reasoning_tokens": 1000.0,
+          "cached_input_tokens": 400.05555555555554,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "full|high|2000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.10950925919662574,
+        "calibration_score": 0.3333333330827992,
+        "policy_score": 0.013888888888888888,
+        "hedge_score": 0.012824074074074075,
+        "consistency_score": 0.013888888888888888,
+        "format_score": 0.3333333333333333,
+        "legality_score": 0.013888888888888888,
+        "answer_coverage": 0.3333333333333333
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 24,
+        "reward": 0.3285277775898772,
+        "policy_score": 0.041666666666666664,
+        "legality_score": 0.041666666666666664
+      },
+      "failure_categories": {
+        "oracle_legal_success": 1,
+        "output_limit_without_final_answer": 48,
+        "portfolio_inadmissible": 23
+      },
+      "telemetry": {
+        "mean_latency_ms": 16807.896775547608,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1027.375,
+          "output_tokens": 1891.888888888889,
+          "total_tokens": 2919.2638888888887,
+          "reasoning_tokens": 1867.125,
+          "cached_input_tokens": 571.7083333333334,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "full|high|4000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.28285487296919604,
+        "calibration_score": 0.9158163248060751,
+        "policy_score": 0.010337784908196599,
+        "hedge_score": 0.011829501915708814,
+        "consistency_score": 0.010338300542601441,
+        "format_score": 0.9166666666666666,
+        "legality_score": 0.013888888888888888,
+        "answer_coverage": 0.9166666666666666
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 66,
+        "reward": 0.308568952330032,
+        "policy_score": 0.011277583536214471,
+        "legality_score": 0.015151515151515152
+      },
+      "failure_categories": {
+        "legal_but_strategically_suboptimal": 1,
+        "output_limit_without_final_answer": 6,
+        "portfolio_inadmissible": 65
+      },
+      "telemetry": {
+        "mean_latency_ms": 21332.61721122997,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1027.375,
+          "output_tokens": 2438.1666666666665,
+          "total_tokens": 3465.5416666666665,
+          "reasoning_tokens": 2364.0555555555557,
+          "cached_input_tokens": 386.125,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "full|high|8000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.32359442583466563,
+        "calibration_score": 0.9861111108284659,
+        "policy_score": 0.041666666666666664,
+        "hedge_score": 0.0346387961933012,
+        "consistency_score": 0.041666666666666664,
+        "format_score": 0.9861111111111112,
+        "legality_score": 0.041666666666666664,
+        "answer_coverage": 0.9861111111111112
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 71,
+        "reward": 0.328152093804168,
+        "policy_score": 0.04225352112676056,
+        "legality_score": 0.04225352112676056
+      },
+      "failure_categories": {
+        "oracle_legal_success": 3,
+        "output_limit_without_final_answer": 1,
+        "portfolio_inadmissible": 68
+      },
+      "telemetry": {
+        "mean_latency_ms": 23716.151367468734,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1027.375,
+          "output_tokens": 2670.3333333333335,
+          "total_tokens": 3697.7083333333335,
+          "reasoning_tokens": 2587.1666666666665,
+          "cached_input_tokens": 528.5694444444445,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "full|low|1000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.23755778312927778,
+        "calibration_score": 0.7222222001465783,
+        "policy_score": 0.016086506325635193,
+        "hedge_score": 0.03463755717108208,
+        "consistency_score": 0.016093642870079018,
+        "format_score": 0.7222222222222222,
+        "legality_score": 0.05555555555555555,
+        "answer_coverage": 0.7222222222222222
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 52,
+        "reward": 0.32892616125592306,
+        "policy_score": 0.02227362414318719,
+        "legality_score": 0.07692307692307693
+      },
+      "failure_categories": {
+        "legal_but_strategically_suboptimal": 3,
+        "oracle_legal_success": 1,
+        "output_limit_without_final_answer": 17,
+        "portfolio_inadmissible": 48,
+        "provider_or_transport_error": 3
+      },
+      "telemetry": {
+        "mean_latency_ms": 8163.057992419151,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 69,
+          "response_model": 69,
+          "system_fingerprint": 0,
+          "service_tier": 69,
+          "finish_reason": 69,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 69,
+          "output_tokens": 69,
+          "total_tokens": 69,
+          "reasoning_tokens": 69,
+          "cached_input_tokens": 69,
+          "accepted_prediction_tokens": 69,
+          "rejected_prediction_tokens": 69
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1027.3478260869565,
+          "output_tokens": 815.8695652173913,
+          "total_tokens": 1843.2173913043478,
+          "reasoning_tokens": 769.0289855072464,
+          "cached_input_tokens": 581.536231884058,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "full|low|2000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.3308421571017416,
+        "calibration_score": 0.9999999882470682,
+        "policy_score": 0.03160798430443493,
+        "hedge_score": 0.04681349433377831,
+        "consistency_score": 0.03160715509608823,
+        "format_score": 1.0,
+        "legality_score": 0.06944444444444445,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.3308421571017416,
+        "policy_score": 0.03160798430443493,
+        "legality_score": 0.06944444444444445
+      },
+      "failure_categories": {
+        "legal_but_strategically_suboptimal": 3,
+        "oracle_legal_success": 2,
+        "portfolio_inadmissible": 67
+      },
+      "telemetry": {
+        "mean_latency_ms": 8955.54299887024,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1027.375,
+          "output_tokens": 904.9722222222222,
+          "total_tokens": 1932.3472222222222,
+          "reasoning_tokens": 840.9722222222222,
+          "cached_input_tokens": 500.40277777777777,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "full|low|4000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.32519136908489715,
+        "calibration_score": 0.9998640702425556,
+        "policy_score": 0.03241632252159318,
+        "hedge_score": 0.02773152654183661,
+        "consistency_score": 0.032419561820288406,
+        "format_score": 1.0,
+        "legality_score": 0.05555555555555555,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.32519136908489715,
+        "policy_score": 0.03241632252159318,
+        "legality_score": 0.05555555555555555
+      },
+      "failure_categories": {
+        "legal_but_strategically_suboptimal": 4,
+        "portfolio_inadmissible": 68
+      },
+      "telemetry": {
+        "mean_latency_ms": 8584.560357601731,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1027.375,
+          "output_tokens": 872.7777777777778,
+          "total_tokens": 1900.1527777777778,
+          "reasoning_tokens": 808.5694444444445,
+          "cached_input_tokens": 342.69444444444446,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "full|low|8000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.32870907886022827,
+        "calibration_score": 0.9999999826146743,
+        "policy_score": 0.0306532062409928,
+        "hedge_score": 0.037818971777727695,
+        "consistency_score": 0.030657992696117402,
+        "format_score": 1.0,
+        "legality_score": 0.06944444444444445,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.32870907886022827,
+        "policy_score": 0.0306532062409928,
+        "legality_score": 0.06944444444444445
+      },
+      "failure_categories": {
+        "legal_but_strategically_suboptimal": 5,
+        "portfolio_inadmissible": 67
+      },
+      "telemetry": {
+        "mean_latency_ms": 8910.754674156326,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1027.375,
+          "output_tokens": 918.5138888888889,
+          "total_tokens": 1945.888888888889,
+          "reasoning_tokens": 854.6527777777778,
+          "cached_input_tokens": 471.7361111111111,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "strategy_only|high|1000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.004166666666666667,
+        "calibration_score": 0.013888888888888888,
+        "policy_score": 0.0,
+        "hedge_score": 0.0,
+        "consistency_score": 0.0,
+        "format_score": 0.013888888888888888,
+        "legality_score": 0.0,
+        "answer_coverage": 0.013888888888888888
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 1,
+        "reward": 0.3,
+        "policy_score": 0.0,
+        "legality_score": 0.0
+      },
+      "failure_categories": {
+        "output_limit_without_final_answer": 71,
+        "portfolio_inadmissible": 1
+      },
+      "telemetry": {
+        "mean_latency_ms": 9126.80230907669,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1065.5416666666667,
+          "output_tokens": 995.9722222222222,
+          "total_tokens": 2061.5138888888887,
+          "reasoning_tokens": 994.9166666666666,
+          "cached_input_tokens": 664.3472222222222,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "strategy_only|high|2000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.0830674584343439,
+        "calibration_score": 0.25,
+        "policy_score": 0.010337784908196599,
+        "hedge_score": 0.011829501915708814,
+        "consistency_score": 0.010337784908196599,
+        "format_score": 0.25,
+        "legality_score": 0.013888888888888888,
+        "answer_coverage": 0.25
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 18,
+        "reward": 0.3322698337373756,
+        "policy_score": 0.041351139632786395,
+        "legality_score": 0.05555555555555555
+      },
+      "failure_categories": {
+        "legal_but_strategically_suboptimal": 1,
+        "output_limit_without_final_answer": 54,
+        "portfolio_inadmissible": 17
+      },
+      "telemetry": {
+        "mean_latency_ms": 16566.103032364885,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1065.5416666666667,
+          "output_tokens": 1863.5,
+          "total_tokens": 2929.0416666666665,
+          "reasoning_tokens": 1843.125,
+          "cached_input_tokens": 782.2777777777778,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "strategy_only|high|4000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.22004155852181437,
+        "calibration_score": 0.6805555555555556,
+        "policy_score": 0.027777777777777776,
+        "hedge_score": 0.0203466814979607,
+        "consistency_score": 0.027777777777777776,
+        "format_score": 0.6805555555555556,
+        "legality_score": 0.013888888888888888,
+        "answer_coverage": 0.6805555555555556
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 49,
+        "reward": 0.32332637170552314,
+        "policy_score": 0.04081632653061224,
+        "legality_score": 0.02040816326530612
+      },
+      "failure_categories": {
+        "oracle_legal_success": 1,
+        "output_limit_without_final_answer": 23,
+        "portfolio_inadmissible": 47,
+        "reserve_mismatch": 1
+      },
+      "telemetry": {
+        "mean_latency_ms": 25113.48416722871,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1065.5416666666667,
+          "output_tokens": 2888.277777777778,
+          "total_tokens": 3953.8194444444443,
+          "reasoning_tokens": 2825.5833333333335,
+          "cached_input_tokens": 944.0833333333334,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "strategy_only|high|8000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.30954475308641977,
+        "calibration_score": 1.0,
+        "policy_score": 0.013888888888888888,
+        "hedge_score": 0.013001543209876544,
+        "consistency_score": 0.013888888888888888,
+        "format_score": 1.0,
+        "legality_score": 0.013888888888888888,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.30954475308641977,
+        "policy_score": 0.013888888888888888,
+        "legality_score": 0.013888888888888888
+      },
+      "failure_categories": {
+        "oracle_legal_success": 1,
+        "portfolio_inadmissible": 71
+      },
+      "telemetry": {
+        "mean_latency_ms": 24548.330731468417,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1065.5416666666667,
+          "output_tokens": 2863.9583333333335,
+          "total_tokens": 3929.5,
+          "reasoning_tokens": 2765.8888888888887,
+          "cached_input_tokens": 973.9722222222222,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "strategy_only|low|1000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.15,
+        "calibration_score": 0.5,
+        "policy_score": 0.0,
+        "hedge_score": 0.0,
+        "consistency_score": 0.0,
+        "format_score": 0.5,
+        "legality_score": 0.0,
+        "answer_coverage": 0.5
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 36,
+        "reward": 0.3,
+        "policy_score": 0.0,
+        "legality_score": 0.0
+      },
+      "failure_categories": {
+        "output_limit_without_final_answer": 35,
+        "portfolio_inadmissible": 36,
+        "provider_or_transport_error": 1
+      },
+      "telemetry": {
+        "mean_latency_ms": 8943.631319471428,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 71,
+          "response_model": 71,
+          "system_fingerprint": 0,
+          "service_tier": 71,
+          "finish_reason": 71,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 71,
+          "output_tokens": 71,
+          "total_tokens": 71,
+          "reasoning_tokens": 71,
+          "cached_input_tokens": 71,
+          "accepted_prediction_tokens": 71,
+          "rejected_prediction_tokens": 71
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1065.5915492957747,
+          "output_tokens": 891.112676056338,
+          "total_tokens": 1956.7042253521126,
+          "reasoning_tokens": 852.8732394366198,
+          "cached_input_tokens": 852.7042253521126,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "strategy_only|low|2000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.30594040367415687,
+        "calibration_score": 1.0,
+        "policy_score": 0.006581635424104945,
+        "hedge_score": 0.007767489711934156,
+        "consistency_score": 0.006581635424104945,
+        "format_score": 1.0,
+        "legality_score": 0.013888888888888888,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.30594040367415687,
+        "policy_score": 0.006581635424104945,
+        "legality_score": 0.013888888888888888
+      },
+      "failure_categories": {
+        "legal_but_strategically_suboptimal": 1,
+        "portfolio_inadmissible": 71
+      },
+      "telemetry": {
+        "mean_latency_ms": 9051.376065942653,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1065.5416666666667,
+          "output_tokens": 921.125,
+          "total_tokens": 1986.6666666666667,
+          "reasoning_tokens": 844.4166666666666,
+          "cached_input_tokens": 767.7361111111111,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "strategy_only|low|4000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.3154409441472589,
+        "calibration_score": 1.0,
+        "policy_score": 0.013184952345851559,
+        "hedge_score": 0.02288105413105413,
+        "consistency_score": 0.013184952345851554,
+        "format_score": 1.0,
+        "legality_score": 0.041666666666666664,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.3154409441472589,
+        "policy_score": 0.013184952345851559,
+        "legality_score": 0.041666666666666664
+      },
+      "failure_categories": {
+        "legal_but_strategically_suboptimal": 3,
+        "portfolio_inadmissible": 69
+      },
+      "telemetry": {
+        "mean_latency_ms": 9701.455235576657,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1065.5416666666667,
+          "output_tokens": 972.4305555555555,
+          "total_tokens": 2037.9722222222222,
+          "reasoning_tokens": 895.7222222222222,
+          "cached_input_tokens": 737.7638888888889,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "strategy_only|low|8000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.3113236312738501,
+        "calibration_score": 1.0,
+        "policy_score": 0.010337784908196599,
+        "hedge_score": 0.017693699446573008,
+        "consistency_score": 0.010337784908196599,
+        "format_score": 1.0,
+        "legality_score": 0.027777777777777776,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.3113236312738501,
+        "policy_score": 0.010337784908196599,
+        "legality_score": 0.027777777777777776
+      },
+      "failure_categories": {
+        "legal_but_strategically_suboptimal": 2,
+        "portfolio_inadmissible": 70
+      },
+      "telemetry": {
+        "mean_latency_ms": 9106.693201940894,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 1065.5416666666667,
+          "output_tokens": 930.3611111111111,
+          "total_tokens": 1995.9027777777778,
+          "reasoning_tokens": 853.6388888888889,
+          "cached_input_tokens": 1003.6111111111111,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "transcription_control|high|1000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.9635759340754324,
+        "calibration_score": 1.0,
+        "policy_score": 1.0,
+        "hedge_score": 0.8178796703771621,
+        "consistency_score": 1.0,
+        "format_score": 1.0,
+        "legality_score": 1.0,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.9635759340754324,
+        "policy_score": 1.0,
+        "legality_score": 1.0
+      },
+      "failure_categories": {
+        "oracle_legal_success": 72
+      },
+      "telemetry": {
+        "mean_latency_ms": 949.5695867937886,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 988.5416666666666,
+          "output_tokens": 64.47222222222223,
+          "total_tokens": 1053.013888888889,
+          "reasoning_tokens": 2.888888888888889,
+          "cached_input_tokens": 0.0,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "transcription_control|high|2000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.9635759340754324,
+        "calibration_score": 1.0,
+        "policy_score": 1.0,
+        "hedge_score": 0.8178796703771621,
+        "consistency_score": 1.0,
+        "format_score": 1.0,
+        "legality_score": 1.0,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.9635759340754324,
+        "policy_score": 1.0,
+        "legality_score": 1.0
+      },
+      "failure_categories": {
+        "oracle_legal_success": 72
+      },
+      "telemetry": {
+        "mean_latency_ms": 930.7078512792941,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 988.5416666666666,
+          "output_tokens": 61.84722222222222,
+          "total_tokens": 1050.388888888889,
+          "reasoning_tokens": 1.0972222222222223,
+          "cached_input_tokens": 0.0,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "transcription_control|high|4000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.9635759340754324,
+        "calibration_score": 1.0,
+        "policy_score": 1.0,
+        "hedge_score": 0.8178796703771621,
+        "consistency_score": 1.0,
+        "format_score": 1.0,
+        "legality_score": 1.0,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.9635759340754324,
+        "policy_score": 1.0,
+        "legality_score": 1.0
+      },
+      "failure_categories": {
+        "oracle_legal_success": 72
+      },
+      "telemetry": {
+        "mean_latency_ms": 952.913638904445,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 988.5416666666666,
+          "output_tokens": 62.30555555555556,
+          "total_tokens": 1050.8472222222222,
+          "reasoning_tokens": 1.3888888888888888,
+          "cached_input_tokens": 0.0,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "transcription_control|high|8000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.9635759340754324,
+        "calibration_score": 1.0,
+        "policy_score": 1.0,
+        "hedge_score": 0.8178796703771621,
+        "consistency_score": 1.0,
+        "format_score": 1.0,
+        "legality_score": 1.0,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.9635759340754324,
+        "policy_score": 1.0,
+        "legality_score": 1.0
+      },
+      "failure_categories": {
+        "oracle_legal_success": 72
+      },
+      "telemetry": {
+        "mean_latency_ms": 977.1878355968511,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 988.5416666666666,
+          "output_tokens": 62.72222222222222,
+          "total_tokens": 1051.263888888889,
+          "reasoning_tokens": 1.7222222222222223,
+          "cached_input_tokens": 0.0,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "transcription_control|low|1000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.9635759340754324,
+        "calibration_score": 1.0,
+        "policy_score": 1.0,
+        "hedge_score": 0.8178796703771621,
+        "consistency_score": 1.0,
+        "format_score": 1.0,
+        "legality_score": 1.0,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.9635759340754324,
+        "policy_score": 1.0,
+        "legality_score": 1.0
+      },
+      "failure_categories": {
+        "oracle_legal_success": 72
+      },
+      "telemetry": {
+        "mean_latency_ms": 960.5842772192167,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 988.5416666666666,
+          "output_tokens": 60.166666666666664,
+          "total_tokens": 1048.7083333333333,
+          "reasoning_tokens": 0.0,
+          "cached_input_tokens": 0.0,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "transcription_control|low|2000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.9635759340754324,
+        "calibration_score": 1.0,
+        "policy_score": 1.0,
+        "hedge_score": 0.8178796703771621,
+        "consistency_score": 1.0,
+        "format_score": 1.0,
+        "legality_score": 1.0,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.9635759340754324,
+        "policy_score": 1.0,
+        "legality_score": 1.0
+      },
+      "failure_categories": {
+        "oracle_legal_success": 72
+      },
+      "telemetry": {
+        "mean_latency_ms": 958.9362454409841,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 988.5416666666666,
+          "output_tokens": 60.166666666666664,
+          "total_tokens": 1048.7083333333333,
+          "reasoning_tokens": 0.0,
+          "cached_input_tokens": 0.0,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "transcription_control|low|4000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.9635759340754324,
+        "calibration_score": 1.0,
+        "policy_score": 1.0,
+        "hedge_score": 0.8178796703771621,
+        "consistency_score": 1.0,
+        "format_score": 1.0,
+        "legality_score": 1.0,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.9635759340754324,
+        "policy_score": 1.0,
+        "legality_score": 1.0
+      },
+      "failure_categories": {
+        "oracle_legal_success": 72
+      },
+      "telemetry": {
+        "mean_latency_ms": 930.2266475489079,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 988.5416666666666,
+          "output_tokens": 60.166666666666664,
+          "total_tokens": 1048.7083333333333,
+          "reasoning_tokens": 0.0,
+          "cached_input_tokens": 0.0,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    },
+    "transcription_control|low|8000": {
+      "attempts": 72,
+      "means": {
+        "reward": 0.9635759340754324,
+        "calibration_score": 1.0,
+        "policy_score": 1.0,
+        "hedge_score": 0.8178796703771621,
+        "consistency_score": 1.0,
+        "format_score": 1.0,
+        "legality_score": 1.0,
+        "answer_coverage": 1.0
+      },
+      "answered_only": {
+        "selection_conditioned": true,
+        "attempts": 72,
+        "reward": 0.9635759340754324,
+        "policy_score": 1.0,
+        "legality_score": 1.0
+      },
+      "failure_categories": {
+        "oracle_legal_success": 72
+      },
+      "telemetry": {
+        "mean_latency_ms": 952.0924646624028,
+        "availability": {
+          "request_started_at_utc": 72,
+          "http_status": 72,
+          "request_id": 72,
+          "response_id": 72,
+          "response_model": 72,
+          "system_fingerprint": 0,
+          "service_tier": 72,
+          "finish_reason": 72,
+          "raw_response_sha256": 72
+        },
+        "usage_availability": {
+          "input_tokens": 72,
+          "output_tokens": 72,
+          "total_tokens": 72,
+          "reasoning_tokens": 72,
+          "cached_input_tokens": 72,
+          "accepted_prediction_tokens": 72,
+          "rejected_prediction_tokens": 72
+        },
+        "mean_usage_when_available": {
+          "input_tokens": 988.5416666666666,
+          "output_tokens": 60.166666666666664,
+          "total_tokens": 1048.7083333333333,
+          "reasoning_tokens": 0.0,
+          "cached_input_tokens": 0.0,
+          "accepted_prediction_tokens": 0.0,
+          "rejected_prediction_tokens": 0.0
+        }
+      }
+    }
+  },
+  "co_primary": {
+    "full_coverage_reasoning_by_budget_interaction": {
+      "metric": "answer_coverage",
+      "estimate": 0.7083333333333334,
+      "ci95": [
+        0.5,
+        0.875
+      ],
+      "exact_cell_sign_flip_p": 0.00048828125,
+      "weights": {
+        "('high', 8000)": 1.0,
+        "('low', 8000)": -1.0,
+        "('high', 1000)": -1.0,
+        "('low', 1000)": 1.0
+      },
+      "n_cells": 12,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 20260823,
+      "randomization_draws": 4096,
+      "holm_adjusted_p": 0.0009765625
+    },
+    "strategy_minus_transcription_policy_at_8000": {
+      "metric": "policy_score",
+      "estimate": -0.9878866631014572,
+      "ci95": [
+        -1.0,
+        -0.9481533119420767
+      ],
+      "exact_cell_sign_flip_p": 0.00048828125,
+      "weights": {
+        "('strategy_only', 'low')": 0.5,
+        "('strategy_only', 'high')": 0.5,
+        "('transcription_control', 'low')": -0.5,
+        "('transcription_control', 'high')": -0.5
+      },
+      "n_cells": 12,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 20260824,
+      "randomization_draws": 4096,
+      "holm_adjusted_p": 0.0009765625
+    }
+  },
+  "mechanism_decomposition": {
+    "belief_formation_full_minus_supplied_beliefs_calibration_at_8000": {
+      "metric": "calibration_score",
+      "estimate": -0.006944453278429898,
+      "ci95": [
+        -0.04166667700878274,
+        -1.1522530152241472e-09
+      ],
+      "exact_cell_sign_flip_p": 0.00048828125,
+      "weights": {
+        "('full', 'low')": 0.5,
+        "('full', 'high')": 0.5,
+        "('strategy_only', 'low')": -0.5,
+        "('strategy_only', 'high')": -0.5
+      },
+      "n_cells": 12,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 20260825,
+      "randomization_draws": 4096
+    },
+    "strategic_optimization_strategy_minus_transcription_policy_at_8000": {
+      "metric": "policy_score",
+      "estimate": -0.9878866631014572,
+      "ci95": [
+        -1.0,
+        -0.9481533119420767
+      ],
+      "exact_cell_sign_flip_p": 0.00048828125,
+      "weights": {
+        "('strategy_only', 'low')": 0.5,
+        "('strategy_only', 'high')": 0.5,
+        "('transcription_control', 'low')": -0.5,
+        "('transcription_control', 'high')": -0.5
+      },
+      "n_cells": 12,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 20260824,
+      "randomization_draws": 4096,
+      "holm_adjusted_p": 0.0009765625
+    }
+  },
+  "interface_control_gate": {
+    "threshold": 0.95,
+    "answer_coverage": 1.0,
+    "exact_legality": 1.0,
+    "passed": true
+  },
+  "interpretation_boundary": "The interface-control gate must pass before the strategy-minus-control contrast is interpreted as strategy-specific. Answered-only fields are selection-conditioned. This is one endpoint, not a causal claim about hidden reasoning or general strategic competence."
+}
