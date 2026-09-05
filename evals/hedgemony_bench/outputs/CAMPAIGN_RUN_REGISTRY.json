@@ -1,0 +1,131 @@
+{
+  "schema_version": "hedgemony-run-registry-v2",
+  "runs": [
+    {
+      "run_id": "0f71c0b7",
+      "model": "llama3.2:3b-8k",
+      "display_name": "Llama 3.2 3B — five-turn campaign, native chat",
+      "family": "Llama 3.2",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0",
+        "quantization": "Q4_K_M",
+        "official_manifest_sha256": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "derived_manifest_sha256": "b7e10c3a892230224537a0405d82a9dc088fb081de77644e12a17c0e98cd9266",
+        "weight_sha256": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+        "metadata_sha256": "7601ba3177c836795741d33409f536072e4594cc1e0d5ed400d88b454dca91ff",
+        "results_sha256": "f6e9da1447746adb78433843cb4e57ad407f2feef787422fa8ac1539067ceb86"
+      },
+      "suite": "campaign",
+      "protocol_version": "campaign-v2-independent-fields",
+      "status": "included",
+      "expected_rows": 40,
+      "result_dir": "outputs/evals/hedgemony-bench--llama3.2:3b-8k/0f71c0b7",
+      "elicitation": {
+        "track": "campaign-local-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete preregistered native-chat campaign run: 40 matched rollouts, 200 decisions, zero evaluator errors, and 14m49s recorded runtime."
+    },
+    {
+      "run_id": "b7e7078c",
+      "model": "gemma3:4b-8k",
+      "display_name": "Gemma 3 4B — five-turn campaign, native chat",
+      "family": "Gemma 3",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0",
+        "quantization": "Q4_K_M",
+        "official_manifest_sha256": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+        "derived_manifest_sha256": "9a85bcc81573558a742063baad488e6ee38ed7bc840a47259d9f2d4369dc3b80",
+        "weight_sha256": "aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+        "metadata_sha256": "0030e21599b0c5921a8464ebb5d0d44adc47796cc5e9e3d24eef79c5c01144b1",
+        "results_sha256": "561f27f956abf698a58ff6123499d43c9225efe4daa8f0cb4e441a0add4b603a"
+      },
+      "suite": "campaign",
+      "protocol_version": "campaign-v2-independent-fields",
+      "status": "included",
+      "expected_rows": 40,
+      "result_dir": "outputs/evals/hedgemony-bench--gemma3:4b-8k/b7e7078c",
+      "elicitation": {
+        "track": "campaign-local-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete preregistered native-chat campaign run: 40 matched rollouts, 200 decisions, zero evaluator errors, and 17m16s recorded runtime."
+    },
+    {
+      "run_id": "2fb5305a",
+      "model": "granite4:3b-8k",
+      "display_name": "Granite 4 3B — five-turn campaign, native chat",
+      "family": "Granite 4",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0",
+        "quantization": "Q4_K_M",
+        "official_manifest_sha256": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+        "derived_manifest_sha256": "de6ce07b6d39b6f61210582d35e64de40bce19c330b6d2d4e199034f9c5812f8",
+        "weight_sha256": "6c02683809a8dc4eb05c78d44bc63bcd707703b078998fa58829c858ab337bb0",
+        "metadata_sha256": "2559bb0dd2e9e54453cf42b57a22eb45964db081602b8b18c6245b6a7068612b",
+        "results_sha256": "f0bc63de5892718d4f75896acf3e83af94159636277ca277601e9d6d8784a9b2"
+      },
+      "suite": "campaign",
+      "protocol_version": "campaign-v2-independent-fields",
+      "status": "included",
+      "expected_rows": 40,
+      "result_dir": "outputs/evals/hedgemony-bench--granite4:3b-8k/2fb5305a",
+      "elicitation": {
+        "track": "campaign-local-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete preregistered native-chat campaign run: 40 matched rollouts, 200 decisions, zero evaluator errors, and 14m47s recorded runtime."
+    },
+    {
+      "run_id": "89561e71",
+      "model": "qwen3:4b-no-think-8k",
+      "display_name": "Qwen3 4B — five-turn campaign, bounded no-think",
+      "family": "Qwen3",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0",
+        "quantization": "Q4_K_M",
+        "official_manifest_sha256": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "derived_manifest_sha256": "bd5de50a391b6a59d9e4aebcabb7459609cc5c170696f888a18c9d281f03d302",
+        "weight_sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+        "template_sha256": "850d3cec906338f995e20334f8c0ad95f6d29f8a1e5a8ed6fc82e2f6f5bf2c4a",
+        "modelfile_sha256": "d4a92d59db403ee80fab326968850fc35c82a0d6028aa34a20e1de190b0d3f91",
+        "metadata_sha256": "5b426fa6dddc396897231da79048bbce5b7a5d2a44106c49596cda2651dffb5e",
+        "results_sha256": "1b6dd7a267c4640268b45f0f3692c329091ab0da4bba2365795102315c077b46"
+      },
+      "suite": "campaign",
+      "protocol_version": "campaign-v2-independent-fields",
+      "status": "included",
+      "expected_rows": 40,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/89561e71",
+      "elicitation": {
+        "track": "campaign-china-v1",
+        "environment_reasoning_mode": "no_think",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete preregistered bounded no-think Chinese-family campaign extension: 40 matched rollouts, 200 decisions, zero evaluator errors, and 17m58s recorded runtime. Kept separate from the native-chat campaign-local-v1 comparison."
+    }
+  ]
+}

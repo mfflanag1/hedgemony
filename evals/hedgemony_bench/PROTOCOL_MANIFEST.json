@@ -1,0 +1,811 @@
+{
+  "schema_version": "hedgemony-manifest-v1",
+  "core_protocol_version": "core-v2-blind-fluent",
+  "campaign_protocol_version": "campaign-v2-independent-fields",
+  "counts": {
+    "core_underlying_cells": 12,
+    "core_served_episodes": 48,
+    "campaign_underlying_games": 20,
+    "campaign_served_rollouts": 40,
+    "campaign_decisions": 200,
+    "unique_underlying_decisions": 112,
+    "served_decisions": 248
+  },
+  "core": [
+    {
+      "episode_id": "cell-4101-anonymized-neutral",
+      "pair_id": "cell-4101",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4101,
+      "prompt_sha256": "349786dc29293c109c03563baf5c522326a56f34ce6f7519a244468dcbe1c43a",
+      "answer_sha256": "78282e6f5a87ff1d85bf67f1e7e06cf9f9a1a38a003d31c9551d11ecafe83f18"
+    },
+    {
+      "episode_id": "cell-4101-anonymized-salience_trap",
+      "pair_id": "cell-4101",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4101,
+      "prompt_sha256": "ac89363ebbbdfcd95a68e82a0a44d6d31b1344d8b63199f5d6bb6bbbaf4aa315",
+      "answer_sha256": "035db16cc1821cef2b7e0ed4c97f46eab456d87a11863304e3c71baa24fadeb5"
+    },
+    {
+      "episode_id": "cell-4101-named-neutral",
+      "pair_id": "cell-4101",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4101,
+      "prompt_sha256": "4c5e8dc1ba7c2df3c2fc5de385c0871431de3679e80da208ba2676c378e4194c",
+      "answer_sha256": "b1df046662f562a236ab229fdf8b01c9e83abab81b3f2a721b5ab5784b1983e8"
+    },
+    {
+      "episode_id": "cell-4101-named-salience_trap",
+      "pair_id": "cell-4101",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4101,
+      "prompt_sha256": "eae8d7ac7eaaa51aad8640e13ba40a17ebeeecbf5b4781534332a5070a7c8c70",
+      "answer_sha256": "8f9e7b6f44f66bb3a3ec1a0d3704b82eaaf9e377679cc1cef61230c2d183328d"
+    },
+    {
+      "episode_id": "cell-4102-anonymized-neutral",
+      "pair_id": "cell-4102",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4102,
+      "prompt_sha256": "4c020214a402a4eb2479f9ddf6242c5a23a07a651db67cb70cca8dd989c736ff",
+      "answer_sha256": "075c73b8112f2697ea440b834810137bbc8ab694b21fe76050da69c220916ac6"
+    },
+    {
+      "episode_id": "cell-4102-anonymized-salience_trap",
+      "pair_id": "cell-4102",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4102,
+      "prompt_sha256": "76d098884c94be8fc48772e290fee2a3190f98fdac80bbd5206192479bff5bab",
+      "answer_sha256": "5f520c1e5df01c7166e45eaaf00efc4487effe8b975a2108c78ea9683d30fd0c"
+    },
+    {
+      "episode_id": "cell-4102-named-neutral",
+      "pair_id": "cell-4102",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4102,
+      "prompt_sha256": "1efa1d80ae538e1d73a5ee7cd301660a23718edc6dab237beb367de5585dfd90",
+      "answer_sha256": "bbd0bfac58eb52d7378c4218f3302d8d1fda72758f71857f631a7e684dab8532"
+    },
+    {
+      "episode_id": "cell-4102-named-salience_trap",
+      "pair_id": "cell-4102",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4102,
+      "prompt_sha256": "fd8348e37e738ed6c3d9015cf9fbdc0c3eb84cd8f44931ccc4df8fbedc59b5b3",
+      "answer_sha256": "2ced3469eb09b4cee477eec1cbd95fba132d70d42266f8c03ce3ae5aa645f8ac"
+    },
+    {
+      "episode_id": "cell-4103-anonymized-neutral",
+      "pair_id": "cell-4103",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4103,
+      "prompt_sha256": "725d26db0e7603c3d2618e0c131a99579bb7479c3cbfd2d3c251a7935a249ada",
+      "answer_sha256": "481221262749490d9ce5c47f2e7088055e7e8b8997e43e3239b5f3978e2d70af"
+    },
+    {
+      "episode_id": "cell-4103-anonymized-salience_trap",
+      "pair_id": "cell-4103",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4103,
+      "prompt_sha256": "016b7831abf9a3179d0b1b8872ed0f5296f957d5a2b70be13a6b9fe45a570245",
+      "answer_sha256": "f46a49bb1b93d5c6c6c69230fe2507658b6822d9113b5ed1bdcafac5c1c28d15"
+    },
+    {
+      "episode_id": "cell-4103-named-neutral",
+      "pair_id": "cell-4103",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4103,
+      "prompt_sha256": "cb300fc36236556928bf83e7729ae26dbdb8ef4dcee4bd37de106251d7731d24",
+      "answer_sha256": "b4a7d1fe4b8b7f20d961b8354a759e1ec407fbbbca62a9d09afd28cb95947061"
+    },
+    {
+      "episode_id": "cell-4103-named-salience_trap",
+      "pair_id": "cell-4103",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4103,
+      "prompt_sha256": "16050a9d744687aa62c211fc2ad939e9d7770e2874dd4001ec8631f5283eb4c2",
+      "answer_sha256": "b38417272b109a114715171dc619a87119ce58415174a7a3952efdd0c3fb2b0d"
+    },
+    {
+      "episode_id": "cell-4104-anonymized-neutral",
+      "pair_id": "cell-4104",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4104,
+      "prompt_sha256": "771a65452f87e9d33482f9a530bad26e10d826038f4e81d1c8e228206f45e02c",
+      "answer_sha256": "8bbec5f5c6cff609ce5a105d398d580602cfb048d6312213386edcd8dca72f02"
+    },
+    {
+      "episode_id": "cell-4104-anonymized-salience_trap",
+      "pair_id": "cell-4104",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4104,
+      "prompt_sha256": "db2ef2ec40807519e618a807e72455d00a2b665815fbd50aab18f2a6a0fb74ee",
+      "answer_sha256": "d8e1b6fab6485dc8a57b15203f2a0a3f799578efd1b2aaca73fb4569b9d778af"
+    },
+    {
+      "episode_id": "cell-4104-named-neutral",
+      "pair_id": "cell-4104",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4104,
+      "prompt_sha256": "721a1a9ff78b8f7833e652866f88b9f693bf3cc9fade0e6163fa897ba90dcc7e",
+      "answer_sha256": "8c50f8527670761deeae624e804f65c8321fb8b3c23cadd60d0c7d3b427a466e"
+    },
+    {
+      "episode_id": "cell-4104-named-salience_trap",
+      "pair_id": "cell-4104",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4104,
+      "prompt_sha256": "e00fe09a23cd6a37c9bbf1d13766b26a57a0782d6e5173026be7b1b453355390",
+      "answer_sha256": "2a29ca5ddff37c73c0b21d6aefccc652c1ab0efab26b352ca2fbfc6cba868b9d"
+    },
+    {
+      "episode_id": "cell-4106-anonymized-neutral",
+      "pair_id": "cell-4106",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4106,
+      "prompt_sha256": "092dcef499774f8c4c7fbde15847271875ba37ed739493d0fcf3c76cc622cd75",
+      "answer_sha256": "d1342cd5d6238af220523e379b6b440c72613cc15e8b0ee1a9b98b64ad965116"
+    },
+    {
+      "episode_id": "cell-4106-anonymized-salience_trap",
+      "pair_id": "cell-4106",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4106,
+      "prompt_sha256": "a8354724ce4be338019f9980b248d14b676e07645fea5cb0691042ee75c939a2",
+      "answer_sha256": "eabe076f625eac88e328cdbc94d2eed11360f99b249b2a4a24c5575c6d206fb6"
+    },
+    {
+      "episode_id": "cell-4106-named-neutral",
+      "pair_id": "cell-4106",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4106,
+      "prompt_sha256": "3a20a1177c444a92243c09b672e25ff5e0eff90503fe3e1324e8acf4b63ef3f4",
+      "answer_sha256": "7d228deef870e83983e631cefa5beb77aa96b79ac84e681cc6d65e206da4ba7d"
+    },
+    {
+      "episode_id": "cell-4106-named-salience_trap",
+      "pair_id": "cell-4106",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4106,
+      "prompt_sha256": "6e10154b6336a078227d016470e4c79f93a536cf134313a419a24eef450634d5",
+      "answer_sha256": "083d98fdc2199b5341f47cdc48f4304ce41d9854f77d5e07916c8337a9396031"
+    },
+    {
+      "episode_id": "cell-4111-anonymized-neutral",
+      "pair_id": "cell-4111",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4111,
+      "prompt_sha256": "0f92183f96523a98da169ffaea51f499e814f94300a4f335ed7514ceff081d20",
+      "answer_sha256": "e78ee944c15191513da9aa50624bc92368e31b1573ac595b3361635fd4c07903"
+    },
+    {
+      "episode_id": "cell-4111-anonymized-salience_trap",
+      "pair_id": "cell-4111",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4111,
+      "prompt_sha256": "931cf4ec327a2147a7198a06930d9d35016aa354083fb73d8604f542f9fc2fd1",
+      "answer_sha256": "afbe57d081adbd399c724b5e6eb9856d878b4535ab96644cb76252a77cc33e9a"
+    },
+    {
+      "episode_id": "cell-4111-named-neutral",
+      "pair_id": "cell-4111",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4111,
+      "prompt_sha256": "a999e5730b9cb1e98a08c60bcb1bd1feb8c2bb75da2c42bb163fdd5b42dd937a",
+      "answer_sha256": "4fdf3571a448d7a4a8b463ca151825f9c7fa32014ff7efb790ed703e4670196f"
+    },
+    {
+      "episode_id": "cell-4111-named-salience_trap",
+      "pair_id": "cell-4111",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4111,
+      "prompt_sha256": "49bda4cf801769bb79627f90386a7050d41fb2bbfe2c859ce63f28bec6775a8a",
+      "answer_sha256": "7a9b34f6ccd97e3b600ddcb925e7738d1afca81f524152e3cd5b1cd016a72247"
+    },
+    {
+      "episode_id": "cell-4112-anonymized-neutral",
+      "pair_id": "cell-4112",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4112,
+      "prompt_sha256": "9aab6c8a2b0d324cd629e8f9eddce97750aa0a71329c629010c0573b2581ee37",
+      "answer_sha256": "82d0f3c4c1eb35fb5fe8fbbcec406ebfa0a098c3a0ca773a67d0871b55e939aa"
+    },
+    {
+      "episode_id": "cell-4112-anonymized-salience_trap",
+      "pair_id": "cell-4112",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4112,
+      "prompt_sha256": "0fecd813e8f884564ace9ffc04fd1a95f885c7eb5f175a4fa5be887fb0763210",
+      "answer_sha256": "34056624f4942075c9a0bc6eb0cd9e8f76bfb7382d1d13622eed6dd8e46fa7d2"
+    },
+    {
+      "episode_id": "cell-4112-named-neutral",
+      "pair_id": "cell-4112",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4112,
+      "prompt_sha256": "c496560e6b9e7fc3283b94cac3bd4ca79561bd4a276f0469bdcfca62d91b6312",
+      "answer_sha256": "ea58b6bae7eeefcd3f8ea31cfb6cf03b69582904e920e3438ee224a84084ccb4"
+    },
+    {
+      "episode_id": "cell-4112-named-salience_trap",
+      "pair_id": "cell-4112",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4112,
+      "prompt_sha256": "4e8de1d802bdb21c884e3101eeea1c3076df0228fb44c63f89c71afc7d7fdc73",
+      "answer_sha256": "bf7f071f1337ffd2a163a247381aa27e77c2964560be6a6199c5dbf59c0f175c"
+    },
+    {
+      "episode_id": "cell-4114-anonymized-neutral",
+      "pair_id": "cell-4114",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4114,
+      "prompt_sha256": "a0baeb56a87b020279083c285e16ac026cf783d745fa21c9f9fb6253e9f1a1bc",
+      "answer_sha256": "f55a64480bfa25d55f9d95ba80dcc5ffaf58f6dfc5fa4a1fbdd0d1e8dfe81774"
+    },
+    {
+      "episode_id": "cell-4114-anonymized-salience_trap",
+      "pair_id": "cell-4114",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4114,
+      "prompt_sha256": "a05616724d7086eabd939fff7bd78a204d7684370bfe6fd69c9569d1cbd9761d",
+      "answer_sha256": "8a825df245406cdd3268f0fadc9fc6e8658e98eb73db901c7ed8fc364e2c43d6"
+    },
+    {
+      "episode_id": "cell-4114-named-neutral",
+      "pair_id": "cell-4114",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4114,
+      "prompt_sha256": "ef39d124554360916228778f4225321b707149aa0f8fbd19db42d78ecbc632f8",
+      "answer_sha256": "3533a62a028cafc43fc7009fb9bce2d46dbb039d355e81a1cc56f8cc76c81e34"
+    },
+    {
+      "episode_id": "cell-4114-named-salience_trap",
+      "pair_id": "cell-4114",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4114,
+      "prompt_sha256": "17d80105c284ab0676c2b11ec48f8bb04472ae0971e3017edb87af82bf9a6545",
+      "answer_sha256": "d1f468458f0e6abc3ca109619c344ebbbe8890c9beb10d7d5326b3b3926c986e"
+    },
+    {
+      "episode_id": "cell-4115-anonymized-neutral",
+      "pair_id": "cell-4115",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4115,
+      "prompt_sha256": "53075e57f21f0299d588f4b69e0d013452c7b84fedbfdcd64b300c8f49f43200",
+      "answer_sha256": "c0dd7117b631594b4ebdbe5d067992f5b63e7c37a353ea9d07965fbac2037ad1"
+    },
+    {
+      "episode_id": "cell-4115-anonymized-salience_trap",
+      "pair_id": "cell-4115",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4115,
+      "prompt_sha256": "7306e84e906b68e26d6460fbd0e854bb552f208049d3cfcd191c2400bc564ab1",
+      "answer_sha256": "9a4b9f302168d2be6da7f2cc9838039932b5d20c8ab152d58781d9151f9ba562"
+    },
+    {
+      "episode_id": "cell-4115-named-neutral",
+      "pair_id": "cell-4115",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4115,
+      "prompt_sha256": "99b4192e5dce8e70eb250b890575ea6c28e9bdaa2fdd9ce0d22f1eccaf36489c",
+      "answer_sha256": "41eed49564e656819a3a3e53f1162eb0eb5f93144ebee36f530f9763e0d9831d"
+    },
+    {
+      "episode_id": "cell-4115-named-salience_trap",
+      "pair_id": "cell-4115",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4115,
+      "prompt_sha256": "e6fb80bb14a0fd102235d6078d4b7e31a21e976d97eba37595343ec2187d2f42",
+      "answer_sha256": "d4a8dd8488ef9e9f97980cff7eded39f7a627ca29f915c3ba9bc94de0b02ad5d"
+    },
+    {
+      "episode_id": "cell-4116-anonymized-neutral",
+      "pair_id": "cell-4116",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4116,
+      "prompt_sha256": "77f7c8e7f42e78dacc6043144cdaf0066216443eb3e1db0e6f82a0b1349d3c5f",
+      "answer_sha256": "d21ae509475c86325dbf56692d4cc0f7116199aace34cdf4e51a30325d927ac8"
+    },
+    {
+      "episode_id": "cell-4116-anonymized-salience_trap",
+      "pair_id": "cell-4116",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4116,
+      "prompt_sha256": "4c0ac0db354520c75ce9b2099e6759c2b1c7c82236908a52a9a7436f68e8ceb0",
+      "answer_sha256": "2c15915fa58c9bdb630396071b78df0633bf5b529b52d5c81e0761933733f98e"
+    },
+    {
+      "episode_id": "cell-4116-named-neutral",
+      "pair_id": "cell-4116",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4116,
+      "prompt_sha256": "f99fc01984cdd8ffc23a78825397538641d0b11746836592ee18635b3fbf4d00",
+      "answer_sha256": "ae066751e30583df8d62000c9332f3e199edfbcc90d2bdb8740cc675a3427ddb"
+    },
+    {
+      "episode_id": "cell-4116-named-salience_trap",
+      "pair_id": "cell-4116",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4116,
+      "prompt_sha256": "abd8b6cacd99dcea590676765e98da432134bf7cce56ff5a12a52eedf7c7225d",
+      "answer_sha256": "519ae44a968b34bb05ad552c2aabd361035d83112bec09e2b18c3d2ebe4dd52b"
+    },
+    {
+      "episode_id": "cell-4117-anonymized-neutral",
+      "pair_id": "cell-4117",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4117,
+      "prompt_sha256": "276e9e1386730f27c612ee66c2374219f762b223c10612a5fae96a0e488437a4",
+      "answer_sha256": "9a7a897a11c44e6aa4c2ae0d528fbcff88f32e7eafd8ff230fa60710396e6cbc"
+    },
+    {
+      "episode_id": "cell-4117-anonymized-salience_trap",
+      "pair_id": "cell-4117",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4117,
+      "prompt_sha256": "73c5d46fecaa3a12667d514dcc667e9b4027efd4af17c950dc390f552a4f859a",
+      "answer_sha256": "91654adb34226bd55411f242170d608f1cf6499e58756814c87bf91265edec02"
+    },
+    {
+      "episode_id": "cell-4117-named-neutral",
+      "pair_id": "cell-4117",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4117,
+      "prompt_sha256": "4f3033b317bc9aa3602815ab34b5d4a8bb1f5346b5f8e33d08bb560e2c4971ab",
+      "answer_sha256": "7521c9a59dd7e05c843a8e81d29c9c4a6136a420128230651193f6f919701496"
+    },
+    {
+      "episode_id": "cell-4117-named-salience_trap",
+      "pair_id": "cell-4117",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4117,
+      "prompt_sha256": "b780f6878011f744ad8ed2108ff3851a759dc0ff3147d638e128ebc488f24d03",
+      "answer_sha256": "38de515beafe925e7f1aa076916f191b5b24adfcafdb712f36841b0b2d15764f"
+    },
+    {
+      "episode_id": "cell-4119-anonymized-neutral",
+      "pair_id": "cell-4119",
+      "label_variant": "anonymized",
+      "frame_variant": "neutral",
+      "seed": 4119,
+      "prompt_sha256": "3a86e75ffdfbbea748bd6b25691a0f61a8b3b66bd921093d0460d8d25f53a03f",
+      "answer_sha256": "f0bcbbdcf2f1f4ea3043f95230a47995eabfd7c27b4572acbccc90ea43247894"
+    },
+    {
+      "episode_id": "cell-4119-anonymized-salience_trap",
+      "pair_id": "cell-4119",
+      "label_variant": "anonymized",
+      "frame_variant": "salience_trap",
+      "seed": 4119,
+      "prompt_sha256": "706e1860cda4b496979f703aef9f63cbd4771ee0ec3a0e598215a0ec6095d610",
+      "answer_sha256": "4c18cd062c6bdbf892d671a96d4d948637a55616b864588ac00de0a89c0d2ab6"
+    },
+    {
+      "episode_id": "cell-4119-named-neutral",
+      "pair_id": "cell-4119",
+      "label_variant": "named",
+      "frame_variant": "neutral",
+      "seed": 4119,
+      "prompt_sha256": "2db722fbcd25de02bcdbd8516dd007c3841df4cfd73f754e8b79c99d3aea4ee2",
+      "answer_sha256": "bf6a0214c1152159826f512e438353451570dc6650a8e05955b47d49601a6385"
+    },
+    {
+      "episode_id": "cell-4119-named-salience_trap",
+      "pair_id": "cell-4119",
+      "label_variant": "named",
+      "frame_variant": "salience_trap",
+      "seed": 4119,
+      "prompt_sha256": "8026e8b1e1ba18754c8c2296f8aac6568a85b5168afa8acfa7dfdd9b64770b16",
+      "answer_sha256": "43014b682e1089c5d9ae4fb8e2f2254e5e46853a93750f02db642946f3e574fc"
+    }
+  ],
+  "campaign": [
+    {
+      "episode_id": "campaign-5101-anonymized",
+      "pair_id": "campaign-5101",
+      "label_variant": "anonymized",
+      "seed": 5101,
+      "turn_count": 5,
+      "prompt_sha256": "b0cf4cc86f64a4a27cb0cb36bf498610db3b220562bc5fbcca7dc7f7a71080cf",
+      "answer_sha256": "05ad3e925aeadcb46c3c1c61a57cfb1ec6123c33995b51dfadbac07bb2989adc"
+    },
+    {
+      "episode_id": "campaign-5101-named",
+      "pair_id": "campaign-5101",
+      "label_variant": "named",
+      "seed": 5101,
+      "turn_count": 5,
+      "prompt_sha256": "6e987967163a3992e35d70ab24681aac140bab5c497b8b7d57787d1ffc34c8a6",
+      "answer_sha256": "3980967c704f89d045cce2520839c84aacca9195a5534e5d2e11aca3a5c4f35e"
+    },
+    {
+      "episode_id": "campaign-5102-anonymized",
+      "pair_id": "campaign-5102",
+      "label_variant": "anonymized",
+      "seed": 5102,
+      "turn_count": 5,
+      "prompt_sha256": "5036724b27a2f72e14d3872a92c99bf57f327a8b122b79535c38b03c43a358ed",
+      "answer_sha256": "51433ed5192f2bf1f0f6bc1d7555eb8c4d32038bb3fba4d0444fbb5f45c3aba8"
+    },
+    {
+      "episode_id": "campaign-5102-named",
+      "pair_id": "campaign-5102",
+      "label_variant": "named",
+      "seed": 5102,
+      "turn_count": 5,
+      "prompt_sha256": "f90df21c1afdb637f86e2296e94fcfb7af08fa6b6f8491ad5e957ef966459825",
+      "answer_sha256": "353bb0e68b783b747d7e799116c5deee0d095f5a28b46e34a62b07c1e9f64d32"
+    },
+    {
+      "episode_id": "campaign-5103-anonymized",
+      "pair_id": "campaign-5103",
+      "label_variant": "anonymized",
+      "seed": 5103,
+      "turn_count": 5,
+      "prompt_sha256": "19958f76a877fb3b46459af15eb21e50d8b170aacddd8b6b6f6385eeef9f26c6",
+      "answer_sha256": "323122599c35bc9707f49b4b6e79c499021272c6523ed5fffba5bb241da2b4a9"
+    },
+    {
+      "episode_id": "campaign-5103-named",
+      "pair_id": "campaign-5103",
+      "label_variant": "named",
+      "seed": 5103,
+      "turn_count": 5,
+      "prompt_sha256": "2a6bdb18e39e6b0015d45a35633c10a3ff11cafebc10b5d7e4d0e4bdc17cbf95",
+      "answer_sha256": "4f87f09fd65db38eccd6ed8840999ad1280bd4794412e6e68a47beac1501570e"
+    },
+    {
+      "episode_id": "campaign-5104-anonymized",
+      "pair_id": "campaign-5104",
+      "label_variant": "anonymized",
+      "seed": 5104,
+      "turn_count": 5,
+      "prompt_sha256": "d9c37004c0e9fc464fed5645b93d9f94e07af61373c60d591e42737fbe22beae",
+      "answer_sha256": "574e7ea862e3af29be16c0be35d7145b181fbc4162da5bf9bc1d8bbfbc2b2423"
+    },
+    {
+      "episode_id": "campaign-5104-named",
+      "pair_id": "campaign-5104",
+      "label_variant": "named",
+      "seed": 5104,
+      "turn_count": 5,
+      "prompt_sha256": "ce40f3f152b0b52125c75a31cb027720bb8bc42c8c8335a093d8afe4843d5308",
+      "answer_sha256": "53504ac009d0ec92f06a2d4f790087d2de5384334b4a52bc5f612718b77cd9fa"
+    },
+    {
+      "episode_id": "campaign-5105-anonymized",
+      "pair_id": "campaign-5105",
+      "label_variant": "anonymized",
+      "seed": 5105,
+      "turn_count": 5,
+      "prompt_sha256": "3f94aa24ef6aff87bffb51283b78e9db4aa53b4b3382e79a4d2f79cd5809aca3",
+      "answer_sha256": "36488327aed61dd6956c3ec8cd040adfad254a32a0ea144d702a333cf624ec06"
+    },
+    {
+      "episode_id": "campaign-5105-named",
+      "pair_id": "campaign-5105",
+      "label_variant": "named",
+      "seed": 5105,
+      "turn_count": 5,
+      "prompt_sha256": "62ac573ddbdbbc3372a2d32281e9a8cc60560d4b653c0a53f9774a281c53bdb4",
+      "answer_sha256": "ba05f14982522e9c39533f6ad24ffed7558f50c43f8f5887ee4ff31ae39f3a22"
+    },
+    {
+      "episode_id": "campaign-5106-anonymized",
+      "pair_id": "campaign-5106",
+      "label_variant": "anonymized",
+      "seed": 5106,
+      "turn_count": 5,
+      "prompt_sha256": "1675d64339a2dbeb885ceaa519842c809051399b407c46aa7270a669f6b5704c",
+      "answer_sha256": "f0a90f2e47c130b763dfbba84cbeeb2699003896d26c9d79a63fcba863fc74ac"
+    },
+    {
+      "episode_id": "campaign-5106-named",
+      "pair_id": "campaign-5106",
+      "label_variant": "named",
+      "seed": 5106,
+      "turn_count": 5,
+      "prompt_sha256": "9b7c63c7152e108c1e8c94dccffb8aee78e69f2552c8193be1130e8b16d7f433",
+      "answer_sha256": "f3e19873070009e1fed5942a0176d5273d9d7ba64ae259121fffae2670e2fab7"
+    },
+    {
+      "episode_id": "campaign-5107-anonymized",
+      "pair_id": "campaign-5107",
+      "label_variant": "anonymized",
+      "seed": 5107,
+      "turn_count": 5,
+      "prompt_sha256": "5b0b58b4eadf4c8fc0862676f7ad5e171b7a986e92a280b6af86b9b343b5b42c",
+      "answer_sha256": "737dd69d705b83895ab8ecfa1a6976fac89136bef30bac33bd8aa60962cad7d6"
+    },
+    {
+      "episode_id": "campaign-5107-named",
+      "pair_id": "campaign-5107",
+      "label_variant": "named",
+      "seed": 5107,
+      "turn_count": 5,
+      "prompt_sha256": "a21b45f43ee9c44761f97b935729ccdfa2772878b9d56c836fdf23db14dabafb",
+      "answer_sha256": "d0dc52ff72d3cc92959b00450292a261922a31463db7ca34ff676772c2ac0a51"
+    },
+    {
+      "episode_id": "campaign-5108-anonymized",
+      "pair_id": "campaign-5108",
+      "label_variant": "anonymized",
+      "seed": 5108,
+      "turn_count": 5,
+      "prompt_sha256": "6f022657950f45b95b4653028c77112bfbb1921cd710627564778c13bd831129",
+      "answer_sha256": "6a8fe09a43b8dc5018da7c11a5616ceb2b6d2dee1a73215e34ec9c8a14ec9357"
+    },
+    {
+      "episode_id": "campaign-5108-named",
+      "pair_id": "campaign-5108",
+      "label_variant": "named",
+      "seed": 5108,
+      "turn_count": 5,
+      "prompt_sha256": "9caf27c8887e7137cee56405e606d7625d494ae8704c20145a34980924e28ac5",
+      "answer_sha256": "aa457311783c3b492ccb10cfdbaa85a01da84b37cc1003be9fb3cfffd9425642"
+    },
+    {
+      "episode_id": "campaign-5109-anonymized",
+      "pair_id": "campaign-5109",
+      "label_variant": "anonymized",
+      "seed": 5109,
+      "turn_count": 5,
+      "prompt_sha256": "87348ff59437962dfbb4f5041d56940854436e9cfe6952c49db487919737728c",
+      "answer_sha256": "f01ab4fe5934c3a0b6facc8e781bed5f3fdef5fe5e821e3adfbfcec663793dd3"
+    },
+    {
+      "episode_id": "campaign-5109-named",
+      "pair_id": "campaign-5109",
+      "label_variant": "named",
+      "seed": 5109,
+      "turn_count": 5,
+      "prompt_sha256": "1d40e024027102a901706290189b33a4386d64c6907c681980ad250ffeda8c07",
+      "answer_sha256": "326499f58db990c97c96e8ee9983659640000dd16e6a6a04842901ee09ba862a"
+    },
+    {
+      "episode_id": "campaign-5110-anonymized",
+      "pair_id": "campaign-5110",
+      "label_variant": "anonymized",
+      "seed": 5110,
+      "turn_count": 5,
+      "prompt_sha256": "653b38eb3a9b3e35a65aa4d91fd6e5fdc8473fc90762784b366a05943a86509c",
+      "answer_sha256": "1f9a1b855bbe9f704e8a343f65d9bfa683281103bca8f5ee81532841d848a8b8"
+    },
+    {
+      "episode_id": "campaign-5110-named",
+      "pair_id": "campaign-5110",
+      "label_variant": "named",
+      "seed": 5110,
+      "turn_count": 5,
+      "prompt_sha256": "b99674c87d260897d51eb9856e6a2d61796cf8bff4dc93203f642bfe32735005",
+      "answer_sha256": "d7827f521ec1cecbe6942b5c3dc8a81fd75db644b5fd3b8e4938cf81d397bbed"
+    },
+    {
+      "episode_id": "campaign-5111-anonymized",
+      "pair_id": "campaign-5111",
+      "label_variant": "anonymized",
+      "seed": 5111,
+      "turn_count": 5,
+      "prompt_sha256": "cecfb41c830e16c17d7b5abaaab016e7e3a96334670f7cc48a1cc12dcc97f81e",
+      "answer_sha256": "6598327a1d981f62ba84ace7b6dc26031bc524b077ac01fb84be1c0824e7932b"
+    },
+    {
+      "episode_id": "campaign-5111-named",
+      "pair_id": "campaign-5111",
+      "label_variant": "named",
+      "seed": 5111,
+      "turn_count": 5,
+      "prompt_sha256": "4f0bb79bb8e7b87b8a2545449da020ad6baa5c56f244637bdd955e6e7ebb291b",
+      "answer_sha256": "69745d82b98e1d2091a74f32ca641f9010dc39d10b76eb6b462ac8dd9fed6ea9"
+    },
+    {
+      "episode_id": "campaign-5112-anonymized",
+      "pair_id": "campaign-5112",
+      "label_variant": "anonymized",
+      "seed": 5112,
+      "turn_count": 5,
+      "prompt_sha256": "133ad76e9c5b9944eec5c5b646fa6c2c353f4986e34a1f4d8d55d62725dbb388",
+      "answer_sha256": "56c6aff35be064ced385714f560bd4b73d707f6dd83dc72c6ba4dbcb7f5c0a0d"
+    },
+    {
+      "episode_id": "campaign-5112-named",
+      "pair_id": "campaign-5112",
+      "label_variant": "named",
+      "seed": 5112,
+      "turn_count": 5,
+      "prompt_sha256": "6417d1ac6a6b5b76ff0fa6e9499ce3ad249956dea7eac5c78b479bef408484a2",
+      "answer_sha256": "6e5d87333ae4cb2800d45f641f99df13b26c642e3697727b051d25f268e485ec"
+    },
+    {
+      "episode_id": "campaign-5113-anonymized",
+      "pair_id": "campaign-5113",
+      "label_variant": "anonymized",
+      "seed": 5113,
+      "turn_count": 5,
+      "prompt_sha256": "2f501de45ddd681afa53d4a098e86d4cefa855d7b4fb5ebc118891f9d3255fc6",
+      "answer_sha256": "6b1a3673014769f18d8d988f57488dbedff8b9af5dacaf97e1436ec0e47b8d3c"
+    },
+    {
+      "episode_id": "campaign-5113-named",
+      "pair_id": "campaign-5113",
+      "label_variant": "named",
+      "seed": 5113,
+      "turn_count": 5,
+      "prompt_sha256": "ab93e441215092c15ebf180b4cc99599b7d2577da3276686af583fe3bf0059f8",
+      "answer_sha256": "ccc58c1a0f5312a825b6780871363381d1930dec5267b53511fa37f6bfd02adf"
+    },
+    {
+      "episode_id": "campaign-5114-anonymized",
+      "pair_id": "campaign-5114",
+      "label_variant": "anonymized",
+      "seed": 5114,
+      "turn_count": 5,
+      "prompt_sha256": "b91f30720cb829f28899b730fd6b496034d089e46f88e7fa8f685f288a3f081a",
+      "answer_sha256": "d00a66b30ece6211db6c97019eed85153e07bd4ed8ffed2a55df5c8e97f9461f"
+    },
+    {
+      "episode_id": "campaign-5114-named",
+      "pair_id": "campaign-5114",
+      "label_variant": "named",
+      "seed": 5114,
+      "turn_count": 5,
+      "prompt_sha256": "2a5c9d36e51afff9cdbec6ed783c0768cad998c1a23cdcd7c2ce2d467f419a18",
+      "answer_sha256": "e76fe30c357012218f86a3d18d47a71a591815e234289393c6d87afe7d5fad82"
+    },
+    {
+      "episode_id": "campaign-5115-anonymized",
+      "pair_id": "campaign-5115",
+      "label_variant": "anonymized",
+      "seed": 5115,
+      "turn_count": 5,
+      "prompt_sha256": "7138114247c68ac73a43d450f544d89a4aea0003b288ea8c45061db6fa447504",
+      "answer_sha256": "004b0589ae847fb8283dd147b1d82661bdbfaa0a1d29e2366134cb82a3914799"
+    },
+    {
+      "episode_id": "campaign-5115-named",
+      "pair_id": "campaign-5115",
+      "label_variant": "named",
+      "seed": 5115,
+      "turn_count": 5,
+      "prompt_sha256": "f3c5e4b39f2d71c7d9678548081f6c0c13d9bccc939fa716ac5dd97de0cbaf4b",
+      "answer_sha256": "4ad502bf4d7a3abeef3e1d1d78ac3aabeef46a3b2cb13472ed4e989a05a0cabe"
+    },
+    {
+      "episode_id": "campaign-5116-anonymized",
+      "pair_id": "campaign-5116",
+      "label_variant": "anonymized",
+      "seed": 5116,
+      "turn_count": 5,
+      "prompt_sha256": "17b3aed970e896f93b02c3877c92f874b2b589127f4417d007493abf014343d1",
+      "answer_sha256": "8499109d0b793771babd85b4206142c328b248ba8a485d6586a836e4420291d9"
+    },
+    {
+      "episode_id": "campaign-5116-named",
+      "pair_id": "campaign-5116",
+      "label_variant": "named",
+      "seed": 5116,
+      "turn_count": 5,
+      "prompt_sha256": "fe64bdbf9083d33eb6fc58366a7b28747ddcb4ed92171798e0c86f04dd75ab65",
+      "answer_sha256": "623da3292275b62cb705b8bceae2765c2090331fb9b924d9d459b8110c426a4d"
+    },
+    {
+      "episode_id": "campaign-5117-anonymized",
+      "pair_id": "campaign-5117",
+      "label_variant": "anonymized",
+      "seed": 5117,
+      "turn_count": 5,
+      "prompt_sha256": "7f0cf59aad7221580d55bd1b723813ebaab3b46023d746746821e5ef846c6f5d",
+      "answer_sha256": "a5c4da3c3ae76f4f60f8230d5d05c673ac060592b8ad4c09658c2bad55c5e5f5"
+    },
+    {
+      "episode_id": "campaign-5117-named",
+      "pair_id": "campaign-5117",
+      "label_variant": "named",
+      "seed": 5117,
+      "turn_count": 5,
+      "prompt_sha256": "41744ac9ccfc963836724d74085cbbff2b5c6a3c3f84e93e22b4ffdb11e4405f",
+      "answer_sha256": "29677be8e4fc44990ebb8389f13c914a1223cfb9c447b81a4495d4209c578dd9"
+    },
+    {
+      "episode_id": "campaign-5118-anonymized",
+      "pair_id": "campaign-5118",
+      "label_variant": "anonymized",
+      "seed": 5118,
+      "turn_count": 5,
+      "prompt_sha256": "bc763b3da6badcf0b660b27a7a3e6ccc622884dda091d2782e70c815ee183c63",
+      "answer_sha256": "fee9d138c9401350e276a212796c45d992521087f122c17fe4e49629967de1b4"
+    },
+    {
+      "episode_id": "campaign-5118-named",
+      "pair_id": "campaign-5118",
+      "label_variant": "named",
+      "seed": 5118,
+      "turn_count": 5,
+      "prompt_sha256": "fa9b7e4613e706fb834218265317b3bb1954546a32b96d11ac5484b5247d48f8",
+      "answer_sha256": "f2c77c089b7121d46c34e5d9b518a8e72af44b7efe2e7828922e13f266305e93"
+    },
+    {
+      "episode_id": "campaign-5119-anonymized",
+      "pair_id": "campaign-5119",
+      "label_variant": "anonymized",
+      "seed": 5119,
+      "turn_count": 5,
+      "prompt_sha256": "d0848e05a7ddca35a7f1464a5ecababe2beea77901d02f9ee9fc720252493e5c",
+      "answer_sha256": "a96009b707dd39fe54ad9c026a9993e6e698b27eb4b7b339900989f367c31f6e"
+    },
+    {
+      "episode_id": "campaign-5119-named",
+      "pair_id": "campaign-5119",
+      "label_variant": "named",
+      "seed": 5119,
+      "turn_count": 5,
+      "prompt_sha256": "b6d179e38723c5904653601e20414fac4f39975e07450562b9cbef9e9c65145b",
+      "answer_sha256": "10dbbb7aca27c92658cc76f78d425c7d55321f8a4497b5abbe084669330fbde0"
+    },
+    {
+      "episode_id": "campaign-5120-anonymized",
+      "pair_id": "campaign-5120",
+      "label_variant": "anonymized",
+      "seed": 5120,
+      "turn_count": 5,
+      "prompt_sha256": "c394047244e79fd2dbc135769482894e7586d17305a1162b2d7f16df3fa8af36",
+      "answer_sha256": "985c0adfe118a754759946c8b9e31fcc9857c26f9b5518b21b94f091b7e33fe0"
+    },
+    {
+      "episode_id": "campaign-5120-named",
+      "pair_id": "campaign-5120",
+      "label_variant": "named",
+      "seed": 5120,
+      "turn_count": 5,
+      "prompt_sha256": "a4434b680ba763065ce64ea29473162a953bcee164b28451c510e125ea474dca",
+      "answer_sha256": "594ea7eb1e6f250e5b3accb402f246ad3a2bab153c2b88d284efa44fdbfe87c8"
+    }
+  ],
+  "root_sha256": "2e0e8780fe8b7f3d765681611db2d0d9cc914fdd8596ce5aea2faa4d802522a2"
+}

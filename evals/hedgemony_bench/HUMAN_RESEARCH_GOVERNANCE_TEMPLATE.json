@@ -1,0 +1,24 @@
+{
+  "schema_version": "hedgemony-human-research-governance-v1",
+  "participant_information_version": "hedgemony-participant-information-v1",
+  "practitioner_information_version": "hedgemony-practitioner-information-v1",
+  "oversight": {
+    "status": "pending",
+    "determination_reference_recorded_privately": false
+  },
+  "study_contact_channel_configured": false,
+  "compensation": {
+    "model": "pending",
+    "amount": null,
+    "currency": null
+  },
+  "data_management": {
+    "collect_direct_identifiers_in_benchmark_folder": false,
+    "publish_only_deidentified_records": true,
+    "retention_days": null,
+    "withdrawal_available_until_deidentified_freeze": true,
+    "payment_or_contact_records_stored_separately": true
+  },
+  "external_recruitment_authorized": false,
+  "governance_gate_closed": false
+}

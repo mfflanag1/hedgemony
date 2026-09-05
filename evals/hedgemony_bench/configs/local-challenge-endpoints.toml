@@ -1,0 +1,24 @@
+[[endpoint]]
+endpoint_id = "local-qwen3-4b-bounded"
+model = "qwen3:4b-no-think-8k"
+api_base_url = "http://127.0.0.1:11434/v1"
+api_key_var = "OLLAMA_API_KEY"
+
+[[endpoint]]
+endpoint_id = "local-deepseek-r1-1.5b-bounded"
+model = "deepseek-r1:1.5b-no-think-8k"
+api_base_url = "http://127.0.0.1:11434/v1"
+api_key_var = "OLLAMA_API_KEY"
+
+[[endpoint]]
+endpoint_id = "local-gemma3-4b-native"
+model = "gemma3:4b-8k"
+api_base_url = "http://127.0.0.1:11434/v1"
+api_key_var = "OLLAMA_API_KEY"
+
+[[endpoint]]
+endpoint_id = "local-llama3.2-3b-native"
+model = "llama3.2:3b-8k"
+api_base_url = "http://127.0.0.1:11434/v1"
+api_key_var = "OLLAMA_API_KEY"
+

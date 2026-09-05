@@ -1,0 +1,25 @@
+2026-08-10 13:12:39 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - Initializing ZMQEnvServer to serve hedgemony-bench (env_args={'suite': 'core', 'reasoning_mode': 'default'}, extra_env_kwargs={})
+2026-08-10 13:12:39 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - Loading environment hedgemony-bench with env_args={'suite': 'core', 'reasoning_mode': 'default'}
+2026-08-10 13:12:39 - verifiers.utils.env_utils - INFO - Loading environment: hedgemony-bench
+2026-08-10 13:12:39 - verifiers.utils.env_utils - INFO - Using provided args: reasoning_mode=default, suite=core
+2026-08-10 13:12:39 - verifiers.utils.env_utils - INFO - Using default args: max_examples=-1
+2026-08-10 13:12:39 - verifiers.utils.env_utils - INFO - Successfully loaded environment 'hedgemony-bench'
+2026-08-10 13:12:39 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - ZMQEnvServer started on tcp://127.0.0.1:53275
+2026-08-10 13:13:54 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:14:20 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:14:35 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:15:16 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:15:56 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:16:16 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:16:50 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:19:57 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:22:40 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:23:22 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:24:01 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:24:21 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:24:40 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:25:00 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:25:19 - verifiers.envs.environment.SingleTurnEnv - ERROR - Aborted rollout due to EmptyModelResponseError('Model returned no content and did not call any tools')
+2026-08-10 13:26:11 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - Received signal SIGTERM, initiating graceful shutdown
+2026-08-10 13:26:11 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - Stop event received, shutting down gracefully
+2026-08-10 13:26:11 - verifiers.workers.server.env_server.ZMQEnvServer - INFO - Environment server shut down

@@ -1,0 +1,31 @@
+FROM qwen3:4b
+
+# Campaign-local derivative of the audited no-think template. The weights and
+# response template are unchanged; only the context window is raised so all
+# five turns fit the frozen 8,192-token campaign envelope.
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}
+{{- range .Messages }}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{- else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{- else if eq .Role "tool" }}<|im_start|>user
+<tool_response>
+{{ .Content }}
+</tool_response><|im_end|>
+{{- end }}
+{{- end }}
+<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+
+PARAMETER num_ctx 8192
+PARAMETER repeat_penalty 1
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER temperature 0

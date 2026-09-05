@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+private/
+heldout-private/
+heldout-key.hex
+heldout-private-manifest.json
+*.heldout-key
+*.heldout-private.json

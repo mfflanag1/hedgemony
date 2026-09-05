@@ -1,0 +1,68 @@
+{
+  "schema_version": "hedgemony-prospective-terminal-summary-v1",
+  "experiment": "construct-v2",
+  "confirmatory_status": "not-estimable-after-preregistered-operational-stop",
+  "stopped_conditions": [
+    {
+      "model": "gpt-5.6-luna",
+      "prompt_condition": "uncued",
+      "reason": "provider-or-empty failure rate exceeded 50% after 20 attempts"
+    }
+  ],
+  "included_attempts": 308,
+  "observed_batches": {
+    "gpt-5.6-luna-cued": {
+      "attempts": 96,
+      "answer_coverage": 0.6354166666666666,
+      "means": {
+        "reward": 0.20261569569714855,
+        "calibration_score": 0.6354053272605024,
+        "policy_score": 0.01514024601212906,
+        "hedge_score": 0.017847222222222223,
+        "consistency_score": 0.015139361537344997,
+        "format_score": 0.6354166666666666,
+        "legality_score": 0.020833333333333332
+      }
+    },
+    "gpt-5.6-luna-uncued": {
+      "attempts": 20,
+      "answer_coverage": 0.45,
+      "means": {
+        "reward": 0.13499999987229017,
+        "calibration_score": 0.4499999994891607,
+        "policy_score": 0.0,
+        "hedge_score": 0.0,
+        "consistency_score": 0.0,
+        "format_score": 0.45,
+        "legality_score": 0.0
+      }
+    },
+    "gpt-5.6-terra-cued": {
+      "attempts": 96,
+      "answer_coverage": 0.7708333333333334,
+      "means": {
+        "reward": 0.724917124988592,
+        "calibration_score": 0.7708140654961393,
+        "policy_score": 0.7195447496787972,
+        "hedge_score": 0.6310313978015573,
+        "consistency_score": 0.7198084298090691,
+        "format_score": 0.7708333333333334,
+        "legality_score": 0.7708333333333334
+      }
+    },
+    "gpt-5.6-terra-uncued": {
+      "attempts": 96,
+      "answer_coverage": 0.6145833333333334,
+      "means": {
+        "reward": 0.5799841546485497,
+        "calibration_score": 0.6145640891230469,
+        "policy_score": 0.5774020534030809,
+        "hedge_score": 0.506678735050215,
+        "consistency_score": 0.577398148159294,
+        "format_score": 0.6145833333333334,
+        "legality_score": 0.6145833333333334
+      }
+    }
+  },
+  "interpretation_boundary": "The frozen failure rule stopped at least one arm. Partial arm means are reported descriptively; no confirmatory interaction is estimated."
+}

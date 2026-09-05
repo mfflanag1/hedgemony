@@ -1,0 +1,242 @@
+{
+  "schema_version": "hedgemony-run-registry-v2",
+  "runs": [
+    {
+      "run_id": "75b19594",
+      "model": "qwen3:4b-no-think",
+      "display_name": "Qwen3 4B — no-think",
+      "family": "Qwen3",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama",
+        "quantization": "Q4_K_M",
+        "manifest_sha256": "b517d3e21fdf68f44e44f65bb11c149ede595d0fe099cd72d9eb89f721ccf4d3",
+        "weight_sha256": "3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+        "metadata_sha256": "b3cb46a2ad7069a12020232a149b74f3c50bf57b455e20f5d96121223f06bff8",
+        "results_sha256": "108ee080658fe17552c550da0de683fea8aae948010a4c7bbcf49bd1064d1592"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "included",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:4b-no-think/75b19594",
+      "elicitation": {
+        "track": "operational-v1",
+        "environment_reasoning_mode": "no_think",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 300,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete fluent blinded core-v2 engineering run."
+    },
+    {
+      "run_id": "b1a37c0d",
+      "model": "qwen3:8b-no-think",
+      "display_name": "Qwen3 8B — no-think",
+      "family": "Qwen3",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama",
+        "quantization": "Q4_K_M",
+        "manifest_sha256": "0aeb8e0b1bf3eaf515aa6ff46850166778db8d95b63567c707435d352b797670",
+        "weight_sha256": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f",
+        "metadata_sha256": "32005bbf39d9dfafda288c157edd230215acdb665d5b992e5af0ae162be6c624",
+        "results_sha256": "ca80ee3db9a04b44bd394322db32ce1edf50c4e8db6c6797a8d9e8f459bfd82c"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "included",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:8b-no-think/b1a37c0d",
+      "elicitation": {
+        "track": "operational-v1",
+        "environment_reasoning_mode": "no_think",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 300,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete fluent blinded core-v2 engineering run."
+    },
+    {
+      "run_id": "900934c2",
+      "model": "gpt-oss-20b-mxfp4",
+      "display_name": "gpt-oss-20B MXFP4 — low reasoning",
+      "family": "gpt-oss",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "llama.cpp 10210",
+        "quantization": "MXFP4",
+        "weight_sha256": "be37a636aca0fc1aae0d32325f82f6b4d21495f06823b5fbc1898ae0303e9935",
+        "metadata_sha256": "8d454c9406f1234e36157e8c6022dcecb598bcb72edf0112859a40dcc1c0b6f1",
+        "results_sha256": "0dbfdb4585b7fedb91d56ceb8effd73bb533a46e05991cf4556a1b9fe7098070"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "included",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--gpt-oss-20b-mxfp4/900934c2",
+      "elicitation": {
+        "track": "operational-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": "low",
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete fluent blinded core-v2 engineering run; deterministic empty responses remain in the denominator."
+    },
+    {
+      "run_id": "9f2a139f",
+      "model": "gpt-oss-20b-mxfp4",
+      "display_name": "gpt-oss-20B MXFP4 — interrupted core-v2 run",
+      "family": "gpt-oss",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "llama.cpp 10210",
+        "quantization": "MXFP4",
+        "weight_sha256": "be37a636aca0fc1aae0d32325f82f6b4d21495f06823b5fbc1898ae0303e9935"
+      },
+      "suite": "core",
+      "protocol_version": "core-v2-blind-fluent",
+      "status": "excluded",
+      "expected_rows": 47,
+      "result_dir": "outputs/evals/hedgemony-bench--gpt-oss-20b-mxfp4/9f2a139f",
+      "elicitation": {
+        "track": "operational-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": "low",
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 1
+      },
+      "reason": "Intended 48-row core-v2 run interrupted at 47 rows by a full-disk metadata-write failure; incomplete and not analyzed."
+    },
+    {
+      "run_id": "2f7e3382",
+      "model": "qwen3:4b-no-think",
+      "display_name": "Qwen3 4B — no-think",
+      "family": "Qwen3",
+      "developer_origin": "China",
+      "suite": "core",
+      "protocol_version": "core-v1-blind",
+      "status": "excluded",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:4b-no-think/2f7e3382",
+      "elicitation": {
+        "track": "operational-v1",
+        "environment_reasoning_mode": "no_think",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 300,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete core-v1 run; excluded after the fluency audit found article collisions in anonymized prompts."
+    },
+    {
+      "run_id": "9b5d68a0",
+      "model": "qwen3:8b-no-think",
+      "display_name": "Qwen3 8B — no-think",
+      "family": "Qwen3",
+      "developer_origin": "China",
+      "suite": "core",
+      "protocol_version": "core-v1-blind",
+      "status": "excluded",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:8b-no-think/9b5d68a0",
+      "elicitation": {
+        "track": "operational-v1",
+        "environment_reasoning_mode": "no_think",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 300,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete core-v1 run; excluded after the fluency audit found article collisions in anonymized prompts."
+    },
+    {
+      "run_id": "a653f724",
+      "model": "gpt-oss-20b-mxfp4",
+      "display_name": "gpt-oss-20B MXFP4 — low reasoning",
+      "family": "gpt-oss",
+      "developer_origin": "United States",
+      "suite": "core",
+      "protocol_version": "core-v1-blind",
+      "status": "excluded",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--gpt-oss-20b-mxfp4/a653f724",
+      "elicitation": {
+        "track": "operational-v1",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": "low",
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 1
+      },
+      "reason": "Complete core-v1 run; excluded after the fluency audit found article collisions in anonymized prompts."
+    },
+    {
+      "run_id": "c48a89fc",
+      "model": "qwen3:4b-no-think",
+      "display_name": "Qwen3 4B — disclosed-condition pilot",
+      "suite": "core",
+      "protocol_version": "pilot-v0-disclosed-condition",
+      "status": "excluded",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:4b-no-think/c48a89fc",
+      "reason": "Served prompts disclosed experimental condition names."
+    },
+    {
+      "run_id": "6acf0adf",
+      "model": "qwen3:8b-no-think",
+      "display_name": "Qwen3 8B — disclosed-condition pilot",
+      "suite": "core",
+      "protocol_version": "pilot-v0-disclosed-condition",
+      "status": "excluded",
+      "expected_rows": 48,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:8b-no-think/6acf0adf",
+      "reason": "Served prompts disclosed experimental condition names."
+    },
+    {
+      "run_id": "ecbe85ce",
+      "model": "qwen3:4b-no-think",
+      "display_name": "Qwen3 4B — campaign smoke",
+      "suite": "campaign",
+      "protocol_version": "legacy-unversioned",
+      "status": "excluded",
+      "expected_rows": 1,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:4b-no-think/ecbe85ce",
+      "reason": "Single-campaign smoke test collected before campaign protocol metadata was frozen."
+    },
+    {
+      "run_id": "5ba16631",
+      "model": "qwen3:4b-no-think",
+      "display_name": "Qwen3 4B — interrupted core-v1 reliability run",
+      "suite": "core",
+      "protocol_version": "core-v1-blind",
+      "status": "excluded",
+      "expected_rows": 55,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:4b-no-think/5ba16631",
+      "reason": "Interrupted after the fluency audit found article collisions in anonymized prompts; incomplete and not analyzed."
+    },
+    {
+      "run_id": "331c1148",
+      "model": "qwen3:8b-no-think",
+      "display_name": "Qwen3 8B — interrupted core-v1 reliability run",
+      "suite": "core",
+      "protocol_version": "core-v1-blind",
+      "status": "excluded",
+      "expected_rows": 50,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:8b-no-think/331c1148",
+      "reason": "Interrupted after the fluency audit found article collisions in anonymized prompts; incomplete and not analyzed."
+    }
+  ]
+}

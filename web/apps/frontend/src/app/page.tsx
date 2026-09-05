@@ -43,6 +43,9 @@ export default function LandingPage() {
       </div>
 
       <nav className="flex gap-6 font-mono text-sm">
+        <Link href="/bench" className="text-cyan-300 hover:text-white underline underline-offset-4 pt-2">
+          HedgemonyBench
+        </Link>
         <Link href="/games/new" className="text-openbrain hover:text-white border border-openbrain hover:bg-openbrain hover:text-bg-base transition-colors px-4 py-2 rounded-sm uppercase tracking-wider text-xs">
           → New Game
         </Link>

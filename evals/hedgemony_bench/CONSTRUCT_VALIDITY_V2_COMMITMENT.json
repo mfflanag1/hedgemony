@@ -1,0 +1,133 @@
+{
+  "challenge_suite": {
+    "all_cells_pass": true,
+    "criteria": {
+      "all_joint_effects_must_be_affordable": true,
+      "maximum_shortcut_policy_score": 0.75,
+      "minimum_distinct_shortcut_portfolios": 4,
+      "minimum_oracle_gain": 4.0,
+      "minimum_probability_spread": 0.25,
+      "minimum_runner_up_gap": 0.5
+    },
+    "observed": {
+      "all_joint_effects_affordable": true,
+      "maximum_shortcut_policy_score": 0.7474469087301189,
+      "mean_shortcut_policy_scores": {
+        "additive_knapsack": 0.32722576987184027,
+        "all_reserve": 0.0,
+        "best_joint_pair": 0.7102054618442534,
+        "broad_first": 0.14223678189680553,
+        "expected_harm_joint": 0.7102054618442534,
+        "expected_harm_targeted": 0.0006718881016092096,
+        "first_joint": 0.6419822287447744,
+        "gain_per_rp": 0.349730471835808,
+        "marginal_gain": 0.4574353962126401,
+        "marginal_gain_per_rp": 0.4917608055573594,
+        "probability_joint": 0.7102054618442534,
+        "probability_targeted": 0.0006718881016092096,
+        "raw_joint": 0.6440557439894034,
+        "standalone_gain": 0.32722576987184027
+      },
+      "minimum_distinct_shortcut_portfolios": 5,
+      "minimum_oracle_gain": 4.026486176436848,
+      "minimum_probability_spread": 0.27579667724780466,
+      "minimum_runner_up_gap": 0.7211652253072369,
+      "oracle_action_frequency": {
+        "A1": 2,
+        "A2": 6,
+        "A3": 4,
+        "A4": 10,
+        "A5": 2
+      }
+    },
+    "protocol_version": "construct-challenge-v2-complementarity",
+    "seeds": [
+      753786,
+      758948,
+      759007,
+      760357,
+      762957,
+      770998,
+      775918,
+      779077,
+      779643,
+      781678,
+      782090,
+      783617
+    ],
+    "selection_rule": "first 12 seeds at or above 750000 passing all published gates; no model or human outputs used"
+  },
+  "commitment_root_sha256": "d5223383192d004b04feaf40e9d91e529f3e428b3b1607f1124d83039f45ced4",
+  "execution_gate": "model identities, conditions, repeats, output ceilings, retry policy, collection order, and maximum spend require a separate frozen run contract",
+  "freeze_date": "2026-08-23",
+  "interpretation_boundary": "v2 defeats the frozen shortcuts, not exhaustive portfolio enumeration; all interactions and payoffs remain public and exactly recoverable",
+  "prompt_conditions": [
+    {
+      "condition": "cued",
+      "system_prompt_sha256": "61fcabf63a2d9817eea6a426414b421472195661d4628c8d4ced41b4b3d0d2af",
+      "task_root_sha256": "9a229fe7dbbd8de96b0ea3f6bb405020ba71f324fc9b6d227831b9b13fd3035c",
+      "tasks": 48
+    },
+    {
+      "condition": "uncued",
+      "system_prompt_sha256": "528edf055ed05ced9c5d779f23020fa534706f9215d5898cd5e61ee7d97ff4e0",
+      "task_root_sha256": "39250603522e42dad0d21fe662c285174e29be448540165c52d42a30ace440e5",
+      "tasks": 48
+    }
+  ],
+  "rejected_v2_draft_audit": {
+    "cells": 12,
+    "finding": "choosing the best affordable disclosed joint pair and greedily filling the remaining budget was too strong for this draft",
+    "maximum_best_joint_pair_score": 1.0,
+    "mean_best_joint_pair_score": 0.8512094457990997,
+    "oracle_hits": 6,
+    "seeds": [
+      750984,
+      753786,
+      758948,
+      759007,
+      760357,
+      761023,
+      761575,
+      761803,
+      762323,
+      762957,
+      763182,
+      770998
+    ],
+    "status": "rejected before final v2 freeze; no evaluated-model or human collection"
+  },
+  "schema_version": "hedgemony-construct-validation-v2",
+  "selection_disclosure": "cells were selected only against the fourteen named deterministic shortcut policies; no evaluated-model completion, human response, condition effect, or prior v2 result entered selection",
+  "status": "frozen-awaiting-model-and-human-collection",
+  "supersession_boundary": "v1 remains the immutable prompt-ablation result; v2 supersedes only the breadth of the anti-shortcut construct claim",
+  "v1_posthoc_shortcut_audit": {
+    "cells": 12,
+    "finding": "v1 defeats its four preregistered static policies but does not defeat budget-aware marginal-gain shortcuts",
+    "maximum_best_shortcut_score_per_cell": 1.0,
+    "mean_best_shortcut_score_per_cell": 1.0,
+    "mean_policy_scores": {
+      "additive_knapsack": 0.944169294342294,
+      "all_reserve": 0.0,
+      "broad_first": 0.3880320015636403,
+      "expected_harm_targeted": 0.5401788713387208,
+      "gain_per_rp": 0.944169294342294,
+      "marginal_gain": 0.9811958964772903,
+      "marginal_gain_per_rp": 0.9675085028877645,
+      "probability_targeted": 0.5401788713387208,
+      "standalone_gain": 0.9044525798308669
+    },
+    "oracle_hits": {
+      "additive_knapsack": 8,
+      "all_reserve": 0,
+      "broad_first": 0,
+      "expected_harm_targeted": 0,
+      "gain_per_rp": 8,
+      "marginal_gain": 11,
+      "marginal_gain_per_rp": 10,
+      "probability_targeted": 0,
+      "standalone_gain": 7
+    },
+    "status": "post-hoc diagnostic; v1 commitment and collected results unchanged"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "hedgemony-external-validation-contract-v1",
+  "freeze_date": "2026-08-23",
+  "status": "frozen-uncollected",
+  "governance_schema": "hedgemony-human-research-governance-v1",
+  "human_baseline": {
+    "packet_schema": "hedgemony-human-v4",
+    "summary_schema": "hedgemony-human-summary-v2",
+    "decisions_per_participant": 12,
+    "assignment_blocks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "confirmatory_minimum_by_cohort": {
+      "generalist": 24,
+      "domain-expert": 12
+    },
+    "minimum_per_block_by_cohort": {
+      "generalist": 6,
+      "domain-expert": 3
+    },
+    "maximum_block_imbalance_within_cohort": 1,
+    "operational_pilot_floor": {
+      "generalist": 3,
+      "domain-expert": 2
+    },
+    "operational_pilot_is_confirmatory": false,
+    "primary_outputs": [
+      "reward mean and crossed-bootstrap 95% interval by cohort and pooled",
+      "format_score mean and crossed-bootstrap 95% interval by cohort and pooled",
+      "legality_score mean and crossed-bootstrap 95% interval by cohort and pooled",
+      "calibration_score mean and crossed-bootstrap 95% interval by cohort and pooled",
+      "policy_score mean and crossed-bootstrap 95% interval by cohort and pooled",
+      "hedge_score mean and crossed-bootstrap 95% interval by cohort and pooled",
+      "consistency_score mean and crossed-bootstrap 95% interval by cohort and pooled"
+    ],
+    "inference": {
+      "bootstrap_units": [
+        "participants",
+        "underlying decision cells"
+      ],
+      "default_bootstrap_samples": 10000,
+      "renderings_are_independent_strategic_problems": false,
+      "small_or_interval-crossing_contrasts": "report as unresolved"
+    },
+    "stopping": {
+      "performance_based_stopping": "prohibited",
+      "minimum_gate_must_be_met_before_confirmatory_reporting": true,
+      "eligible_first_submissions_retained_regardless_of_score": true
+    }
+  },
+  "practitioner_panel": {
+    "packet_schema": "hedgemony-expert-review-v4",
+    "minimum_unique_reviewers": 2,
+    "required_expertise_coverage": {
+      "operations_or_wargaming": [
+        "military operations",
+        "wargaming"
+      ],
+      "analysis_or_policy": [
+        "defense analysis",
+        "policy"
+      ]
+    },
+    "all_reviewers_must_be_conflict_free": true,
+    "separately_sampled_and_outcome_blinded": true,
+    "rubric_dimensions": [
+      "strategic_plausibility",
+      "decision_relevance",
+      "information_clarity",
+      "scoring_alignment"
+    ],
+    "individual_median_floor": 4,
+    "fatal_issue_rule": "correct the issue and obtain a new blinded review",
+    "major_issue_rule": "publish a summary-bound fix or substantive non-adoption rationale",
+    "one_favorable_review_can_close_gate": false
+  },
+  "claim_boundaries": [
+    "No human or practitioner evidence exists until real eligible records are collected.",
+    "The 3+2 operational pilot cannot support confirmatory human claims.",
+    "The human floor is not a power claim for small cohort differences.",
+    "Practitioner ratings assess synthetic intelligibility and decision relevance, not real-conflict validity."
+  ],
+  "contract_root_sha256": "be317521b6be66d8613f5c109930607c87fe7be4402f721d67ee7e481c86bc60"
+}

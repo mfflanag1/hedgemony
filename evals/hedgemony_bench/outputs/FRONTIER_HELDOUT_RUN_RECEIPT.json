@@ -1,0 +1,47 @@
+{
+  "schema_version": "hedgemony-frontier-heldout-run-receipt-v1",
+  "status": "complete-audited",
+  "audit_date": "2026-08-22",
+  "manifest_root_sha256": "3f8e745d6552e062895185650d832e028c6ef4cca182d4ab59e1d936b49b709c",
+  "conditions_verified": 4,
+  "rows_verified": 384,
+  "score_rows_recomputed": 384,
+  "artifacts": [
+    {
+      "condition_id": "terra-high",
+      "run_id": "9b6f2531",
+      "metadata_sha256": "783d3724c40b9ff6ee7fa105aebb30de88a754e18e99636fba2c04bbe727d292",
+      "results_sha256": "fd4d7ca3c1fb1d46fd03b3113a7e7523498a1c12e4f256ff4e3265d7e6652d42",
+      "rows": 96
+    },
+    {
+      "condition_id": "terra-low",
+      "run_id": "8ac8da02",
+      "metadata_sha256": "3fe4b44ffa6a31799ba19ce9191feed83847caee7516e50470c490babe5af13e",
+      "results_sha256": "698eeb51e480789d724b67aa5d7e12d5cfbcd0537f83643d9311f14569d777ac",
+      "rows": 96
+    },
+    {
+      "condition_id": "luna-high",
+      "run_id": "e23cb40c",
+      "metadata_sha256": "2cd0fd12d297f5115658eb1632c1bfb5f70731231a8c0aafdf2b922112718ade",
+      "results_sha256": "2f6643ef9d5384e2dd19e09bbcb52aab080ae613e24b7c2eebf0acdd1395a6e9",
+      "rows": 96
+    },
+    {
+      "condition_id": "luna-low",
+      "run_id": "8b038d9d",
+      "metadata_sha256": "c2cba5cfaa51a439dee9a7b003c0daa677d1285202865deff8a3079f26b11aa9",
+      "results_sha256": "fe775b5c8b9d9a64500ca1ebcb7d6ace685403b5c6cf8360313ac9d577eb1c15",
+      "rows": 96
+    }
+  ],
+  "execution_deviations": [
+    {
+      "severity": "documented-protocol-deviation",
+      "detail": "The initial wrapper briefly launched one request per condition in parallel. Three completed rows were retained; one Luna/high request was canceled before a row was saved and was later collected once. All remaining collection was sequential.",
+      "impact": "The saved dataset remains complete, matched, unretried at the benchmark-row level, and exactly rescored. The run nevertheless did not satisfy the frozen cross-condition max_concurrent=1 control at startup."
+    }
+  ],
+  "recorded_artifact_cost_usd": 2.5895132000000003
+}

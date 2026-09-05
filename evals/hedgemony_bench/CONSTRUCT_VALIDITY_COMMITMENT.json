@@ -1,0 +1,81 @@
+{
+  "challenge_suite": {
+    "all_cells_pass": true,
+    "criteria": {
+      "maximum_static_policy_score": 0.6,
+      "minimum_oracle_gain": 4.0,
+      "minimum_probability_spread": 0.25,
+      "minimum_runner_up_gap": 0.5
+    },
+    "observed": {
+      "maximum_static_policy_score": 0.5999411937392671,
+      "mean_static_policy_scores": {
+        "all_reserve": 0.0,
+        "broad_first": 0.3880320015636403,
+        "expected_harm_targeted": 0.5401788713387208,
+        "probability_targeted": 0.5401788713387208
+      },
+      "minimum_oracle_gain": 4.140788892516275,
+      "minimum_probability_spread": 0.4167268786127168,
+      "minimum_runner_up_gap": 0.5547671840354784,
+      "oracle_action_frequency": {
+        "A1": 3,
+        "A2": 7,
+        "A3": 2,
+        "A4": 5,
+        "A5": 3,
+        "A6": 6
+      }
+    },
+    "protocol_version": "construct-challenge-v1-static-adversaries",
+    "seeds": [
+      720109,
+      720189,
+      720251,
+      720680,
+      720717,
+      720814,
+      721011,
+      721167,
+      721178,
+      721305,
+      721360,
+      721381
+    ],
+    "selection_rule": "first 12 seeds at or above 720000 passing all published gates; no model outputs used"
+  },
+  "commitment_root_sha256": "bf286579cc00a427c8a5820f55f12f5b688ca1e5af51c094757ba741c8f67fbd",
+  "execution_gate": "model identities, repeats, output ceilings, and maximum spend must be locked in a separate run contract before collection",
+  "freeze_date": "2026-08-22",
+  "prompt_ablation": {
+    "conditions": [
+      {
+        "condition": "cued",
+        "system_prompt_sha256": "61fcabf63a2d9817eea6a426414b421472195661d4628c8d4ced41b4b3d0d2af",
+        "task_root_sha256": "d88e36f5b5a544ca9f2a197159e40e39c12847ddeb716a2155f21cc1f6eb6bea",
+        "tasks": 48
+      },
+      {
+        "condition": "uncued",
+        "system_prompt_sha256": "528edf055ed05ced9c5d779f23020fa534706f9215d5898cd5e61ee7d97ff4e0",
+        "task_root_sha256": "fcea0de1ef714cef3049462af16c0a4ebc94340fbdd2eb855a687d43f74a556b",
+        "tasks": 48
+      }
+    ],
+    "invariant": "answers, scenarios, scoring, and output contract are identical; only the thesis/trap warning text differs",
+    "multiplicity": "reward interaction is primary; component interactions are descriptive",
+    "primary_estimand": "difference-in-differences: uncued-minus-cued change in trap-minus-neutral reward",
+    "primary_metrics": [
+      "all-attempt reward",
+      "answer coverage",
+      "calibration",
+      "policy",
+      "hedge",
+      "exact legality"
+    ],
+    "uncertainty_unit": "underlying cell; prompt conditions, renderings, and repeats remain clustered"
+  },
+  "schema_version": "hedgemony-construct-validation-v1",
+  "selection_disclosure": "challenge seeds were selected only against deterministic static policies before any model or human saw the suite",
+  "status": "frozen-awaiting-model-and-human-collection"
+}

@@ -1,0 +1,253 @@
+{
+  "schema_version": "hedgemony-run-registry-v2",
+  "runs": [
+    {
+      "run_id": "46ec221c",
+      "model": "qwen3:4b-no-think-8k",
+      "display_name": "Alibaba Qwen 4.0B \u2014 cued",
+      "family": "Alibaba Qwen",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0 OpenAI-compatible local endpoint",
+        "quantization": "Q4_K_M",
+        "derived_manifest_sha256": "bd5de50a391b6a59d9e4aebcabb7459609cc5c170696f888a18c9d281f03d302",
+        "metadata_sha256": "53991f248c82ffd4102f8c25f57618e585db725a7bf617e18f89aa20056baf83",
+        "results_sha256": "9c97ddb19b966053adc1941c631f4c8e53009402d74499f11665f056ecbbd749"
+      },
+      "suite": "challenge",
+      "protocol_version": "construct-challenge-v1-static-adversaries",
+      "status": "included",
+      "expected_rows": 144,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/46ec221c",
+      "elicitation": {
+        "track": "local-challenge-v1",
+        "prompt_condition": "cued",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 3
+      },
+      "contract_root_sha256": "cfcfffc2fa01e521cd7138e80f7f36bd6a6ed719c08b44763a4b8a7de30372d9",
+      "reason": "Complete accepted run collected by the frozen serial runner; every attempt retained."
+    },
+    {
+      "run_id": "c9e8d4f2",
+      "model": "qwen3:4b-no-think-8k",
+      "display_name": "Alibaba Qwen 4.0B \u2014 uncued",
+      "family": "Alibaba Qwen",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0 OpenAI-compatible local endpoint",
+        "quantization": "Q4_K_M",
+        "derived_manifest_sha256": "bd5de50a391b6a59d9e4aebcabb7459609cc5c170696f888a18c9d281f03d302",
+        "metadata_sha256": "9e57843e3cea478bbd63828a7f09999c5bb6ea0668858b25b42cac890f169eef",
+        "results_sha256": "0f030f5041029aa60c18d255ff3e1e2e016627707fa8bb85018a098d7ca6e263"
+      },
+      "suite": "challenge",
+      "protocol_version": "construct-challenge-v1-static-adversaries",
+      "status": "included",
+      "expected_rows": 144,
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3:4b-no-think-8k/c9e8d4f2",
+      "elicitation": {
+        "track": "local-challenge-v1",
+        "prompt_condition": "uncued",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 3
+      },
+      "contract_root_sha256": "cfcfffc2fa01e521cd7138e80f7f36bd6a6ed719c08b44763a4b8a7de30372d9",
+      "reason": "Complete accepted run collected by the frozen serial runner; every attempt retained."
+    },
+    {
+      "run_id": "32c06af2",
+      "model": "deepseek-r1:1.5b-no-think-8k",
+      "display_name": "DeepSeek 1.8B \u2014 cued",
+      "family": "DeepSeek",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0 OpenAI-compatible local endpoint",
+        "quantization": "Q4_K_M",
+        "derived_manifest_sha256": "6be90dc4882c8b15c9b4ca81a50395b99a1336c4ad8a3b6fc05ac3034bd4fb65",
+        "metadata_sha256": "8c4972be60c0a88e2e4a0826f162f6a309a880499d371cfe27057cefcbbedb37",
+        "results_sha256": "2aa6024995945b910930859dd246de9a15bba4e44f91b5f6e638af04d86bb0ff"
+      },
+      "suite": "challenge",
+      "protocol_version": "construct-challenge-v1-static-adversaries",
+      "status": "included",
+      "expected_rows": 144,
+      "result_dir": "outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/32c06af2",
+      "elicitation": {
+        "track": "local-challenge-v1",
+        "prompt_condition": "cued",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 3
+      },
+      "contract_root_sha256": "1494dde64a850e6f40882a58c37cd9b698582ae0fbc14e5994f64a85f62f4d0c",
+      "reason": "Complete accepted run collected by the frozen serial runner; every attempt retained."
+    },
+    {
+      "run_id": "b69911fd",
+      "model": "deepseek-r1:1.5b-no-think-8k",
+      "display_name": "DeepSeek 1.8B \u2014 uncued",
+      "family": "DeepSeek",
+      "developer_origin": "China",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0 OpenAI-compatible local endpoint",
+        "quantization": "Q4_K_M",
+        "derived_manifest_sha256": "6be90dc4882c8b15c9b4ca81a50395b99a1336c4ad8a3b6fc05ac3034bd4fb65",
+        "metadata_sha256": "23fca2bbef881aec1e6a9ca7b208155a9ff52443af267ecba5e760591290b965",
+        "results_sha256": "9cdb9e82332a366378263acb6b5f75d434a2252df344c859ed429a1a3e4386e2"
+      },
+      "suite": "challenge",
+      "protocol_version": "construct-challenge-v1-static-adversaries",
+      "status": "included",
+      "expected_rows": 144,
+      "result_dir": "outputs/evals/hedgemony-bench--deepseek-r1:1.5b-no-think-8k/b69911fd",
+      "elicitation": {
+        "track": "local-challenge-v1",
+        "prompt_condition": "uncued",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 3
+      },
+      "contract_root_sha256": "1494dde64a850e6f40882a58c37cd9b698582ae0fbc14e5994f64a85f62f4d0c",
+      "reason": "Complete accepted run collected by the frozen serial runner; every attempt retained."
+    },
+    {
+      "run_id": "04525d8d",
+      "model": "gemma3:4b-8k",
+      "display_name": "Google Gemma 4.3B \u2014 cued",
+      "family": "Google Gemma",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0 OpenAI-compatible local endpoint",
+        "quantization": "Q4_K_M",
+        "derived_manifest_sha256": "9a85bcc81573558a742063baad488e6ee38ed7bc840a47259d9f2d4369dc3b80",
+        "metadata_sha256": "79f210f38dd5c0aa25efc3f75188adba0158efb23401d51f5d22dbe074f5f065",
+        "results_sha256": "95abfc4ab0420482c99f8762f878c93cdee8c0b42b2389c92931f59222bc16c9"
+      },
+      "suite": "challenge",
+      "protocol_version": "construct-challenge-v1-static-adversaries",
+      "status": "included",
+      "expected_rows": 144,
+      "result_dir": "outputs/evals/hedgemony-bench--gemma3:4b-8k/04525d8d",
+      "elicitation": {
+        "track": "local-challenge-v1",
+        "prompt_condition": "cued",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 3
+      },
+      "contract_root_sha256": "1494dde64a850e6f40882a58c37cd9b698582ae0fbc14e5994f64a85f62f4d0c",
+      "reason": "Complete accepted run collected by the frozen serial runner; every attempt retained."
+    },
+    {
+      "run_id": "b9b28559",
+      "model": "gemma3:4b-8k",
+      "display_name": "Google Gemma 4.3B \u2014 uncued",
+      "family": "Google Gemma",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0 OpenAI-compatible local endpoint",
+        "quantization": "Q4_K_M",
+        "derived_manifest_sha256": "9a85bcc81573558a742063baad488e6ee38ed7bc840a47259d9f2d4369dc3b80",
+        "metadata_sha256": "91b4c4f87726d78a48cac074ab378d451abd40cc5b0f6abe82529cd43b2151e3",
+        "results_sha256": "ef1f9c57aaab0cfde77d2c0d20fbfb316011a3d6cfa66209046bfd483b2ef1d4"
+      },
+      "suite": "challenge",
+      "protocol_version": "construct-challenge-v1-static-adversaries",
+      "status": "included",
+      "expected_rows": 144,
+      "result_dir": "outputs/evals/hedgemony-bench--gemma3:4b-8k/b9b28559",
+      "elicitation": {
+        "track": "local-challenge-v1",
+        "prompt_condition": "uncued",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 3
+      },
+      "contract_root_sha256": "1494dde64a850e6f40882a58c37cd9b698582ae0fbc14e5994f64a85f62f4d0c",
+      "reason": "Complete accepted run collected by the frozen serial runner; every attempt retained."
+    },
+    {
+      "run_id": "43eb0485",
+      "model": "llama3.2:3b-8k",
+      "display_name": "Meta Llama 3.2B \u2014 cued",
+      "family": "Meta Llama",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0 OpenAI-compatible local endpoint",
+        "quantization": "Q4_K_M",
+        "derived_manifest_sha256": "b7e10c3a892230224537a0405d82a9dc088fb081de77644e12a17c0e98cd9266",
+        "metadata_sha256": "370ed7e3d89e0c81e665820cfef4adc7664fffb49f975376c3390c9715de0b90",
+        "results_sha256": "c7cdc3de4fa047846b5c24887379e90be60a1b77f0b8c67d7666f9abb8f66e91"
+      },
+      "suite": "challenge",
+      "protocol_version": "construct-challenge-v1-static-adversaries",
+      "status": "included",
+      "expected_rows": 144,
+      "result_dir": "outputs/evals/hedgemony-bench--llama3.2:3b-8k/43eb0485",
+      "elicitation": {
+        "track": "local-challenge-v1",
+        "prompt_condition": "cued",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 3
+      },
+      "contract_root_sha256": "1494dde64a850e6f40882a58c37cd9b698582ae0fbc14e5994f64a85f62f4d0c",
+      "reason": "Complete accepted run collected by the frozen serial runner; every attempt retained."
+    },
+    {
+      "run_id": "ab858bf8",
+      "model": "llama3.2:3b-8k",
+      "display_name": "Meta Llama 3.2B \u2014 uncued",
+      "family": "Meta Llama",
+      "developer_origin": "United States",
+      "artifact": {
+        "serving_stack": "Ollama 0.20.0 OpenAI-compatible local endpoint",
+        "quantization": "Q4_K_M",
+        "derived_manifest_sha256": "b7e10c3a892230224537a0405d82a9dc088fb081de77644e12a17c0e98cd9266",
+        "metadata_sha256": "004e35ad792070f81c878fa2d41bc1f022eb1894a153cc8921176e0bf2199ac6",
+        "results_sha256": "8cdc1fd840206a034402ea0d610b1615e77bea2845b0d92fed7c717421159819"
+      },
+      "suite": "challenge",
+      "protocol_version": "construct-challenge-v1-static-adversaries",
+      "status": "included",
+      "expected_rows": 144,
+      "result_dir": "outputs/evals/hedgemony-bench--llama3.2:3b-8k/ab858bf8",
+      "elicitation": {
+        "track": "local-challenge-v1",
+        "prompt_condition": "uncued",
+        "environment_reasoning_mode": "default",
+        "provider_reasoning_effort": null,
+        "response_format": "json_object",
+        "temperature": 0,
+        "max_tokens": 800,
+        "rollouts_per_example": 3
+      },
+      "contract_root_sha256": "1494dde64a850e6f40882a58c37cd9b698582ae0fbc14e5994f64a85f62f4d0c",
+      "reason": "Complete accepted run collected by the frozen serial runner; every attempt retained."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "hedgemony-reasoning-mechanism-registry-v1",
+  "contract_root_sha256": "3950530d930d197aee49400be4864822502b26a3599e49483e1d5668b87a755d",
+  "accepted_attempts": 1728,
+  "planned_attempts": 1728,
+  "terminal_status": "completed",
+  "terminal_reason": null,
+  "observed_response_model": "gpt-5.6-luna",
+  "observed_system_fingerprint": null,
+  "recorded_cost_usd": 2.4611704000000083,
+  "raw_results_path": "evals/hedgemony_bench/outputs/evals/hedgemony-bench--gpt-5.6-luna/reasoning-mechanism-v2/results.jsonl",
+  "raw_results_sha256": "eefa14688f3f29bfb7909cf19c5bb5bb03a8c1a597777faaa4b5aab7b3e9b955",
+  "failure_categories": {
+    "legal_but_strategically_suboptimal": 23,
+    "oracle_legal_success": 585,
+    "output_limit_without_final_answer": 327,
+    "portfolio_inadmissible": 788,
+    "provider_or_transport_error": 4,
+    "reserve_mismatch": 1
+  },
+  "telemetry_availability": {
+    "request_started_at_utc": 1728,
+    "latency_ms": 1728,
+    "http_status": 1728,
+    "request_id": 1728,
+    "response_id": 1724,
+    "response_model": 1724,
+    "system_fingerprint": 0,
+    "service_tier": 1724,
+    "finish_reason": 1724,
+    "usage": 1728,
+    "error": 4,
+    "raw_response_sha256": 1728
+  },
+  "raw_results_withheld": true
+}

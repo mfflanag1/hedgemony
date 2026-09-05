@@ -1,0 +1,46 @@
+{
+  "schema_version": "hedgemony-openai-heldout-contract-v1",
+  "status": "executed-audited-with-documented-deviation",
+  "frozen_date": "2026-08-22",
+  "heldout_protocol": "heldout-v2-qualified-hmac-sha256",
+  "manifest_root_sha256": "3f8e745d6552e062895185650d832e028c6ef4cca182d4ab59e1d936b49b709c",
+  "suite": "heldout_core",
+  "conditions": [
+    {"model": "gpt-5.6-terra", "reasoning_effort": "high", "episodes": 96},
+    {"model": "gpt-5.6-terra", "reasoning_effort": "low", "episodes": 96},
+    {"model": "gpt-5.6-luna", "reasoning_effort": "high", "episodes": 96},
+    {"model": "gpt-5.6-luna", "reasoning_effort": "low", "episodes": 96}
+  ],
+  "request_envelope": {
+    "total_requests": 384,
+    "rollouts_per_episode": 1,
+    "max_completion_tokens_per_request": 4000,
+    "max_input_tokens_per_request_for_cost_bound": 12000,
+    "max_concurrent": 1,
+    "benchmark_retries": 0,
+    "response_format": "json_object",
+    "temperature": "provider_default"
+  },
+  "pricing_usd_per_million_tokens": {
+    "gpt-5.6-terra": {"input": 2.0, "output": 12.0},
+    "gpt-5.6-luna": {"input": 0.2, "output": 1.2}
+  },
+  "cost_controls": {
+    "raw_worst_case_usd": 15.2064,
+    "safety_multiplier": 1.25,
+    "preflight_ceiling_usd": 19.008,
+    "authorized_project_budget_usd": 25.0,
+    "execution_requires_explicit_flag": true,
+    "upload_results": false
+  },
+  "execution_receipt": {
+    "execution_date": "2026-08-22",
+    "audit_date": "2026-08-22",
+    "successful_rows": 384,
+    "score_rows_recomputed": 384,
+    "recorded_artifact_cost_usd": 2.5895132,
+    "public_receipt": "outputs/FRONTIER_HELDOUT_RUN_RECEIPT.json",
+    "public_summary": "results/frontier-openai-heldout-v2/summary.json",
+    "deviation": "At startup the original wrapper briefly launched one request per condition concurrently. Three saved rows were retained; one unsaved Luna/high request was canceled and later collected once. Remaining collection was sequential."
+  }
+}

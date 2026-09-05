@@ -1,0 +1,79 @@
+{
+  "schema_version": "hedgemony-serving-failures-v1",
+  "protocol_version": "core-v2-blind-fluent",
+  "access_date": "2026-08-10",
+  "runtime": {
+    "name": "Ollama",
+    "version": "0.20.0",
+    "host": "Apple Silicon"
+  },
+  "failures": [
+    {
+      "attempt_id": "0cb828c3",
+      "model": "qwen3.5:9b",
+      "official_manifest_sha256": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "weight_sha256": "dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c",
+      "context_tokens": 262144,
+      "max_concurrent": 2,
+      "max_tokens": 2000,
+      "temperature": 0,
+      "reasoning_mode": "native",
+      "response_format": "json_object",
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3.5:9b/0cb828c3",
+      "rows_returned": 0,
+      "disposition": "excluded-no-score",
+      "observed_failure": "Two accepted request sockets remained open and no first response returned before the run was interrupted after the model entered Ollama's stopping state."
+    },
+    {
+      "attempt_id": "f8232efa",
+      "model": "qwen3.5:9b",
+      "official_manifest_sha256": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "weight_sha256": "dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c",
+      "context_tokens": 262144,
+      "max_concurrent": 1,
+      "max_tokens": 2000,
+      "temperature": 0,
+      "reasoning_mode": "native",
+      "response_format": "json_object",
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3.5:9b/f8232efa",
+      "rows_returned": 0,
+      "disposition": "excluded-no-score",
+      "observed_failure": "The single accepted request returned no first response before interruption after the model entered Ollama's stopping state."
+    },
+    {
+      "attempt_id": "3f242449",
+      "model": "qwen3.5:9b-8k",
+      "official_manifest_sha256": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+      "derived_manifest_sha256": "65c91eafb7118d6f7175252fe54f6879fbb3ce9d3232fc12f36b00070b6fd4ff",
+      "weight_sha256": "dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c",
+      "context_tokens": 8192,
+      "max_concurrent": 1,
+      "max_tokens": 2000,
+      "temperature": 0,
+      "reasoning_mode": "native",
+      "response_format": "json_object",
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3.5:9b-8k/3f242449",
+      "rows_returned": 0,
+      "disposition": "excluded-no-score",
+      "observed_failure": "The context-only tag reduced loaded size from 16 GB to 8.6 GB but still returned no first response before interruption after the model entered Ollama's stopping state."
+    },
+    {
+      "attempt_id": "8d57f9ca",
+      "model": "qwen3.5:4b-8k",
+      "official_manifest_sha256": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+      "derived_manifest_sha256": "dd1117801f2c0bb260ff808026fffcabe4b555cd5bc5db7847568e82c8bc914d",
+      "weight_sha256": "81fb60c7daa80fc1123380b98970b320ae233409f0f71a72ed7b9b0d62f40490",
+      "context_tokens": 8192,
+      "max_concurrent": 1,
+      "max_tokens": 2000,
+      "temperature": 0,
+      "reasoning_mode": "native",
+      "response_format": "json_object",
+      "result_dir": "outputs/evals/hedgemony-bench--qwen3.5:4b-8k/8d57f9ca",
+      "rows_returned": 0,
+      "disposition": "excluded-no-score",
+      "observed_failure": "The smaller checkpoint completed a non-benchmark arithmetic smoke but returned no first benchmark response before interruption after the model entered Ollama's stopping state."
+    }
+  ],
+  "diagnostic_note": "Two non-benchmark qwen3.5:9b-8k requests with top-level think=false also returned no HTTP body before cancellation. No benchmark score was observed before any serving or checkpoint amendment."
+}

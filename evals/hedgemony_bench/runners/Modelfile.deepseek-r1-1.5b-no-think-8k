@@ -1,0 +1,25 @@
+FROM deepseek-r1:1.5b
+
+# Ollama 0.20.0 ignored the top-level think=false field on its OpenAI-compatible
+# endpoint. This is the stock DeepSeek-R1 template with the documented no-think
+# branch made unconditional for a new assistant turn. It changes no weights.
+TEMPLATE """{{- if .System }}{{ .System }}{{ end }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1}}
+{{- if eq .Role "user" }}<｜User｜>{{ .Content }}
+{{- else if eq .Role "assistant" }}<｜Assistant｜>
+  {{- if and $.IsThinkSet (and $last .Thinking) -}}
+<think>
+{{ .Thinking }}
+</think>
+{{- end }}{{ .Content }}{{- if not $last }}<｜end▁of▁sentence｜>{{- end }}
+{{- end }}
+{{- if and $last (ne .Role "assistant") }}<｜Assistant｜>
+<think>
+
+</think>
+
+{{- end }}
+{{- end -}}"""
+
+PARAMETER num_ctx 8192
